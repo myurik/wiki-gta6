@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const todas = (await getCollection('fontes')).map((f) => f.data);
+const grupos = [
+  { tipo: 'video', titulo: 'Vídeos' },
+  { tipo: 'materia', titulo: 'Matérias' },
+  { tipo: 'guia', titulo: 'Guias' },
+  { tipo: 'geral', titulo: 'Informações gerais do jogo' },
+].map((g) => ({
+  ...g,
+  itens: todas
+    .filter((f) => f.tipo === g.tipo)
+    .sort((a, b) => a.id.localeCompare(b.id, 'pt-BR', { numeric: true })),
+}));
+const dia = (d: string) => d.split('-').reverse().join('/');
+---
+
+<Base titulo="Fontes" descricao="Vídeos, matérias e guias usados na wiki, com link para cada um.">
+  <h1>Fontes</h1>
+  <p class="abre">
+    Cada código abaixo aparece como etiqueta ao lado das dicas. Os links abrem sites de terceiros, que podem ter spoilers.
+  </p>
+  {
+    grupos.map((g) => (
+      <section>
+        <h2>{g.titulo}</h2>
+        <div class="tabela">
+          <table>
+            <thead>
+              <tr><th>Código</th><th>Fonte</th><th>Assunto</th></tr>
+            </thead>
+            <tbody>
+              {g.itens.map((f) => (
+                <tr id={f.id}>
+                  <td data-titulo="Código">{f.id}</td>
+                  <td data-titulo="Fonte">
+                    <div>
+                      <a href={f.url} rel="noopener">{f.titulo}</a>
+                      {(f.autor || f.data) && (
+                        <small>{[f.autor, f.data && dia(f.data)].filter(Boolean).join(', ')}</small>
+                      )}
+                    </div>
+                  </td>
+                  <td data-titulo="Assunto">{f.assunto}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  small { display: block; color: var(--suave); }
+  @media (min-width: 641px) {
+    th:first-child { width: 90px; }
+    th:last-child { width: 38%; }
+  }
+</style>

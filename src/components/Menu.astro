@@ -1,0 +1,36 @@
+---
+import { menuPronto } from '../lib/menu.ts';
+import { url } from '../lib/url.ts';
+---
+
+{
+  menuPronto.map((g) => (
+    <div class="grupo">
+      <p>{g.titulo}</p>
+      <ul>
+        {g.itens.map((i) => (
+          <li>
+            <a href={url(i.rota)} aria-current={Astro.url.pathname === url(i.rota) ? 'page' : undefined}>
+              {i.titulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
+<style>
+  .grupo { margin-bottom: 14px; }
+  p { margin: 0 0 2px 12px; color: var(--suave); font-size: 13px; font-weight: 700; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; }
+  a {
+    display: flex; align-items: center; min-height: 44px; padding: 4px 12px;
+    border-radius: 10px; color: var(--tinta); font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  a:hover { background: var(--rosa-claro); }
+  a[aria-current] { background: var(--rosa-claro); color: var(--rosa-texto); }
+  a:focus-visible { outline-offset: -3px; }
+  @media (min-width: 960px) { a { min-height: 38px; } }
+</style>

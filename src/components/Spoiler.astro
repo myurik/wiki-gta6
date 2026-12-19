@@ -1,0 +1,37 @@
+---
+// Esconde o conteúdo até a pessoa pedir para ver. O título não pode conter o spoiler.
+interface Props {
+  nivel: 'secundario' | 'historia';
+  titulo: string;
+}
+const { nivel, titulo } = Astro.props;
+const aviso = nivel === 'historia' ? 'Spoiler da história principal' : 'Spoiler de missão secundária';
+---
+
+<details class={nivel}>
+  <summary>
+    <span class="nomes"><span class="aviso">{aviso}</span><strong>{titulo}</strong></span>
+    <span class="acao"><span class="mostrar">Mostrar</span><span class="esconder">Esconder</span></span>
+  </summary>
+  <div class="dentro"><slot /></div>
+</details>
+
+<style>
+  details { margin: 14px 0; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }
+  .historia { border-color: var(--rosa); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; cursor: pointer; list-style: none; border-radius: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .nomes { display: grid; }
+  .aviso { color: var(--suave); font-size: 13px; font-weight: 600; }
+  .historia .aviso { color: var(--rosa-texto); }
+  .acao {
+    flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 999px; background: var(--rosa-claro); font-size: 14px; font-weight: 600;
+  }
+  .esconder, [open] .mostrar { display: none; }
+  [open] .esconder { display: inline; }
+  .dentro { padding: 4px 16px 12px; }
+</style>

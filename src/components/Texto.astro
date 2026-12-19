@@ -1,0 +1,15 @@
+---
+// Mostra um texto dos JSON, trocando {botao} e **negrito**.
+import Botao from './Botao.astro';
+import { lerTexto } from '../lib/texto.ts';
+
+interface Props {
+  valor: string;
+}
+---
+
+{
+  lerTexto(Astro.props.valor).map((p) =>
+    p.tipo === 'botao' ? <Botao id={p.valor} /> : p.tipo === 'forte' ? <strong>{p.valor}</strong> : p.valor,
+  )
+}

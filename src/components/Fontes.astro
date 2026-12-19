@@ -1,0 +1,38 @@
+---
+// Etiquetas de fonte: <Fontes ids={['V1', 'W3']} />. Código não cadastrado derruba o build.
+import { getEntry } from 'astro:content';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  ids: string[];
+}
+const lista = await Promise.all(
+  Astro.props.ids.map(async (id) => {
+    const f = await getEntry('fontes', id);
+    if (!f) throw new Error(`Fonte não cadastrada em src/data/fontes.json: ${id}`);
+    return f.data;
+  }),
+);
+---
+
+{
+  lista.map((f) => (
+    <>
+      {' '}
+      <a
+        class:list={['etiqueta', { web: f.tipo === 'guia' || f.tipo === 'geral' }]}
+        href={url(`/fontes/#${f.id}`)}
+        title={f.titulo}
+        aria-label={`Fonte ${f.id}: ${f.titulo}`}
+      >
+        {f.id}
+      </a>
+    </>
+  ))
+}
+
+<style>
+  a { background: var(--petroleo-claro); color: var(--petroleo-texto); }
+  .web { background: var(--rosa-claro); color: var(--rosa-texto); }
+  a:hover { text-decoration: underline; }
+</style>

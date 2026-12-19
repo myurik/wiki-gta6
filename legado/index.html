@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki GTA 6</title>
+<meta name="claude:search" content="Guia de consulta rápida de GTA 6 em formato de site, com menu lateral, busca e seções por tema: configurações, controles, capítulos, rotina, dinheiro, crimes, polícia, combate, veículos, mundo, trajes e easter eggs com passo a passo. Tem checklists que ficam marcados e etiquetas mostrando de qual vídeo veio cada dica. Visual de pôr do sol de Vice City, parecido com uma wiki de fã ou um guia de estratégia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ef,#160f13);--ink:light-dark(#1d1418,#f7ece6);--mut:light-dark(#6e5a60,#bfa9b0);--pan:light-dark(#ffffff,#21171c);--line:light-dark(#f1ddd3,#3a2a31);--pink:light-dark(#d62a62,#ff5f8f);--teal:light-dark(#0b7f85,#38c4c4);--sun:light-dark(#e8632a,#ff8c52);--tint:light-dark(#ffe6ee,#3a1a27);--tt:light-dark(#dff4f3,#123436)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--pink)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-weight:600;font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body id="topo">
+
+<style>
+header.bar{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:10px max(16px,3vw);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 20px/1 Archivo,sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--pink)}
+.sbox{flex:1;display:flex;gap:8px;max-width:560px;margin-left:auto}
+.sbox input{flex:1;font:16px Inter,sans-serif;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);min-height:44px}
+.sbox input:focus-visible{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--tint)}
+.sbox button{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--tint);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.sbox button:focus-visible,.chip:focus-visible,nav.side a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+<header class="bar">
+  <a class="logo" href="#topo">Wiki <span>GTA 6</span></a>
+  <form class="sbox" id="sform" role="search">
+    <input id="q" type="search" placeholder="Buscar dica: polícia, Joey, foco…" aria-label="Buscar na wiki" autocomplete="off">
+    <button type="button" id="qclear" hidden>Limpar</button>
+  </form>
+</header>
+
+<style>
+.hero{position:relative;background:#2a1430;color:#fff7f2;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;max-height:46vh;min-height:220px;object-fit:cover}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:0 max(16px,5vw) clamp(18px,3vw,36px);background:linear-gradient(transparent,rgba(26,10,24,.82) 55%)}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;padding-top:40px}
+.hero p{margin:.4em 0 0;max-width:62ch;font-size:clamp(15px,1.6vw,17px);color:#ffe4ec}
+</style>
+<section class="hero" aria-label="Capa">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pôr do sol em Vice City com prédios, palmeiras e mar">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8f99"/><stop offset="1" stop-color="#0b3b4a"/></linearGradient>
+      <clipPath id="sunc"><circle cx="760" cy="250" r="130"/></clipPath>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <g clip-path="url(#sunc)">
+      <rect x="620" y="110" width="280" height="160" fill="#fff0a8"/>
+      <g fill="#ff9a5a"><rect x="620" y="200" width="280" height="8"/><rect x="620" y="222" width="280" height="10"/><rect x="620" y="246" width="280" height="12"/></g>
+    </g>
+    <path d="M0 300 L60 300 L60 250 L95 250 L95 270 L130 270 L130 220 L170 220 L170 285 L230 285 L230 240 L262 240 L262 300 L330 300 L330 205 L350 190 L370 205 L370 300 L440 300 L440 262 L500 262 L500 300 L1200 300 L1200 420 L0 420Z" fill="#e2668f" opacity=".55"/>
+    <path d="M880 300 L880 230 L920 230 L920 175 L960 175 L960 300 L1000 300 L1000 245 L1045 245 L1045 205 L1075 205 L1075 300 L1110 300 L1110 260 L1160 260 L1160 300 L1200 300 L1200 420 L860 420Z" fill="#c24d7d" opacity=".75"/>
+    <path d="M0 300 L0 268 L40 268 L40 238 L78 238 L78 300 L150 300 L150 255 L185 255 L185 300Z" fill="#9c3a6b"/>
+    <rect y="300" width="1200" height="120" fill="url(#sea)"/>
+    <g fill="#fff0a8" opacity=".75"><rect x="690" y="312" width="140" height="4" rx="2"/><rect x="710" y="328" width="100" height="4" rx="2"/><rect x="730" y="346" width="60" height="4" rx="2"/><rect x="745" y="366" width="30" height="3" rx="1.5"/></g>
+    <path d="M0 300 L1200 300" stroke="#ffd59a" stroke-width="2" opacity=".6"/>
+    <g fill="#3a1238">
+      <path d="M210 420 C212 360 222 300 238 250 L246 252 C232 300 224 360 224 420Z"/>
+      <path d="M240 250 C210 232 180 236 158 252 C188 244 214 246 240 256Z"/>
+      <path d="M240 250 C258 222 290 214 318 226 C290 226 266 236 244 256Z"/>
+      <path d="M240 252 C222 270 206 296 204 318 C218 296 232 276 246 258Z"/>
+      <path d="M242 250 C270 252 296 270 306 292 C286 274 266 264 244 258Z"/>
+      <path d="M241 249 C236 226 226 210 210 200 C232 206 244 224 248 250Z"/>
+      <path d="M1010 420 C1006 370 996 330 980 296 L987 293 C1004 330 1016 370 1020 420Z"/>
+      <path d="M982 295 C958 280 934 282 916 296 C940 290 962 292 984 300Z"/>
+      <path d="M982 295 C998 272 1024 266 1048 276 C1024 276 1004 284 986 300Z"/>
+      <path d="M983 297 C968 312 958 332 956 350 C966 332 978 316 989 302Z"/>
+      <path d="M984 296 C1006 298 1026 312 1034 330 C1018 316 1002 308 986 302Z"/>
+      <path d="M90 420 C94 380 100 350 110 326 L116 328 C107 352 102 382 100 420Z"/>
+      <path d="M112 327 C96 316 78 318 66 328 C82 324 98 326 112 332Z"/>
+      <path d="M112 327 C122 312 140 308 156 314 C140 315 126 321 114 332Z"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <h1>Wiki GTA 6</h1>
+    <p>Todas as dicas dos vídeos que você assistiu, organizadas por tema, para consultar no meio do jogo. Use a busca lá em cima ou o menu.</p>
+  </div>
+</section>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:0 max(16px,3vw) 80px}
+nav.side{position:sticky;top:64px;z-index:10;margin:0 calc(-1*max(16px,3vw));padding:10px max(16px,3vw);background:var(--bg);border-bottom:1px solid var(--line)}
+nav.side .scroll{display:flex;gap:8px}
+nav.side a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--pan);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+nav.side a.on{background:var(--pink);border-color:var(--pink);color:#fff}
+nav.side .ttl{display:none}
+@media(min-width:960px){.wrap{grid-template-columns:230px minmax(0,1fr);padding-top:28px}
+ nav.side{top:84px;align-self:start;margin:0;padding:0;border:0;max-height:calc(100vh - 100px);overflow:auto}
+ nav.side .scroll{flex-direction:column;gap:2px;overflow:visible}
+ nav.side .ttl{display:block;font:700 13px Inter,sans-serif;color:var(--mut);margin:0 0 8px 12px}
+ nav.side a{background:none;border:0;border-radius:10px;min-height:38px;white-space:normal}
+ nav.side a:hover{background:var(--tint)}
+ nav.side a.on{background:var(--tint);color:var(--pink)}}
+</style>
+<div class="wrap">
+<nav class="side" aria-label="Seções">
+  <p class="ttl">Seções</p>
+  <div class="scroll">
+    <a href="#inicio">Como usar</a>
+    <a href="#config">Configurações</a>
+    <a href="#controles">Controles</a>
+    <a href="#capitulos">Capítulos e mapa</a>
+    <a href="#rotina">Rotina e atributos</a>
+    <a href="#dupla">Jason e Lucia</a>
+    <a href="#dinheiro">Dinheiro</a>
+    <a href="#crimes">Crimes</a>
+    <a href="#policia">Polícia</a>
+    <a href="#combate">Combate e stealth</a>
+    <a href="#veiculos">Veículos</a>
+    <a href="#mundo">Mundo e exploração</a>
+    <a href="#trajes">Trajes</a>
+    <a href="#segredos">Easter eggs</a>
+    <a href="#checklists">Checklists</a>
+    <a href="#duvidas">Pontos a confirmar</a>
+    <a href="#fontes">Fontes</a>
+  </div>
+</nav>
+
+<main id="conteudo">
+<style>
+main section.sec{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+main section.sec:first-of-type{padding-top:22px}
+main h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+main h2 small{display:block;font:700 14px Inter,sans-serif;color:var(--pink);margin-bottom:6px}
+main h3{font-size:21px;font-weight:700;margin:26px 0 10px}
+.lead{font-size:17px;max-width:70ch;margin:0 0 6px}
+.blk p,.blk li{max-width:72ch}
+.blk ul,.blk ol{padding-left:1.3em;margin:.4em 0}
+.blk li{margin:.35em 0}
+.blk li::marker{color:var(--pink);font-weight:700}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--tint);padding:10px 12px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+kbd{font:600 13px Inter,sans-serif;background:var(--tt);color:var(--ink);border-radius:6px;padding:1px 7px;white-space:nowrap}
+i.v,i.g,i.c{font-style:normal;font:700 11.5px/1 Inter,sans-serif;padding:3px 7px;border-radius:999px;margin-left:4px;vertical-align:2px;white-space:nowrap;text-decoration:none}
+i.v{background:var(--tt);color:var(--teal)}
+i.g{background:var(--tint);color:var(--pink)}
+i.c{background:#ffe9c2;color:#8a4a00}
+:root:not([data-theme=light]) i.c{background:light-dark(#ffe9c2,#3d2a10);color:light-dark(#8a4a00,#ffc86b)}
+.tip{background:var(--tt);border-radius:14px;padding:14px 16px;margin:14px 0;max-width:72ch}
+.tip b{color:var(--teal)}
+.warn{background:var(--tint);border-radius:14px;padding:14px 16px;margin:14px 0;max-width:72ch}
+.warn b{color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h4{margin:0 0 6px;font:700 17px Archivo,sans-serif}
+.card p{margin:0;font-size:15px}
+.big{font:800 34px/1 Archivo,sans-serif;color:var(--pink);display:block;margin-bottom:6px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;max-width:72ch}
+.ck:hover{background:var(--tint)}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--pink);flex:none;cursor:pointer}
+.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
+.ckl{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:8px;margin:12px 0}
+.ckh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ckh h3{margin:0}
+.rst{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);color:var(--mut);font:600 13px Inter,sans-serif;cursor:pointer}
+.ckg{margin:26px 0 0}
+#res{display:none;margin:18px 0 0;padding:12px 16px;border-radius:14px;background:var(--tint);font-weight:600}
+body.busca #res{display:block}
+body.busca section.sec{border:0;padding-top:16px}
+.hide{display:none!important}
+mark{background:#ffe066;color:#1d1418;border-radius:3px;padding:0 2px}
+.up{position:fixed;right:16px;bottom:16px;z-index:30;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;text-decoration:none;font:800 20px Archivo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+</style>
+
+<p id="res" role="status"></p>
+
+<section class="sec" id="inicio">
+  <h2>Como usar este guia</h2>
+  <div class="blk">
+    <p class="lead">Esta wiki junta as dicas de 6 vídeos de GTA 6 com informações gerais do jogo pesquisadas na web. Os botões são do PlayStation.</p>
+    <div class="cards">
+      <div class="card"><h4>Etiquetas de fonte</h4><p><i class="v">V1</i> a <i class="v">V9</i> = vídeo de onde veio a dica. <i class="v">F1</i> = matéria da Flow Games. <i class="g">W1</i> a <i class="g">W5</i> = guias de easter eggs da web. <i class="g">Geral</i> = informação geral do jogo. Lista em <a href="#fontes">Fontes</a>.</p></div>
+      <div class="card"><h4>Testar no seu jogo</h4><p><i class="c">Confirmar</i> = os vídeos discordam ou a legenda automática pode ter errado um nome. Veja <a href="#duvidas">Pontos a confirmar</a>.</p></div>
+      <div class="card"><h4>Botões no Xbox</h4><p>X = A, bola = B, quadrado = X, triângulo = Y, L1/R1 = LB/RB, L2/R2 = LT/RT.</p></div>
+    </div>
+    <p>Os checklists ficam marcados neste navegador. A busca procura em todo o texto, sem precisar de acento.</p>
+  </div>
+</section>
+
+<section class="sec" id="config">
+  <h2><small>Antes da primeira hora</small>Configurações recomendadas</h2>
+  <div class="blk">
+    <p class="lead">Ajuste isto logo no começo: muda a mira, a leitura da tela e a direção.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Opção</th><th>Recomendado</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Controles → Esquema</td><td>Padrão (ou Clássico se vem do GTA V)</td><td>Clássico corre no X; Canhoto espelha o Padrão, com tiro no L2. Dá para ver como fica a pé, em veículo e em aeronave <i class="v">V1</i></td></tr>
+        <tr><td>Jogabilidade → Mira</td><td>Parcial</td><td>Trava um pouco no alvo mas deixa mirar livre; facilita tiros não letais, bons para o perfil criminal <i class="v">V1</i></td></tr>
+        <tr><td>Assistência de disparo</td><td>Ligada</td><td>Ajuda a trocar de alvo e acerta sozinha quem está a 3–4 passos, só com R2 <i class="v">V1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Assistência para atirar em veículos</td><td>Ligada</td><td>Ajuda nas perseguições <i class="v">V1</i></td></tr>
+        <tr><td>Sacar arma rápido</td><td>Ligada</td><td><kbd>L2</kbd> + <kbd>R2</kbd> já saca a última arma usada <i class="v">V1</i></td></tr>
+        <tr><td>Guardar arma no veículo</td><td>Automático no começo</td><td>Manual só se quiser escolher arma por arma <i class="v">V1</i></td></tr>
+        <tr><td>Danos reduzidos ao veículo</td><td>Desligado</td><td>O próprio jogo avisa que muda a experiência <i class="v">V3</i></td></tr>
+        <tr><td>Acessibilidade → Segurar ou apertar</td><td>A gosto</td><td>Troca "segurar" por "apertar uma vez" na mira, interações e inventário <i class="v">V1</i></td></tr>
+        <tr><td>Assistência para apertar/segurar botão</td><td>Ligada se não gosta de QTE</td><td>Facilita academia e desarmar inimigos <i class="v">V1</i></td></tr>
+        <tr><td>Interface → Legendas</td><td>Sempre</td><td>Muitos NPCs falam, e alguns dão missões <i class="v">V1</i></td></tr>
+        <tr><td>Nome de quem fala</td><td>Ligado</td><td>Evita confusão nos diálogos <i class="v">V1</i></td></tr>
+        <tr><td>Minimapa</td><td>Dinâmico</td><td>Aparece só com GPS ou quando você chama <i class="v">V1</i></td></tr>
+        <tr><td>Bússola</td><td>Sim ou Dinâmica</td><td>Mostra em vermelho a direção da polícia numa fuga <i class="v">V4</i></td></tr>
+        <tr><td>Notificações de progresso</td><td>Ligadas</td><td>Avisa armas, veículos e animais novos <i class="v">V1</i></td></tr>
+        <tr><td>Unidades</td><td>Métrico, Celsius, 24 h</td><td>O padrão vem em milhas e jardas <i class="v">V1</i></td></tr>
+        <tr><td>Câmera → Altura dos veículos</td><td>Alta (terrestres e aquáticos)</td><td>Você enxerga os carros à frente e bate menos <i class="v">V2</i></td></tr>
+        <tr><td>Capacete automático</td><td>Ligado</td><td>Capacete reduz muito o dano numa queda de moto <i class="v">V5</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="controles">
+  <h2><small>Comandos que o jogo não explica</small>Controles e atalhos</h2>
+  <div class="blk">
+    <p class="lead">Os botões abaixo seguem o esquema <b>Padrão</b>, confirmado pela matéria da Flow Games <i class="v">F1</i>. O <i class="v">V3</i> joga no Clássico; onde o botão muda, a variação aparece na mesma linha.</p>
+  </div>
+  <div class="blk">
+    <h3>A pé</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Ação</th><th>Comando</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Descansar e se apoiar em estruturas</td><td>Segurar <kbd>Bola</kbd> (no Clássico: segurar <kbd>L3</kbd>)</td><td><i class="v">F1</i> <i class="v">V3</i></td></tr>
+        <tr><td>Apoiar-se num corrimão</td><td>Segurar <kbd>L3</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Ouvir rádio andando a pé</td><td>Compre e equipe <b>fones de ouvido</b></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Primeira pessoa parado (examinar objetos, ver feições num diálogo)</td><td>Desarmado: segurar <kbd>L2</kbd> + <kbd>R3</kbd>; <kbd>R2</kbd> dá zoom</td><td><i class="v">V3</i> <i class="v">V4</i> <i class="v">F1</i></td></tr>
+        <tr><td>Primeira pessoa mirando</td><td><kbd>L2</kbd> + <kbd>R3</kbd>, com arma de mira telescópica</td><td><i class="v">V4</i></td></tr>
+        <tr><td>Dedo do meio</td><td>Desarmado: segurar <kbd>L2</kbd> + <kbd>R1</kbd></td><td><i class="v">V1</i> <i class="v">V3</i> <i class="v">F1</i></td></tr>
+        <tr><td>Interagir com NPC</td><td>Segurar <kbd>L2</kbd> e escolher</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Agachar</td><td><kbd>Bola</kbd></td><td><i class="v">V1</i></td></tr>
+        <tr><td>Cobertura</td><td><kbd>R1</kbd></td><td><i class="v">V1</i></td></tr>
+        <tr><td>Deslizar no capô</td><td>Correndo até o carro: <kbd>X</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Empurrar carro</td><td>Encostado no para-choque: <kbd>L3</kbd>. Andar contra o carro também começa a empurrar; o botão de força extra muda entre os vídeos <i class="c">Confirmar</i></td><td><i class="v">F1</i> <i class="v">V3</i> <i class="v">V4</i></td></tr>
+        <tr><td>Desvirar carro capotado</td><td>O mesmo comando, encostado na <b>lateral</b> do carro; gasta estamina</td><td><i class="v">F1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Desencalhar barco ou jet ski</td><td>Perto da embarcação: segurar <kbd>L1</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Inventário / roda de itens</td><td><kbd>L1</kbd></td><td><i class="v">V1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Largar arma no chão</td><td><kbd>L1</kbd> → segurar <kbd>Bola</kbd> na arma</td><td><i class="v">V4</i></td></tr>
+        <tr><td>Trocar item de mão</td><td>Direcional <kbd>←</kbd></td><td><i class="v">F1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Modo foco</td><td><kbd>L3</kbd> + <kbd>R3</kbd></td><td><i class="v">V1</i></td></tr>
+        <tr><td>Celular</td><td>Direcional <kbd>↑</kbd></td><td><i class="v">V1</i></td></tr>
+        <tr><td>Ver estamina, gasolina e status</td><td>Direcional <kbd>↓</kbd></td><td><i class="v">V1</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Combate</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Ação</th><th>Comando</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Trocar o ombro da mira</td><td>Mirando: <kbd>←</kbd></td><td><i class="v">F1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Rolar no tiroteio</td><td>Mirando e se movendo: <kbd>X</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Trocar de arma sem a roda</td><td>Mirando: <kbd>Triângulo</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Granada rápida</td><td>Mirando: segurar <kbd>R1</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Andar mirando mais rápido (só PS5)</td><td>Segurar <kbd>L2</kbd> + <kbd>R2</kbd> até a metade</td><td><i class="v">V4</i></td></tr>
+        <tr><td>Tirar ou colocar silenciador</td><td><kbd>L1</kbd> → segurar <kbd>X</kbd> na arma → <kbd>Quadrado</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Agarrar na briga</td><td>Segurar <kbd>R2</kbd>; depois <kbd>Quadrado</kbd> + direção do analógico para derrubar ou empurrar</td><td><i class="v">V4</i> <i class="v">F1</i></td></tr>
+        <tr><td>Mata-leão</td><td>Agarrado (<kbd>R2</kbd>), segure <kbd>Quadrado</kbd> e depois aperte várias vezes</td><td><i class="v">F1</i></td></tr>
+        <tr><td>Chute de média distância</td><td>Fora do alcance do soco: <kbd>Quadrado</kbd> ou direção + <kbd>Quadrado</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Investida (golpe aéreo)</td><td>Correndo até o alvo: <kbd>Quadrado</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Assobiar para atrair inimigo</td><td>Mirando nele: <kbd>Triângulo</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Comparar arma com a sua</td><td>Olhando para ela: segurar <kbd>L1</kbd></td><td><i class="v">V4</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>No veículo</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Ação</th><th>Comando</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Seta esquerda ou direita</td><td><kbd>←</kbd> / <kbd>→</kbd>, um toque</td><td><i class="v">V1</i> <i class="v">V3</i></td></tr>
+        <tr><td>Ligar ou desligar o rádio</td><td><kbd>←</kbd> dois toques rápidos</td><td><i class="v">V3</i> <i class="v">V4</i></td></tr>
+        <tr><td>Podcasts e multimídia (farol, pisca-alerta, motor, teto, porta-malas, vidros)</td><td>Segurar <kbd>←</kbd>, depois analógico direito ↑ ou ↓</td><td><i class="v">V1</i> <i class="v">V3</i> <i class="v">V4</i></td></tr>
+        <tr><td>Farol: liga → alto → automático → desliga</td><td><kbd>Bola</kbd> (no Clássico: <kbd>Quadrado</kbd>)</td><td><i class="v">F1</i> <i class="v">V4</i> <i class="v">V3</i></td></tr>
+        <tr><td>Abaixar atrás do volante</td><td>Segurar <kbd>Bola</kbd> (no Clássico: segurar <kbd>Quadrado</kbd>)</td><td><i class="v">F1</i> <i class="v">V4</i> <i class="v">V3</i></td></tr>
+        <tr><td>Bater com a porta / chutar na moto</td><td><kbd>Quadrado</kbd> (no Clássico: <kbd>Bola</kbd>)</td><td><i class="v">F1</i> <i class="v">V4</i> <i class="v">V3</i></td></tr>
+        <tr><td>Sair com o motor ligado (no barco: piloto automático)</td><td><kbd>Triângulo</kbd> duas vezes rápido</td><td><i class="v">V3</i> <i class="v">V4</i></td></tr>
+        <tr><td>Sair já em cobertura atrás da porta</td><td><kbd>Triângulo</kbd> e, na animação, <kbd>R1</kbd></td><td><i class="v">V4</i></td></tr>
+        <tr><td>Abrir a porta para a Lucia</td><td>Segurar <kbd>Triângulo</kbd> (carro registrado seu)</td><td><i class="v">V4</i></td></tr>
+        <tr><td>Cavalo de pau / desatolar</td><td>Segurar <kbd>L2</kbd> + <kbd>R2</kbd> juntos</td><td><i class="v">V3</i></td></tr>
+        <tr><td>Olhar para trás</td><td><kbd>R3</kbd></td><td><i class="v">V3</i></td></tr>
+        <tr><td>Buzina / trocar sirene</td><td><kbd>L3</kbd></td><td><i class="v">V3</i></td></tr>
+        <tr><td>Provocar ou xingar outro motorista</td><td><kbd>R3</kbd> (o <i class="v">V4</i> fala em dois toques)</td><td><i class="v">F1</i> <i class="v">V4</i></td></tr>
+        <tr><td>Dedo do meio no carro</td><td><kbd>R1</kbd>, desarmado; mova a câmera para ver o braço para fora</td><td><i class="v">V4</i> <i class="v">F1</i></td></tr>
+        <tr><td>Piloto automático</td><td>Destino marcado → câmera cinematográfica → segurar <kbd>Bola</kbd> (no Clássico: <kbd>Quadrado</kbd>)</td><td><i class="v">F1</i> <i class="v">V4</i> <i class="v">V3</i></td></tr>
+        <tr><td>Equipar armas longas</td><td><kbd>L1</kbd>, sem ir ao porta-malas</td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+        <tr><td>Ordens ao parceiro (esperar, seguir, dirigir, vender)</td><td>Segurar <kbd>→</kbd></td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Barcos e aviões</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Ação</th><th>Comando</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Barco navegando sozinho até o destino</td><td>Pilotando: <kbd>Triângulo</kbd> duas vezes</td><td><i class="v">F1</i> <i class="v">V3</i></td></tr>
+        <tr><td>Desencalhar barco ou jet ski</td><td>Perto da embarcação: segurar <kbd>L1</kbd></td><td><i class="v">F1</i></td></tr>
+        <tr><td>Levar um barco por terra</td><td>Engate um reboque numa caminhonete ou SUV</td><td><i class="v">F1</i></td></tr>
+        <tr><td>Recolher ou baixar o trem de pouso</td><td>Em voo: <kbd>L3</kbd></td><td><i class="v">F1</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="capitulos">
+  <h2><small>Sem spoilers de enredo</small>Capítulos e mapa</h2>
+  <div class="blk">
+    <p class="lead">A história tem 5 capítulos e cerca de 91 missões principais (algumas fontes contam até 95). Cada capítulo leva a dupla a outra parte de Leonida e libera áreas, contatos e mecânicas <i class="g">Geral</i>.</p>
+    <style>
+    .steps{display:grid;gap:12px;margin:16px 0}
+    .st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+    .st .n{font:800 34px/1 Archivo,sans-serif;color:var(--pink)}
+    .st h4{margin:0;font:700 19px Archivo,sans-serif}
+    .st .m{color:var(--mut);font-size:14px;margin:2px 0 8px}
+    .st ul{margin:0}
+    .bar2{height:6px;border-radius:3px;background:var(--line);margin:8px 0 0;overflow:hidden}
+    .bar2 i{display:block;height:100%;background:var(--sun)}
+    </style>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><div><h4>Just Like Paradise</h4><p class="m">22 missões · Leonida, começando com o Jason nas Keys e a Lucia na prisão</p><div class="bar2"><i style="width:85%"></i></div>
+        <ul>
+          <li>Casa do Jason e rotina de treino <i class="v">V1</i></li>
+          <li>Consertar a casa e comprar flores e chocolate antes de buscar a Lucia <i class="v">V1</i></li>
+          <li>Dinheiro cai na caixa de correio (ainda sem banco); esconderijo ao lado da cama <i class="v">V1</i></li>
+          <li>Contato do Joey depois da primeira ida à oficina <i class="v">V1</i></li>
+          <li>App BuckMe com meta de 5 mil; operações ilegais dos Kingfishers <i class="v">V1</i></li>
+          <li>A missão Coffee Break libera a troca livre entre Jason e Lucia <i class="g">Geral</i></li>
+        </ul></div></div>
+      <div class="st"><span class="n">2</span><div><h4>Paradise Lost</h4><p class="m">11 missões · Port Gellhorn, preparando a ida a Vice City</p><div class="bar2"><i style="width:42%"></i></div>
+        <ul><li>App de entrega de carros (o "Scooter Bros" da legenda), com plano premium <i class="v">V3</i></li></ul></div></div>
+      <div class="st"><span class="n">3</span><div><h4>Tits, Ass, Drug Money</h4><p class="m">26 missões · Vice City (o capítulo mais longo)</p><div class="bar2"><i style="width:100%"></i></div>
+        <ul><li>Jaqueta do Arthur Morgan dada automaticamente <i class="v">V6</i></li><li>Carros de luxo com rastreador avançado para entregar <i class="v">V5</i></li></ul></div></div>
+      <div class="st"><span class="n">4</span><div><h4>Vice City, Baby</h4><p class="m">25 missões · Vice City, operações maiores</p><div class="bar2"><i style="width:96%"></i></div>
+        <ul><li>Apartamento com tablet e telefone ao lado da cama: leva ao carro e oferece carro com viagem rápida grátis <i class="v">V2</i></li></ul></div></div>
+      <div class="st"><span class="n">5</span><div><h4>Top of the World, Ma</h4><p class="m">7 missões · final</p><div class="bar2"><i style="width:27%"></i></div>
+        <ul><li>O jogo tem mais de um final, e o vínculo entre Jason e Lucia pesa no desfecho <i class="g">Geral</i></li></ul></div></div>
+    </div>
+    <p style="color:var(--mut);font-size:14px">A barra mostra o número de missões de cada capítulo em relação ao mais longo.</p>
+    <div class="tip"><b>Sem capítulo exato nos vídeos:</b> clonador de chave ("mais pra frente"), guincho para arrancar caixa eletrônico ("depois de um certo ponto") e conta no banco.</div>
+    <div class="tip"><b>Dica de ritmo:</b> a cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história <i class="g">Geral</i>.</div>
+  </div>
+  <div class="blk">
+    <h3>As 6 regiões de Leonida</h3>
+    <div class="cards">
+      <div class="card"><h4>Vice City</h4><p>Inspirada em Miami. Metrópole, praias e vida noturna; centro da história.</p></div>
+      <div class="card"><h4>Leonida Keys</h4><p>Inspirada nas Florida Keys. Ilhas ligadas por pontes; onde a história do Jason começa.</p></div>
+      <div class="card"><h4>Grassrivers</h4><p>Inspirada nos Everglades. Pântanos, mangues e jacarés; snorkel e empurrar carro ajudam aqui.</p></div>
+      <div class="card"><h4>Port Gellhorn</h4><p>Litoral do Golfo. Cidade portuária decadente, motéis baratos.</p></div>
+      <div class="card"><h4>Ambrosia</h4><p>Interior da Flórida. Região industrial, refinaria de açúcar, cultura motoqueira.</p></div>
+      <div class="card"><h4>Mount Kalaga</h4><p>Norte da Flórida. Parque nacional com caça, pesca e trilhas off-road.</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--mut)">Regiões e capítulos <i class="g">Geral</i>: ver <a href="#fontes">Fontes</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="rotina">
+  <h2><small>Treinar, comer, sair</small>Rotina diária e atributos</h2>
+  <div class="blk">
+    <p class="lead">Ordem ideal de cada dia: treinar, comer e só então sair para as missões, já com força, estamina e foco no máximo <i class="v">V1</i>. O progresso aparece no app Fitness do celular.</p>
+    <div class="cards">
+      <div class="card"><h4>Força</h4><p>Base física. Sobe com treino na varanda da casa do Jason ou na academia.</p></div>
+      <div class="card"><h4>Cardio / estamina</h4><p>Barra gasta ao correr, treinar e empurrar carros. Sobe com o saco de boxe; café ajuda.</p></div>
+      <div class="card"><h4>Foco</h4><p>Alimenta o modo foco: pontos fracos, pistas, câmera lenta e pesca. Sobe com atividades leves.</p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <h3>Força: treino na varanda</h3>
+    <ul>
+      <li><b>Mais eficientes:</b> agachamento, levantamento terra e supino, com cerca de 3 repetições cada. A barra fixa pede 15 e compensa menos <i class="v">V1</i></li>
+      <li>Sempre o <b>peso máximo</b>. Segure os gatilhos para levantar, aperte <kbd>X</kbd> no "esforço extra" e <b>solte devagar</b>, senão a série conta como malfeita <i class="v">V1</i></li>
+      <li><b>Olho na estamina:</b> se acabar, a série falha. Espere recarregar <i class="v">V1</i></li>
+      <li><b>Academia com o parceiro:</b> os dois treinam juntos e os atributos sobem para ambos <i class="v">V5</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Cardio</h3>
+    <ul><li>Pegue o <b>saco de boxe</b> no armário do depósito e monte embaixo da casa. Socar nele sobe o cardio e a estamina a longo prazo <i class="v">V1</i></li></ul>
+  </div>
+  <div class="blk">
+    <h3>Foco: todas as formas citadas</h3>
+    <ul>
+      <li>Alimentar a cobra Dolores (a opção aparece por volta do meio-dia) <i class="v">V1</i></li>
+      <li>Tomar banho, que também recupera o foco gasto <i class="v">V1</i></li>
+      <li>Basquete: <kbd>R2</kbd> de leve no anel rosa, 2% por acerto seguido <i class="v">V1</i></li>
+      <li>Meditar com a Lucia ou nos locais do mapa (busca "medite em Leonida"; o jogo só descreve o lugar) <i class="v">V1</i></li>
+      <li>Carinho, comida e análise de animais <i class="v">V1</i></li>
+      <li>Missões roxas e favores para vizinhos <i class="v">V1</i></li>
+      <li>Ler revistas e livros <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Recuperação e alimentação</h3>
+    <ul>
+      <li><b>Barra de proteína</b> (armário de cima da cozinha) acelera a recuperação depois do treino <i class="v">V1</i></li>
+      <li>Depois do treino: maçã, café (estamina e foco), shake de proteína ou vitamina da geladeira <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Pesca</h3>
+    <ol>
+      <li>Ative o foco (<kbd>L3</kbd> + <kbd>R3</kbd>) para ver as manchas onde há peixe <i class="v">V1</i></li>
+      <li>Fique num lugar com visão livre, longe do barco <i class="v">V1</i></li>
+      <li>Segure <kbd>R2</kbd> para lançar: quanto mais tempo, mais longe <i class="v">V1</i></li>
+      <li>Segure <kbd>L2</kbd> e mexa o analógico direito de leve para atrair <i class="v">V1</i></li>
+      <li>Quando morder, <kbd>R2</kbd> para fisgar <i class="v">V1</i></li>
+    </ol>
+  </div>
+  <div class="blk">
+    <h3>Dormir e passar o tempo</h3>
+    <ul><li>Na cama do Jason, a qualquer hora, dá para dormir até manhã, meio-dia ou anoitecer. Normalmente a Lucia volta para casa se estava fora <i class="v">V1</i></li></ul>
+  </div>
+</section>
+
+<section class="sec" id="dupla">
+  <h2><small>Dois personagens, duas barras</small>Jason e Lucia</h2>
+  <div class="blk">
+    <p class="lead">Ter os dois juntos dá duas barras de estamina e foco, um parceiro que não morre e um motorista extra <i class="v">V5</i>. O relacionamento também pesa no final <i class="g">Geral</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Relacionamento</h3>
+    <ul>
+      <li><b>Antes de buscar a Lucia na prisão:</b> conserte a escada, o telhado com goteira e a casa. Quando chegar o aviso, compre flores e chocolate. Ela já chega <b>namorando</b> <i class="v">V1</i></li>
+      <li>Perto dela, segure <kbd>L2</kbd> para beijar ou abraçar. Sobe a relação e pode desbloquear coisas <i class="v">V1</i></li>
+      <li>Abrir a porta do carro para ela (segurar <kbd>Triângulo</kbd>, carro registrado seu) às vezes dá coração <i class="v">V4</i></li>
+      <li>Meditar junto quando ela convida também sobe o foco <i class="v">V1</i></li>
+      <li>O status aparece no menu (ex.: 3/4, "apaixonados") e como coração na troca de personagem <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Truques com a troca de personagem</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Situação</th><th>O que fazer</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Estamina acabou correndo</td><td>Troque: o outro está com a barra cheia, e o primeiro recupera enquanto te segue</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Foco acabou no tiroteio</td><td>Troque e use o foco do outro ("foco infinito")</td><td><i class="v">V2</i> <i class="v">V5</i></td></tr>
+        <tr><td>Munição acabou</td><td>Troque em vez de esperar recarregar</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Quase morrendo</td><td>Troque: o personagem que você não controla não morre</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Quer ouvir o diálogo dirigindo</td><td>Troque para o carona; o motorista segue até o destino</td><td><i class="v">V4</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Ordens ao parceiro (segurar →)</h3>
+    <ul>
+      <li><b>Esperar / Me segue / Dirigir:</b> base dos truques de dois carros (ver <a href="#veiculos">Veículos</a>) <i class="v">V2</i> <i class="v">V4</i></li>
+      <li><b>Vender o espólio:</b> ele vai ao ponto mais próximo, que pode pagar menos. <b>Marque antes no mapa</b> um ponto que pague bem. Você recebe um pouco menos, mas economiza tempo <i class="v">V2</i> <i class="v">V4</i></li>
+      <li><b>Entregar lanche:</b> compre dois e entregue um para ele recuperar vida <i class="v">V4</i></li>
+      <li><b>Alvos marcados:</b> o parceiro prioriza quem você marcou <i class="v">V4</i></li>
+      <li><b>Traje do porta-malas</b> troca a roupa dos dois de uma vez <i class="v">V1</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="dinheiro">
+  <h2><small>Primeira meta: 5 mil no BuckMe</small>Dinheiro</h2>
+  <div class="blk">
+    <p class="lead">No começo o dinheiro chega em espécie e some se você for preso. Então a prioridade é bater a meta do BuckMe, que libera novas missões <i class="v">V1</i>.</p>
+    <div class="cards">
+      <div class="card"><span class="big">5.000</span><p>Primeira meta na Poupança Família do BuckMe <i class="v">V1</i></p></div>
+      <div class="card"><span class="big">12.500</span><p>Plano premium do app de entregas de carro: 3 entregas por dia com conserto incluso <i class="v">V2</i> <i class="v">V4</i></p></div>
+      <div class="card"><span class="big">0</span><p>Custo de consertar com o Joey, quantas vezes quiser <i class="v">V1</i></p></div>
+      <div class="card"><span class="big">~100</span><p>Pular uma viagem no Ride Me <i class="v">V1</i></p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <h3>Receber e guardar</h3>
+    <ul>
+      <li><b>Caixa de correio</b> em frente à casa: onde cai o pagamento enquanto você não tem conta no banco <i class="v">V1</i></li>
+      <li><b>Esconderijo ao lado da cama:</b> deposite e saque dinheiro vivo <i class="v">V1</i></li>
+      <li><b>Risco:</b> no começo do jogo, preso = <b>perde todo o dinheiro que carrega</b> <i class="v">V1</i></li>
+      <li><b>Equilíbrio:</b> leve só o bastante para comprar um disfarce numa fuga e guarde o resto <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>BuckMe passo a passo</h3>
+    <ol>
+      <li>Deposite o dinheiro vivo em qualquer caixa eletrônico; ele cai no BuckMe <i class="v">V1</i></li>
+      <li>No app, aba <b>Poupança Família</b> → Transferência → ajuste o valor com as setas <i class="v">V1</i></li>
+      <li>Bateu 5.000? Novas missões liberadas <i class="v">V1</i></li>
+    </ol>
+  </div>
+  <div class="blk">
+    <h3>Formas de ganhar</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Forma</th><th>Como</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Assaltar loja de conveniência</td><td>Disfarçado, aponte a arma e ameace várias vezes; paga em parcelas</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Caixa eletrônico da loja</td><td>Atire na tela durante o assalto</td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+        <tr><td>Operações ilegais</td><td>Derrote grupos marcados em amarelo e pegue armas, itens e dinheiro</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Vender espólios</td><td>Pelo parceiro, na garagem pessoal ou nos pontos de venda</td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+        <tr><td>Entregar carros de luxo</td><td>Com bônus por conservação (truque dos dois carros)</td><td><i class="v">V2</i> <i class="v">V5</i></td></tr>
+        <tr><td>Arrancar caixa eletrônico</td><td>Com guincho, mais tarde na história</td><td><i class="v">V2</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Onde gastar e onde economizar</h3>
+    <ul>
+      <li><b>Vale pagar:</b> o premium do app de entregas. Consertos de carro caro saem 2.000–3.000, então se paga rápido <i class="v">V2</i> <i class="v">V3</i> <i class="v">V4</i></li>
+      <li><b>Posto:</b> só para abastecer. Quanto mais vazio o tanque, mais caro <i class="v">V1</i></li>
+      <li><b>Evite no começo:</b> consertar na oficina (caro) e pular viagem no Ride Me <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Mercado e compras</h3>
+    <ul>
+      <li>No mapa: <b>Comidas e bebidas → Loja de conveniência</b> <i class="v">V1</i></li>
+      <li>Coloque as compras no <b>porta-malas</b>; em casa, o Jason guarda tudo sozinho <i class="v">V1</i></li>
+      <li>Leve barras de proteína, maçã, café, shakes, comida de pet e <b>petisco para pet</b> (distrai cachorros) <i class="v">V1</i> <i class="v">V4</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="crimes">
+  <h2><small>Entrar disfarçado, sair trocado</small>Crimes</h2>
+  <div class="blk">
+    <p class="lead">Todo assalto segue o mesmo princípio: entrar disfarçado, fugir com o carro ligado e trocar de visual antes que a polícia saiba quem você é <i class="v">V1</i> <i class="v">V3</i> <i class="v">V5</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Assalto a loja de conveniência</h3>
+    <ol>
+      <li>Marque uma loja no mapa <i class="v">V1</i></li>
+      <li>Saia do carro com <kbd>Triângulo</kbd> duas vezes para deixá-lo ligado. Cuidado: destrancado, ele pode ser roubado <i class="v">V3</i> <i class="v">V4</i></li>
+      <li>Entre de <b>boné e óculos escuros</b> (e bandana, se tiver), com <b>roupa de academia</b> ou <b>jaqueta</b> por cima <i class="v">V1</i> <i class="v">V5</i></li>
+      <li>Para render o atendente andando rápido: <kbd>L2</kbd> + <kbd>R2</kbd> até a metade (PS5) <i class="v">V4</i></li>
+      <li>Aponte e ameace várias vezes; ele paga em parcelas e depois chama a polícia <i class="v">V1</i></li>
+      <li>Atire no caixa eletrônico da loja e pegue o extra <i class="v">V2</i></li>
+      <li>Troque de traje antes de sair <i class="v">V1</i></li>
+    </ol>
+  </div>
+  <div class="blk">
+    <h3>Loja de roupas</h3>
+    <ul><li>Rendendo o atendente, a roupa sai de graça e vira <b>traje descartável</b>: dá para tirar a qualquer momento (<kbd>L1</kbd> → Itens) <i class="v">V2</i> <i class="v">V4</i></li></ul>
+  </div>
+  <div class="blk">
+    <h3>Operações ilegais</h3>
+    <ul>
+      <li>No mapa: <b>Dinheiro → Operações ilegais</b> <i class="v">V1</i></li>
+      <li><b>Amarelo</b> = disponível: derrote todos e pegue os drops <i class="v">V1</i></li>
+      <li><b>Cinza com relógio</b> = dissolvido por um tempo; depois volta <i class="v">V1</i></li>
+      <li>No começo, os <b>Kingfishers</b> têm os melhores drops. Há fachadas, como uma loja de bebidas com animais exóticos no fundo <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Invasão com stealth</h3>
+    <ol>
+      <li>Suba num ponto alto; carros e telhados servem de escada <i class="v">V4</i></li>
+      <li>Marque todos com o <b>binóculo</b> (<kbd>L1</kbd>) e o foco. A marca fica, e o parceiro prioriza esses alvos <i class="v">V4</i></li>
+      <li>No foco, <b>portas vermelhas têm alarme</b>. <b>Portas de garagem</b>, mesmo vermelhas, <b>não têm</b>. O foco também mostra câmeras <i class="v">V2</i> <i class="v">V4</i></li>
+      <li><b>Cachorros:</b> jogue petisco para pet perto deles <i class="v">V4</i></li>
+      <li><b>Assobie</b> (<kbd>Triângulo</kbd> mirando) para atrair um inimigo e fazer o takedown. Às vezes ele traz outros <i class="v">V4</i></li>
+      <li><b>Portão com botão:</b> aperte de dentro do carro; se a opção não aparecer, atire no interruptor usando o foco <i class="v">V2</i> <i class="v">V5</i></li>
+    </ol>
+  </div>
+  <div class="blk">
+    <h3>Caixas eletrônicos</h3>
+    <ul>
+      <li><b>Atirar na tela</b> abre o caixa <i class="v">V2</i> <i class="v">V4</i></li>
+      <li><b>Guincho:</b> arranque o caixa da parede, arraste e abra atirando ou explodindo. <b>Qualquer veículo com gancho atrás</b> serve <i class="v">V2</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Carros com itens</h3>
+    <ul><li>No foco, carro com <b>dinheiro aparece em verde</b> e com <b>arma em vermelho</b> <i class="v">V2</i></li></ul>
+  </div>
+  <div class="blk">
+    <h3>Espólios</h3>
+    <ul><li>Venda pelo <b>parceiro</b> (marque antes um ponto que pague bem), nos <b>pontos de venda</b> do mapa ou no caixote da <b>garagem pessoal</b>, onde você escolhe o comprador. A garagem também dá acesso ao inventário e ao armário de armas <i class="v">V2</i> <i class="v">V4</i></li></ul>
+  </div>
+</section>
+
+<section class="sec" id="policia">
+  <h2><small>Rosto, traje e veículo</small>Polícia</h2>
+  <div class="blk">
+    <p class="lead">A polícia guarda três coisas sobre você: <b>rosto, traje e veículo</b>. Para despistar, neutralize as três e saia da área de busca <i class="v">V1</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Como a polícia é acionada</h3>
+    <ul>
+      <li><b>Testemunhas:</b> sem ninguém por perto, muitas vezes ninguém chama <i class="v">V1</i></li>
+      <li><b>Quem está ligando:</b> no foco, essa pessoa solta uma pulsação. Neutralize antes da ligação <i class="v">V5</i></li>
+      <li><b>Alarme:</b> chama a polícia se houver testemunhas; para sozinho depois <i class="v">V1</i></li>
+      <li><b>Rastreador:</b> a polícia sabe onde você está. O <b>avançado</b> (capítulo 3) dispara abaixo de uma velocidade mínima <i class="v">V1</i> <i class="v">V5</i></li>
+      <li><b>Duas armas longas à mostra:</b> largue uma e a polícia vai embora sem estrela <i class="v">V4</i></li>
+      <li><b>Câmeras</b> registram sua roupa <i class="v">V4</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Lendo o seu status</h3>
+    <style>
+    .sig{display:grid;gap:10px;margin:12px 0}
+    .sg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line)}
+    .dot::after{content:"";width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:16px solid #fff}
+    .sg p{margin:0}
+    </style>
+    <div class="sig">
+      <div class="sg"><span class="dot" style="background:#fff;border-color:#bbb" aria-hidden="true"></span><p><b>Círculo branco:</b> estão te vendo agora (polícia ou bandidos) <i class="v">V2</i> <i class="v">V5</i></p></div>
+      <div class="sg"><span class="dot" style="background:#1f1a1c" aria-hidden="true"></span><p><b>Círculo preto ou cinza escuro:</b> cor padrão; numa perseguição, perderam a visão de você <i class="v">V2</i> <i class="v">V5</i></p></div>
+      <div class="sg"><span class="dot" style="background:#b9b4b6" aria-hidden="true"></span><p><b>Círculo cinza claro, seta preta:</b> você está escondido (carro, parede, arbusto) <i class="v">V2</i> <i class="v">V5</i></p></div>
+    </div>
+    <ul>
+      <li><b>Ondinhas na setinha:</b> você está fazendo barulho <i class="v">V2</i></li>
+      <li><b>Bússola:</b> trecho vermelho = polícia nessa direção; fuja pelo preto <i class="v">V4</i></li>
+      <li><b>Mapa:</b> a área grande é onde procuram, com ícones de rosto, traje e veículo conhecidos <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Neutralizando o que sabem</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Conhecido</th><th>Como neutralizar</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Rosto</td><td>Boné + óculos (<kbd>L1</kbd> → Itens), ou compre numa loja de conveniência</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Traje</td><td>Compre qualquer peça numa loja de roupa</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Traje, sem loja</td><td>Porta-malas → Inventário (<kbd>L1</kbd>) → Itens → Trajes → Usar</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Traje, na rua</td><td>Tire a roupa de academia ou o traje descartável roubado</td><td><i class="v">V2</i> <i class="v">V5</i></td></tr>
+        <tr><td>Traje, na rua</td><td><b>Técnica da jaqueta:</b> com jaqueta ou blazer no traje, equipar o colete tira a jaqueta e conta como troca (assalto sem colete)</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Veículo</td><td>Pegue outro carro ou chame o seu</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Veículo</td><td>Pinte com cor básica; depois a garagem especializada devolve a pintura original</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Veículo, rosto não</td><td>Abaixe no carro quando a viatura passar</td><td><i class="v">V4</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Rotas de fuga</h3>
+    <ul>
+      <li><b>Mergulhar:</b> debaixo d'água você some da vista, mesmo com 3–4 estrelas. Quando o fôlego acaba você perde vida, mas <b>um item de cura usado dentro d'água</b> regenera e te mantém submerso (a legenda chama de "zombx") <i class="v">V5</i> <i class="c">Confirmar</i></li>
+      <li><b>Arbustos e folhagens</b> escondem bem; confira se o círculo ficou cinza <i class="v">V5</i></li>
+      <li><b>Helicóptero:</b> atire no <b>rotor de cauda</b> <i class="v">V5</i></li>
+      <li><b>Separar a dupla</b> fica possível mais tarde no jogo <i class="v">V1</i></li>
+      <li><b>Pedir passagem:</b> colado atrás de um carro com a seta esquerda ligada, muitos abrem espaço <i class="v">V4</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="combate">
+  <h2><small>Neutralizar sem matar compensa</small>Combate, stealth e perfil criminal</h2>
+  <div class="blk">
+    <p class="lead">O <b>perfil criminal</b> de cada personagem vai de Profissional (stealth, não letal) a Hostil (caótico). A mira parcial e os pontos de incapacitação ajudam a ficar no lado profissional <i class="v">V1</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Perfil criminal</h3>
+    <ul>
+      <li>Fica no menu, em Jason e em Lucia, separado para cada um <i class="v">V1</i></li>
+      <li><b>Mais profissional:</b> abates não letais (tiro na perna, briga), agachar, cobertura, silêncio <i class="v">V1</i></li>
+      <li><b>Mais hostil:</b> matar, causar caos, crimes em série <i class="v">V1</i></li>
+      <li><b>Amenizar:</b> entrou numa loja correndo ou agitado? Use a opção com o NPC para acalmar <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Onde atirar (modo foco)</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Alvo</th><th>Efeito</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Partes em vermelho</td><td>Letal</td><td><i class="v">V2</i> <i class="v">V5</i></td></tr>
+        <tr><td>Joelhos e cotovelos (amarelo)</td><td>Incapacita</td><td><i class="v">V5</i></td></tr>
+        <tr><td><b>Ombros</b> (sem marca)</td><td>Incapacita; o mais fácil, porque a mira puxa para o peito e é só subir um pouco</td><td><i class="v">V5</i></td></tr>
+        <tr><td><b>Quadril</b> (sem marca)</td><td>Incapacita</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Tanque de gasolina do carro</td><td>Poucos tiros e explode</td><td><i class="v">V5</i></td></tr>
+        <tr><td>Rotor de cauda do helicóptero</td><td>Cai ou foge</td><td><i class="v">V5</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Outros usos do foco</h3>
+    <ul>
+      <li>Pistas e objetos importantes do ambiente <i class="v">V2</i></li>
+      <li><b>Câmera lenta dirigindo</b> para ajuste fino; dura pouco e não salva de batida em cima da hora <i class="v">V2</i> <i class="v">V5</i></li>
+      <li>Portas com alarme, câmeras, carros com itens, quem chama a polícia, peixes, NPCs com missão <i class="v">V1</i> <i class="v">V2</i> <i class="v">V4</i> <i class="v">V5</i></li>
+      <li><b>Foco "infinito":</b> alterne entre Jason e Lucia <i class="v">V2</i> <i class="v">V5</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Técnicas de tiroteio</h3>
+    <ul>
+      <li><b>Trocar o ombro</b> (<kbd>←</kbd> mirando) para espiar sem se expor <i class="v">V4</i> <i class="v">F1</i></li>
+      <li><b>Rolar</b> para sair da linha de tiro: mirando e se movendo, <kbd>X</kbd> <i class="v">F1</i></li>
+      <li><b>Sair do carro em cobertura:</b> <kbd>Triângulo</kbd> e <kbd>R1</kbd> na animação <i class="v">V4</i></li>
+      <li><b>Arma e granada rápidas:</b> <kbd>Triângulo</kbd> mirando; <kbd>L2</kbd> + segurar <kbd>R1</kbd> <i class="v">V4</i></li>
+      <li><b>Tiro automático de perto</b> com a assistência ligada: a 3–4 passos, só <kbd>R2</kbd> <i class="v">V4</i></li>
+      <li><b>Comparar armas</b> (segurar <kbd>L1</kbd> olhando): mostra dano, precisão, manuseio e alcance contra a sua do mesmo tipo <i class="v">V4</i></li>
+      <li><b>Silenciador</b> sai e volta a qualquer hora <i class="v">V4</i></li>
+      <li>As armas também têm personalização detalhada <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Luta corpo a corpo</h3>
+    <ul>
+      <li><b>Soco e empurrão:</b> <kbd>Quadrado</kbd>. Se parar de bater, você apanha <i class="v">V4</i></li>
+      <li><b>Chute:</b> um pouco fora do alcance do soco, <kbd>Quadrado</kbd> ou direção + <kbd>Quadrado</kbd> <i class="v">F1</i></li>
+      <li><b>Investida:</b> corra até o alvo e aperte <kbd>Quadrado</kbd> para um golpe aéreo <i class="v">F1</i></li>
+      <li><b>Agarrar:</b> segure <kbd>R2</kbd>; com <kbd>Quadrado</kbd> + direção do analógico você derruba ou empurra <i class="v">V4</i> <i class="v">F1</i></li>
+      <li><b>Mata-leão:</b> agarrado, segure <kbd>Quadrado</kbd> e depois aperte várias vezes para finalizar <i class="v">F1</i></li>
+      <li>Jason e Lucia têm animações de luta diferentes <i class="v">F1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Stealth</h3>
+    <ul>
+      <li>Agache (<kbd>Bola</kbd>), use cobertura (<kbd>R1</kbd>) e marque inimigos antes de agir <i class="v">V1</i> <i class="v">V4</i></li>
+      <li>Arremesse objetos (troque de mão com <kbd>←</kbd> para jogar de trás de uma quina) ou assobie para separar inimigos <i class="v">V4</i> <i class="v">F1</i></li>
+      <li>Petisco para pet nos cachorros <i class="v">V4</i></li>
+      <li>Arbustos escondem: o círculo do minimapa fica cinza <i class="v">V5</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="veiculos">
+  <h2><small>A maior seção</small>Veículos</h2>
+  <div class="blk">
+    <p class="lead">Antes de roubar, analise o carro no app. Para consertar, use o Joey (grátis) ou o plano premium do app de entregas, nunca a oficina <i class="v">V1</i> <i class="v">V3</i> <i class="v">V4</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Catalogar carros (app WAiNK)</h3>
+    <ul>
+      <li>Segure <kbd>↑</kbd>, abra o app, mire e segure <kbd>R2</kbd>. Mostra <b>alarme, rastreador e clonador de chave</b> e soma na coleção (ex.: 7 de 29 sedãs). <kbd>R3</kbd> dá mais detalhes <i class="v">V1</i></li>
+      <li>Vale para caminhões, picapes e veículos de emergência. Analise sempre que passar por um estacionamento <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Roubar carros</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Tipo</th><th>O que acontece</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Sem alarme nem rastreador</td><td>O mais seguro</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Com alarme</td><td>Quebrar a janela aciona; com testemunhas, chama a polícia</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Com rastreador</td><td>A polícia sabe onde você está</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Rastreador avançado (cap. 3)</td><td>A polícia vem se você ficar abaixo de uma velocidade mínima</td><td><i class="v">V5</i></td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>Ligação direta:</b> depois de quebrar a janela, ache o ponto certo no minigame <i class="v">V1</i></li>
+      <li><b>Clonador de chave</b> (mais tarde): os NPCs geralmente nem percebem <i class="v">V2</i></li>
+      <li>O último veículo usado fica em cinza no mapa <i class="v">V1</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Truque dos dois carros (entrega sem dano)</h3>
+    <ol>
+      <li>Entre no carro roubado com Jason e Lucia <i class="v">V2</i> <i class="v">V5</i></li>
+      <li>Segure <kbd>→</kbd> e mande o parceiro <b>esperar</b> <i class="v">V2</i> <i class="v">V5</i></li>
+      <li>Pegue outro carro, chame o seu ou peça um Ride Me <i class="v">V2</i> <i class="v">V5</i></li>
+      <li>Segure <kbd>→</kbd> de novo e mande ele <b>te seguir</b> <i class="v">V2</i> <i class="v">V5</i></li>
+      <li>Ele leva o carro sem acionar o rastreador avançado, e o dano no caminho não conta: <b>bônus máximo de conservação</b>. No Ride Me dá até para pular a viagem <i class="v">V2</i> <i class="v">V5</i></li>
+    </ol>
+    <div class="tip"><b>Alternativa:</b> consertar no posto a caminho da entrega também dá o bônus de boa condição <i class="v">V2</i>. E dá para usar dois carros a qualquer hora: o parceiro dirige um, você outro <i class="v">V4</i>.</div>
+  </div>
+  <div class="blk">
+    <h3>Conserto: do mais barato ao mais caro</h3>
+    <style>
+    .rank{display:grid;gap:10px;margin:12px 0}
+    .rk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .rk b.p{font:800 20px Archivo,sans-serif}
+    .rk p{margin:0}
+    @media(max-width:480px){.rk{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <div class="rank">
+      <div class="rk"><b class="p" style="color:var(--teal)">Grátis</b><p><b>Ligar para o Joey</b> (liberado depois da 1ª ida à oficina): manda alguém consertar, o tempo passa e o carro volta inteiro, quantas vezes quiser <i class="v">V1</i></p></div>
+      <div class="rk"><b class="p" style="color:var(--teal)">Premium</b><p><b>App de entrega de carros</b> (cap. 2): ~12.500 uma vez, 3 entregas por dia com conserto incluso. Sem premium cobra taxa + distância + reparo <i class="v">V2</i> <i class="v">V3</i> <i class="v">V4</i></p></div>
+      <div class="rk"><b class="p" style="color:var(--sun)">Pago</b><p><b>Posto de gasolina:</b> mais perto, pode não consertar 100% <i class="v">V1</i> <i class="v">V3</i></p></div>
+      <div class="rk"><b class="p" style="color:var(--pink)">Caro</b><p><b>Oficina e oficina de pintura:</b> use para personalizar, não para consertar <i class="v">V1</i></p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <h3>Personalização útil</h3>
+    <ul>
+      <li><b>Oficina:</b> personalização profunda, até do interior; kits prontos (inclusive o Retro da Ultimate) ou peça por peça <i class="v">V1</i></li>
+      <li><b>Kit de pneus</b> (garagem especializada no seu tipo de carro): asfalto melhora muito as curvas mas piora no off-road, e vice-versa <i class="v">V5</i></li>
+      <li><b>Snorkel</b> (só caminhonetes e 4x4; oficina especializada, ícone azul → Lataria → Snorkel): anda na água sem estragar o motor, desde que o snorkel fique acima da água <i class="v">V4</i></li>
+      <li><b>Barras de proteção</b> nos para-choques (garagem do Willy, só na Ultimate Edition): reduzem muito o dano de batidas de frente e de trás, mas são feias <i class="v">V5</i></li>
+      <li><b>Gancho atrás:</b> permite arrancar caixas eletrônicos <i class="v">V2</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Piloto automático</h3>
+    <div class="cards">
+      <div class="card"><h4>Sozinho</h4><p>Marque o destino com o carro ligado. Segure <kbd>↓</kbd> → câmera cinematográfica (botão Options) → segure <kbd>Bola</kbd> (no Clássico: <kbd>Quadrado</kbd>) → piloto automático. <kbd>L2</kbd>/<kbd>R2</kbd> mudam a velocidade. Respeita o trânsito <i class="v">V3</i> <i class="v">V4</i> <i class="v">F1</i></p></div>
+      <div class="card"><h4>Com o parceiro</h4><p>Com alguém no volante, troque para o carona, segure <kbd>→</kbd> e escolha <b>acelerar</b>. Ele sai dirigindo, sem o limite do trânsito <i class="v">V3</i> <i class="v">V4</i></p></div>
+      <div class="card"><h4>Barco</h4><p>Saia com <kbd>Triângulo</kbd> duas vezes: ele segue sozinho até o ponto marcado <i class="v">V3</i></p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <h3>Viagem rápida</h3>
+    <ul>
+      <li><b>Ride Me</b> (como Uber; existe também o Taxi Paradise): padrão ou premium. Apressar custa ~5; <b>pular a viagem</b> (segurar <kbd>Triângulo</kbd>) ~100. Ao chegar, chame seu carro <i class="v">V1</i></li>
+      <li><b>Serviço de carro do apartamento</b> (cap. 4): viagem rápida grátis <i class="v">V2</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Dirigir melhor</h3>
+    <ul>
+      <li>Câmera de veículo na altura <b>alta</b> <i class="v">V2</i></li>
+      <li><b>Capacete</b> na moto evita mortes em quedas <i class="v">V5</i></li>
+      <li><b>Cavalo de pau</b> (<kbd>L2</kbd> + <kbd>R2</kbd>) para sair de lugares apertados <i class="v">V3</i></li>
+      <li><b>Empurrar ou desvirar:</b> encostado no para-choque (ou na lateral, para desvirar), aperte <kbd>L3</kbd>. Gasta estamina, e carro pesado pede mais <i class="v">F1</i> <i class="v">V3</i> <i class="v">V4</i></li>
+      <li><b>Barcos:</b> segure <kbd>L1</kbd> para desencalhar barco ou jet ski, e use reboque numa caminhonete ou SUV para levá-lo por terra <i class="v">F1</i></li>
+      <li><b>Aviões:</b> <kbd>L3</kbd> em voo recolhe ou baixa o trem de pouso <i class="v">F1</i></li>
+      <li><b>Gasolina</b> quase nunca acaba; veja com <kbd>↓</kbd> e ache postos pelo ícone de carro no mapa → direita <i class="v">V1</i></li>
+      <li><b>Farol alto no automático</b> baixa sozinho quando vem alguém na outra faixa <i class="v">V3</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="mundo">
+  <h2><small>Conteúdo escondido</small>Mundo e exploração</h2>
+  <div class="blk">
+    <p class="lead">Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre <i class="v">V1</i> <i class="v">V5</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Lendo o mapa</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Sinal</th><th>Significado</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Prédio azul escuro</td><td>Tem entrada ou interior (às vezes só uma garagem)</td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+        <tr><td>Prédio azul claro</td><td>Bloco sólido, sem entrada</td><td><i class="v">V2</i> <i class="v">V4</i></td></tr>
+        <tr><td>Ícone rosa</td><td>História principal</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Ícone roxo</td><td>Atividade opcional, costuma subir o foco</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Veículo cinza</td><td>Último veículo que você usou</td><td><i class="v">V1</i></td></tr>
+        <tr><td>Interrogação</td><td>Algo para investigar</td><td><i class="v">V1</i></td></tr>
+      </tbody>
+    </table></div>
+    <ul><li>No mapa, <kbd>→</kbd> sobre uma categoria (carro, comida, dinheiro) filtra os locais. As cores dos prédios também aparecem no minimapa <i class="v">V1</i> <i class="v">V4</i></li></ul>
+  </div>
+  <div class="blk">
+    <h3>Fontes de descobertas</h3>
+    <ul>
+      <li><b>Snapmatic:</b> procure posts com o <b>símbolo de localização</b> e use "Definir destino". Alguns mostram eventos quase em tempo real. <b>Curta</b> para guardar numa aba. A casinha mostra conhecidos; o olho, desconhecidos <i class="v">V1</i> <i class="v">V5</i></li>
+      <li><b>Revistas e livros:</b> folheie até o fim. Revelam meditação, peixes maiores e tesouros, e contam para a coleção <i class="v">V1</i></li>
+      <li><b>NPCs falando:</b> com legenda na tela, ative o foco. Quem estiver colorido pode dar missão <i class="v">V1</i></li>
+      <li><b>Vizinhos:</b> a vizinha do Jason pede favores que sobem o foco <i class="v">V1</i></li>
+      <li><b>Eventos aleatórios:</b> um bazar num quintal vende o chapéu do Arthur Morgan (ver <a href="#trajes">Trajes</a>) <i class="v">V6</i></li>
+      <li><b>Perdeu uma fala?</b> Mapa → <b>Registro</b> mostra tudo o que falaram recentemente <i class="v">V4</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Coleções (Menu → Progresso)</h3>
+    <div class="cards">
+      <div class="card"><h4>Carros</h4><p>App WAiNK, por categoria <i class="v">V1</i></p></div>
+      <div class="card"><h4>Animais</h4><p>Analise de perto <i class="v">V1</i></p></div>
+      <div class="card"><h4>Peixes</h4><p>Pesca com foco <i class="v">V1</i></p></div>
+      <div class="card"><h4>Livros e revistas</h4><p>Leia até o fim <i class="v">V1</i></p></div>
+      <div class="card"><h4>Meditação</h4><p>Locais pelo mapa <i class="v">V1</i></p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <h3>NPCs e extras</h3>
+    <ul>
+      <li>Segure <kbd>L2</kbd> para cumprimentar, zombar ou <b>amenizar</b>. Dedo do meio e xingar podem começar uma briga <i class="v">V1</i> <i class="v">V4</i></li>
+      <li>Mergulho de barco, caça ao tesouro, pesca, caça, rádios e podcasts no carro (um deles toca Anitta) <i class="v">V1</i> <i class="v">V5</i></li>
+      <li><b>Rádio a pé:</b> compre e equipe fones de ouvido para ouvir as estações andando pela cidade <i class="v">F1</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="trajes">
+  <h2><small>Fuga e estilo</small>Trajes</h2>
+  <div class="blk">
+    <p class="lead">Salve trajes prontos no porta-malas para fugir e monte os temáticos abaixo para o Jason <i class="v">V1</i> <i class="v">V6</i>. Os nomes de lojas vêm da legenda automática <i class="c">Confirmar</i>.</p>
+  </div>
+  <div class="blk">
+    <h3>Guarda-roupa e trajes salvos</h3>
+    <ol>
+      <li>No guarda-roupa do Jason, monte o traje <i class="v">V1</i></li>
+      <li>Em <b>Trajes salvos</b>, escolha um espaço e aperte <kbd>Triângulo</kbd> (segure para excluir) <i class="v">V1</i></li>
+      <li>Aperte <kbd>Quadrado</kbd> para guardar no <b>porta-malas</b> (aparece um carrinho) <i class="v">V1</i></li>
+      <li>Inclua boné e óculos escuros nos trajes de fuga <i class="v">V1</i></li>
+    </ol>
+    <ul>
+      <li>Algumas peças têm estilos (jaqueta aberta, mangas arregaçadas, fechada, com ou sem camiseta) <i class="v">V4</i></li>
+      <li>Trajes por atividade: academia, caça e mergulho. Academia e mergulho funcionam como descartáveis. Roupas esportivas estão nas lojas de esporte de Vice City <i class="v">V2</i> <i class="v">V5</i></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>Seu Madruga</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Peça</th><th>Onde</th><th>O que escolher</th></tr></thead>
+      <tbody>
+        <tr><td>Cabelo</td><td>Qualquer barbearia</td><td>Qualquer um (o chapéu cobre)</td></tr>
+        <tr><td>Bigode</td><td>Barbearia, categoria Padrão (L1/R1)</td><td>Bigode chevron</td></tr>
+        <tr><td>Camiseta</td><td>Nifty Threads → Camiseta básica</td><td>Gola careca barata, manchado desbotado preto</td></tr>
+        <tr><td>Calça</td><td>Nifty Threads → Jeans</td><td>Jeans slim pré-amado, índigo cru</td></tr>
+        <tr><td>Tênis</td><td>Já veio no armário do autor</td><td>Tênis clássico Eris Origins, branco e borracha</td></tr>
+        <tr><td>Chapéu</td><td>Bargain World → Chapéus</td><td>Chapéu bucket, desbotado azul</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Arthur Morgan</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Peça</th><th>Onde</th><th>O que escolher</th></tr></thead>
+      <tbody>
+        <tr><td>Cabelo</td><td>Barbearia (Padrão) ou Barnacle Beauties (Signature)</td><td>Franjinha lateral desgrenhada ou ondulado médio atrás da orelha</td></tr>
+        <tr><td>Barba</td><td>Barbearia, Padrão</td><td>Barba robusta por fazer ou crescimento leve</td></tr>
+        <tr><td>Camisa</td><td>Loja Slinger</td><td>Camisa de brim (o autor comprou o traje completo)</td></tr>
+        <tr><td>Calça</td><td>Stock 305 → Jeans</td><td>Jeans regular surrado, wash escuro</td></tr>
+        <tr><td>Bota</td><td>Qualquer uma</td><td>Logger Hinterland camurça preta (cowboy só existe para a Lucia)</td></tr>
+        <tr><td>Jaqueta</td><td>Automática</td><td>Ganha no capítulo 3</td></tr>
+        <tr><td>Chapéu de cowboy</td><td>Evento aleatório: bazar num quintal (local no vídeo, ~4:40)</td><td>Em cima do violão sobre o sofá; serve para os dois</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Johnny Silverhand</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Peça</th><th>Onde</th><th>O que escolher</th></tr></thead>
+      <tbody>
+        <tr><td>Cabelo</td><td>Barnacle Beauties</td><td>Ondulado com risca central, castanho com mechas loiras</td></tr>
+        <tr><td>Barba</td><td>Barnacle Beauties → Signature</td><td>Ferradura rala com crescimento</td></tr>
+        <tr><td>Colete</td><td>Ammu-Nation</td><td>Colete preto</td></tr>
+        <tr><td>Óculos</td><td>Nola (Peacock Bay) → Óculos</td><td>Aviador com barra dupla, dourado e vinho</td></tr>
+        <tr><td>Regata</td><td>Nola → Segunda pele</td><td>Regata ringer preta (a primeira, mais escura)</td></tr>
+        <tr><td>Corrente</td><td>Provador → Acessório → Joia → Pescoço</td><td>Corrente padrão do Jason</td></tr>
+        <tr><td>Calça e calçado</td><td>Nola</td><td>Chino reta preta e o calçado social</td></tr>
+        <tr><td>Alternativa</td><td>Nifty Threads e End Zone (centro)</td><td>Jeans slim pré-amado desbotado escuro preto + sapatênis clássico monocromático preto</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="segredos">
+  <h2><small>Contém spoilers de missões secundárias, não da história</small>Easter eggs e segredos</h2>
+  <style>
+  .ee{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+  .ee h4{margin:0 0 8px;font:800 22px/1.15 Archivo,sans-serif}
+  .ee .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .ee .meta span{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:var(--tt);color:var(--ink)}
+  .ee .meta span.r{background:var(--tint);color:var(--pink)}
+  .ee ol,.ee ul{margin:.3em 0;padding-left:1.3em}
+  .ee li{margin:.35em 0}
+  .ee .pr{margin:10px 0 0;font-size:15px;color:var(--mut)}
+  .up4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+  .uc{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .uc a{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none}
+  .uc p{margin:6px 0 0;font-size:14.5px}
+  .bd{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+  .bd b{font:700 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;color:#fff}
+  .bd .h{background:#d62a62}.bd .s{background:#0b7f85}.bd .f{background:#e8632a}.bd .x{background:#6e5a60}
+  </style>
+  <div class="blk">
+    <p class="lead">Seis segredos dão melhorias permanentes de vida, estamina ou foco. Faça esses primeiro: deixam o personagem mais forte para o resto do jogo <i class="v">V7</i> <i class="g">W1</i>.</p>
+    <div class="warn"><b>Regra importante:</b> a melhoria vale só para o personagem que fez o segredo. Nos que aceitam dupla, leve os dois para ambos ganharem <i class="v">V7</i>.</div>
+    <div class="up4">
+      <div class="uc"><a href="#ee-alien">Alienígena</a><p>Cap. 2+, de madrugada, sozinho no início</p><div class="bd"><b class="h">Vida</b><b class="s">Estamina</b><b class="f">Foco</b><b class="x">Os dois</b></div></div>
+      <div class="uc"><a href="#ee-satanas">Satanás</a><p>Cap. 2+, entre 0h e 4h</p><div class="bd"><b class="h">Vida</b><b class="x">Escopeta lendária</b></div></div>
+      <div class="uc"><a href="#ee-descarga">Final Flush</a><p>Desde o cap. 1</p><div class="bd"><b class="s">Estamina</b></div></div>
+      <div class="uc"><a href="#ee-cogumelo">Cogumelo / Backrooms</a><p>Qualquer momento</p><div class="bd"><b class="s">Estamina</b></div></div>
+      <div class="uc"><a href="#ee-hulk">Hulk Vermelho</a><p>Desde o cap. 1 com o contato do Kyle</p><div class="bd"><b class="s">Estamina</b><b class="x">Moto lendária</b></div></div>
+      <div class="uc"><a href="#ee-fonte">Fonte da Juventude</a><p>Bebedouro com bônus</p><div class="bd"><b class="h">Vida</b><b class="s">Estamina</b><b class="f">Foco</b></div></div>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-alien">
+    <h3>Melhorias permanentes, passo a passo</h3>
+    <div class="ee">
+      <h4>Alienígena (o melhor de todos)</h4>
+      <div class="meta"><span>Capítulo 2+</span><span>Kelly County, perto do Starlet Motel</span><span>22h–4h <i class="c">Confirmar</i></span><span class="r">Vida + estamina + foco</span></div>
+      <p><b>Parte 1: a abdução.</b> Vá sozinho, sem o parceiro, ou o evento não aparece <i class="v">V7</i>.</p>
+      <ol>
+        <li>Saindo do motel do capítulo 2, vire à esquerda e siga a estrada. Um carro aberto com as luzes piscando significa que o evento está ativo. Se não estiver, saia, volte mais tarde ou tente na noite seguinte <i class="v">V7</i></li>
+        <li>Siga a trilha de roupas para dentro da mata até a luz forte: uma nave abduzindo uma mulher <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>Ofereça ajuda. Ela pede que você traga o carro dela <i class="v">V7</i></li>
+        <li>Ao chegar no carro, você é abduzido, ganha o troféu <b>The Truth Is Out There</b> e acorda 3 dias depois <i class="v">V7</i> <i class="v">V8</i></li>
+      </ol>
+      <p><b>Parte 2 (opcional): o sonho.</b> Durma algumas noites, geralmente 2 a 4, até o pesadelo começar <i class="v">V7</i>.</p>
+      <ol>
+        <li>Na sala branca, entre pela passagem. Na sala dos ovos, ande <b>agachado e devagar</b>, sem passar perto deles; pelo lado esquerdo é mais fácil. Se um estourar, um tentáculo te puxa e você recomeça <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>No sistema solar, interaja com a Terra: ela mostra o local da base. Há também um planeta escondido no canto escuro <i class="v">V8</i></li>
+        <li>No painel, conte os traços sobre cada espaço para descobrir o <b>código de 4 dígitos</b> (números de 1 a 4, sem repetir; muda em cada save) <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>Nos 4 botões, aperte <b>4-3-4-3-1</b> (da esquerda para a direita, de 1 a 4) até tudo ficar verde e puxe a alavanca <i class="v">V7</i></li>
+        <li>Porta da <b>esquerda</b>: pegue o leite. Porta do <b>meio</b>: não entre, dá dano até matar. Porta da <b>direita</b>: coloque o leite. Você acorda <i class="v">V7</i> <i class="v">V8</i></li>
+      </ol>
+      <p><b>Parte 3: a base.</b> Leve o parceiro, para os dois ganharem a melhoria <i class="v">V7</i>.</p>
+      <ol>
+        <li>Vá à base no sul de Hamlet (Mariana County), à direita da área do pântano. Os guias chamam a área de South Point Airfield <i class="v">V7</i> <i class="g">W1</i> <i class="g">W3</i></li>
+        <li>Arrombe o portão com o carro (ou exploda) e entre pela direita <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>No teclado do elevador, digite o código do sonho. Sem ele, teste as 24 combinações possíveis <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>Desça e siga os túneis com lanterna. Na sala de controle há uma fita opcional que explica o estudo do alienígena <i class="v">V7</i> <i class="v">V8</i></li>
+        <li>Repita o painel: botões 4-3-4-3-1, alavanca, leite da porta esquerda, máquina da porta direita <i class="v">V7</i></li>
+        <li>Pegue o alienígena e fuja: o alarme toca e você toma dano até sair <i class="v">V7</i></li>
+      </ol>
+      <p class="pr">Recompensa: vida, estamina e foco máximos maiores, para os dois personagens se estiverem juntos <i class="v">V7</i> <i class="v">V8</i>. Sobre o horário: o <i class="v">V7</i> fala em 22h–4h, e o <i class="g">W1</i> diz depois das 2h.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-satanas">
+    <div class="ee">
+      <h4>Satanás (Círculos do Inferno, referência a Doom)</h4>
+      <div class="meta"><span>Capítulo 2+</span><span>Garagem no norte de Port Gellhorn</span><span>0h–4h</span><span class="r">Vida + escopeta Hellspawn Comshot 12</span></div>
+      <ol>
+        <li>A garagem fica ao lado de um local de roubo, perto da safe house do capítulo 2. Ela só abre de madrugada, e nem sempre: se estiver fechada, saia e volte, ou tente na noite seguinte <i class="v">V7</i> <i class="g">W1</i></li>
+        <li>Converse com os dois metaleiros (<kbd>X</kbd>) e diga que está se divertindo. Entre na van com eles <i class="v">V7</i> <i class="g">W1</i></li>
+        <li>No local, olhe para a fogueira (<kbd>L2</kbd>): começa a alucinação no inferno, com escopeta de munição infinita <i class="v">V7</i> <i class="g">W1</i></li>
+        <li>Mate os monstros. Prioridade para a <b>mulher rápida</b>: se ela te pegar, é difícil escapar. Se morrer, coma o cogumelo no trono para tentar de novo <i class="v">V7</i></li>
+        <li><b>Chefe:</b> fique num canto e mate tudo o que nasce do seu lado, dando prioridade aos bichos grandes que explodem. Quando a barra do chefe ficar vermelha, atire nele <i class="v">V7</i></li>
+      </ol>
+      <p class="pr">Recompensa: vida máxima maior, a escopeta lendária encostada no trono, tatuagens novas e a camiseta <i class="v">V7</i> <i class="g">W1</i>.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-descarga">
+    <div class="ee">
+      <h4>Final Flush (#NOFLUSHERS, a descarga)</h4>
+      <div class="meta"><span>Desde o capítulo 1</span><span>Banheiro de Corsair Key</span><span>Um personagem</span><span class="r">Estamina</span></div>
+      <ol>
+        <li>Vá à ilha de Corsair Key, logo à frente da ilha inicial, e entre no banheiro masculino (à esquerda) <i class="v">V7</i></li>
+        <li>Escaneie o QR code do cartaz com o app <b>WAiNK</b>. O mesmo cartaz existe na Ajax Gym, no posto Globe Oil de Hamlet e na boate NINE1NINE <i class="v">V7</i> <i class="g">W3</i></li>
+        <li>Responda a mensagem com <b>VERDADE</b> (TRUTH). Vá à lanchonete indicada em Vice City (Frank's Waffles) <i class="v">V7</i> <i class="g">W3</i></li>
+        <li>Pegue a van do Dr. Merle e siga as direções que ele fala (não aparecem no mapa) até a estação de tratamento de esgoto <i class="v">V7</i> <i class="g">W3</i></li>
+        <li>Estacione longe, entre escondido pelo portão e vá ao prédio marcado <i class="v">V7</i></li>
+        <li>No 2º andar, deixe os 3 botões da máquina brilhante em verde e puxe a alavanca. Abre uma passagem no chão <i class="v">V7</i></li>
+        <li>Na câmara, aperte o botão para ele e depois entre você mesmo, ignorando o alerta. Você acorda na safe house <i class="v">V7</i></li>
+      </ol>
+      <p class="pr">Recompensa: estamina máxima maior <i class="v">V7</i>. Curiosidade: há uma teoria de que Jason e Lucia seriam clones ligada a essa máquina <i class="g">W2</i>.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-cogumelo">
+    <div class="ee">
+      <h4>Cogumelo e parkour (as "Backrooms")</h4>
+      <div class="meta"><span>Qualquer momento</span><span>Obra ao lado do Lake Tallaloko, no norte</span><span>Um personagem</span><span class="r">Estamina</span></div>
+      <ol>
+        <li>Entre no <b>contêiner amarelo</b> da área de construção e interaja com a caixa misteriosa: o personagem come um cogumelo e começa a alucinar <i class="v">V7</i></li>
+        <li>Siga o caminho dentro dos contêineres. No fim, puxe a alavanca e volte na direção contrária <i class="v">V7</i></li>
+        <li>Passe pela sala com coisas penduradas até a luz roxa. Na bifurcação, vá à <b>direita</b> e saia do contêiner <i class="v">V7</i></li>
+        <li>Parkour estilo "Only Up": escale até o topo. Se cair, tente de novo <i class="v">V7</i></li>
+        <li>Escorregue até a área de água e atravesse, evitando as águas-vivas por precaução <i class="v">V7</i></li>
+        <li>Lá em cima você vê o próprio personagem alucinando no contêiner. Pule até ele para voltar <i class="v">V7</i></li>
+      </ol>
+      <p class="pr">Recompensa: estamina máxima maior <i class="v">V7</i>.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-hulk">
+    <div class="ee">
+      <h4>Hulk Vermelho (fazenda do Kyle)</h4>
+      <div class="meta"><span>Desde o cap. 1, com o contato</span><span>Fazenda McKittrick, Frogswater</span><span>Faça com os dois</span><span class="r">Estamina + moto lendária</span></div>
+      <ol>
+        <li><b>Contato do Kyle:</b> panfleto na entrada do motel do capítulo 2, ou um anúncio dele no feed do Snapmatic já no capítulo 1. Ele aparece no mapa como "KM" <i class="v">V7</i> <i class="g">W1</i></li>
+        <li><b>Missão 1:</b> voe de avião espalhando fertilizante onde ele mandar <i class="v">V7</i></li>
+        <li><b>Missão 2:</b> negocie uma van de produtos com os fazendeiros. As opções são pagar 5.000, pedir desconto, comprar fiado ou roubar. Fiado funcionou sem consequência. Alguns jogadores dizem que a mensagem só chega jogando de Lucia <i class="v">V7</i></li>
+        <li>Entregue a van no celeiro. Troque para o personagem que deve ganhar o bônus e <b>coma o morango</b> que ele oferece <i class="v">V7</i> <i class="g">W3</i></li>
+        <li><b>Missão 3</b> (depois de ~5 dias ou mais, no cap. 2 ou 3): a polícia cerca o celeiro e o Kyle vira um Hulk vermelho <i class="v">V7</i> <i class="g">W1</i></li>
+        <li><b>Escolha:</b> matá-lo dá 5.000 da polícia. Deixá-lo vivo e abraçá-lo leva a um encontro no ponto onde você pegou a van (oportunidade de roubo no distrito Leonard, ao norte de Belville). Lá o local fica livre para roubar e há uma <b>moto lendária</b> <i class="v">V7</i></li>
+      </ol>
+      <p class="pr">Recompensa: estamina máxima maior (pelo morango) e, poupando o Kyle, a moto lendária. O autor do <i class="v">V7</i> acha que a moto vale mais que os 5.000.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-fonte">
+    <div class="ee">
+      <h4>Fonte da Juventude</h4>
+      <div class="meta"><span>Local não detalhado</span><span class="r">Bônus de vida, estamina e foco</span></div>
+      <p>A Fuente de la Eterna Juventud tem opções de beber que dão bônus de estamina, foco e vida. Os guias não dizem quanto nem por quanto tempo <i class="g">W3</i> <i class="c">Confirmar</i>.</p>
+    </div>
+  </div>
+
+  <div class="blk" id="ee-furacao">
+    <h3>Furacões (missão do Freddie)</h3>
+    <div class="ee">
+      <h4>Desbloquear furacões no clima do jogo</h4>
+      <div class="meta"><span>Qualquer capítulo</span><span>Bunker no noroeste de North Leonard County, ao norte do Lake Leonida</span><span class="r">Furacões + dinheiro + Dubsta do Freddie</span></div>
+      <ol>
+        <li>Na primeira visita não há marcador. O bunker tem cerca elétrica, minas e drones <i class="v">V9</i> <i class="g">W5</i></li>
+        <li>Use o <b>foco</b> para ver as minas e atire nos drones antes que cheguem perto. Tenha itens de cura <i class="v">V9</i></li>
+        <li>Entre pulando por cima da cerca: suba em algo alto ou, se a entrada estiver bloqueada, use a caçamba de uma escavadeira para pular. Chegue à porta e fale com o Freddie <i class="v">V9</i></li>
+        <li>Depois de um tempo, ele manda mensagem: começa <b>Retest Freddie's Defenses</b> (Strangers & Freaks). Ele reforça as defesas e bloqueia o caminho que você usou antes <i class="v">V9</i> <i class="g">W5</i></li>
+        <li>Invada de novo e entre no bunker. Quando chegar o aviso de furacão, escolha <b>Ficar</b> (10.000) ou <b>Sair</b> (você vê o furacão na hora) <i class="v">V9</i> <i class="g">W5</i></li>
+      </ol>
+      <p class="pr">As duas escolhas liberam os furacões para sempre; depois eles aparecem de vez em quando no mundo livre. Um guia sugere sair se você quiser preservar o relacionamento atual <i class="g">W5</i>.</p>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Segredos com recompensa</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Segredo</th><th>Onde e como</th><th>Recompensa</th></tr></thead>
+      <tbody>
+        <tr><td>Portal para a Vice City de 2002 (Tommy Vercetti)</td><td>Torre da Badger R&D, Key Lento: puxe a alavanca e aperte o botão. Visite as 12 subestações; as letras formam "Life Is Passing Me By". Depois, Reator 2 da usina Turtle Head, entre 19h e 6h. Viagem rápida, trocar de personagem ou morrer zera os interruptores</td><td>Camisa havaiana e moto do Tommy <i class="g">W1</i> <i class="g">W3</i></td></tr>
+        <tr><td>Eclipse do Paul Walker</td><td>Garagem de uma casa no centro de Vespucci Island: entre pela porta lateral, desligue o alarme e faça ligação direta. Desde o cap. 1</td><td>Maibatsu Penumbra FF '97 <i class="g">W1</i></td></tr>
+        <tr><td>Caçada em Hyde Island</td><td>Explore a ilha: um dardo te apaga e você acorda num contêiner com coleira. Derrube o caçador com visão noturna</td><td>Rifle de precisão + 15.000 na casa de barcos + 15.000 no BuckMe <i class="g">W3</i></td></tr>
+        <tr><td>Scarface</td><td>Quarto específico do Sunlite Motel, investigado no meio do dia</td><td>Dinheiro e a arma Little Friend W-10 <i class="g">W4</i></td></tr>
+        <tr><td>Pé-Grande (Skunk Ape)</td><td>Cartaz do Kirk no Rusty Anchor. Três etapas noturnas nos pântanos de Grassrivers; a caçada final é com a Lucia, no cap. 2</td><td>Fuzil Laird 350 camuflado <i class="g">W1</i></td></tr>
+        <tr><td>Papagaio falante</td><td>Fundos da Three Sheets Liquor, Key Lento. Depois de levar o rum para a vizinha Shirley, aparece um ícone amarelo na loja</td><td>Mais de 2.000 <i class="g">W1</i></td></tr>
+        <tr><td>Cachorro do jet ski</td><td>Fique à deriva longe da costa até um cachorro de óculos aparecer. Continue na garupa até a ilhota</td><td>Dinheiro escondido <i class="g">W1</i> <i class="g">W4</i></td></tr>
+        <tr><td>Hotel Silent Hill</td><td>Marbelle Hotel, Crosstown: entre pelos fundos e suba ao último andar. A porta do terraço abre para uma cidade na neblina</td><td>Bilhete com o código do cofre do térreo: dinheiro e relógio <i class="g">W3</i></td></tr>
+        <tr><td>Bunkers do presidente</td><td>Um veterano no memorial Friends of Freedom (Downtown) indica o apartamento do presidente Russo (Little Cuba). As pistas levam a 2 bunkers</td><td>Um tanque para levar <i class="g">W3</i></td></tr>
+        <tr><td>Mile Zero Air Station</td><td>Base em Goose Key: tanques Rhino destrancados no sul e caças P-996 Lazer no aeródromo</td><td>Troféu Challenging Tank, mas a perseguição começa na hora <i class="g">W1</i></td></tr>
+        <tr><td>Bonés de Mario e Luigi</td><td>Ruínas da fábrica de papel Lawton Co., em Moreau: suba, pule da lona roxa e acerte por baixo o bloco quase invisível</td><td>Boné com J (Jason) e com L (Lucia) <i class="g">W1</i> <i class="g">W4</i></td></tr>
+        <tr><td>Chapéu do Arthur Morgan</td><td>Bazar no sul de Port Gellhorn, a partir do cap. 2 (ver <a href="#trajes">Trajes</a>)</td><td>Genuine Cowboy Hat, ~35 <i class="g">W1</i> <i class="g">W3</i></td></tr>
+        <tr><td>Flamingos de cocaína</td><td>São 125 por Leonida. Atire só nos de bico preto e branco</td><td>50: cheat do flamingo inflável. 100: item dos 100% <i class="g">W1</i></td></tr>
+        <tr><td>Veículos especiais</td><td>Roubar um veículo diferente, como a escavadeira, libera um cheat para chamá-lo depois</td><td>Cheat do veículo <i class="v">V9</i></td></tr>
+        <tr><td>Palhaço do elevador (Pennywise)</td><td>Haymarket Building, West Ocean Beach, entre 22h e 2h: elevador da esquerda com aviso "Out of Order" e balão vermelho</td><td>Carnival Ticket (cupom de cueca grátis) <i class="g">W2</i></td></tr>
+        <tr><td>Desaparecidos de Port Gellhorn</td><td>Cartazes no motel do cap. 2: siga as pistas dos 3 moradores sumidos</td><td>Melhora o relacionamento de Jason e Lucia <i class="g">W4</i></td></tr>
+        <tr><td>Faca de Tallaloko</td><td>Andar de cima da Evergreen Cabin, Tallaloko Resort: porta com teclado. Um vídeo mostra o código 7304 <i class="c">Confirmar</i></td><td>Tallaloko Knife <i class="g">W3</i></td></tr>
+        <tr><td>Meteorito</td><td>Numa caverna</td><td>Item que as lojas de penhor compram <i class="g">W3</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <h3>Terror e sobrenatural</h3>
+    <ul>
+      <li><b>Fantasma da estrada (Mount Kalaga):</b> dirija sozinho à noite por estradas como a Sassafrass Rd. Vem neblina verde, o carro para e uma mulher aparece. Dias depois o carro pode pegar fogo com ela dentro; quebrar o vidro a salva, mas você perde o carro <i class="g">W3</i></li>
+      <li><b>O Homem Planador (Mount Kalaga):</b> leia os diários das 4 torres de vigia de incêndio (Stone Hills, Switchback, Kalaga, Moreau). O de Stone Hills fica no galpão embaixo da torre. Ainda sem final conhecido <i class="g">W3</i></li>
+      <li><b>Faroleiros fantasmas (Little Hardin Island):</b> dois fantasmas verdes repetem um empurrando o outro do alto. O diário do faroleiro conta a história <i class="g">W2</i> <i class="g">W3</i></li>
+      <li><b>Navio fantasma:</b> à noite, no mar, um veleiro verde brilhante aparece pelo binóculo; há um naufrágio no fundo <i class="g">W3</i></li>
+      <li><b>Cemitério de animais (Grayson):</b> um prédio na orla só abre à noite. Um gato preto leva a um círculo de velas; acenda a apagada e o gato volta à vida, e dá para fazer carinho <i class="g">W3</i></li>
+      <li><b>Sala do ritual e pentagrama de Capri:</b> sala com velas e caderno ("sacrifice"); numa casa de Capri há um pentagrama onde dá para oferecer um pedestre desacordado <i class="g">W2</i> <i class="g">W3</i></li>
+      <li><b>Armadilha estilo Jogos Mortais:</b> ao levar um sofá numa picape, um jogador foi apagado e acordou num contêiner com vídeo de um sósia do Jigsaw <i class="g">W2</i></li>
+      <li><b>Killer Karen:</b> investigue 4 cenas de crime ao redor do Lake Bonner para achar a assassina <i class="g">W4</i></li>
+      <li><b>Caranguejo gigante (Pelican Valley):</b> ligue a energia na caixa externa, leia o diário no computador e se afaste: um caranguejo gigante cai em você <i class="g">W1</i> <i class="g">W3</i></li>
+      <li><b>Armazém dos robôs:</b> num armazém abandonado na borda de Vice City, robôs ganham vida e bloqueiam a saída até você lutar <i class="g">W2</i> <i class="g">W3</i></li>
+      <li><b>Fuga da prisão de Capri:</b> deixe a polícia de Capri te prender e fuja de dentro da cadeia <i class="g">W2</i></li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3>Referências para encontrar (sem recompensa)</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Referência</th><th>Onde</th><th>A quê</th></tr></thead>
+      <tbody>
+        <tr><td>Barco do Michael</td><td>Quintal da casa do Jason, Key Lento: o GPS mostra Los Santos</td><td>GTA V <i class="g">W1</i></td></tr>
+        <tr><td>Toque "Wind Chimes"</td><td>Celular → Configurações → Toque</td><td>Toque do Michael no GTA V <i class="g">W1</i></td></tr>
+        <tr><td>Conversa sobre o Monte Chiliad</td><td>Bar da missão com Donnie e Brian</td><td>Mistério do GTA V <i class="g">W1</i></td></tr>
+        <tr><td>Podcast com o Wade</td><td>Podcast de conspiração no rádio</td><td>Wade, Franklin, Michael e Trevor <i class="g">W2</i></td></tr>
+        <tr><td>Filme do Michael e do Jimmy</td><td>Righteous Slaughter: Overkill</td><td>Paródia de Call of Duty <i class="g">W2</i></td></tr>
+        <tr><td>Casa da foto de San Andreas</td><td>Belville, Leonard County (anotações na garagem)</td><td>GTA San Andreas <i class="g">W1</i></td></tr>
+        <tr><td>Adesivo do Love Fist</td><td>Porta do Starlet Motel</td><td>GTA Vice City <i class="g">W1</i></td></tr>
+        <tr><td>Homenagens a Tommy Vercetti</td><td>Ocean View Hotel; revólveres Hawk & Little Morgan na Ultimate</td><td>GTA Vice City <i class="g">W1</i></td></tr>
+        <tr><td>Livro de Red Dead e romance de New Austin</td><td>Marina do Brian; Jacob's Tavern em Millport</td><td>Red Dead Redemption <i class="g">W1</i> <i class="g">W2</i></td></tr>
+        <tr><td>Boneco do Arthur Morgan</td><td>Sobre um chihuahua num minigolfe</td><td>Red Dead Redemption 2 <i class="g">W2</i></td></tr>
+        <tr><td>Apartamento do Dexter</td><td>Trinity Apartments, Washington Island: corda, faca e seringa no terraço</td><td>Série Dexter <i class="g">W1</i> <i class="g">W3</i></td></tr>
+        <tr><td>Tartarugas Ninja</td><td>Represa Tallaloko: embaixo da escada da estação de bombeamento, ao entardecer</td><td>TMNT <i class="g">W1</i> <i class="g">W2</i></td></tr>
+        <tr><td>Ovo de Páscoa literal</td><td>Ninho de ovos no topo da torre de rádio vermelha e branca mais alta (ao norte de Hamlet, ~6 min de subida). Jogue um ovo num carro <i class="c">Confirmar</i></td><td>Cena curta <i class="g">W1</i> <i class="g">W3</i></td></tr>
+        <tr><td>Placa ASSMAN</td><td>Carro da missão Unwanted Attention, pátio da polícia (cap. 1)</td><td>Seinfeld <i class="g">W1</i></td></tr>
+        <tr><td>Revista RX-Men</td><td>Lojas de conveniência</td><td>X-Men <i class="g">W1</i></td></tr>
+        <tr><td>Corrida estilo Colateral</td><td>Vice Beach: passageiro pede para ir ao Harborside Park</td><td>Filme de Michael Mann <i class="g">W1</i></td></tr>
+        <tr><td>Ellie e Joel</td><td>Em quadros pelo jogo</td><td>The Last of Us <i class="g">W2</i></td></tr>
+        <tr><td>Monumento da Supremacia Leonidiana</td><td>Colina no norte de Manifest Canyon, SR-73: o controle vibra e apita</td><td>Escultura 23 do WAiNK (conta para os 100%) <i class="g">W1</i></td></tr>
+        <tr><td>Memorial Deep Roots</td><td>Ao norte de Hamlet, a pé</td><td>Homenagem a parentes de desenvolvedores <i class="g">W1</i></td></tr>
+        <tr><td>Casa de Natal e poodle</td><td>Sunset Dr, Key Lento, em frente à Nifty Threads: escaneie com o WAiNK</td><td>Curiosidade do WAiNK <i class="g">W3</i></td></tr>
+        <tr><td>Arma do prólogo da Lucia</td><td>Perto da loja do assalto inicial</td><td>Colecionável <i class="g">W2</i></td></tr>
+        <tr><td>A Lucia odeia "Motivation"</td><td>Quando toca no rádio, ela pede para trocar</td><td>Kelly Rowland e Lil Wayne <i class="g">W2</i></td></tr>
+        <tr><td>Esqueleto de leviatã</td><td>No fundo do mar</td><td>Mundo submarino <i class="g">W2</i></td></tr>
+        <tr><td>Tritão</td><td>Praia de Shoeless Keys, se filmando</td><td>Pode molhar a cauda ou estragar a gravação <i class="g">W3</i></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <h3>Ainda sem passos confirmados</h3>
+    <ul>
+      <li>Ilha do SOS depois da Leonida Bay, com um celular embaixo das letras <i class="g">W3</i></li>
+      <li>Controles da represa Dawson, perto do Mount Kalaga, que mudam o fluxo da água <i class="g">W3</i></li>
+      <li>Motorista da Sahara Delivery parado na estrada: ajude e entregue 3 pacotes; a recompensa não foi informada <i class="g">W4</i></li>
+      <li>Homem na torre da R&D que te embosca e rouba dinheiro <i class="g">W3</i></li>
+      <li>Ladrão de banana: dizer ao atendente que é só uma banana daria itens grátis <i class="g">W3</i></li>
+    </ul>
+    <p style="font-size:14px;color:var(--mut)">Muitos destes vêm de relatos de jogadores e podem mudar com atualizações.</p>
+  </div>
+</section>
+
+<section class="sec" id="checklists">
+  <h2><small>Ficam marcados neste navegador</small>Checklists</h2>
+  <div class="blk">
+    <p class="lead">Cinco roteiros para seguir no meio do jogo. Cada item remete a uma seção com os detalhes.</p>
+  </div>
+  <div class="blk ckg" data-g="a">
+    <div class="ckh"><h3>Primeiras horas (capítulo 1)</h3><button class="rst" type="button" data-r="a">Desmarcar</button></div>
+    <div class="ckl">
+      <label class="ck"><input type="checkbox" id="a1"><span>Ajustar mira parcial, legendas, minimapa dinâmico, unidades e câmera alta</span></label>
+      <label class="ck"><input type="checkbox" id="a2"><span>Montar o saco de boxe e começar a rotina de treino</span></label>
+      <label class="ck"><input type="checkbox" id="a3"><span>Consertar escada, telhado e casa; comprar flores e chocolate para a Lucia</span></label>
+      <label class="ck"><input type="checkbox" id="a4"><span>Ir à oficina uma vez para liberar o Joey</span></label>
+      <label class="ck"><input type="checkbox" id="a5"><span>Ler a revista ao lado do treino e abrir o Snapmatic</span></label>
+      <label class="ck"><input type="checkbox" id="a6"><span>Salvar 1–2 trajes de fuga com boné e óculos no porta-malas</span></label>
+      <label class="ck"><input type="checkbox" id="a7"><span>Juntar 5.000 na Poupança Família do BuckMe</span></label>
+    </div>
+  </div>
+  <div class="blk ckg" data-g="b">
+    <div class="ckh"><h3>Rotina de cada dia</h3><button class="rst" type="button" data-r="b">Desmarcar</button></div>
+    <div class="ckl">
+      <label class="ck"><input type="checkbox" id="b1"><span>Força: agachamento, terra e supino com peso máximo</span></label>
+      <label class="ck"><input type="checkbox" id="b2"><span>Saco de boxe</span></label>
+      <label class="ck"><input type="checkbox" id="b3"><span>Barra de proteína + comida ou shake</span></label>
+      <label class="ck"><input type="checkbox" id="b4"><span>Banho</span></label>
+      <label class="ck"><input type="checkbox" id="b5"><span>Alimentar a Dolores (por volta do meio-dia)</span></label>
+      <label class="ck"><input type="checkbox" id="b6"><span>Basquete, carinho em animais ou meditação</span></label>
+      <label class="ck"><input type="checkbox" id="b7"><span>Guardar o dinheiro vivo que não vai precisar</span></label>
+    </div>
+  </div>
+  <div class="blk ckg" data-g="c">
+    <div class="ckh"><h3>Antes de um assalto</h3><button class="rst" type="button" data-r="c">Desmarcar</button></div>
+    <div class="ckl">
+      <label class="ck"><input type="checkbox" id="c1"><span>Roupa de academia ou jaqueta por cima do traje</span></label>
+      <label class="ck"><input type="checkbox" id="c2"><span>Boné e óculos escuros</span></label>
+      <label class="ck"><input type="checkbox" id="c3"><span>Carro sem rastreador, estacionado com motor ligado (triângulo 2x)</span></label>
+      <label class="ck"><input type="checkbox" id="c4"><span>Inimigos marcados; alarmes e câmeras checados no foco</span></label>
+      <label class="ck"><input type="checkbox" id="c5"><span>Petisco para pet se houver cachorro</span></label>
+      <label class="ck"><input type="checkbox" id="c6"><span>Ponto de venda que pague bem marcado no mapa</span></label>
+    </div>
+  </div>
+  <div class="blk ckg" data-g="e">
+    <div class="ckh"><h3>Caçada de easter eggs</h3><button class="rst" type="button" data-r="e">Desmarcar</button></div>
+    <div class="ckl">
+      <label class="ck"><input type="checkbox" id="e1"><span>Final Flush: estamina (desde o cap. 1)</span></label>
+      <label class="ck"><input type="checkbox" id="e2"><span>Cogumelo / Backrooms: estamina</span></label>
+      <label class="ck"><input type="checkbox" id="e3"><span>Hulk Vermelho: morango (estamina) e moto lendária</span></label>
+      <label class="ck"><input type="checkbox" id="e4"><span>Satanás: vida e escopeta Hellspawn (cap. 2, 0h–4h)</span></label>
+      <label class="ck"><input type="checkbox" id="e5"><span>Alienígena: vida, estamina e foco para os dois (cap. 2, madrugada)</span></label>
+      <label class="ck"><input type="checkbox" id="e6"><span>Furacões: missão do Freddie</span></label>
+      <label class="ck"><input type="checkbox" id="e7"><span>Portal do Tommy: camisa e moto</span></label>
+      <label class="ck"><input type="checkbox" id="e8"><span>Eclipse do Paul Walker</span></label>
+      <label class="ck"><input type="checkbox" id="e9"><span>Caçada de Hyde Island: rifle e 30.000</span></label>
+      <label class="ck"><input type="checkbox" id="e10"><span>Scarface: Little Friend W-10</span></label>
+      <label class="ck"><input type="checkbox" id="e11"><span>Pé-Grande: fuzil camuflado</span></label>
+      <label class="ck"><input type="checkbox" id="e12"><span>Papagaio, cachorro do jet ski e cofre do Marbelle: dinheiro</span></label>
+      <label class="ck"><input type="checkbox" id="e13"><span>Bonés de Mario e Luigi e chapéu do Arthur</span></label>
+      <label class="ck"><input type="checkbox" id="e14"><span>50 flamingos: cheat do flamingo inflável</span></label>
+    </div>
+  </div>
+  <div class="blk ckg" data-g="d">
+    <div class="ckh"><h3>Fugindo da polícia</h3><button class="rst" type="button" data-r="d">Desmarcar</button></div>
+    <div class="ckl">
+      <label class="ck"><input type="checkbox" id="d1"><span>Olhar o círculo (branco = te veem) e a bússola (vermelho = polícia)</span></label>
+      <label class="ck"><input type="checkbox" id="d2"><span>Rosto: boné + óculos</span></label>
+      <label class="ck"><input type="checkbox" id="d3"><span>Traje: tirar o descartável, técnica da jaqueta ou traje do porta-malas</span></label>
+      <label class="ck"><input type="checkbox" id="d4"><span>Veículo: trocar, chamar o seu ou pintar</span></label>
+      <label class="ck"><input type="checkbox" id="d5"><span>Sem saída? Mergulhar com item de cura ou se esconder num arbusto</span></label>
+      <label class="ck"><input type="checkbox" id="d6"><span>Helicóptero: atirar no rotor de cauda</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas">
+  <h2><small>Teste no seu jogo</small>Pontos a confirmar</h2>
+  <div class="blk">
+    <p class="lead">A matéria da Flow Games <i class="v">F1</i> bate com o <i class="v">V4</i> nos botões de carro, então eles devem ser os do esquema Padrão; o <i class="v">V3</i> joga no Clássico. O que sobra vem da legenda automática.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Ponto</th><th>O que cada fonte diz</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td>Farol, abaixar, porta, piloto automático</td><td>F1 e V4: bola, bola, quadrado, bola. V3: quadrado, quadrado, bola, quadrado</td><td>Resolvido: Padrão = F1/V4; Clássico = V3</td></tr>
+        <tr><td>Trocar ombro e trocar item de mão</td><td>F1: direcional esquerdo. Legenda do V4 ambígua</td><td>Resolvido: direcional esquerdo</td></tr>
+        <tr><td>Descansar</td><td>F1: segurar bola (e L3 para corrimão). V3: segurar L3</td><td>Provável diferença de esquema</td></tr>
+        <tr><td>Empurrão forte no carro</td><td>F1: L3 encostado no para-choque. V3: bola. V4: quadrado</td><td>Teste L3 primeiro</td></tr>
+        <tr><td>Provocar motorista</td><td>F1: R3. V4: R3 duas vezes</td><td>Teste um e dois toques</td></tr>
+        <tr><td>Preço do premium</td><td>V3: ~12.000. V2 e V4: 12.500</td><td>Confira no app</td></tr>
+        <tr><td>Entregas grátis</td><td>V2: 3 no total. V3 e V4: 3 por dia</td><td>V4 mostra na prática: provavelmente por dia</td></tr>
+        <tr><td>Conserto no posto</td><td>V3: talvez não conserte 100%</td><td>Compare o motor depois</td></tr>
+        <tr><td>Item de cura na água</td><td>A legenda escreve "zombx" (V5); o V9 usa o mesmo item para se curar</td><td>É um item de cura: confira o nome no inventário</td></tr>
+        <tr><td>Nomes de lojas e apps</td><td>Scooter Bros, Nifty Threads, Bargain World, Stock 305, Nola, Barnacle Beauties. Já corrigidos com guias da web: WAiNK (app de câmera) e BuckMe (banco)</td><td>A legenda pode ter errado a grafia dos demais</td></tr>
+        <tr><td>Primeira pessoa completa</td><td>V3: ainda não existe, mas parece prevista</td><td>Acompanhe as atualizações</td></tr>
+        <tr><td>Truques de dois carros</td><td>V5: "não sei até quando vai funcionar"</td><td>Pode ser corrigido num patch</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="fontes">
+  <h2>Fontes</h2>
+  <div class="blk">
+    <h3>Vídeos resumidos</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Código</th><th>Vídeo</th><th>Foco</th></tr></thead>
+      <tbody>
+        <tr><td>V1</td><td><a href="https://www.youtube.com/watch?v=pTApeSMIw8k">As melhores dicas pra começar bem no GTA 6</a> (~36 min)</td><td>Configurações, rotina, dinheiro, carros, polícia</td></tr>
+        <tr><td>V2</td><td><a href="https://www.youtube.com/watch?v=s07nceA5_Gc">25 dicas que vão facilitar sua vida no GTA 6</a> (~10 min)</td><td>Mapa, minimapa, foco, caixas eletrônicos, entregas</td></tr>
+        <tr><td>V3</td><td><a href="https://www.youtube.com/watch?v=DTh_2i9jHzc">Mecânicas escondidas que o GTA 6 não te conta</a> (~9 min)</td><td>Comandos, piloto automático, empurrar carro (esquema Clássico)</td></tr>
+        <tr><td>V4</td><td><a href="https://www.youtube.com/watch?v=IXjLJKukPkE">40+ mecânicas e sistemas secretos</a> (~26 min)</td><td>Combate, stealth, parceiro, carros, snorkel</td></tr>
+        <tr><td>V5</td><td><a href="https://www.youtube.com/watch?v=v6wwv93Blvo">+20 mecânicas e dicas que melhoram sua gameplay</a> (~13 min)</td><td>Fuga da polícia, troca de personagem, pontos fracos</td></tr>
+        <tr><td>V6</td><td><a href="https://www.youtube.com/watch?v=ILvTKoAJ9B0">Trajes do Arthur Morgan, Seu Madruga e Johnny Silverhand</a> (~8 min)</td><td>Trajes temáticos</td></tr>
+        <tr><td>V7</td><td><a href="https://youtu.be/s8MxTZbJA20">Os únicos 5 easter eggs que você deve fazer (upgrades de Jason e Lucia)</a></td><td>Final Flush, cogumelo, Satanás, alienígena, Hulk Vermelho</td></tr>
+        <tr><td>V8</td><td><a href="https://youtu.be/NFrihFSpiOM">Como salvar um alien e maximizar seus status</a></td><td>Alienígena completo</td></tr>
+        <tr><td>V9</td><td><a href="https://youtu.be/k60jf2UBd7o">Tempestades e furacão, como ativar</a></td><td>Bunker do Freddie, furacões</td></tr>
+        <tr><td>F1</td><td><a href="https://flowgames.gg:2087/gta-6-veja-27-comandos-mecanicas-uteis-jogo-nao-fala/">Flow Games: 27 comandos úteis que o jogo não fala</a> (Bruno Micali, 25/11/2026)</td><td>Comandos de carro, exploração, luta, barcos e aviões</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="blk">
+    <h3>Guias de easter eggs</h3>
+    <ul>
+      <li><i class="g">W1</i> <a href="https://gameoverdrive.com.br/easter-eggs-gta-6-onde-encontrar/">Game Overdrive: 30 easter eggs e onde encontrar</a></li>
+      <li><i class="g">W2</i> <a href="https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida">The Loadout: 23 segredos encontrados em Leonida</a></li>
+      <li><i class="g">W3</i> <a href="https://meowdb.com/gta6/easter-eggs">MeowDB: easter eggs e segredos de GTA 6</a></li>
+      <li><i class="g">W4</i> <a href="https://playday.one/2026/12/01/gta-6-easter-eggs-secrets-hidden-quests/">Playday: easter eggs e missões escondidas</a></li>
+      <li><i class="g">W5</i> <a href="https://alcasthq.com/gta-6-hurricane/">AlcastHQ</a>, <a href="https://www.dexerto.com/wikis/gta-6/how-to-unlock-hurricanes/">Dexerto</a> e <a href="https://games.gg/grand-theft-auto-vi/guides/how-to-unlock-hurricanes-in-gta-6/">games.gg</a>: como liberar furacões</li>
+    </ul>
+    <h3>Páginas consultadas <i class="g">Geral</i></h3>
+    <ul>
+      <li><a href="https://gamerblurb.com/articles/how-many-chapters-are-in-gta-6-all-5-explained">GamerBlurb: os 5 capítulos</a></li>
+      <li><a href="https://esports.gg/guides/grand-theft-auto-6/gta-6-missions-all-main-story-missions-and-chapters/">esports.gg: missões, capítulos e finais</a></li>
+      <li><a href="https://gmtreks.com/gta6/page/01M85ZDH1A9P6XNHR6JE8Y7MT4">GameTrek: capítulos e a missão Coffee Break</a></li>
+      <li><a href="https://www.redbull.com/au-en/gta-6-complete-mission-list">Red Bull: missões por capítulo</a></li>
+      <li><a href="https://allthings.how/gta-6-map-locations-every-confirmed-region-in-leonida/">AllThings.How: regiões de Leonida</a></li>
+      <li><a href="https://www.digit.in/features/gaming/gta-6-chapters-and-mission-list-how-many-chapters-are-there.html">Digit: contagem de missões</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+
+<a class="up" href="#topo" aria-label="Voltar ao topo">↑</a>
+
+<script>
+{
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const q = document.getElementById('q');
+const clr = document.getElementById('qclear');
+const res = document.getElementById('res');
+const secs = [...document.querySelectorAll('section.sec')];
+const blks = [...document.querySelectorAll('.blk')];
+const marked = [];
+
+const unmark = () => {
+  for (const m of marked.splice(0)) { const p = m.parentNode; if (p) { p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); } }
+};
+const mark = (el, term) => {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const t = n.nodeValue, nt = norm(t);
+    let i = nt.indexOf(term);
+    if (i < 0) continue;
+    const f = document.createDocumentFragment();
+    let last = 0;
+    while (i >= 0) {
+      f.append(t.slice(last, i));
+      const m = document.createElement('mark');
+      m.textContent = t.slice(i, i + term.length);
+      marked.push(m); f.append(m);
+      last = i + term.length;
+      i = nt.indexOf(term, last);
+    }
+    f.append(t.slice(last));
+    n.parentNode.replaceChild(f, n);
+  }
+};
+
+const run = () => {
+  const term = norm(q.value.trim());
+  unmark();
+  clr.hidden = !term;
+  document.body.classList.toggle('busca', !!term);
+  if (!term) { blks.forEach(b => b.classList.remove('hide')); secs.forEach(s => s.classList.remove('hide')); return; }
+  let n = 0;
+  for (const s of secs) {
+    const head = norm(s.querySelector('h2').textContent).includes(term);
+    let any = false;
+    for (const b of s.querySelectorAll('.blk')) {
+      const hit = head || norm(b.textContent).includes(term);
+      b.classList.toggle('hide', !hit);
+      if (hit) { any = true; n++; mark(b, term); }
+    }
+    s.classList.toggle('hide', !any);
+  }
+  res.textContent = n ? `${n} trecho${n > 1 ? 's' : ''} com "${q.value.trim()}"` : `Nada encontrado para "${q.value.trim()}". Tente outra palavra, como polícia, carro ou foco.`;
+};
+let tm;
+q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 180); });
+document.getElementById('sform').addEventListener('submit', e => { e.preventDefault(); run(); document.getElementById('res').scrollIntoView({block:'start'}); });
+clr.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+
+/* checklists */
+const KEY = 'gta6wiki-ck';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+const boxes = [...document.querySelectorAll('.ck input')];
+for (const b of boxes) {
+  if (saved[b.id]) b.checked = true;
+  b.addEventListener('change', () => {
+    saved[b.id] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  });
+}
+for (const r of document.querySelectorAll('.rst')) {
+  r.addEventListener('click', () => {
+    for (const b of document.querySelectorAll(`[data-g="${r.dataset.r}"] .ck input`)) { b.checked = false; saved[b.id] = false; }
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  });
+}
+
+/* menu ativo */
+const links = new Map([...document.querySelectorAll('nav.side a')].map(a => [a.getAttribute('href').slice(1), a]));
+const navObs = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    links.forEach(a => a.classList.remove('on'));
+    const a = links.get(e.target.id);
+    if (a) { a.classList.add('on'); if (innerWidth < 960) a.scrollIntoView({block:'nearest', inline:'center'}); }
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => navObs.observe(s));
+
+addEventListener('claude:export', e => {
+  const rows = boxes.map(b => ({ Item: b.closest('label').textContent.trim(), Feito: b.checked ? 'sim' : 'não' }));
+  e.detail.setRows('.ckl', rows);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

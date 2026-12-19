@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Base titulo="Página não encontrada" descricao="Esta página não existe na wiki.">
+  <h1>Página não encontrada</h1>
+  <p class="abre">O endereço pode ter mudado. Volte ao <a href={url('/')}>início</a> ou abra o menu.</p>
+</Base>

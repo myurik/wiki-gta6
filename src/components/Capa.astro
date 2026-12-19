@@ -1,0 +1,48 @@
+<section class="capa" aria-label="Capa">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pôr do sol em Vice City com prédios, palmeiras e mar">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8f99"/><stop offset="1" stop-color="#0b3b4a"/></linearGradient>
+      <clipPath id="sunc"><circle cx="760" cy="250" r="130"/></clipPath>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <g clip-path="url(#sunc)">
+      <rect x="620" y="110" width="280" height="160" fill="#fff0a8"/>
+      <g fill="#ff9a5a"><rect x="620" y="200" width="280" height="8"/><rect x="620" y="222" width="280" height="10"/><rect x="620" y="246" width="280" height="12"/></g>
+    </g>
+    <path d="M0 300 L60 300 L60 250 L95 250 L95 270 L130 270 L130 220 L170 220 L170 285 L230 285 L230 240 L262 240 L262 300 L330 300 L330 205 L350 190 L370 205 L370 300 L440 300 L440 262 L500 262 L500 300 L1200 300 L1200 420 L0 420Z" fill="#e2668f" opacity=".55"/>
+    <path d="M880 300 L880 230 L920 230 L920 175 L960 175 L960 300 L1000 300 L1000 245 L1045 245 L1045 205 L1075 205 L1075 300 L1110 300 L1110 260 L1160 260 L1160 300 L1200 300 L1200 420 L860 420Z" fill="#c24d7d" opacity=".75"/>
+    <path d="M0 300 L0 268 L40 268 L40 238 L78 238 L78 300 L150 300 L150 255 L185 255 L185 300Z" fill="#9c3a6b"/>
+    <rect y="300" width="1200" height="120" fill="url(#sea)"/>
+    <g fill="#fff0a8" opacity=".75"><rect x="690" y="312" width="140" height="4" rx="2"/><rect x="710" y="328" width="100" height="4" rx="2"/><rect x="730" y="346" width="60" height="4" rx="2"/><rect x="745" y="366" width="30" height="3" rx="1.5"/></g>
+    <path d="M0 300 L1200 300" stroke="#ffd59a" stroke-width="2" opacity=".6"/>
+    <g fill="#3a1238">
+      <path d="M210 420 C212 360 222 300 238 250 L246 252 C232 300 224 360 224 420Z"/>
+      <path d="M240 250 C210 232 180 236 158 252 C188 244 214 246 240 256Z"/>
+      <path d="M240 250 C258 222 290 214 318 226 C290 226 266 236 244 256Z"/>
+      <path d="M240 252 C222 270 206 296 204 318 C218 296 232 276 246 258Z"/>
+      <path d="M242 250 C270 252 296 270 306 292 C286 274 266 264 244 258Z"/>
+      <path d="M241 249 C236 226 226 210 210 200 C232 206 244 224 248 250Z"/>
+      <path d="M1010 420 C1006 370 996 330 980 296 L987 293 C1004 330 1016 370 1020 420Z"/>
+      <path d="M982 295 C958 280 934 282 916 296 C940 290 962 292 984 300Z"/>
+      <path d="M982 295 C998 272 1024 266 1048 276 C1024 276 1004 284 986 300Z"/>
+      <path d="M983 297 C968 312 958 332 956 350 C966 332 978 316 989 302Z"/>
+      <path d="M984 296 C1006 298 1026 312 1034 330 C1018 316 1002 308 986 302Z"/>
+      <path d="M90 420 C94 380 100 350 110 326 L116 328 C107 352 102 382 100 420Z"/>
+      <path d="M112 327 C96 316 78 318 66 328 C82 324 98 326 112 332Z"/>
+      <path d="M112 327 C122 312 140 308 156 314 C140 315 126 321 114 332Z"/>
+    </g>
+  </svg>
+  <div class="texto">
+    <h1>Wiki GTA 6</h1>
+    <p>Consulta rápida em português, para usar no meio do jogo.</p>
+  </div>
+</section>
+
+<style>
+  .capa { position: relative; background: #2a1430; color: #fff7f2; overflow: hidden; }
+  svg { display: block; width: 100%; height: clamp(220px, 34vw, 340px); }
+  .texto { position: absolute; inset: auto 0 0; padding: 48px var(--margem) 20px; background: linear-gradient(transparent, rgb(26 10 24 / 0.85) 60%); }
+  h1 { font-size: clamp(34px, 6vw, 54px); }
+  p { margin: 6px 0 0; color: #ffe4ec; }
+</style>

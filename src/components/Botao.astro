@@ -1,0 +1,36 @@
+---
+import { BOTOES, type IdBotao } from '../lib/botoes.ts';
+
+interface Props {
+  id: IdBotao;
+  /** Mostra o botão do Xbox entre parênteses. */
+  xbox?: boolean;
+}
+const { id, xbox = false } = Astro.props;
+const b = BOTOES[id];
+const formas: Partial<Record<IdBotao, string>> = {
+  x: 'M4 4 12 12M12 4 4 12',
+  bola: 'M8 3a5 5 0 1 0 0 10A5 5 0 1 0 8 3Z',
+  quadrado: 'M3.5 3.5h9v9h-9Z',
+  triangulo: 'M8 3 13.5 12.5h-11Z',
+};
+const forma = formas[id];
+---
+
+<kbd class={id} title={`No Xbox: ${b.xbox}`}>{
+  forma && (
+    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+      <path d={forma} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+  )
+}{b.ps}</kbd>{xbox && <span class="xbox">&nbsp;({b.xbox})</span>}
+
+<style>
+  kbd {
+    display: inline-flex; align-items: center; gap: 4px; vertical-align: baseline;
+    padding: 1px 7px; border-radius: 6px; white-space: nowrap;
+    background: var(--petroleo-claro); color: var(--tinta); font: 600 13px/1.5 var(--corpo);
+  }
+  svg { color: var(--petroleo-texto); }
+  .xbox { color: var(--suave); font-size: 0.9em; }
+</style>

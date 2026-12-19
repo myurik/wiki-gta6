@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Botao from '../components/Botao.astro';
+import Fontes from '../components/Fontes.astro';
+import Spoiler from '../components/Spoiler.astro';
+import Status from '../components/Status.astro';
+import Texto from '../components/Texto.astro';
+import { BOTOES, type IdBotao } from '../lib/botoes.ts';
+
+const botoes = (Object.keys(BOTOES) as IdBotao[]).filter((id) => BOTOES[id].ps !== BOTOES[id].xbox);
+---
+
+<Base titulo="Como ler a wiki" descricao="O que significam as etiquetas, os botões e os avisos de spoiler.">
+  <h1>Como ler a wiki</h1>
+  <p class="abre">As dicas são curtas, para consultar no meio do jogo. Estes são os sinais que aparecem nelas.</p>
+
+  <h2>Exemplo de dica</h2>
+  <p class="exemplo">
+    <Texto valor="Mirando, aperte {esquerda} para **trocar o ombro** e espiar sem se expor." />
+    <Fontes ids={['F1', 'V4']} />
+  </p>
+
+  <h2>Fontes</h2>
+  <p>
+    Toda dica mostra de onde veio. Toque na etiqueta para ver a fonte: V é vídeo, F é matéria, W é guia da web e G é
+    informação geral do jogo.
+  </p>
+
+  <h2>Situação da informação</h2>
+  <dl>
+    <div><dt><Status valor="confirmado" /></dt><dd>Duas fontes ou mais dizem o mesmo.</dd></div>
+    <div><dt><Status valor="uma-fonte" /></dt><dd>Foi checada, mas só uma fonte fala disso.</dd></div>
+    <div><dt><Status valor="confirmar" /></dt><dd>As fontes discordam, ou um nome pode ter vindo errado da legenda. Teste no jogo.</dd></div>
+    <div><dt><Status valor="nao-revisado" /></dt><dd>Veio da versão 1 e ainda não foi conferida de novo.</dd></div>
+  </dl>
+
+  <h2>Botões</h2>
+  <p>
+    Os botões são do PlayStation, no esquema de controle Padrão. Quando o Clássico muda, a diferença aparece na mesma
+    linha. No Xbox, use esta tabela:
+  </p>
+  <ul class="botoes">
+    {botoes.map((id) => <li><Botao id={id} xbox /></li>)}
+  </ul>
+
+  <h2>Spoilers</h2>
+  <p>Missões secundárias, easter eggs e história ficam fechados até você tocar em "Mostrar".</p>
+  <Spoiler nivel="secundario" titulo="Exemplo de aviso"><p>O conteúdo aparece aqui.</p></Spoiler>
+  <Spoiler nivel="historia" titulo="Exemplo de aviso"><p>O conteúdo aparece aqui.</p></Spoiler>
+</Base>
+
+<style>
+  .exemplo { padding: 14px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; }
+  dl { margin: 14px 0; max-width: 70ch; }
+  dl div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 8px; padding: 8px 0; }
+  dd { margin: 0; }
+  .botoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+  .botoes li { margin: 0; }
+</style>

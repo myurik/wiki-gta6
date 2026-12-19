@@ -1,0 +1,178 @@
+---
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import Menu from '../components/Menu.astro';
+import { existe } from '../lib/menu.ts';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+const inicio = Astro.url.pathname.replace(/\/?$/, '/') === url('/');
+const atalhos = [
+  { titulo: 'Início', rota: '/' },
+  { titulo: 'Buscar', rota: '/busca/' },
+  { titulo: 'Mapa', rota: '/mapa/' },
+  { titulo: 'Checklists', rota: '/checklists/' },
+].filter((a) => existe(a.rota));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{inicio ? titulo : `${titulo} · Wiki GTA 6`}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#d62a62" />
+    <link rel="icon" type="image/svg+xml" href={url('/icone.svg')} />
+    <script is:inline>
+      try {
+        const tema = localStorage.getItem('gta6wiki-tema');
+        if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="logo" href={url('/')}>Wiki <span>GTA 6</span></a>
+      <button type="button" class="botao-tema" id="tema" aria-label="Tema: automático">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="i-claro"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
+          <path class="i-escuro" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+          <g class="i-auto"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" /></g>
+        </svg>
+        <span class="texto-tema">Tema: <span id="nome-tema">automático</span></span>
+      </button>
+    </header>
+
+    <slot name="capa" />
+
+    <div class="corpo">
+      <nav class="lateral" aria-label="Seções"><Menu /></nav>
+      <main id="conteudo"><slot /></main>
+    </div>
+
+    <footer>
+      <p>Site de fã, sem ligação com a Rockstar Games. As dicas são resumos próprios, com link para cada fonte.</p>
+    </footer>
+
+    <nav class="barra" aria-label="Atalhos">
+      {
+        atalhos.map((a) => (
+          <a href={url(a.rota)} aria-current={Astro.url.pathname === url(a.rota) ? 'page' : undefined}>
+            {a.titulo}
+          </a>
+        ))
+      }
+      <button type="button" id="abrir-menu" aria-haspopup="dialog">Menu</button>
+    </nav>
+
+    <dialog id="menu" aria-label="Menu">
+      <div class="menu-topo">
+        <strong>Menu</strong>
+        <button type="button" id="fechar-menu">Fechar</button>
+      </div>
+      <nav aria-label="Seções do menu"><Menu /></nav>
+    </dialog>
+
+    <script>
+      const raiz = document.documentElement;
+      const botao = document.querySelector<HTMLButtonElement>('#tema')!;
+      const rotulo = document.querySelector('#nome-tema')!;
+      const ordem = ['automático', 'claro', 'escuro'];
+      const atual = () => raiz.dataset.tema ?? 'automático';
+      const mostrar = () => {
+        rotulo.textContent = atual();
+        botao.setAttribute('aria-label', `Tema: ${atual()}`);
+      };
+      mostrar();
+      botao.addEventListener('click', () => {
+        const novo = ordem[(ordem.indexOf(atual()) + 1) % ordem.length]!;
+        if (novo === 'automático') delete raiz.dataset.tema;
+        else raiz.dataset.tema = novo;
+        mostrar();
+        try {
+          if (novo === 'automático') localStorage.removeItem('gta6wiki-tema');
+          else localStorage.setItem('gta6wiki-tema', novo);
+        } catch {}
+      });
+
+      const menu = document.querySelector<HTMLDialogElement>('#menu')!;
+      document.querySelector('#abrir-menu')!.addEventListener('click', () => menu.showModal());
+      document.querySelector('#fechar-menu')!.addEventListener('click', () => menu.close());
+      menu.addEventListener('click', (e) => {
+        if (e.target === menu) menu.close();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topo {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: var(--topo); padding: 0 var(--margem);
+    background: var(--fundo); border-bottom: 1px solid var(--linha);
+  }
+  .logo { font: 800 20px/1 var(--titulo); color: var(--tinta); text-decoration: none; padding: 12px 0; }
+  .logo span { color: var(--rosa-texto); }
+  .botao-tema {
+    display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0;
+    font-size: 14px; font-weight: 600; cursor: pointer; background: none; border: 0; border-radius: 999px;
+  }
+  /* No celular, só o ícone: meio a meio = automático, sol = claro, lua = escuro. No PC, só o texto. */
+  .texto-tema, .i-claro, .i-escuro { display: none; }
+  :global([data-tema='claro']) .i-claro, :global([data-tema='escuro']) .i-escuro { display: inline; }
+  :global([data-tema]) .i-auto { display: none; }
+  .corpo { max-width: 1200px; margin: 0 auto; padding: 24px var(--margem) 48px; }
+  .lateral { display: none; }
+  footer { border-top: 1px solid var(--linha); padding: 20px var(--margem) 96px; color: var(--suave); font-size: 14px; }
+  footer p { margin: 0 auto; max-width: 1200px; }
+
+  .barra {
+    position: fixed; inset: auto 0 0; z-index: 20; display: flex;
+    background: var(--painel); border-top: 1px solid var(--linha);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .barra > * {
+    flex: 1; display: grid; place-items: center; min-height: 56px; padding: 0 4px;
+    background: none; border: 0; border-top: 3px solid transparent;
+    color: var(--tinta); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .barra [aria-current] { color: var(--rosa-texto); border-top-color: var(--rosa); }
+  .barra > :focus-visible { outline-offset: -4px; }
+
+  dialog {
+    width: 100%; max-width: 480px; max-height: 85dvh; margin: auto auto 0; padding: 0 16px 24px;
+    background: var(--fundo); color: var(--tinta);
+    border: 1px solid var(--linha); border-bottom: 0; border-radius: 20px 20px 0 0;
+  }
+  dialog::backdrop { background: rgb(22 10 18 / 0.6); }
+  .menu-topo {
+    position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; background: var(--fundo);
+  }
+  .menu-topo strong { font: 800 20px/1 var(--titulo); }
+  .menu-topo button {
+    min-height: 44px; padding: 0 16px; font-weight: 600; cursor: pointer;
+    background: var(--rosa-claro); border: 0; border-radius: 999px;
+  }
+
+  @media (min-width: 960px) {
+    .corpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+    .lateral {
+      display: block; position: sticky; top: calc(var(--topo) + 24px); align-self: start;
+      max-height: calc(100dvh - var(--topo) - 48px); overflow-y: auto;
+    }
+    .barra { display: none; }
+    .botao-tema { width: auto; margin: 0; padding: 0 14px; background: var(--painel); border: 1px solid var(--linha); }
+    .botao-tema svg { display: none; }
+    .texto-tema { display: inline; }
+    footer { padding-bottom: 24px; }
+  }
+</style>

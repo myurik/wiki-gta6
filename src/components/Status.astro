@@ -1,0 +1,20 @@
+---
+interface Props {
+  valor: 'confirmado' | 'uma-fonte' | 'confirmar' | 'nao-revisado';
+}
+const nomes = {
+  confirmado: 'Confirmado',
+  'uma-fonte': 'Uma fonte',
+  confirmar: 'Confirmar',
+  'nao-revisado': 'Não revisado',
+};
+const { valor } = Astro.props;
+---
+
+<span class:list={['etiqueta', valor]}>{nomes[valor]}</span>
+
+<style>
+  span { border: 1px solid var(--linha); background: var(--painel); color: var(--suave); }
+  .confirmado { border-color: transparent; background: var(--petroleo-claro); color: var(--petroleo-texto); }
+  .confirmar { border-color: transparent; background: var(--ambar-claro); color: var(--ambar-texto); }
+</style>

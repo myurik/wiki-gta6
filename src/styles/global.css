@@ -1,0 +1,94 @@
+/* Tema "pôr do sol de Vice City" */
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#fff6ef, #160f13);
+  --tinta: light-dark(#1d1418, #f7ece6);
+  --suave: light-dark(#6e5a60, #bfa9b0);
+  --painel: light-dark(#ffffff, #21171c);
+  --linha: light-dark(#f1ddd3, #3a2a31);
+  --rosa: light-dark(#d62a62, #ff5f8f);
+  --rosa-texto: light-dark(#b81d50, #ff7aa2);
+  --petroleo: light-dark(#0b7f85, #38c4c4);
+  --petroleo-texto: light-dark(#086a6f, #4ad0d0);
+  --laranja: light-dark(#e8632a, #ff8c52);
+  --rosa-claro: light-dark(#ffe6ee, #3a1a27);
+  --petroleo-claro: light-dark(#dff4f3, #123436);
+  --ambar-claro: light-dark(#ffe9c2, #3d2a10);
+  --ambar-texto: light-dark(#8a4a00, #ffc86b);
+  --titulo: 'Archivo Variable', system-ui, sans-serif;
+  --corpo: 'Inter Variable', system-ui, sans-serif;
+  --margem: max(16px, 3vw);
+  --topo: 61px;
+}
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='escuro'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--topo) + 16px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 16px/1.6 var(--corpo);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; }
+h2 { font-size: 24px; font-weight: 800; margin: 36px 0 12px; }
+h3 { font-size: 19px; font-weight: 700; margin: 24px 0 8px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul, ol { padding-left: 1.3em; margin: 8px 0; max-width: 70ch; }
+li { margin: 6px 0; }
+li::marker { color: var(--rosa-texto); font-weight: 700; }
+a { color: var(--rosa-texto); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+:target { scroll-margin-top: calc(var(--topo) + 16px); }
+
+.pular {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--painel); padding: 10px 16px; border-radius: 10px;
+}
+.pular:focus { top: 8px; }
+.invisivel {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.abre { font-size: 17px; margin-top: 10px; }
+
+/* Tabelas: viram blocos no celular. Cada td leva data-titulo com o nome da coluna. */
+.tabela { margin: 14px 0; border: 1px solid var(--linha); border-radius: 14px; background: var(--painel); overflow: clip; }
+.tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.tabela th { text-align: left; background: var(--rosa-claro); padding: 10px 14px; }
+.tabela td { padding: 10px 14px; border-top: 1px solid var(--linha); vertical-align: top; }
+.tabela td:first-child { font-weight: 600; }
+.tabela tr:target { background: var(--petroleo-claro); }
+@media (max-width: 640px) {
+  .tabela thead { display: none; }
+  .tabela tr { display: block; padding: 10px 14px; }
+  .tabela tr + tr { border-top: 1px solid var(--linha); }
+  .tabela td { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; padding: 3px 0; border: 0; }
+  .tabela td::before { content: attr(data-titulo); color: var(--suave); font-size: 13px; font-weight: 600; line-height: 1.85; }
+}
+
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 14px 0; padding: 0; max-width: none; list-style: none; }
+.cartoes li { margin: 0; }
+.cartao {
+  display: block; height: 100%; padding: 16px;
+  background: var(--painel); border: 1px solid var(--linha); border-radius: 16px;
+  color: inherit; text-decoration: none;
+}
+a.cartao:hover { border-color: var(--rosa); }
+.cartao strong { display: block; font: 700 18px/1.2 var(--titulo); margin-bottom: 4px; }
+.cartao span { color: var(--suave); font-size: 15px; }
+
+.etiqueta {
+  display: inline-block; font: 700 12px/1 var(--corpo); padding: 4px 8px;
+  border-radius: 999px; white-space: nowrap; text-decoration: none; vertical-align: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
