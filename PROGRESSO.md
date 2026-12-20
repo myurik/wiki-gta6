@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 19/12/2026:** etapa 1 concluída, com commit local. Etapa 2 concluída, testada pelo usuário no PC e no iPhone e com commit local. Pode começar a etapa 3.
+**Situação em 19/12/2026:** etapa 1 concluída, com commit local. Etapa 2 concluída, testada pelo usuário no PC e no iPhone e com commit local. Etapa 3 concluída, testada pelo usuário e com commit local. Pode começar a etapa 4.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -13,9 +13,9 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 ## Etapas
 - [x] 1. Base: Node, git, Astro, tema, menu, etiquetas e validação
 - [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
-- [ ] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
+- [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [ ] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
-- [ ] 5. Checagem dos fatos da v1 na web, começando pelos 14 pontos em aberto de `duvidas.json`
+- [ ] 5. Checagem dos fatos da v1 na web, começando pelos 16 pontos em aberto de `duvidas.json`
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
@@ -37,6 +37,14 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Quatro dúvidas novas, que na v1 só tinham a etiqueta: horário do alienígena, Fonte da Juventude, código de Tallaloko e ovo de Páscoa.
 - Checklists: contagem, "Desmarcar tudo" com "Desfazer" e link "Ver", que aparece sozinho quando a página de destino existir.
 
+## Feito na etapa 3
+- Páginas novas: `/capitulos/`, `/regioes/`, `/rotina/`, `/jason-e-lucia/`, `/perfil-criminal/`, `/dinheiro/`, `/crimes/`, `/policia/`, `/combate/`, `/veiculos/` e `/exploracao/` (a antiga seção "Mundo").
+- 233 trechos da v1 comparados por script: nenhuma informação se perdeu. Só saiu a barra que comparava o tamanho dos capítulos.
+- Capítulo 3 em diante, e o que depende dele, atrás do aviso de história. Fora do aviso, o texto diz só "mais adiante". O `npm run testar` acusa nome ou número de capítulo futuro aberto em qualquer página.
+- "Geral" trocado pelos códigos G depois de abrir as páginas. A G2 recusou o acesso (erro 403) e a G3 só abriu em parte.
+- Duas dúvidas novas: `numero-de-missoes` (91 ou 95) e `troca-livre`. A missão Coffee Break passou do capítulo 1 para o 2, como dizem G3, G4 e G6. O usuário confirmou que no final do capítulo 1 a troca livre ainda não funciona; falta saber se ela vem logo depois da missão.
+- Os links "Ver" dos checklists agora levam à seção certa. Os ids não mudaram.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -55,6 +63,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/lib/url.ts`: todo link interno usa `url('/rota/')`, com barra no fim, para funcionar em subpasta.
 - Tabelas: usar a classe `.tabela` e `data-titulo` em cada `td`, para virar blocos no celular.
 
+- `src/data/guias.json`: textos das páginas de guia, em seções com blocos (`lista`, `passos`, `cartoes`, `sinais`, `tabela`). Cada seção tem a própria situação. `aviso` põe o bloco atrás do spoiler e `ver` cria um link interno. A página é só `<Guia id="..." />` (`src/layouts/Guia.astro`).
+- `src/data/capitulos.json`: um item por capítulo. Do 3 em diante, o build exige `spoiler: "historia"`.
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
@@ -73,7 +83,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 ## Pendências
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 - Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5.
+- Conferir na etapa 5: "o relacionamento pesa no final" vem da G2, que não abriu. Achar outra fonte.
 - Conferir na etapa 5: o link da F1 usa a porta 2087, o que é incomum.
 
 ## Próxima etapa
-**Etapa 3:** migrar os guias que faltam de `legado/index.html`: capítulos e mapa, rotina, Jason e Lucia, dinheiro, crimes, polícia, combate, veículos e mundo. Trocar cada "Geral" pelo código G certo, ligar as dúvidas de `duvidas.json` (premium, entregas, posto, item de cura, dois carros) e pôr o capítulo 3 em diante atrás de `<Spoiler nivel="historia">`.
+**Etapa 4:** busca no site inteiro com MiniSearch (sem acento, levando direto ao item) e exportar/importar o progresso dos checklists. A busca não pode mostrar texto de itens ou blocos com spoiler: só o título do aviso.

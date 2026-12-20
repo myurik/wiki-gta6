@@ -1,0 +1,17 @@
+---
+// Um Fato com link opcional para outra parte do site.
+import Fato from './Fato.astro';
+import Ver from './Ver.astro';
+
+interface Props {
+  valor: {
+    texto: string;
+    fontes: string[];
+    duvida?: string | undefined;
+    ver?: { titulo: string; rota: string } | undefined;
+  };
+}
+const { valor } = Astro.props;
+---
+
+<Fato valor={valor} /><Ver destino={valor.ver} />

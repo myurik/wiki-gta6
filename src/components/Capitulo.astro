@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Duvida from './Duvida.astro';
+import Fontes from './Fontes.astro';
+import Item from './Item.astro';
+import Situacao from './Situacao.astro';
+import Spoiler from './Spoiler.astro';
+import Texto from './Texto.astro';
+
+interface Props {
+  valor: CollectionEntry<'capitulos'>['data'];
+}
+const { valor: c } = Astro.props;
+---
+
+<h3>{c.nome}<Situacao valor={c.status} /></h3>
+<p>{c.missoes} missões · <Texto valor={c.resumo} /><Fontes ids={c.fontes} /><Duvida id={c.duvida} /></p>
+<ul>{c.libera.map((f) => <li><Item valor={f} /></li>)}</ul>
+{
+  c.historia.length > 0 && (
+    <Spoiler nivel="historia" titulo="Para onde a história vai">
+      <ul>{c.historia.map((f) => <li><Item valor={f} /></li>)}</ul>
+    </Spoiler>
+  )
+}
+
+<style>
+  h3 { margin: 0 0 4px; }
+  p { color: var(--suave); }
+</style>

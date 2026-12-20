@@ -1,0 +1,23 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Capitulo from '../components/Capitulo.astro';
+import Spoiler from '../components/Spoiler.astro';
+import { listar } from '../lib/dados.ts';
+
+const capitulos = await listar('capitulos');
+---
+
+<Guia id="capitulos" outros={capitulos}>
+  {
+    capitulos.map((c) =>
+      c.spoiler === 'nenhum' ? (
+        <section>
+          <h2 id={c.id}>Capítulo {c.numero}</h2>
+          <Capitulo valor={c} />
+        </section>
+      ) : (
+        <Spoiler id={c.id} nivel={c.spoiler} titulo={`Capítulo ${c.numero}`}><Capitulo valor={c} /></Spoiler>
+      ),
+    )
+  }
+</Guia>

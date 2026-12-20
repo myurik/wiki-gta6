@@ -41,6 +41,10 @@ const paginas = readdirSync(dist, { recursive: true })
   .filter((a) => a.endsWith('.html'))
   .map((a) => base + relative('.', a).replaceAll(sep, '/').replace(/index\.html$/, ''));
 
+const nomesOcultos = JSON.parse(readFileSync(join(raiz, 'src/data/capitulos.json'), 'utf8'))
+  .filter((c) => c.spoiler === 'historia')
+  .map((c) => c.nome);
+
 rmSync(capturas, { recursive: true, force: true });
 mkdirSync(capturas);
 const problemas = [];
@@ -90,6 +94,14 @@ for (const largura of [360, 1280]) {
         if (u.protocol.startsWith('http') && u.origin !== origem) problemas.push(`${onde}: pedido externo: ${u.origin}`);
       });
       await pag.goto(origem + caminho, { waitUntil: 'load' });
+      // Do capítulo 3 em diante, nada pode aparecer fora de um aviso fechado.
+      const aberto = await pag.evaluate(() => {
+        const copia = document.body.cloneNode(true);
+        copia.querySelectorAll('details, script').forEach((d) => d.remove());
+        return [copia.textContent, document.title, document.querySelector('meta[name=description]').content].join(' ');
+      });
+      for (const n of nomesOcultos) if (aberto.includes(n)) problemas.push(`${onde}: nome de capítulo futuro aberto: ${n}`);
+      if (/cap(ítulo|\.)\s*[345]/i.test(aberto)) problemas.push(`${onde}: cita o capítulo 3 em diante fora de um aviso`);
       await pag.evaluate(() => document.fonts.ready);
       // Abre os avisos de spoiler para medir também o que está dentro deles.
       await pag.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
@@ -151,6 +163,10 @@ await pag.goto(`${origem}${base}easter-eggs/#papagaio-falante`);
 await pag.reload();
 if (!(await pag.locator('#papagaio-falante').isVisible())) problemas.push('link direto não abre o spoiler');
 if ((await pag.locator('main details[open]').count()) !== 1) problemas.push('link direto abriu spoilers a mais');
+// Avisos da história: continuam fechados mesmo com link direto.
+await pag.goto(`${origem}${base}capitulos/#capitulo-3`);
+if (!(await pag.locator('#capitulo-3').count())) problemas.push('falta o aviso do capítulo 3');
+if (await pag.locator('main details[open]').count()) problemas.push('link direto abriu um aviso da história');
 await pag.goto(origem + base);
 await pag.click('#abrir-menu');
 if (!(await pag.locator('#menu').isVisible())) problemas.push('o menu do celular não abre');

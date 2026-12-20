@@ -12,6 +12,8 @@ const modelos: Record<string, z.ZodType> = {
   'configuracoes.json': esquemas.configuracao,
   'trajes.json': esquemas.traje,
   'easter-eggs.json': esquemas.easterEgg,
+  'capitulos.json': esquemas.capitulo,
+  'guias.json': esquemas.guia,
   'checklists.json': esquemas.checklist,
   'duvidas.json': esquemas.pontoAberto,
 };
@@ -78,4 +80,30 @@ for (const [nome, troca] of invalidos) {
 test('recusa frase sem fonte', () => {
   assert.equal(fato.safeParse({ texto: 'Aperte {bola}', fontes: [] }).success, false);
   assert.ok(fato.safeParse({ texto: 'Aperte {bola}', fontes: ['V1'] }).success);
+});
+
+test('capítulo 3 em diante não passa sem aviso de história', () => {
+  const c = { ...valido, numero: 3, missoes: 1, resumo: 'Teste', libera: [{ texto: 'Teste', fontes: ['V1'] }] };
+  assert.equal(esquemas.capitulo.safeParse(c).success, false);
+  assert.ok(esquemas.capitulo.safeParse({ ...c, spoiler: 'historia' }).success);
+});
+
+test('seção de guia confirmada pede duas fontes', () => {
+  const pagina = (fontes: string[]) => ({
+    id: 'teste',
+    nome: 'Teste',
+    descricao: 'Teste',
+    abre: [{ texto: 'Teste', fontes: ['V1'] }],
+    secoes: [
+      {
+        id: 'a',
+        nome: 'A',
+        status: 'confirmado',
+        verificadoEm: '2026-12-19',
+        blocos: [{ tipo: 'lista', itens: [{ texto: 'Teste', fontes }] }],
+      },
+    ],
+  });
+  assert.ok(esquemas.guia.safeParse(pagina(['V1', 'V2'])).success);
+  assert.equal(esquemas.guia.safeParse(pagina(['V1'])).success, false);
 });

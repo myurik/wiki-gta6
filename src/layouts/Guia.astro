@@ -1,0 +1,38 @@
+---
+// Página de guia montada a partir de src/data/guias.json. O slot entra antes das seções.
+import { getEntry } from 'astro:content';
+import Base from './Base.astro';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
+import Bloco from '../components/Bloco.astro';
+import Item from '../components/Item.astro';
+import Situacao from '../components/Situacao.astro';
+import Spoiler from '../components/Spoiler.astro';
+
+interface Props {
+  id: string;
+  /** Itens do slot que também contam no aviso de revisão. */
+  outros?: { status: string }[];
+}
+const { id, outros = [] } = Astro.props;
+const entrada = await getEntry('guias', id);
+if (!entrada) throw new Error(`Guia não cadastrado em src/data/guias.json: ${id}`);
+const guia = entrada.data;
+---
+
+<Base titulo={guia.nome} descricao={guia.descricao}>
+  <h1>{guia.nome}</h1>
+  {guia.abre.map((f) => <p class="abre"><Item valor={f} /></p>)}
+  <AvisoRevisao itens={[...outros, ...guia.secoes]} />
+  {guia.secoes.length > 2 && <ul class="atalhos">{guia.secoes.map((s) => <li><a href={`#${s.id}`}>{s.nome}</a></li>)}</ul>}
+  <slot />
+  {
+    guia.secoes.map((s) => (
+      <section>
+        <h2 id={s.id}>{s.nome}<Situacao valor={s.status} /></h2>
+        {s.blocos.map((b) =>
+          b.aviso ? <Spoiler nivel={b.aviso.nivel} titulo={b.aviso.titulo}><Bloco bloco={b} /></Spoiler> : <Bloco bloco={b} />,
+        )}
+      </section>
+    ))
+  }
+</Base>

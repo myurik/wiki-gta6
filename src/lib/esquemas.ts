@@ -155,3 +155,77 @@ export const checklist = z.strictObject({
 export const pontoAberto = z
   .strictObject({ ...camposComuns, resumo: texto, situacao: texto, resolvida: z.boolean() })
   .superRefine(regrasComuns);
+
+const ver = z
+  .strictObject({ titulo: z.string().min(1), rota: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/) })
+  .optional();
+
+/** Fato com link opcional para outra parte do site. */
+const itemGuia = fato.extend({ ver });
+const cartao = itemGuia.extend({ titulo: z.string().min(1) });
+
+/** Põe o bloco inteiro atrás do botão de spoiler. O título não pode entregar nada. */
+const aviso = z.strictObject({ nivel: comSpoiler, titulo: z.string().min(1) }).optional();
+
+const bloco = z.discriminatedUnion('tipo', [
+  z.strictObject({ tipo: z.literal('lista'), aviso, itens: z.array(itemGuia).min(1) }),
+  z.strictObject({ tipo: z.literal('passos'), aviso, itens: z.array(itemGuia).min(1) }),
+  z.strictObject({ tipo: z.literal('cartoes'), aviso, itens: z.array(cartao).min(1) }),
+  /** Cartões com o desenho do círculo do minimapa. */
+  z.strictObject({
+    tipo: z.literal('sinais'),
+    aviso,
+    itens: z.array(cartao.extend({ sinal: z.enum(['branco', 'preto', 'cinza']) })).min(1),
+  }),
+  z.strictObject({
+    tipo: z.literal('tabela'),
+    aviso,
+    colunas: z.tuple([z.string().min(1), z.string().min(1)]),
+    linhas: z.array(z.strictObject({ celulas: z.tuple([texto, texto]), fontes, duvida, ver })).min(1),
+  }),
+]);
+export type Bloco = z.infer<typeof bloco>;
+
+const secao = z
+  .strictObject({
+    id: camposComuns.id,
+    nome: camposComuns.nome,
+    status: camposComuns.status,
+    verificadoEm: camposComuns.verificadoEm,
+    blocos: z.array(bloco).min(1),
+  })
+  .superRefine((s, ctx) => {
+    const usadas = s.blocos.flatMap((b): { fontes: string[] }[] => (b.tipo === 'tabela' ? b.linhas : b.itens)).flatMap((i) => i.fontes);
+    regrasComuns({ ...s, fontes: [...new Set(usadas)] }, ctx);
+  });
+
+/** Página de guia: abertura e seções. Cada seção tem a própria situação e vira uma âncora (#id). */
+export const guia = z.strictObject({
+  id: camposComuns.id,
+  nome: z.string().min(1),
+  descricao: z.string().min(1),
+  abre: z.array(itemGuia).min(1),
+  secoes: z
+    .array(secao)
+    .min(1)
+    .refine((l) => new Set(l.map((s) => s.id)).size === l.length, 'Seção com id repetido'),
+});
+
+/** "resumo" diz onde o capítulo se passa. Do 3 em diante, tudo fica atrás do aviso de história. */
+export const capitulo = z
+  .strictObject({
+    ...camposComuns,
+    numero: z.int().min(1).max(5),
+    missoes: z.int().min(1),
+    resumo: texto,
+    duvida,
+    libera: z.array(itemGuia).min(1),
+    /** Detalhe que entrega o que vem depois: fica atrás do botão de spoiler. */
+    historia: z.array(itemGuia).default([]),
+  })
+  .superRefine(regrasComuns)
+  .superRefine((c, ctx) => {
+    if (c.numero >= 3 && c.spoiler !== 'historia') {
+      ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 3 em diante, use "historia"' });
+    }
+  });

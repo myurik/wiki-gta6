@@ -1,0 +1,17 @@
+---
+// Link "Ver: ..." para outra parte do site. Sem destino, não mostra nada.
+import { existe } from '../lib/menu.ts';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  destino?: { titulo: string; rota: string } | undefined;
+}
+const { destino } = Astro.props;
+if (destino && !existe(destino.rota.split('#')[0]!)) throw new Error(`Link para uma página que não existe: ${destino.rota}`);
+---
+
+{destino && <>{' '}<a href={url(destino.rota)}>Ver: {destino.titulo}</a></>}
+
+<style>
+  a { font-size: 0.93em; font-weight: 600; }
+</style>
