@@ -124,7 +124,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Cheats e códigos (W360 a W368)
 - [x] Dinheiro e atividades (W369 a W385)
 - [x] Perfil criminal (W386 a W387)
-- [ ] Relacionamento e finais
+- [x] Relacionamento e finais (W388 a W390)
 - [ ] Missões dos outros capítulos
 **Como as listas funcionam:** todas usam o modelo `ficha` (`src/lib/esquemas.ts`). `src/lib/fichas.ts` diz a página e os grupos de cada coleção. A página é `<Lista id="..." colecao="..." />` (guia + fichas + filtro a partir de 16 itens). Busca e testes já pegam coleção nova sozinhos. Ficha com spoiler vai para um aviso único no fim do grupo, sem nome nem quantidade. Do capítulo 3 em diante o build exige `spoiler: "historia"`, e o teste acusa o nome da ficha se aparecer fora do aviso.
 **Link `ver`** para página planejada que ainda não existe fica escondido até ela existir.
@@ -138,6 +138,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 7:** páginas `/cheats/` (62 cheats; códigos cruzados entre PowerPyx e GTA BOOM) e `/codigos/` (46 códigos, com segredos e história atrás de aviso). Coleções novas: `cheats` e `codigos`. Dúvida nova: `cheats-divergentes`.
 **Grupo 8:** página `/atividades/` (estandes, pesca, caça, esportes, corridas, drones e os 80 desafios) e a seção "O melhor em cada capítulo" em `/dinheiro/`. Coleção nova: `atividades`.
 **Grupo 9:** `/perfil-criminal/` ganhou o que leva a cada nível, o efeito no foco e como limpar o perfil. O efeito no final fica atrás de aviso.
+**Grupo 10:** página `/finais/` (só a preparação fica aberta; como conseguir e o que acontece ficam em avisos separados) e os quatro níveis do relacionamento em `/jason-e-lucia/`. Dúvida nova: `numero-de-finais`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 

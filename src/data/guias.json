@@ -127,6 +127,12 @@
         {"texto":"**O que atrapalha:** ignorar mensagens, falhar serviços em dupla ou tratar mal o parceiro","fontes":["W29","W30","W128"]}]},
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o relacionamento"},"itens":[
         {"texto":"O relacionamento também pesa no final. Um guia diz que o melhor final pede o nível mais alto","fontes":["W29","W30"]}]}]},
+    {"id":"niveis-do-relacionamento","nome":"Os quatro níveis","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Do pior ao melhor: **Running on Empty**, **Not So Hot**, **Crazy in Love** e **Hot Together**","fontes":["W385"]},
+        {"texto":"Segure {direita} no direcional para ver em qual vocês estão","fontes":["W385","V1"]},
+        {"texto":"**Escolhas do capítulo 1 que ajudam:** em **Island Dreams**, use o arpão no tubarão. Em **Day Release**, aceite o jet ski e dê a mão no salto da sacada","fontes":["W385"]},
+        {"texto":"Em **Swamped**, conte à Lucia o que o Brian disse. Se esconder, ela descobre depois","fontes":["W385"]}]}]},
     {"id":"troca-de-personagem","nome":"Truques com a troca de personagem","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Situação","O que fazer"],"linhas":[
         {"celulas":["Quer trocar","Segure {direita} e aperte {r1}. A troca livre vem no capítulo 2"],"fontes":["W31"],"ver":{"titulo":"Capítulo 2","rota":"/capitulos/#capitulo-2"}},
@@ -951,5 +957,54 @@
         {"texto":"**Corrida no asfalto:** moto Nagasaki SFB 1000, com nitro, da Two Wheel Fury","fontes":["W378"],"ver":{"titulo":"Oficinas","rota":"/veiculos/oficinas/"}},
         {"texto":"**Corrida na terra:** moto Maibatsu Sanchez, com nitro, da Dirt Merchants","fontes":["W378"]},
         {"texto":"**Drone:** bata o tempo nas duas primeiras. Na terceira, basta terminar","fontes":["W381"]}]}]}
+  ]},
+  {"id":"finais","nome":"Finais","descricao":"O que decide o final de GTA 6 e como conseguir cada um, com os spoilers atrás de avisos.",
+  "abre":[
+    {"texto":"GTA 6 tem **mais de um final**. Esta parte de cima não conta nada da história. Os avisos, sim.","fontes":["W385","W388","W389"]}],
+  "secoes":[
+    {"id":"o-que-decide","nome":"O que decide o final","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Relacionamento** entre Jason e Lucia. O máximo é o nível 4, **Hot Together**","fontes":["W385","W388","W389","W387"],"ver":{"titulo":"Relacionamento","rota":"/jason-e-lucia/#relacionamento"}},
+        {"texto":"**Poupança Família** no BuckMe. As metas são 5.000, 15.000, 100.000 e 2.000.000","fontes":["W385","W388","W389"],"ver":{"titulo":"BuckMe","rota":"/dinheiro/#buckme"}},
+        {"texto":"**Perfil criminal** dos dois. O ideal é **Professional**","fontes":["W385","W388","W387"],"ver":{"titulo":"Perfil criminal","rota":"/perfil-criminal/"}},
+        {"texto":"**Suas escolhas** nas últimas missões","fontes":["W385","W388","W389"]}]}]},
+    {"id":"prepare-desde-ja","nome":"Prepare desde já","status":"uma-fonte","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Coloque dinheiro na poupança aos poucos. O que entra não sai, mas também não se perde no fim do capítulo 1","fontes":["W385"]},
+        {"texto":"Evite matar civis desde o começo: perfil ruim por muito tempo fica ruim para sempre","fontes":["W385"]},
+        {"texto":"Passe tempo com o parceiro: encontros, presentes, atividades e a reforma da casa","fontes":["W385"]},
+        {"texto":"Faça **saves manuais** separados. Não dá para repetir missões, e o salvamento automático é um só","fontes":["W385"]}]}]},
+    {"id":"antes-do-final","nome":"Antes do final","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Como se preparar para a última parte"},"itens":[
+        {"texto":"O jogo pergunta se você está pronto. Dizer sim emenda as últimas missões até os créditos","fontes":["W385"]},
+        {"texto":"Para o melhor final: nível 4, 2.000.000 na poupança e os dois em Professional","fontes":["W385","W389","W388"]},
+        {"texto":"No fim de **Protective Custody**, atire assim que o botão {r2} aparecer. Esperar abre outro caminho, ruim","fontes":["W385","W389"]},
+        {"texto":"Na ponte, escolha **Swim for It** com {triangulo}. Aperte de novo em **Exit**","fontes":["W385"]},
+        {"texto":"Reserve uns 25 minutos para a última missão. Leve colete e granadas","fontes":["W385"]},
+        {"texto":"Depois dos créditos, você volta para antes do final, com tudo liberado. Dá para refazer e ver outro","fontes":["W385","W388"]}]}]},
+    {"id":"os-finais","nome":"Todos os finais","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais da ponte: como conseguir"},"linhas":[
+        {"celulas":["**Melhor final**","Swim for It, com nível 4, 2.000.000 e perfil limpo"],"fontes":["W385","W389","W388","W387"]},
+        {"celulas":["**Final bom**","O mesmo, com menos de 2.000.000"],"fontes":["W385","W389","W388","W387"]},
+        {"celulas":["**Fuga que falha**","Swim for It com perfil violento e sem apertar Exit"],"fontes":["W385","W389","W388"]},
+        {"celulas":["**Sem rendição**","No Surrender na ponte, com qualquer perfil"],"fontes":["W385","W389","W388","W387"]}]},
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais da torre: como conseguir"},"linhas":[
+        {"celulas":["**O acordo**","Não atire no Méndez. Espere até um minuto e aceite **Take Deal**"],"fontes":["W385","W389","W390"]},
+        {"celulas":["**Defender o Jason**","Chegue com o relacionamento ruim, atire no Méndez e escolha **Defend Jason**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
+        {"celulas":["**O sacrifício**","O mesmo caminho, mas escolha **Stay Down**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
+        {"celulas":["**Jason escapa**","Termine o namoro no começo de Protective Custody, com 500.000 na poupança e os dois em Professional. Depois, atire no Méndez"],"fontes":["W385","W390"]}]},
+      {"tipo":"cartoes","aviso":{"nivel":"historia","titulo":"O que acontece em cada final"},"itens":[
+        {"titulo":"Melhor final","texto":"A Lucia foge a nado e o Jason é preso. Dois anos depois, ela usa a poupança para tirá-lo da prisão, e os três vão embora com o filho, Tomás","fontes":["W385","W389","W388","W387"]},
+        {"titulo":"Final bom","texto":"A Lucia fica livre e cria o Tomás. O Jason continua preso e os recebe na visita","fontes":["W385","W389","W388","W387"]},
+        {"titulo":"Fuga que falha","texto":"O Jason sai do carro com a arma na mão, e a polícia mata os dois","fontes":["W385","W389","W388","W387"]},
+        {"titulo":"Sem rendição","texto":"Os dois avançam contra o bloqueio e morrem juntos. A família da Lucia cria o Tomás","fontes":["W385","W389","W388","W387"]},
+        {"titulo":"O acordo","texto":"O Méndez trai os dois e os leva para o pântano","fontes":["W385","W389"]},
+        {"titulo":"Defender o Jason","texto":"A Lucia reage depois que o Jason é baleado, e os dois morrem","fontes":["W385","W389","W390"]},
+        {"titulo":"O sacrifício","texto":"O Jason morre e a Lucia fica livre, mas volta à vida de antes","fontes":["W385","W390"]},
+        {"titulo":"Jason escapa","texto":"Ele some com o cachorro Rocco. Um dia, deixa uma bolsa de dinheiro na porta da Lucia","fontes":["W385"]}]},
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Cenas extras e variações"},"itens":[
+        {"texto":"Com 2.000.000 na poupança, os finais ruins da ponte ganham uma cena depois dos créditos: o dinheiro chega à família da Lucia","fontes":["W385","W388"]},
+        {"texto":"Nos finais da ponte, espere os créditos: há uma cena com o Cal","fontes":["W385"]},
+        {"texto":"Dois guias falam de uma versão com os papéis trocados. Outro não conseguiu ver","fontes":["W389","W390","W388"],"duvida":"numero-de-finais"}]}]}
   ]}
 ]
