@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Botao from '../components/Botao.astro';
 import Fontes from '../components/Fontes.astro';
+import Segredo from '../components/Segredo.astro';
 import Spoiler from '../components/Spoiler.astro';
 import Status from '../components/Status.astro';
 import Texto from '../components/Texto.astro';
@@ -44,9 +45,10 @@ const botoes = (Object.keys(BOTOES) as IdBotao[]).filter((id) => BOTOES[id].ps !
   </ul>
 
   <h2>Spoilers</h2>
-  <p>Missões secundárias, easter eggs e história ficam fechados até você tocar em "Mostrar".</p>
+  <p>Missões secundárias, easter eggs e história ficam fechados até você tocar em "Mostrar". O card com cadeado é de easter egg: mostra o nome, mas não o segredo.</p>
   <Spoiler nivel="secundario" titulo="Exemplo de aviso"><p>O conteúdo aparece aqui.</p></Spoiler>
   <Spoiler nivel="historia" titulo="Exemplo de aviso"><p>O conteúdo aparece aqui.</p></Spoiler>
+  <Segredo nome="Exemplo" linha="O que ele dá e quando"><p>O conteúdo aparece aqui.</p></Segredo>
 </Base>
 
 <style>

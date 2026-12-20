@@ -15,6 +15,11 @@
   --petroleo-claro: light-dark(#dff4f3, #123436);
   --ambar-claro: light-dark(#ffe9c2, #3d2a10);
   --ambar-texto: light-dark(#8a4a00, #ffc86b);
+  /* Roxo: só para easter eggs. */
+  --segredo: light-dark(#6b3fd4, #b79bff);
+  --segredo-texto: light-dark(#5429bd, #c9b5ff);
+  --segredo-claro: light-dark(#f3eeff, #221a38);
+  --segredo-sobre: light-dark(#ffffff, #160f13);
   --titulo: 'Archivo Variable', system-ui, sans-serif;
   --corpo: 'Inter Variable', system-ui, sans-serif;
   --margem: max(16px, 3vw);
@@ -44,6 +49,10 @@ a { color: var(--rosa-texto); text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
 :target { scroll-margin-top: calc(var(--topo) + 16px); }
+
+/* Item aberto por um link direto ou pela busca. */
+main li:target { background: var(--petroleo-claro); border-radius: 6px; box-shadow: 0 0 0 4px var(--petroleo-claro); }
+main li:target > .cartao { border-color: var(--petroleo); }
 
 .pular {
   position: absolute; left: 12px; top: -60px; z-index: 50;
@@ -82,6 +91,23 @@ button { font: inherit; color: inherit; }
 a.cartao:hover { border-color: var(--rosa); }
 .cartao > strong { display: block; font: 700 18px/1.2 var(--titulo); margin-bottom: 4px; }
 .cartao span { color: var(--suave); font-size: 15px; }
+
+/* Easter egg selado: no card da página e no resultado da busca. */
+.selado {
+  background: var(--segredo-claro) repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--segredo) 8%, transparent) 9px 11px);
+  border: 2px dashed var(--segredo); border-radius: 16px;
+}
+.selo {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--segredo); color: var(--segredo-sobre); box-shadow: 0 0 0 3px var(--segredo-claro), 0 0 0 4px var(--segredo);
+}
+
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.botao {
+  min-height: 44px; padding: 0 16px; background: var(--rosa-claro); border: 0; border-radius: 999px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.botao.forte { min-height: 48px; padding: 0 20px; background: var(--rosa); color: light-dark(#fff, #160f13); font-weight: 700; }
 
 .etiqueta {
   display: inline-block; font: 700 12px/1 var(--corpo); padding: 4px 8px;

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Cadeado from '../components/Cadeado.astro';
+import CampoBusca from '../components/CampoBusca.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Base titulo="Busca" descricao="Procure em todas as páginas da wiki de GTA 6.">
+  <h1>Busca</h1>
+  <div id="busca" data-indice={url('/busca.json')} data-base={url('')}>
+    <CampoBusca id="q" />
+    <p id="resumo" role="status">Digite o que procura. Não precisa de acento.</p>
+    <ol id="resultados"></ol>
+  </div>
+  <template id="cadeado"><Cadeado /></template>
+  <noscript><p>A busca precisa do JavaScript ligado. Sem ele, use o menu.</p></noscript>
+</Base>
+
+<script>
+  import { criarBusca, normalizar, type Entrada, type Resultado } from '../lib/busca.ts';
+
+  const MAXIMO = 40;
+  const caixa = document.querySelector<HTMLElement>('#busca')!;
+  const campo = document.querySelector<HTMLInputElement>('#q')!;
+  const resumo = document.querySelector('#resumo')!;
+  const lista = document.querySelector('#resultados')!;
+  const inicial = resumo.textContent;
+
+  let carregando: Promise<(consulta: string) => Resultado[]> | undefined;
+  const carregar = () =>
+    (carregando ??= fetch(caixa.dataset.indice!)
+      .then((r) => {
+        if (!r.ok) throw new Error(`Índice: ${r.status}`);
+        return r.json() as Promise<Entrada[]>;
+      })
+      .then(criarBusca)
+      .catch((e) => {
+        carregando = undefined; // tenta de novo na próxima letra
+        throw e;
+      }));
+
+  const criar = (tag: string, classe: string, texto = '') => {
+    const el = document.createElement(tag);
+    el.className = classe;
+    el.textContent = texto;
+    return el;
+  };
+  /** Escreve o texto destacando as palavras encontradas. */
+  const destacar = (el: HTMLElement, texto: string, termos: Set<string>) => {
+    for (const p of texto.split(/([\p{L}\p{N}\p{M}]+)/u)) el.append(termos.has(normalizar(p)) ? criar('mark', '', p) : p);
+    return el;
+  };
+  /** Easter egg: selado, com cadeado. Só o nome e a linha curta. */
+  const segredo = (a: HTMLAnchorElement, r: Resultado, termos: Set<string>) => {
+    a.className = 'selado segredo';
+    const textos = criar('span', 'textos');
+    textos.append(destacar(criar('strong', ''), r.titulo, termos), destacar(criar('span', 'texto'), r.texto ?? '', termos), criar('span', 'estado', 'Fechado: você abre se quiser'));
+    a.append(document.querySelector<HTMLTemplateElement>('#cadeado')!.content.cloneNode(true), textos);
+  };
+  const linha = (r: Resultado) => {
+    const termos = new Set(r.terms);
+    const a = document.createElement('a');
+    a.href = caixa.dataset.base + r.rota;
+    const li = document.createElement('li');
+    li.append(a);
+    if (r.segredo) {
+      segredo(a, r, termos);
+      return li;
+    }
+    a.append(criar('span', 'onde', r.onde));
+    const titulo = destacar(criar('strong', ''), r.titulo, termos);
+    a.append(titulo);
+    if (r.confirmar) titulo.append(' ', criar('span', 'etiqueta confirmar', 'Confirmar'));
+    if (r.aviso) a.append(criar('span', `aviso ${r.aviso}`, r.aviso === 'historia' ? 'Spoiler da história principal' : 'Spoiler de missão secundária'));
+    if (r.texto) a.append(destacar(criar('span', 'texto'), r.texto, termos));
+    return li;
+  };
+
+  let vez = 0;
+  const buscar = async () => {
+    const minha = ++vez;
+    const consulta = campo.value.trim();
+    const endereco = new URL(location.href);
+    if (consulta) endereco.searchParams.set('q', consulta);
+    else endereco.searchParams.delete('q');
+    // Guarda a busca no endereço, para o botão Voltar trazer os resultados de novo.
+    if (endereco.href !== location.href) history.replaceState(history.state, '', endereco);
+    if (!consulta) {
+      lista.replaceChildren();
+      resumo.textContent = inicial;
+      return;
+    }
+    try {
+      const achados = (await carregar())(consulta);
+      if (minha !== vez) return;
+      lista.replaceChildren(...achados.slice(0, MAXIMO).map(linha));
+      const n = achados.length;
+      resumo.textContent = !n
+        ? 'Nada encontrado. Tente outra palavra ou veja o menu.'
+        : n > MAXIMO
+          ? `Os ${MAXIMO} melhores de ${n} resultados. Use mais palavras para filtrar.`
+          : `${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+    } catch {
+      if (minha !== vez) return;
+      lista.replaceChildren();
+      resumo.textContent = 'Não deu para carregar a busca. Confira a conexão e tente de novo.';
+    }
+  };
+
+  let espera: ReturnType<typeof setTimeout> | undefined;
+  campo.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = setTimeout(buscar, 120);
+  });
+  campo.form!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearTimeout(espera);
+    campo.blur(); // fecha o teclado do celular
+    buscar();
+  });
+
+  campo.value = new URLSearchParams(location.search).get('q') ?? '';
+  if (campo.value) buscar();
+  else {
+    campo.focus();
+    carregar().catch(() => {});
+  }
+</script>
+
+<style is:global>
+  #busca { margin-top: 16px; }
+  #resumo { margin: 14px 0 8px; color: var(--suave); font-size: 15px; }
+  #resultados { margin: 0; padding: 0; max-width: none; list-style: none; }
+  #resultados li { margin: 8px 0; }
+  #resultados a {
+    display: grid; gap: 2px; padding: 12px 16px; color: inherit; text-decoration: none;
+  }
+  #resultados a:not(.selado) { background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; }
+  #resultados a:hover { border-color: var(--rosa); }
+  #resultados strong { font-weight: 600; }
+  #resultados .onde, #resultados .aviso { color: var(--suave); font-size: 13px; font-weight: 600; }
+  #resultados .historia { color: var(--rosa-texto); }
+  #resultados .texto {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+    color: var(--suave); font-size: 15px;
+  }
+  #resultados .confirmar { background: var(--ambar-claro); color: var(--ambar-texto); }
+  #resultados .segredo {
+    display: flex; align-items: center; gap: 14px; }
+  #resultados .segredo:hover { border-style: solid; border-color: var(--segredo); }
+  #resultados .segredo strong { color: var(--segredo-texto); font-weight: 700; }
+  #resultados .segredo mark { background: var(--segredo); color: var(--segredo-sobre); }
+  #resultados .textos { display: grid; gap: 2px; }
+  #resultados .estado { color: var(--segredo-texto); font-size: 13px; font-weight: 600; }
+  #resultados mark { background: var(--rosa-claro); color: var(--rosa-texto); border-radius: 3px; }
+</style>

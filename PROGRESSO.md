@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 19/12/2026:** etapa 1 concluída, com commit local. Etapa 2 concluída, testada pelo usuário no PC e no iPhone e com commit local. Etapa 3 concluída, testada pelo usuário e com commit local. Pode começar a etapa 4.
+**Situação em 19/12/2026:** etapas 1 a 4 concluídas, testadas pelo usuário e com commit local. Pode começar a etapa 5.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -14,7 +14,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 1. Base: Node, git, Astro, tema, menu, etiquetas e validação
 - [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
 - [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
-- [ ] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
+- [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
 - [ ] 5. Checagem dos fatos da v1 na web, começando pelos 16 pontos em aberto de `duvidas.json`
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
@@ -45,6 +45,18 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Duas dúvidas novas: `numero-de-missoes` (91 ou 95) e `troca-livre`. A missão Coffee Break passou do capítulo 1 para o 2, como dizem G3, G4 e G6. O usuário confirmou que no final do capítulo 1 a troca livre ainda não funciona; falta saber se ela vem logo depois da missão.
 - Os links "Ver" dos checklists agora levam à seção certa. Os ids não mudaram.
 
+## Feito na etapa 4
+- Página `/busca/`: resultados enquanto digita, sem acento, com começo de palavra e pequenos erros de digitação. Primeiro vêm os itens com todas as palavras; se forem menos de 5, completa com os parciais. A pesquisa fica no endereço (`?q=`), e o botão Voltar traz os resultados de novo.
+- Campo de busca no topo (PC), no início (celular) e atalho "Buscar" na barra inferior.
+- Cada resultado leva direto ao item, que aparece destacado. Os itens dos guias ganharam id automático: `secao-bloco-item`.
+- Spoilers: do que está fechado, o resultado mostra só o título do aviso.
+- Easter eggs: card selado (roxo, com cadeado) e rótulo "Easter egg · Nome", igual na página e na busca, com uma linha curta embaixo. Cada segredo tem o próprio "Mostrar". A busca leva ao card fechado (`#segredo-id`); o link com o id puro, usado nos checklists, abre o card.
+- Vídeos e guias de easter eggs: o campo `easterEggs` em `fontes.json` diz de qual segredo tratam (ou "todos"). Na busca, levam ao card, sem o título original. Na página Fontes, nada muda.
+- Checklists: "Levar para outro aparelho", com exportar (arquivo ou código) e importar (soma com o que já está marcado e dá para desfazer). "Escolher arquivo" abre uma janela com área de arrastar e prévia por lista.
+- "Desmarcar todos os checklists" no topo, com confirmação e "Desfazer" no aviso.
+- Avisos rápidos (toast): somem em 6 s, 10 s se for erro e 15 s se houver "Desfazer". Esperam com o mouse ou o foco em cima.
+- O `npm run testar` confere cada entrada do índice: tem que estar aberta na página, ou ser só o título de um aviso.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -64,27 +76,34 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - Tabelas: usar a classe `.tabela` e `data-titulo` em cada `td`, para virar blocos no celular.
 
 - `src/data/guias.json`: textos das páginas de guia, em seções com blocos (`lista`, `passos`, `cartoes`, `sinais`, `tabela`). Cada seção tem a própria situação. `aviso` põe o bloco atrás do spoiler e `ver` cria um link interno. A página é só `<Guia id="..." />` (`src/layouts/Guia.astro`).
+- `src/pages/busca.json.ts`: monta o índice da busca. **Coleção nova precisa entrar aqui** (o teste acusa página sem nenhum item, menos `/como-ler/`). `src/lib/busca.ts` tem as regras da pesquisa.
+- `src/lib/progresso.ts`: lê, salva, exporta e importa as marcas dos checklists.
+- `src/lib/toast.ts` + `Toast.astro`: aviso rápido (`mostrarToast`). Hoje só a página de checklists inclui o componente. `Modal.astro`: janela que fecha com Esc, X ou toque fora.
+- `src/lib/segredos.ts` + `Segredo.astro`: rótulo, linha curta e âncora dos easter eggs, para a página e para a busca.
+- `src/lib/trajes.ts`: dicas gerais da página de trajes, usadas também pela busca.
 - `src/data/capitulos.json`: um item por capítulo. Do 3 em diante, o build exige `spoiler: "historia"`.
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
 ## Decisões
 - **Confirmar:** o campo `duvida` guarda o id de um ponto aberto em `duvidas.json`. Ao resolver um ponto (`resolvida: true`), o build acusa os itens que ainda apontam para ele.
-- **Easter eggs:** o título fechado vem do campo `pista`, sem entregar o segredo. Um link direto abre o aviso, menos os da história principal.
+- **Easter eggs:** por pedido do usuário, o nome aparece com o card fechado, e o conteúdo não. O nome curto tira o que está entre parênteses. A linha curta vem do campo `pista`; sem ele, mostra só o tipo, para não entregar a recompensa. Um link direto abre o aviso, menos os da história principal.
 - **Busca:** MiniSearch em vez de Pagefind, para levar direto ao item e ignorar acentos.
 - **Códigos de fonte:** W5 virou W5a (AlcastHQ), W5b (Dexerto) e W5c (games.gg). "Geral" virou G1 a G6. Ao migrar, trocar cada "Geral" da v1 pelo código certo.
 - **Status:** `confirmado` (duas fontes ou mais), `uma-fonte`, `confirmar` e `nao-revisado`. Tudo que vem da v1 entra como `nao-revisado` até a etapa 5.
-- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6` e `e1`–`e14`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar (etapa 4).
+- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6` e `e1`–`e14`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar. O importar aceita o conteúdo cru dessa chave.
 - **Git:** nome e e-mail "noreply" do GitHub configurados só neste projeto, para não expor o e-mail pessoal. Commits só quando o usuário pedir.
 - **Tema salvo:** chave `gta6wiki-tema`.
 - **Deploy em subpasta:** definir `BASE_PATH` (ex.: `/wiki-gta6`) no build.
 - **TypeScript 6**, porque o `@astrojs/check` ainda não aceita o 7.
 
 ## Pendências
+- **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
+- A versão 1 não tem botão de exportar. Se o usuário quiser trazer as marcas dela, acrescentar um em `legado/index.html` (só serve para a cópia aberta no mesmo endereço).
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 - Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5.
 - Conferir na etapa 5: "o relacionamento pesa no final" vem da G2, que não abriu. Achar outra fonte.
 - Conferir na etapa 5: o link da F1 usa a porta 2087, o que é incomum.
 
 ## Próxima etapa
-**Etapa 4:** busca no site inteiro com MiniSearch (sem acento, levando direto ao item) e exportar/importar o progresso dos checklists. A busca não pode mostrar texto de itens ou blocos com spoiler: só o título do aviso.
+**Etapa 5:** checar na web os fatos da versão 1, começando pelos pontos em aberto de `duvidas.json`. Cuidado para não citar no chat nada do capítulo 3 em diante.

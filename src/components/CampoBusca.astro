@@ -1,0 +1,26 @@
+---
+// Formulário de busca. Leva para /busca/?q=..., onde os resultados aparecem enquanto a pessoa digita.
+import { url } from '../lib/url.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<form role="search" action={url('/busca/')}>
+  <label class="invisivel" for={id}>Buscar na wiki</label>
+  <input id={id} type="search" name="q" placeholder="Buscar na wiki" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="100" />
+  <button type="submit" aria-label="Buscar">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4.5 4.5" /></svg>
+  </button>
+</form>
+
+<style>
+  form { position: relative; display: flex; width: 100%; background: var(--painel); border: 1px solid var(--linha); border-radius: 999px; }
+  form:focus-within { border-color: var(--rosa); outline: 2px solid var(--rosa); }
+  /* 16 px evita o zoom automático do iPhone. */
+  input { flex: 1; min-height: 46px; padding: 0 4px 0 18px; border: 0; background: none; color: inherit; font: 16px/1.4 var(--corpo); outline: 0; }
+  input::placeholder { color: var(--suave); opacity: 1; }
+  button { flex: none; display: grid; place-items: center; width: 48px; padding: 0; background: none; border: 0; border-radius: 999px; color: var(--rosa-texto); cursor: pointer; }
+</style>

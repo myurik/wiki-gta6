@@ -17,6 +17,11 @@ export const fonte = z.strictObject({
   data: data.optional(),
   url: z.url({ protocol: /^https$/ }),
   assunto: z.string().min(1),
+  /**
+   * Só para vídeos e guias de easter eggs: ids dos segredos de que tratam, ou "todos".
+   * Na busca, a fonte leva ao card do segredo, sem mostrar o título original.
+   */
+  easterEggs: z.array(z.string().min(1)).min(1).optional(),
 });
 
 /** Texto curto com {botao} e **negrito**. */

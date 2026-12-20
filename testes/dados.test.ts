@@ -39,6 +39,16 @@ for (const arquivo of arquivos) {
   });
 }
 
+// Sem isto, a busca mostraria o título original da fonte em vez do card selado.
+test('fontes de easter eggs dizem de qual segredo tratam', () => {
+  const ler = (a: string) => JSON.parse(readFileSync(new URL(a, pasta), 'utf8'));
+  const ids = new Set(['todos', ...ler('easter-eggs.json').map((e: { id: string }) => e.id)]);
+  for (const f of ler('fontes.json') as { id: string; titulo: string; assunto: string; easterEggs?: string[] }[]) {
+    if (/easter|furac/i.test(f.titulo + f.assunto)) assert.ok(f.easterEggs, f.id);
+    for (const id of f.easterEggs ?? []) assert.ok(ids.has(id), `${f.id}: ${id}`);
+  }
+});
+
 // Trocar um destes ids apaga o que a pessoa já marcou. Itens novos entram no fim da lista.
 test('checklists mantêm os ids da versão 1', () => {
   const listas: { id: string; itens: { id: string }[] }[] = JSON.parse(readFileSync(new URL('checklists.json', pasta), 'utf8'));

@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import DesmarcarTudo from '../components/DesmarcarTudo.astro';
 import ListaMarcavel from '../components/ListaMarcavel.astro';
+import Progresso from '../components/Progresso.astro';
 import Spoiler from '../components/Spoiler.astro';
+import Toast from '../components/Toast.astro';
 import { listar } from '../lib/dados.ts';
 
 const listas = await listar('checklists');
@@ -9,7 +12,8 @@ const listas = await listar('checklists');
 
 <Base titulo="Checklists" descricao="Roteiros de GTA 6 para marcar enquanto joga. Ficam salvos no navegador.">
   <h1>Checklists</h1>
-  <p class="abre">Marque o que já fez. Fica salvo só neste navegador, neste aparelho.</p>
+  <p class="abre">Marque o que já fez. Fica salvo só neste navegador, neste aparelho. Para passar para outro, <a href="#levar">exporte o progresso</a>.</p>
+  <DesmarcarTudo />
   {
     listas.map((l) => (
       <section id={`lista-${l.id}`}>
@@ -24,4 +28,6 @@ const listas = await listar('checklists');
       </section>
     ))
   }
+  <Progresso />
+  <Toast />
 </Base>

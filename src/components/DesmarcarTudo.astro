@@ -1,0 +1,48 @@
+---
+// Desmarca todos os checklists de uma vez, com confirmação.
+import Modal from './Modal.astro';
+---
+
+<p><button type="button" class="botao forte" id="desmarcar-todos" aria-haspopup="dialog">Desmarcar todos os checklists</button></p>
+
+<Modal id="confirmar-desmarcar" titulo="Desmarcar tudo?">
+  <p id="quantos-desmarcar"></p>
+  <div class="botoes">
+    <button type="button" class="botao forte" id="confirmar-todos">Desmarcar</button>
+    <button type="button" class="botao" data-fechar autofocus>Cancelar</button>
+  </div>
+</Modal>
+
+<script>
+  import { contar, ler, listasDaPagina, marcar } from '../lib/progresso.ts';
+  import { mostrarToast } from '../lib/toast.ts';
+
+  const modal = document.querySelector<HTMLDialogElement>('#confirmar-desmarcar')!;
+  const marcados = () => {
+    const marcas = ler();
+    return listasDaPagina().flatMap((l) => l.ids).filter((id) => marcas[id] === true);
+  };
+
+  document.querySelector('#desmarcar-todos')!.addEventListener('click', () => {
+    const n = marcados().length;
+    if (!n) return mostrarToast('Nenhum item está marcado.');
+    document.querySelector('#quantos-desmarcar')!.textContent =
+      `${contar(n)} ${n === 1 ? 'será desmarcado' : 'serão desmarcados'}, somando todos os checklists. Dá para desfazer logo depois.`;
+    modal.showModal();
+  });
+  document.querySelector('#confirmar-todos')!.addEventListener('click', () => {
+    const ids = marcados();
+    const salvou = marcar(ids, false);
+    modal.close();
+    if (!salvou) return mostrarToast('O navegador não deixou salvar. Nada mudou.', { erro: true });
+    mostrarToast(`${contar(ids.length)} ${ids.length === 1 ? 'desmarcado' : 'desmarcados'}.`, {
+      acao: {
+        rotulo: 'Desfazer',
+        fazer: () => {
+          if (marcar(ids, true)) mostrarToast('Marcas de volta ao lugar.');
+          else mostrarToast('O navegador não deixou salvar. As marcas não voltaram.', { erro: true });
+        },
+      },
+    });
+  });
+</script>

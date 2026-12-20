@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Texto from './Texto.astro';
 import { existe, planejada } from '../lib/menu.ts';
-import { lerTexto } from '../lib/texto.ts';
+import { semMarcas } from '../lib/texto.ts';
 import { url } from '../lib/url.ts';
 
 interface Props {
@@ -11,12 +11,11 @@ interface Props {
 const itens = Astro.props.lista.itens.map((i) => {
   const rota = i.ver.split('#')[0]!;
   if (!planejada(rota)) throw new Error(`Checklist ${i.id}: a rota ${rota} não está em src/lib/menu.ts`);
-  const semMarcas = lerTexto(i.texto).map((p) => p.valor).join('');
-  return { ...i, link: existe(rota) ? url(i.ver) : undefined, semMarcas };
+  return { ...i, link: existe(rota) ? url(i.ver) : undefined };
 });
 ---
 
-<div class="lista" data-lista>
+<div class="lista" data-lista={Astro.props.lista.nome}>
   <div class="cabeca">
     <p data-feitos aria-live="polite">{`0 de ${itens.length}`}</p>
     <button type="button" data-desmarcar disabled>Desmarcar tudo</button>
@@ -29,7 +28,7 @@ const itens = Astro.props.lista.itens.map((i) => {
             <input type="checkbox" id={i.id} autocomplete="off" />
             <span><Texto valor={i.texto} /></span>
           </label>
-          {i.link && <a href={i.link} aria-label={`Ver: ${i.semMarcas}`}>Ver</a>}
+          {i.link && <a href={i.link} aria-label={`Ver: ${semMarcas(i.texto)}`}>Ver</a>}
         </li>
       ))
     }
@@ -37,23 +36,13 @@ const itens = Astro.props.lista.itens.map((i) => {
 </div>
 
 <script>
-  // Mesma chave e mesmos ids da versão 1: { "a1": true, ... }
-  const CHAVE = 'gta6wiki-ck';
-  const ler = (): Record<string, boolean> => {
-    try {
-      const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
-      return salvo && typeof salvo === 'object' && !Array.isArray(salvo) ? salvo : {};
-    } catch {
-      return {};
-    }
-  };
+  import { CHAVE, gravar, ler } from '../lib/progresso.ts';
+
   // Lê de novo antes de gravar, para não apagar o que outra aba marcou.
-  const gravar = (caixas: HTMLInputElement[]) => {
+  const salvar = (caixas: HTMLInputElement[]) => {
     const tudo = ler();
     for (const c of caixas) tudo[c.id] = c.checked;
-    try {
-      localStorage.setItem(CHAVE, JSON.stringify(tudo));
-    } catch {}
+    gravar(tudo);
   };
 
   for (const lista of document.querySelectorAll<HTMLElement>('[data-lista]')) {
@@ -78,7 +67,7 @@ const itens = Astro.props.lista.itens.map((i) => {
     for (const c of caixas) {
       c.addEventListener('change', () => {
         desfazer = [];
-        gravar([c]);
+        salvar([c]);
         mostrar();
       });
     }
@@ -86,7 +75,7 @@ const itens = Astro.props.lista.itens.map((i) => {
       const voltar = desfazer;
       desfazer = voltar.length ? [] : caixas.filter((c) => c.checked);
       for (const c of caixas) c.checked = voltar.includes(c);
-      gravar(caixas);
+      salvar(caixas);
       mostrar();
     });
     addEventListener('storage', (e) => {
@@ -107,6 +96,7 @@ const itens = Astro.props.lista.itens.map((i) => {
   button:disabled { visibility: hidden; }
   ul { margin: 0; padding: 0; list-style: none; max-width: none; }
   li { display: flex; align-items: center; margin: 0; border-top: 1px solid var(--linha); }
+  li:has(:target) { background: var(--petroleo-claro); }
   label { flex: 1; display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 12px; cursor: pointer; }
   input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--rosa); cursor: pointer; }
   input:checked + span { color: var(--suave); text-decoration: line-through; }

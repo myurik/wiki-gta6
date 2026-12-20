@@ -1,0 +1,48 @@
+---
+// Janela por cima da página. Abre com showModal() e fecha com Esc, com o X, com [data-fechar] ou tocando fora.
+interface Props {
+  id: string;
+  titulo: string;
+}
+const { id, titulo } = Astro.props;
+---
+
+<dialog id={id} data-modal aria-labelledby={`${id}-titulo`}>
+  <div class="dentro">
+    <div class="topo-modal">
+      <h2 id={`${id}-titulo`}>{titulo}</h2>
+      <button type="button" class="x" data-fechar aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  for (const modal of document.querySelectorAll<HTMLDialogElement>('dialog[data-modal]')) {
+    // Só fecha se o toque começou e terminou fora. Assim, selecionar texto e soltar fora não fecha.
+    let comecouFora = false;
+    modal.addEventListener('pointerdown', (e) => (comecouFora = e.target === modal));
+    modal.addEventListener('click', (e) => {
+      if ((comecouFora && e.target === modal) || (e.target as Element).closest('[data-fechar]')) modal.close();
+    });
+  }
+</script>
+
+<style>
+  dialog {
+    width: 100%; max-width: 480px; max-height: 88dvh; margin: auto auto 0; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--fundo); color: var(--tinta);
+    border: 1px solid var(--linha); border-bottom: 0; border-radius: 20px 20px 0 0;
+  }
+  dialog::backdrop { background: rgb(22 10 18 / 0.6); }
+  .dentro { padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .topo-modal { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  h2 { margin: 0; font-size: 20px; }
+  .x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+  @media (min-width: 641px) {
+    dialog { margin: auto; border-bottom: 1px solid var(--linha); border-radius: 20px; }
+    .dentro { padding: 16px 24px 24px; }
+  }
+</style>

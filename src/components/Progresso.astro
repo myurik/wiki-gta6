@@ -1,0 +1,274 @@
+---
+// Leva as marcas dos checklists para outro navegador ou aparelho, por arquivo ou por código.
+import Modal from './Modal.astro';
+---
+
+<section class="progresso">
+  <h2 id="levar">Levar para outro aparelho</h2>
+  <p>Exporte aqui e importe no outro navegador. O que já estiver marcado lá continua marcado.</p>
+  <div class="caixa">
+    <h3>Exportar</h3>
+    <div class="botoes">
+      <button type="button" class="botao" id="baixar">Baixar arquivo</button>
+      <button type="button" class="botao" id="copiar">Copiar código</button>
+    </div>
+    <h3>Importar</h3>
+    <label for="codigo">Cole o código ou escolha o arquivo</label>
+    <textarea id="codigo" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gta6wiki-ck: a1, a2"></textarea>
+    <div class="botoes">
+      <button type="button" class="botao" id="importar">Importar código</button>
+      <button type="button" class="botao" id="escolher" aria-haspopup="dialog">Escolher arquivo</button>
+      <button type="button" class="botao" id="desfazer-importacao" hidden>Desfazer importação</button>
+    </div>
+  </div>
+</section>
+
+<Modal id="importar-arquivo" titulo="Importar arquivo">
+  <div class="area" id="area">
+    <p class="so-mouse">Arraste o arquivo para cá ou</p>
+    <button type="button" class="botao forte" id="procurar" autofocus>Procurar arquivo</button>
+    <p class="dica">É o arquivo gta6wiki-progresso, em .txt, que você baixou no outro aparelho.</p>
+    <input type="file" id="arquivo" accept=".txt,.json,text/plain,application/json" aria-label="Arquivo de progresso" hidden />
+  </div>
+  <p id="erro-arquivo" role="alert"></p>
+  <div id="previa" role="status"></div>
+  <div class="botoes">
+    <button type="button" class="botao forte" id="confirmar-arquivo" hidden>Importar</button>
+    <button type="button" class="botao" data-fechar>Cancelar</button>
+  </div>
+</Modal>
+
+<script>
+  import { contar, ler, lerCodigo, listasDaPagina, marcar, paraCodigo } from '../lib/progresso.ts';
+  import { mostrarToast } from '../lib/toast.ts';
+
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const codigo = el<HTMLTextAreaElement>('codigo');
+  const desfazer = el<HTMLButtonElement>('desfazer-importacao');
+  const NAO_SALVOU = 'O navegador não deixou salvar. Nada mudou.';
+  const NENHUM = 'Nenhum item deste progresso existe nos checklists. Nada mudou.';
+
+  /* Exportar */
+  const exportar = () => {
+    const marcas = ler();
+    const total = Object.values(marcas).filter((v) => v === true).length;
+    if (!total) mostrarToast('Nada marcado ainda: não há o que exportar.', { erro: true });
+    return total ? { texto: paraCodigo(marcas), total } : null;
+  };
+  el('baixar').addEventListener('click', () => {
+    const dados = exportar();
+    if (!dados) return;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([dados.texto], { type: 'text/plain' }));
+    const d = new Date();
+    const dia = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    link.download = `gta6wiki-progresso-${dia}.txt`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+    // O site não sabe se a pessoa salvou ou cancelou.
+    mostrarToast(`Download iniciado, com ${contar(dados.total)}.`);
+  });
+  /** Jeito antigo de copiar: é o único que funciona sem HTTPS, como no teste pela rede Wi-Fi. */
+  const copiarSemHttps = (texto: string) => {
+    const foco = document.activeElement;
+    const caixa = document.createElement('textarea');
+    caixa.value = texto;
+    caixa.readOnly = true; // não abre o teclado do celular
+    caixa.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.append(caixa);
+    caixa.focus({ preventScroll: true });
+    caixa.setSelectionRange(0, texto.length);
+    let copiou = false;
+    try {
+      copiou = document.execCommand('copy');
+    } catch {}
+    caixa.remove();
+    if (foco instanceof HTMLElement) foco.focus({ preventScroll: true });
+    return copiou;
+  };
+  el('copiar').addEventListener('click', async () => {
+    const dados = exportar();
+    if (!dados) return;
+    let copiou = false;
+    try {
+      await navigator.clipboard.writeText(dados.texto);
+      copiou = true;
+    } catch {
+      copiou = copiarSemHttps(dados.texto);
+    }
+    if (copiou) return mostrarToast(`Código copiado, com ${contar(dados.total)}.`);
+    codigo.value = dados.texto;
+    mostrarToast('O navegador não deixou copiar. O código está na caixa de Importar: copie por lá.', { erro: true });
+  });
+
+  /* Importar */
+  let entraram: string[] = [];
+  /** Separa o que o texto traz: por lista, o que é novo e o que não existe nos checklists. */
+  const analisar = (texto: string) => {
+    const ids = lerCodigo(texto);
+    if (!ids) return null;
+    const marcas = ler();
+    const listas = listasDaPagina()
+      .map((l) => ({ nome: l.nome, ids: l.ids.filter((id) => ids.includes(id)) }))
+      .filter((l) => l.ids.length);
+    const conhecidos = listas.flatMap((l) => l.ids);
+    return {
+      listas: listas.map((l) => ({ nome: l.nome, total: l.ids.length, marcados: l.ids.filter((id) => marcas[id] === true).length })),
+      total: conhecidos.length,
+      novos: conhecidos.filter((id) => marcas[id] !== true),
+      estranhos: ids.length - conhecidos.length,
+    };
+  };
+  const importar = (novos: string[], total: number) => {
+    if (!marcar(novos, true)) return mostrarToast(NAO_SALVOU, { erro: true });
+    entraram = novos;
+    desfazer.hidden = false;
+    const ja = total - novos.length;
+    const resto = ja ? ` ${ja} já ${ja === 1 ? 'estava marcado' : 'estavam marcados'}.` : '';
+    mostrarToast(`${contar(novos.length)} ${novos.length === 1 ? 'importado' : 'importados'}.${resto}`);
+  };
+  el('importar').addEventListener('click', () => {
+    codigo.blur(); // fecha o teclado do celular, que cobriria o aviso
+    if (!codigo.value.trim()) return mostrarToast('A caixa está vazia. Cole o código nela primeiro.', { erro: true });
+    const achado = analisar(codigo.value);
+    if (!achado) return mostrarToast('Código inválido: ele começa com "gta6wiki-ck:". Copie de novo, inteiro. Nada mudou.', { erro: true });
+    if (!achado.total) return mostrarToast(NENHUM, { erro: true });
+    codigo.value = '';
+    if (achado.novos.length) importar(achado.novos, achado.total);
+    else mostrarToast('Tudo deste código já estava marcado.');
+  });
+  desfazer.addEventListener('click', () => {
+    if (!marcar(entraram, false)) return mostrarToast(NAO_SALVOU, { erro: true });
+    desfazer.hidden = true;
+    mostrarToast('Importação desfeita.');
+  });
+
+  /* Janela de importar arquivo */
+  const modal = el<HTMLDialogElement>('importar-arquivo');
+  const area = el('area');
+  const arquivo = el<HTMLInputElement>('arquivo');
+  const previa = el('previa');
+  const erro = el('erro-arquivo');
+  const confirmar = el<HTMLButtonElement>('confirmar-arquivo');
+  let conteudo = '';
+  let vez = 0;
+
+  const limpar = () => {
+    vez++;
+    conteudo = '';
+    erro.textContent = '';
+    previa.replaceChildren();
+    confirmar.hidden = true;
+    area.classList.remove('sobre');
+  };
+  const linha = (tag: string, texto: string) => {
+    const e = document.createElement(tag);
+    e.textContent = texto;
+    return e;
+  };
+  const mostrarPrevia = (nome: string) => {
+    const achado = analisar(conteudo);
+    if (!achado || !achado.total) {
+      erro.textContent = achado ? NENHUM : `"${nome}" não é um progresso da wiki. Escolha o arquivo gta6wiki-progresso.`;
+      return;
+    }
+    const ja = achado.total - achado.novos.length;
+    const lista = document.createElement('ul');
+    for (const l of achado.listas) {
+      const li = linha('li', `${l.nome}: `);
+      li.append(linha('strong', contar(l.total)), l.marcados ? ` (${l.marcados} já ${l.marcados === 1 ? 'marcado' : 'marcados'} aqui)` : '');
+      lista.append(li);
+    }
+    const resumo = !achado.novos.length
+      ? 'Tudo já está marcado aqui: não há nada para importar.'
+      : ja
+        ? `${contar(achado.novos.length)} para marcar. ${ja} já ${ja === 1 ? 'está marcado' : 'estão marcados'} aqui.`
+        : 'Nenhum deles está marcado aqui ainda.';
+    previa.append(linha('h3', `${contar(achado.total)} no arquivo`), linha('p', nome), lista, linha('p', resumo));
+    if (achado.estranhos) {
+      previa.append(linha('p', `${contar(achado.estranhos)} fora dos checklists atuais: ${achado.estranhos === 1 ? 'será ignorado' : 'serão ignorados'}.`));
+    }
+    if (achado.novos.length) {
+      confirmar.hidden = false;
+      confirmar.focus();
+    }
+  };
+  const abrirArquivo = async (escolhido: File) => {
+    limpar();
+    const minha = vez;
+    if (escolhido.size > 100_000) {
+      erro.textContent = `"${escolhido.name}" é grande demais para ser um progresso da wiki.`;
+      return;
+    }
+    try {
+      const texto = await escolhido.text();
+      if (minha !== vez) return;
+      conteudo = texto;
+    } catch {
+      if (minha === vez) erro.textContent = 'Não deu para ler o arquivo. Tente escolher de novo.';
+      return;
+    }
+    mostrarPrevia(escolhido.name);
+  };
+
+  el('escolher').addEventListener('click', () => {
+    limpar();
+    modal.showModal();
+  });
+  modal.addEventListener('close', limpar);
+  el('procurar').addEventListener('click', () => arquivo.click());
+  arquivo.addEventListener('change', () => {
+    const escolhido = arquivo.files?.[0];
+    if (escolhido) abrirArquivo(escolhido);
+    arquivo.value = ''; // deixa escolher o mesmo arquivo de novo
+  });
+  // Vale soltar em qualquer ponto da janela. Sem isto, o navegador abriria o arquivo e sairia da página.
+  modal.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    area.classList.add('sobre');
+  });
+  modal.addEventListener('dragleave', (e) => {
+    if (!modal.contains(e.relatedTarget as Node | null)) area.classList.remove('sobre');
+  });
+  modal.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const soltos = e.dataTransfer?.files;
+    if (soltos?.length === 1) return void abrirArquivo(soltos[0]!);
+    limpar();
+    erro.textContent = soltos?.length ? 'Solte um arquivo só.' : 'Isso não é um arquivo. Solte o arquivo de progresso.';
+  });
+  confirmar.addEventListener('click', () => {
+    const achado = analisar(conteudo); // confere de novo: outra aba pode ter mudado as marcas
+    modal.close();
+    if (achado?.novos.length) importar(achado.novos, achado.total);
+    else mostrarToast('Tudo deste arquivo já estava marcado.');
+  });
+</script>
+
+<style>
+  .caixa { padding: 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }
+  h3 { margin: 18px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  label { display: block; margin-bottom: 6px; font-size: 15px; }
+  textarea {
+    display: block; width: 100%; max-width: 70ch; margin-bottom: 8px; padding: 10px 12px; resize: vertical;
+    background: var(--fundo); color: inherit; border: 1px solid var(--linha); border-radius: 12px; font: 16px/1.5 var(--corpo);
+  }
+  textarea::placeholder { color: var(--suave); opacity: 1; }
+
+  .area { display: grid; justify-items: center; gap: 10px; padding: 20px 16px; text-align: center; background: var(--painel); border: 2px dashed var(--linha); border-radius: 16px; }
+  .area.sobre { border-color: var(--petroleo); background: var(--petroleo-claro); }
+  .area p { margin: 0; }
+  .so-mouse { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .area { padding: 32px 16px; }
+    .so-mouse { display: block; }
+  }
+  .dica { color: var(--suave); font-size: 14px; }
+  #erro-arquivo { margin: 14px 0; color: var(--rosa-texto); font-weight: 600; }
+  #erro-arquivo:empty { display: none; }
+  #previa { margin: 14px 0; }
+  #previa :global(h3) { margin: 0 0 2px; }
+  #previa :global(h3 + p) { color: var(--suave); font-size: 14px; }
+  #previa :global(p) { margin: 0 0 8px; }
+</style>

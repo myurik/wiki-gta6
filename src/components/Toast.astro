@@ -1,0 +1,34 @@
+---
+// Aviso rápido na tela. Uma vez por página; para usar: mostrarToast('...') de src/lib/toast.ts.
+// As duas áreas invisíveis já nascem na página: é nelas que o leitor de tela percebe a mensagem.
+---
+
+<div id="toast-status" class="invisivel" role="status"></div>
+<div id="toast-alerta" class="invisivel" role="alert"></div>
+<div id="toast" hidden>
+  <p></p>
+  <button type="button" class="acao" hidden></button>
+  <button type="button" class="fechar" aria-label="Fechar aviso">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button>
+</div>
+
+<style>
+  /* Cores invertidas em relação à página, para se destacar. No celular, fica acima da barra de atalhos. */
+  #toast {
+    position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 4px; max-width: 480px; margin: 0 auto; padding: 4px 4px 4px 16px;
+    background: var(--tinta); color: var(--fundo); border-left: 6px solid var(--petroleo); border-radius: 14px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.35); animation: subir 0.2s ease-out;
+  }
+  #toast[hidden] { display: none; }
+  #toast[data-tipo='erro'] { border-left-color: var(--rosa); }
+  p { flex: 1; margin: 0; padding: 8px 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  button { flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+  .acao { color: light-dark(#ff9dba, #b81d50); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .acao[hidden] { display: none; }
+  .fechar { display: grid; place-items: center; padding: 0; }
+  button:focus-visible { outline-color: currentColor; outline-offset: -3px; }
+  @keyframes subir { from { opacity: 0; transform: translateY(12px); } }
+  @media (min-width: 960px) { #toast { bottom: 24px; } }
+</style>

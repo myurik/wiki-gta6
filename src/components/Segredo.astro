@@ -1,0 +1,52 @@
+---
+// Card selado de easter egg: o nome aparece, e o conteúdo só depois de "Mostrar".
+import Cadeado from './Cadeado.astro';
+import { rotulo } from '../lib/segredos.ts';
+
+interface Props {
+  nome: string;
+  linha: string;
+  /** Abre o card quando vem no endereço. */
+  id?: string;
+  /** Leva ao card sem abrir. */
+  ancora?: string;
+}
+const { nome, linha, id, ancora } = Astro.props;
+---
+
+<div id={ancora}>
+  <details class="segredo selado" id={id}>
+    <summary>
+      <Cadeado />
+      <span class="nomes"><strong>{rotulo(nome)}</strong><span class="linha">{linha}</span></span>
+      <span class="acao"><span class="mostrar">Mostrar</span><span class="esconder">Esconder</span></span>
+    </summary>
+    <div class="dentro"><slot /></div>
+  </details>
+</div>
+
+<script>
+  import '../lib/abrir-aviso.ts';
+</script>
+
+<style>
+  details { margin: 10px 0; }
+  details[open] { background-image: none; border-style: solid; }
+  div:target > details { box-shadow: 0 0 0 3px var(--segredo); }
+  summary { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; list-style: none; border-radius: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-color: var(--segredo); }
+  .nomes { flex: 1; display: grid; gap: 2px; }
+  strong { color: var(--segredo-texto); line-height: 1.35; }
+  .linha { color: var(--suave); font-size: 14px; line-height: 1.4; }
+  .acao {
+    flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 14px;
+    border-radius: 999px; background: var(--segredo); color: var(--segredo-sobre); font-size: 14px; font-weight: 700;
+  }
+  .esconder, [open] .mostrar { display: none; }
+  [open] .esconder { display: inline; }
+  /* Aberto: o arco do cadeado gira. */
+  details :global(.arco) { transform-origin: 16.5px 11px; transition: transform 0.2s; }
+  [open] :global(.arco) { transform: rotate(28deg); }
+  .dentro { padding: 12px 16px; border-top: 1px solid var(--linha); }
+</style>

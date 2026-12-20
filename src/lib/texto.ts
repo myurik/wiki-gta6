@@ -1,4 +1,4 @@
-import { ehBotao, type IdBotao } from './botoes.ts';
+import { BOTOES, ehBotao, type IdBotao } from './botoes.ts';
 
 export type Pedaco =
   | { tipo: 'texto'; valor: string }
@@ -22,3 +22,7 @@ export function lerTexto(texto: string): Pedaco[] {
       return { tipo: 'texto', valor: p };
     });
 }
+
+/** O texto como a pessoa lê, sem as marcações. */
+export const semMarcas = (texto: string) =>
+  lerTexto(texto).map((p) => (p.tipo === 'botao' ? BOTOES[p.valor].ps : p.valor)).join('');

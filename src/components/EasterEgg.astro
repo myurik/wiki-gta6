@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Fato from './Fato.astro';
 import Situacao from './Situacao.astro';
 import Texto from './Texto.astro';
+import { nomeCurto } from '../lib/segredos.ts';
 
 interface Props {
   item: CollectionEntry<'easter-eggs'>['data'];
@@ -12,7 +13,8 @@ const { capituloMin: cap } = item;
 const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${cap}+`] : []), ...item.detalhes];
 ---
 
-<h3>{item.nome}<Situacao valor={item.status} /></h3>
+{/* O card já mostra o nome curto. */}
+{(item.nome !== nomeCurto(item) || item.status !== 'nao-revisado') && <h4>{item.nome}<Situacao valor={item.status} /></h4>}
 {
   (detalhes.length > 0 || item.recompensa) && (
     <ul class="detalhes">
@@ -27,7 +29,7 @@ const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${ca
 {
   item.partes.map((parte) => (
     <>
-      {parte.titulo && <h4>{parte.titulo}</h4>}
+      {parte.titulo && <h5>{parte.titulo}</h5>}
       {parte.intro && <p><Fato valor={parte.intro} /></p>}
       <ol>{parte.passos.map((passo) => <li><Fato valor={passo} /></li>)}</ol>
     </>
@@ -36,8 +38,8 @@ const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${ca
 {item.notas.map((nota) => <p><Fato valor={nota} /></p>)}
 
 <style>
-  h3 { margin: 0 0 8px; }
-  h4 { margin: 18px 0 6px; font-size: 17px; }
+  h4 { margin: 0 0 8px; font-size: 19px; }
+  h5 { margin: 18px 0 6px; font: 700 17px/1.15 var(--titulo); }
   .detalhes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; max-width: none; }
   .detalhes li { margin: 0; padding: 3px 10px; border-radius: 12px; background: var(--petroleo-claro); font-size: 14px; font-weight: 600; }
   .detalhes .recompensa { position: relative; background: var(--rosa-claro); color: var(--rosa-texto); }

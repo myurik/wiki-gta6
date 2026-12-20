@@ -9,24 +9,27 @@ import type { Bloco } from '../lib/esquemas.ts';
 
 interface Props {
   bloco: Bloco;
+  /** Começo do id de cada item (secao-bloco-item), para a busca levar direto a ele. */
+  ancora?: string;
 }
-const { bloco } = Astro.props;
+const { bloco, ancora } = Astro.props;
+const id = (n: number) => ancora && `${ancora}-${n + 1}`;
 ---
 
-{bloco.tipo === 'lista' && <ul>{bloco.itens.map((i) => <li><Item valor={i} /></li>)}</ul>}
-{bloco.tipo === 'passos' && <ol>{bloco.itens.map((i) => <li><Item valor={i} /></li>)}</ol>}
+{bloco.tipo === 'lista' && <ul>{bloco.itens.map((i, n) => <li id={id(n)}><Item valor={i} /></li>)}</ul>}
+{bloco.tipo === 'passos' && <ol>{bloco.itens.map((i, n) => <li id={id(n)}><Item valor={i} /></li>)}</ol>}
 {
   bloco.tipo === 'cartoes' && (
     <ul class="cartoes">
-      {bloco.itens.map((i) => <li><div class="cartao"><strong>{i.titulo}</strong><div><Item valor={i} /></div></div></li>)}
+      {bloco.itens.map((i, n) => <li id={id(n)}><div class="cartao"><strong>{i.titulo}</strong><div><Item valor={i} /></div></div></li>)}
     </ul>
   )
 }
 {
   bloco.tipo === 'sinais' && (
     <ul class="sinais">
-      {bloco.itens.map((i) => (
-        <li>
+      {bloco.itens.map((i, n) => (
+        <li id={id(n)}>
           <svg class={i.sinal} viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
             <circle cx="22" cy="22" r="20" />
             <path d="M22 12 31 31 22 26.5 13 31Z" />
@@ -43,8 +46,8 @@ const { bloco } = Astro.props;
       <table>
         <thead><tr>{bloco.colunas.map((c) => <th>{c}</th>)}<th>Fonte</th></tr></thead>
         <tbody>
-          {bloco.linhas.map((l) => (
-            <tr>
+          {bloco.linhas.map((l, n) => (
+            <tr id={id(n)}>
               <td data-titulo={bloco.colunas[0]}><div><Texto valor={l.celulas[0]} /></div></td>
               <td data-titulo={bloco.colunas[1]}><div><Texto valor={l.celulas[1]} /><Ver destino={l.ver} /></div></td>
               <td data-titulo="Fonte"><div><Fontes ids={l.fontes} /><Duvida id={l.duvida} /></div></td>
@@ -58,9 +61,10 @@ const { bloco } = Astro.props;
 
 <style>
   .sinais { padding: 0; list-style: none; max-width: none; }
+  .sinais li:not(:target) { background: var(--painel); }
   .sinais li {
     display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; margin: 10px 0;
-    padding: 12px 14px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px;
+    padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px;
   }
   /* Cores do minimapa do jogo: iguais no tema claro e no escuro. */
   circle { stroke: #8d8588; stroke-width: 2; }

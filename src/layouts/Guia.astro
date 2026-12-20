@@ -29,8 +29,8 @@ const guia = entrada.data;
     guia.secoes.map((s) => (
       <section>
         <h2 id={s.id}>{s.nome}<Situacao valor={s.status} /></h2>
-        {s.blocos.map((b) =>
-          b.aviso ? <Spoiler nivel={b.aviso.nivel} titulo={b.aviso.titulo}><Bloco bloco={b} /></Spoiler> : <Bloco bloco={b} />,
+        {s.blocos.map((b, n) =>
+          b.aviso ? <Spoiler id={`${s.id}-${n + 1}`} nivel={b.aviso.nivel} titulo={b.aviso.titulo}><Bloco bloco={b} /></Spoiler> : <Bloco bloco={b} ancora={`${s.id}-${n + 1}`} />,
         )}
       </section>
     ))

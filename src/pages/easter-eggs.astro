@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
 import EasterEgg from '../components/EasterEgg.astro';
 import Fontes from '../components/Fontes.astro';
-import Spoiler from '../components/Spoiler.astro';
+import Segredo from '../components/Segredo.astro';
 import { listar } from '../lib/dados.ts';
+import { ancora, linha, nomeCurto } from '../lib/segredos.ts';
 
 const todos = await listar('easter-eggs');
 const de = (categoria: (typeof todos)[number]['categoria']) => todos.filter((e) => e.categoria === categoria);
 const listas = [
-  { id: 'com-recompensa', titulo: 'Segredos com recompensa', itens: de('recompensa') },
+  { id: 'com-recompensa', titulo: 'Com recompensa', itens: de('recompensa') },
   { id: 'terror', titulo: 'Terror e sobrenatural', itens: de('terror') },
   { id: 'referencias', titulo: 'Referências, sem recompensa', itens: de('referencia') },
   { id: 'sem-passos', titulo: 'Ainda sem passos confirmados', itens: de('sem-passos') },
@@ -19,8 +20,8 @@ const listas = [
 <Base titulo="Easter eggs" descricao="Segredos de GTA 6 com passo a passo, fechados até você pedir para ver.">
   <h1>Easter eggs e segredos</h1>
   <p class="abre">
-    Cada segredo fica fechado, e o título mostra só o que ele dá. Aqui há spoilers de missões secundárias, não da
-    história principal.
+    Cada segredo fica selado: você vê o nome, e o resto só aparece quando tocar em "Mostrar". Aqui há spoilers de missões
+    secundárias, não da história principal.
   </p>
   <AvisoRevisao itens={todos} />
 
@@ -33,22 +34,30 @@ const listas = [
     <strong>Regra importante:</strong> a melhoria vale só para o personagem que fez o segredo. Nos que aceitam dupla,
     leve os dois<Fontes ids={['V7']} />.
   </p>
-  {de('melhoria').map((e) => <Spoiler id={e.id} nivel={e.spoiler} titulo={e.pista!}><EasterEgg item={e} /></Spoiler>)}
+  {
+    de('melhoria').map((e) => (
+      <Segredo id={e.id} ancora={ancora(e)} nome={nomeCurto(e)} linha={linha(e)}><EasterEgg item={e} /></Segredo>
+    ))
+  }
 
   <h2 id="clima">Clima</h2>
-  {de('furacao').map((e) => <Spoiler id={e.id} nivel={e.spoiler} titulo={e.pista!}><EasterEgg item={e} /></Spoiler>)}
+  {
+    de('furacao').map((e) => (
+      <Segredo id={e.id} ancora={ancora(e)} nome={nomeCurto(e)} linha={linha(e)}><EasterEgg item={e} /></Segredo>
+    ))
+  }
 
   <h2 id="outros">Outros segredos</h2>
   <p>Muitos vêm de relatos de jogadores e podem mudar com atualizações.</p>
+  <ul class="atalhos">{listas.map((l) => <li><a href={`#${l.id}`}>{l.titulo} ({l.itens.length})</a></li>)}</ul>
   {
     listas.map((l) => (
-      <Spoiler id={l.id} nivel="secundario" titulo={`${l.titulo} (${l.itens.length})`}>
-        {l.itens.map((e) => <article id={e.id}><EasterEgg item={e} /></article>)}
-      </Spoiler>
+      <section>
+        <h3 id={l.id}>{l.titulo}</h3>
+        {l.itens.map((e) => (
+          <Segredo id={e.id} ancora={ancora(e)} nome={nomeCurto(e)} linha={linha(e)}><EasterEgg item={e} /></Segredo>
+        ))}
+      </section>
     ))
   }
 </Base>
-
-<style>
-  article { padding: 16px 0; border-top: 1px solid var(--linha); }
-</style>
