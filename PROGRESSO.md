@@ -99,16 +99,16 @@ Regras desta rodada: commit local ao fim de cada página ou grupo, com este arqu
 
 **Andamento:**
 - [x] Crimes e Combate (W103 a W125)
-- [ ] Exploração, Jason e Lucia
+- [x] Exploração, Jason e Lucia (W126 a W137)
 - [ ] Configurações e os 16 controles
 - [ ] Easter eggs dos capítulos 1 e 2, depois os outros
 - [ ] Regiões, capítulos e trajes
 
 **Dúvidas resolvidas:** `cor-da-seta` (vale o círculo).
 
-**Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1` e `combate-so-em-video`.
+**Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1`, `combate-so-em-video`, `sinais-do-mapa` e `truques-da-troca`.
 
-**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra.
+**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra; ícone roxo é lugar de exploração, não treino de foco; o presente para a Lucia é um colar, não chocolate; em missão, a morte do parceiro é falha.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).

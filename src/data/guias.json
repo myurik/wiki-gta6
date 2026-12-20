@@ -83,33 +83,38 @@
   ]},
   {"id":"jason-e-lucia","nome":"Jason e Lucia","descricao":"Relacionamento, troca de personagem e ordens ao parceiro em GTA 6.",
   "abre":[
-    {"texto":"Ter os dois juntos dá duas barras de estamina e foco, um parceiro que não morre e um motorista extra.","fontes":["V5"]}],
+    {"texto":"Com os dois juntos, você tem duas barras de foco, um motorista extra e ajuda no tiroteio. Em missão, proteja o parceiro: se ele morrer, você falha.","fontes":["V5","W103","W119","W130"]}],
   "secoes":[
-    {"id":"relacionamento","nome":"Relacionamento","status":"nao-revisado","blocos":[
+    {"id":"relacionamento","nome":"Relacionamento","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Antes de buscar a Lucia na prisão:** conserte a escada, o telhado com goteira e a casa. Quando chegar o aviso, compre flores e chocolate. Ela já chega **namorando**","fontes":["V1"]},
-        {"texto":"Perto dela, segure {l2} para beijar ou abraçar. Andar de mãos dadas também ajuda","fontes":["V1","W29","W30"]},
-        {"texto":"Abrir a porta do carro para ela (segurar {triangulo}, carro registrado seu) às vezes dá coração","fontes":["V4"]},
-        {"texto":"Meditar junto quando ela convida também sobe o foco","fontes":["V1"]},
-        {"texto":"São 4 níveis. O status aparece no menu (ex.: 3/4, \"apaixonados\") e ao segurar {direita}","fontes":["V1","W29"]},
-        {"texto":"**O que atrapalha:** passar muito tempo separados ou tratar mal o parceiro","fontes":["W29","W30"]}]},
+        {"texto":"**Antes de buscar a Lucia na prisão**, faça as cinco tarefas opcionais: mantimentos, flores, colar, corte de cabelo e roupas dela com o Andy. Vocês já começam em **3 de 4**, em vez de 2","fontes":["V1","W128","W129"]},
+        {"texto":"Conserte também a casa: escada, telhado com goteira, corrimão, parede e pintura. **A chance acaba quando ela chega**","fontes":["V1","W128","W129"]},
+        {"texto":"Perto dela, segure {l2} para beijar, abraçar ou dar a mão. Coração na tela quer dizer que funcionou","fontes":["V1","W29","W30","W126","W128"]},
+        {"texto":"Abrir a porta do carro para ela, pagar comida e elogiar a roupa nova também ajudam","fontes":["V4","W126","W127"]},
+        {"texto":"Responda às mensagens, saiam juntos e façam serviços em dupla","fontes":["W126","W127","W128"]},
+        {"texto":"São 4 níveis. O status aparece no menu e ao segurar {direita}","fontes":["V1","W29"]},
+        {"texto":"**O que atrapalha:** ignorar mensagens, falhar serviços em dupla ou tratar mal o parceiro","fontes":["W29","W30","W128"]}]},
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o relacionamento"},"itens":[
         {"texto":"O relacionamento também pesa no final. Um guia diz que o melhor final pede o nível mais alto","fontes":["W29","W30"]}]}]},
-    {"id":"troca-de-personagem","nome":"Truques com a troca de personagem","status":"nao-revisado","blocos":[
+    {"id":"troca-de-personagem","nome":"Truques com a troca de personagem","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Situação","O que fazer"],"linhas":[
-        {"celulas":["Estamina acabou correndo","Troque: o outro está com a barra cheia, e o primeiro recupera enquanto te segue"],"fontes":["V5"]},
-        {"celulas":["Foco acabou no tiroteio","Troque e use o foco do outro (\"foco infinito\")"],"fontes":["V2","V5"]},
-        {"celulas":["Munição acabou","Troque em vez de esperar recarregar"],"fontes":["V5"]},
-        {"celulas":["Quase morrendo","Troque: o personagem que você não controla não morre"],"fontes":["V5"]},
-        {"celulas":["Quer ouvir o diálogo dirigindo","Troque para o carona; o motorista segue até o destino"],"fontes":["V4"]}]}]},
-    {"id":"ordens","nome":"Ordens ao parceiro","status":"nao-revisado","blocos":[
+        {"celulas":["Quer trocar","Segure {direita} e aperte {r1}. A troca livre vem no capítulo 2"],"fontes":["W31"],"ver":{"titulo":"Capítulo 2","rota":"/capitulos/#capitulo-2"}},
+        {"celulas":["Foco acabou no tiroteio","Troque e use o foco do outro (\"foco infinito\")"],"fontes":["V2","V5","W119"]},
+        {"celulas":["Quer ouvir o diálogo","Passe o volante ao parceiro: ele segue sozinho até o destino"],"fontes":["V4","W130"]},
+        {"celulas":["Estamina acabou correndo","Troque: o outro está com a barra cheia, e o primeiro recupera enquanto te segue"],"fontes":["V5"],"duvida":"truques-da-troca"},
+        {"celulas":["Munição acabou","Troque em vez de esperar recarregar"],"fontes":["V5"],"duvida":"truques-da-troca"},
+        {"celulas":["Quase morrendo","Um vídeo diz que quem você não controla não morre. Em missão, isso não vale: a morte do parceiro é falha"],"fontes":["V5","W103"],"duvida":"truques-da-troca"}]}]},
+    {"id":"ordens","nome":"Ordens ao parceiro","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Segure {direita} para abrir as ordens","fontes":["V2","V4"]},
-        {"texto":"**Esperar / Me segue / Dirigir:** base dos truques de dois carros","fontes":["V2","V4"],"ver":{"titulo":"Truque dos dois carros","rota":"/veiculos/#dois-carros"}},
-        {"texto":"**Vender o espólio:** ele vai ao ponto mais próximo, que pode pagar menos. **Marque antes no mapa** um ponto que pague bem. Você recebe um pouco menos, mas economiza tempo","fontes":["V2","V4"]},
-        {"texto":"**Entregar lanche:** compre dois e entregue um para ele recuperar vida","fontes":["V4"]},
-        {"texto":"**Alvos marcados:** o parceiro prioriza quem você marcou","fontes":["V4"]},
-        {"texto":"**Traje do porta-malas** troca a roupa dos dois de uma vez","fontes":["V1"]}]}]}
+        {"texto":"Segure {direita} ao lado dele para abrir as ordens","fontes":["V2","V4","W130"]},
+        {"texto":"**Você dirige** ({x}): ele assume o volante e vai até o destino marcado. Com ele dirigindo, o mesmo menu pede para acelerar, ir devagar ou encostar","fontes":["V2","V4","W130"],"ver":{"titulo":"Truque dos dois carros","rota":"/veiculos/#dois-carros"}},
+        {"texto":"**Separar** ({triangulo}): cada um segue para um lado","fontes":["W130"]},
+        {"texto":"**Vender o espólio:** ele cobra uma parte, mas economiza tempo. **Marque antes no mapa** um ponto que pague bem","fontes":["V2","V4","W83","W112"],"ver":{"titulo":"Espólios","rota":"/crimes/#espolios"}},
+        {"texto":"**Alvos marcados:** o parceiro ajuda com quem você marcou no binóculo","fontes":["V4","W110"]},
+        {"texto":"**Entregar lanche:** compre dois e entregue um para ele recuperar vida","fontes":["V4"],"duvida":"truques-da-troca"},
+        {"texto":"**Traje do porta-malas** trocaria a roupa dos dois de uma vez","fontes":["V1"],"duvida":"truques-da-troca"}]},
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Mais uma ordem, mais tarde no jogo"},"itens":[
+        {"texto":"**Distrair a polícia** ({triangulo} durante a busca): o parceiro atrai as viaturas, e as suas estrelas caem","fontes":["W103","W130"]}]}]}
   ]},
   {"id":"perfil-criminal","nome":"Perfil criminal","descricao":"Como o jeito de jogar muda o perfil criminal do Jason e da Lucia em GTA 6.",
   "abre":[
@@ -387,37 +392,44 @@
   ]},
   {"id":"exploracao","nome":"Exploração","descricao":"Como ler o mapa de GTA 6 e achar atividades, missões escondidas e coleções.",
   "abre":[
-    {"texto":"Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre.","fontes":["V1","V5"]}],
+    {"texto":"Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre.","fontes":["V1","V5","W100","W136"]}],
   "secoes":[
-    {"id":"lendo-o-mapa","nome":"Lendo o mapa","status":"nao-revisado","blocos":[
+    {"id":"lendo-o-mapa","nome":"Lendo o mapa","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Sinal","Significado"],"linhas":[
         {"celulas":["Prédio azul escuro","Tem entrada ou interior (às vezes só uma garagem)"],"fontes":["V2","V4","W28"]},
         {"celulas":["Prédio azul claro","Bloco sólido, sem entrada"],"fontes":["V2","V4","W28"]},
-        {"celulas":["Ícone rosa","História principal"],"fontes":["V1"]},
-        {"celulas":["Ícone roxo","Atividade opcional, costuma subir o foco"],"fontes":["V1"]},
-        {"celulas":["Veículo cinza","Último veículo que você usou"],"fontes":["V1"]},
-        {"celulas":["Interrogação","Algo para investigar"],"fontes":["V1"]}]},
+        {"celulas":["Ícone rosa","Missões da história, missões opcionais e alguns negócios"],"fontes":["V1","W131"]},
+        {"celulas":["Ícone roxo","Lugares de exploração, como pontos de mergulho"],"fontes":["W131"]},
+        {"celulas":["Ícone amarelo","Colecionáveis, como as cartas"],"fontes":["W131"]},
+        {"celulas":["Ícone verde-azulado","Lugares seus, como a casa"],"fontes":["W131"]},
+        {"celulas":["Losango laranja","Novidade na lista do mapa que você ainda não abriu"],"fontes":["W131"]},
+        {"celulas":["Veículo cinza","Último veículo que você usou"],"fontes":["V1"],"duvida":"sinais-do-mapa"},
+        {"celulas":["Interrogação","Algo para investigar"],"fontes":["V1"],"duvida":"sinais-do-mapa"}]},
       {"tipo":"lista","itens":[
-        {"texto":"No mapa, {direita} sobre uma categoria (carro, comida, dinheiro) filtra os locais. As cores dos prédios também aparecem no minimapa","fontes":["V1","V4"]}]}]},
-    {"id":"descobertas","nome":"Fontes de descobertas","status":"nao-revisado","blocos":[
+        {"texto":"No mapa, {direita} abre a lista com nove categorias. Escolha uma (carro, comida, dinheiro) para ver os locais","fontes":["V1","V4","W131"]},
+        {"texto":"Sem abrir o mapa: segure {baixo} para ver o que há por perto e marcar o destino","fontes":["W131"]}]}]},
+    {"id":"descobertas","nome":"Fontes de descobertas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Snapmatic:** procure posts com o **símbolo de localização** e use \"Definir destino\". Alguns mostram eventos quase em tempo real. **Curta** para guardar numa aba. A casinha mostra conhecidos; o olho, desconhecidos","fontes":["V1","V5"]},
-        {"texto":"**Revistas e livros:** folheie até o fim. Revelam meditação, peixes maiores e tesouros, e contam para a coleção","fontes":["V1"]},
-        {"texto":"**NPCs falando:** com legenda na tela, ative o foco. Quem estiver colorido pode dar missão","fontes":["V1"]},
-        {"texto":"**Vizinhos:** a vizinha do Jason pede favores que sobem o foco","fontes":["V1"]},
-        {"texto":"**Eventos aleatórios:** um bazar num quintal vende o chapéu do Arthur Morgan","fontes":["V6"],"ver":{"titulo":"Traje do Arthur","rota":"/trajes/#arthur-morgan"}},
-        {"texto":"**Perdeu uma fala?** Mapa → **Registro** mostra tudo o que falaram recentemente","fontes":["V4"]}]}]},
-    {"id":"colecoes","nome":"Coleções (Menu → Progresso)","status":"nao-revisado","blocos":[
+        {"texto":"**Snapmatic:** procure posts com o **símbolo de localização**, aperte {quadrado} e use \"Definir destino\". Alguns marcam missões no mapa","fontes":["V1","V5","W100","W136"]},
+        {"texto":"**Curta** um post para guardar numa aba. A casinha mostra conhecidos; o olho, desconhecidos","fontes":["V1","V5"]},
+        {"texto":"**Revistas e livros:** folheie até o fim. Alguns revelam pontos de caça e pesca, e todos contam para a coleção","fontes":["V1","W133"]},
+        {"texto":"**NPCs falando:** fique atento às legendas e a quem te chama na rua. Alguns serviços começam assim, sem marcador","fontes":["V1","W134"]},
+        {"texto":"**Vizinhos:** a Shirley, vizinha do Jason, pede favores. Depois do primeiro, durma um ou dois dias e passe lá de novo","fontes":["V1","W134"]},
+        {"texto":"**Bazares de quintal** vendem roupas e objetos. Um deles tem o chapéu do Arthur Morgan","fontes":["V6","W103"],"ver":{"titulo":"Traje do Arthur","rota":"/trajes/#arthur-morgan"}},
+        {"texto":"**Perdeu uma fala?** No menu de pausa, a aba ao lado do mapa (**Brief**, em inglês) guarda diálogos, ajudas e objetivos","fontes":["V4","W103"]}]}]},
+    {"id":"colecoes","nome":"Coleções (Menu → Progresso)","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Carros","texto":"App WAiNK, por categoria","fontes":["V1"],"ver":{"titulo":"Catalogar","rota":"/veiculos/#catalogar"}},
-        {"titulo":"Animais","texto":"Analise de perto","fontes":["V1"]},
+        {"titulo":"Animais","texto":"Estude com o binóculo: dê zoom e segure {r1}","fontes":["V1","W132"]},
         {"titulo":"Peixes","texto":"Pesca com foco","fontes":["V1"],"ver":{"titulo":"Como pescar","rota":"/rotina/#pesca"}},
-        {"titulo":"Livros e revistas","texto":"Leia até o fim","fontes":["V1"]},
-        {"titulo":"Meditação","texto":"Locais pelo mapa","fontes":["V1"]}]}]},
-    {"id":"npcs-e-extras","nome":"NPCs e extras","status":"nao-revisado","blocos":[
+        {"titulo":"Livros e revistas","texto":"São 27 para ler. Os 100% pedem 30, contando as trocas de livros. O jogo não mostra quais você já leu","fontes":["V1","W133"]},
+        {"titulo":"Meditação","texto":"São 18 pontos, e os 100% pedem 15","fontes":["V1","W85","W86"]},
+        {"titulo":"Flamingos","texto":"Quebre 100 dos 125. Só valem os de bico preto e branco","fontes":["W1","W137"]}]}]},
+    {"id":"npcs-e-extras","nome":"NPCs e extras","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Segure {l2} para cumprimentar, zombar ou **amenizar**. Dedo do meio e xingar podem começar uma briga","fontes":["V1","V4"]},
-        {"texto":"Mergulho de barco, caça ao tesouro, pesca, caça, rádios e podcasts no carro (um deles toca Anitta)","fontes":["V1","V5"]},
-        {"texto":"**Rádio a pé:** compre e equipe fones de ouvido para ouvir as estações andando pela cidade","fontes":["F1"]}]}]}
+        {"texto":"Segure {l2} olhando para alguém para cumprimentar, provocar ou **amenizar**. No carro, segure {cima}","fontes":["V1","V4","W53","W135"]},
+        {"texto":"Provocar pode começar uma briga: alguns até puxam você para fora do carro","fontes":["V1","V4","W135"]},
+        {"texto":"Há rádios e podcasts no carro. Um deles toca Anitta","fontes":["V1","V5"]},
+        {"texto":"**Rádio a pé:** compre e equipe fones de ouvido para ouvir as estações andando pela cidade","fontes":["F1","W99","W122","W123"]}]}]}
   ]}
 ]
