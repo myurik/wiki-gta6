@@ -40,7 +40,7 @@ const grupos = [false, true]
                 <tr id={d.id}>
                   <td data-titulo="Ponto"><div>{d.nome}<Situacao valor={d.status} /></div></td>
                   <td data-titulo="Fontes dizem"><div><Texto valor={d.resumo} /><Fontes ids={d.fontes} /></div></td>
-                  <td data-titulo={g.coluna}><div><Texto valor={d.situacao} /></div></td>
+                  <td data-titulo={g.coluna}><div><Texto valor={d.situacao} />{d.tentativa && <small>Já tentado: <Texto valor={d.tentativa} /></small>}</div></td>
                 </tr>
               ))}
             </tbody>
@@ -58,6 +58,7 @@ const grupos = [false, true]
 </Base>
 
 <style>
+  small { display: block; margin-top: 4px; color: var(--suave); }
   @media (min-width: 641px) {
     th:first-child { width: 25%; }
     th:last-child { width: 30%; }

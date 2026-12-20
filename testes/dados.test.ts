@@ -62,7 +62,7 @@ test('checklists mantêm os ids da versão 1', () => {
 
 test('recusa dúvida que não está aberta', () => {
   const frase = { texto: 'Teste', fontes: ['V1'] };
-  assert.ok(fato.safeParse({ ...frase, duvida: 'empurrar-carro' }).success);
+  assert.ok(fato.safeParse({ ...frase, duvida: 'dois-carros' }).success);
   assert.equal(fato.safeParse({ ...frase, duvida: 'botoes-do-carro' }).success, false);
   assert.equal(fato.safeParse({ ...frase, duvida: 'nao-existe' }).success, false);
 });
@@ -86,6 +86,12 @@ for (const [nome, troca] of invalidos) {
     assert.equal(item.safeParse({ ...valido, ...troca }).success, false);
   });
 }
+
+test('só teste no jogo fica sem link', () => {
+  const f = { id: 'T1', tipo: 'teste', titulo: 'Teste', assunto: 'Teste' };
+  assert.ok(esquemas.fonte.safeParse(f).success);
+  assert.equal(esquemas.fonte.safeParse({ ...f, tipo: 'guia' }).success, false);
+});
 
 test('recusa frase sem fonte', () => {
   assert.equal(fato.safeParse({ texto: 'Aperte {bola}', fontes: [] }).success, false);

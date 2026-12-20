@@ -9,20 +9,23 @@ const duvidasAbertas = new Set(listaDuvidas.filter((d) => !d.resolvida).map((d) 
 
 const data = z.iso.date();
 
-export const fonte = z.strictObject({
+export const fonte = z
+  .strictObject({
   id: z.string().regex(/^[A-Z]\d+[a-z]?$/),
-  tipo: z.enum(['video', 'materia', 'guia', 'geral']),
+  /** "teste" é o que o usuário conferiu no próprio jogo: a única fonte sem link. */
+  tipo: z.enum(['video', 'materia', 'guia', 'geral', 'teste']),
   titulo: z.string().min(1),
   autor: z.string().optional(),
   data: data.optional(),
-  url: z.url({ protocol: /^https$/ }),
+  url: z.url({ protocol: /^https$/ }).optional(),
   assunto: z.string().min(1),
   /**
    * Só para vídeos e guias de easter eggs: ids dos segredos de que tratam, ou "todos".
    * Na busca, a fonte leva ao card do segredo, sem mostrar o título original.
    */
   easterEggs: z.array(z.string().min(1)).min(1).optional(),
-});
+  })
+  .refine((f) => (f.tipo === 'teste') === !f.url, { path: ['url'], error: 'Só fonte do tipo "teste" fica sem link' });
 
 /** Texto curto com {botao} e **negrito**. */
 export const texto = z
@@ -158,7 +161,7 @@ export const checklist = z.strictObject({
 
 /** O que cada fonte diz vai em "resumo". */
 export const pontoAberto = z
-  .strictObject({ ...camposComuns, resumo: texto, situacao: texto, resolvida: z.boolean() })
+  .strictObject({ ...camposComuns, resumo: texto, situacao: texto, resolvida: z.boolean(), /** O que já foi pesquisado sem resolver. */ tentativa: texto.optional() })
   .superRefine(regrasComuns);
 
 const ver = z

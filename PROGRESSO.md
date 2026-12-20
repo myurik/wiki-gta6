@@ -2,11 +2,12 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 19/12/2026:** etapas 1 a 4 concluídas, testadas pelo usuário e com commit local. Pode começar a etapa 5.
+**Situação em 19/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento: primeira rodada concluída, com commit local. A segunda começa quando o usuário pedir.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
 - O usuário está no **final do capítulo 1**. Até ele avisar, nada da história principal do **capítulo 3 em diante** pode aparecer aberto, **nem nomes de missões**. Vai atrás do botão de spoiler (`<Spoiler nivel="historia">`), com título que não entregue nada. Vale também para as respostas no chat.
+- Etapa 5: cada fato confirmado pede uma fonte linkada, de preferência duas. O que não der para confirmar fica como "Confirmar", com nota do que foi tentado (campo `tentativa` em `duvidas.json`). Prioridade: Controles, Dinheiro, Rotina, Polícia, Veículos e easter eggs dos capítulos 1 e 2. Mostrar o resumo antes do commit.
 - Etapa 6: antes de criar o repositório no GitHub ou publicar, explicar o que será feito e **esperar a aprovação**.
 - Etapa 7: começar pelas missões e desbloqueios do **capítulo 2** e pelos **colecionáveis**.
 
@@ -15,7 +16,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
 - [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
-- [ ] 5. Checagem dos fatos da v1 na web, começando pelos 16 pontos em aberto de `duvidas.json`
+- [ ] 5. Checagem dos fatos da v1 na web (em andamento: 14 dos 16 pontos em aberto resolvidos; veja "Etapa 5, primeira rodada")
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
@@ -56,6 +57,35 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - "Desmarcar todos os checklists" no topo, com confirmação e "Desfazer" no aviso.
 - Avisos rápidos (toast): somem em 6 s, 10 s se for erro e 15 s se houver "Desfazer". Esperam com o mouse ou o foco em cima.
 - O `npm run testar` confere cada entrada do índice: tem que estar aberta na página, ou ser só o título de um aviso.
+
+## Etapa 5, primeira rodada
+51 fontes novas da web em `fontes.json`: W6 a W54, G7 e G8. Todas foram abertas, e os trechos usados, lidos na própria página.
+
+**Pontos em aberto:** dos 16, 14 resolvidos. Continuam abertos `entregas-gratis` (o próprio jogo diz 3 num lugar e 5 em outro) e `dois-carros` (nenhum guia fala do truque). Dos quatro novos, `joey-gratis` e `corrimao` foram fechados com teste do usuário. Seguem abertos `desencalhar` (o usuário ainda vai testar: Quadrado, L1 ou R1; não fechar antes) e `ultima-missao-do-kyle`.
+
+**Testes do usuário no jogo:** código T1, tipo `teste`, a única fonte sem link. Um teste novo em outro dia vira T2. O Joey conserta sempre de graça; corrimão é L3; parede, veículo e descansar é Bola.
+
+**O que já foi checado e o que falta** (os números são de itens ou frases com fonte nova):
+
+| Página | Checado | Falta |
+|---|---|---|
+| Controles | 35 de 51 (1 em "Confirmar") | 16, quase todos truques dos vídeos que as tabelas de controles não citam |
+| Dinheiro | 11 de 25 | Formas de ganhar, onde gastar e compras |
+| Rotina | 6 de 25 | Pesca, dormir, exercícios e boa parte da lista de foco |
+| Polícia | 11 de 25 | Bússola, técnica da jaqueta, helicóptero, mergulho com Zombix |
+| Veículos | 18 de 40 | Personalização (snorkel, pneus), truque dos dois carros |
+| Perfil criminal | 7 de 7 | Nada |
+| Jason e Lucia | 4 de 18 | Troca de personagem e ordens |
+| Easter eggs | 8 de 65 (os 5 de atributos, fonte, faca e ovo) | Os outros 57. Nos furacões, só a escolha final foi conferida |
+| Crimes, Combate, Exploração | 5 de 72 | Quase tudo |
+| Configurações | 1 de 17 | 16 |
+| Regiões, capítulos e trajes | Só o número de missões, a troca livre e os nomes das lojas | O resto |
+
+Uma página ainda mostra "não revisado" enquanto tiver seção sem checagem completa, mesmo que várias frases dela já tenham fonte nova.
+
+**Erros da v1 corrigidos:** botão de escanear no WAiNK ({r1}, não {r2}); olhar para trás é segurar {r3}; rastreador comum não mostra onde você está; o dinheiro do bolso se perde em qualquer ponto do jogo, ao ser preso ou morrer; perfil criminal tem cinco níveis; a Poupança Família não permite saque (a v1 não avisava); contêiner do cogumelo é laranja; a Fonte da Juventude é temporária.
+
+**Sites que recusaram o acesso (erro 403):** Insider Gaming, GameLeap, KeenGamer, AlcastHQ, games.gg, VGC, Mobalytics, MeowDB, Dot Esports, Red Bull e Kotaku. Não insistir: usar outra fonte.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
@@ -101,9 +131,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
 - A versão 1 não tem botão de exportar. Se o usuário quiser trazer as marcas dela, acrescentar um em `legado/index.html` (só serve para a cópia aberta no mesmo endereço).
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
-- Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5.
-- Conferir na etapa 5: "o relacionamento pesa no final" vem da G2, que não abriu. Achar outra fonte.
-- Conferir na etapa 5: o link da F1 usa a porta 2087, o que é incomum.
+- Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5. O W5b abriu e já foi usado sozinho na nota sobre o relacionamento; W5a e W5c recusaram o acesso.
 
 ## Próxima etapa
-**Etapa 5:** checar na web os fatos da versão 1, começando pelos pontos em aberto de `duvidas.json`. Cuidado para não citar no chat nada do capítulo 3 em diante.
+**Etapa 5, segunda rodada:** terminar Rotina, Dinheiro, Polícia e Veículos; depois Crimes, Combate, Exploração, Configurações e os outros easter eggs dos capítulos 1 e 2. Cuidado para não citar no chat nada do capítulo 3 em diante.

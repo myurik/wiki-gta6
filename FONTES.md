@@ -1,6 +1,6 @@
 # Fontes da v1
 
-> Na v2, a lista que vale é `src/data/fontes.json`. Lá, W5 virou W5a, W5b e W5c, e as fontes gerais viraram G1 a G6.
+> Na v2, a lista que vale é `src/data/fontes.json`. Lá, W5 virou W5a, W5b e W5c, e as fontes gerais viraram G1 a G6. As fontes da etapa 5 (W6 em diante, G7 e G8) só estão lá.
 
 ## Vídeos (YouTube)
 - V1 — As melhores dicas pra começar bem no GTA 6: https://www.youtube.com/watch?v=pTApeSMIw8k
@@ -14,7 +14,7 @@
 - V9 — Tempestades e furacão, como ativar: https://youtu.be/k60jf2UBd7o
 
 ## Matérias e guias
-- F1 — Flow Games, 27 comandos úteis (Bruno Micali, 25/11/2026): https://flowgames.gg:2087/gta-6-veja-27-comandos-mecanicas-uteis-jogo-nao-fala/
+- F1 — Flow Games, 27 comandos úteis (Bruno Micali, 25/11/2026): https://flowgames.gg/gta-6-veja-27-comandos-mecanicas-uteis-jogo-nao-fala/
 - W1 — Game Overdrive, 30 easter eggs: https://gameoverdrive.com.br/easter-eggs-gta-6-onde-encontrar/
 - W2 — The Loadout, 23 segredos: https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida
 - W3 — MeowDB, easter eggs: https://meowdb.com/gta6/easter-eggs

@@ -8,11 +8,10 @@
     "capituloMin": 2,
     "detalhes": [
       "Kelly County, perto do Starlet Motel",
-      "22h–4h",
+      "Depois das 2h",
       "Sozinho no início"
     ],
     "recompensa": "Vida, estamina e foco",
-    "duvida": "horario-do-alienigena",
     "partes": [
       {
         "titulo": "Parte 1: a abdução",
@@ -26,7 +25,9 @@
           {
             "texto": "Saindo do motel do capítulo 2, vire à esquerda e siga a estrada. Um carro aberto com as luzes piscando significa que o evento está ativo. Se não estiver, saia, volte mais tarde ou tente na noite seguinte",
             "fontes": [
-              "V7"
+              "V7",
+              "W38",
+              "W39"
             ]
           },
           {
@@ -46,7 +47,9 @@
             "texto": "Ao chegar no carro, você é abduzido, ganha o troféu **The Truth Is Out There** e acorda 3 dias depois",
             "fontes": [
               "V7",
-              "V8"
+              "V8",
+              "W38",
+              "W39"
             ]
           }
         ]
@@ -157,21 +160,25 @@
         ]
       },
       {
-        "texto": "**Horário:** o V7 fala em 22h–4h, e o W1 diz depois das 2h.",
+        "texto": "**Horário:** vá depois das 2h. O V7 fala em 22h–4h, mas três guias dizem 2h. O carro não aparece toda noite.",
         "fontes": [
           "V7",
-          "W1"
-        ],
-        "duvida": "horario-do-alienigena"
+          "W1",
+          "W38",
+          "W39"
+        ]
       }
     ],
     "fontes": [
       "V7",
       "V8",
       "W1",
-      "W3"
+      "W3",
+      "W38",
+      "W39"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "satanas",
@@ -189,24 +196,30 @@
       {
         "passos": [
           {
-            "texto": "A garagem fica ao lado de um local de roubo, perto da safe house do capítulo 2. Ela só abre de madrugada, e nem sempre: se estiver fechada, saia e volte, ou tente na noite seguinte",
+            "texto": "A garagem fica ao lado de um local de roubo, perto da safe house do capítulo 2. Ela só abre de madrugada, e nem sempre: se estiver fechada, saia e volte, ou tente na noite seguinte. Um guia avisa que ela pode sumir mais adiante na história: faça no capítulo 2 e salve antes de entrar",
             "fontes": [
               "V7",
-              "W1"
+              "W1",
+              "W48",
+              "W49"
             ]
           },
           {
             "texto": "Converse com os dois metaleiros ({x}) e diga que está se divertindo. Entre na van com eles",
             "fontes": [
               "V7",
-              "W1"
+              "W1",
+              "W48",
+              "W49"
             ]
           },
           {
             "texto": "No local, olhe para a fogueira ({l2}): começa a alucinação no inferno, com escopeta de munição infinita",
             "fontes": [
               "V7",
-              "W1"
+              "W1",
+              "W48",
+              "W49"
             ]
           },
           {
@@ -218,7 +231,8 @@
           {
             "texto": "**Chefe:** fique num canto e mate tudo o que nasce do seu lado, dando prioridade aos bichos grandes que explodem. Quando a barra do chefe ficar vermelha, atire nele",
             "fontes": [
-              "V7"
+              "V7",
+              "W49"
             ]
           }
         ]
@@ -229,15 +243,20 @@
         "texto": "**Recompensa:** vida máxima maior, a escopeta lendária encostada no trono, tatuagens novas e a camiseta.",
         "fontes": [
           "V7",
-          "W1"
+          "W1",
+          "W48",
+          "W49"
         ]
       }
     ],
     "fontes": [
       "V7",
-      "W1"
+      "W1",
+      "W48",
+      "W49"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "final-flush",
@@ -257,21 +276,27 @@
           {
             "texto": "Vá à ilha de Corsair Key, logo à frente da ilha inicial, e entre no banheiro masculino (à esquerda)",
             "fontes": [
-              "V7"
+              "V7",
+              "W46",
+              "W47"
             ]
           },
           {
             "texto": "Escaneie o QR code do cartaz com o app **WAiNK**. O mesmo cartaz existe na Ajax Gym, no posto Globe Oil de Hamlet e na boate NINE1NINE",
             "fontes": [
               "V7",
-              "W3"
+              "W3",
+              "W46",
+              "W47"
             ]
           },
           {
-            "texto": "Responda a mensagem com **VERDADE** (TRUTH). Vá à lanchonete indicada em Vice City (Frank's Waffles)",
+            "texto": "Responda a mensagem com **VERDADE** (TRUTH). Vá à lanchonete indicada em Vice City (Frank's Waffles). O Dr. Merle fica lá à noite, de camisa azul: passe o código **00-00-02**, que chega por mensagem",
             "fontes": [
               "V7",
-              "W3"
+              "W3",
+              "W46",
+              "W47"
             ]
           },
           {
@@ -306,7 +331,8 @@
       {
         "texto": "**Recompensa:** estamina máxima maior.",
         "fontes": [
-          "V7"
+          "V7",
+          "W47"
         ]
       },
       {
@@ -319,9 +345,12 @@
     "fontes": [
       "V7",
       "W2",
-      "W3"
+      "W3",
+      "W46",
+      "W47"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "cogumelo",
@@ -330,30 +359,35 @@
     "pista": "Estamina: a qualquer momento, perto do Lake Tallaloko",
     "spoiler": "secundario",
     "detalhes": [
-      "Qualquer momento",
-      "Obra ao lado do Lake Tallaloko, no norte",
-      "Um personagem"
+      "Desde o começo do modo livre",
+      "Margem sudeste do Lake Tallaloko, ao norte de Millport",
+      "Um personagem por vez"
     ],
     "recompensa": "Estamina",
     "partes": [
       {
         "passos": [
           {
-            "texto": "Entre no **contêiner amarelo** da área de construção e interaja com a caixa misteriosa: o personagem come um cogumelo e começa a alucinar",
+            "texto": "Entre no **contêiner laranja de portas abertas** da área de construção e interaja com a caixa misteriosa: o personagem come um cogumelo e começa a alucinar",
             "fontes": [
-              "V7"
+              "V7",
+              "W51",
+              "W52"
             ]
           },
           {
             "texto": "Siga o caminho dentro dos contêineres. No fim, puxe a alavanca e volte na direção contrária",
             "fontes": [
-              "V7"
+              "V7",
+              "W51",
+              "W52"
             ]
           },
           {
             "texto": "Passe pela sala com coisas penduradas até a luz roxa. Na bifurcação, vá à **direita** e saia do contêiner",
             "fontes": [
-              "V7"
+              "V7",
+              "W51"
             ]
           },
           {
@@ -379,16 +413,21 @@
     ],
     "notas": [
       {
-        "texto": "**Recompensa:** estamina máxima maior.",
+        "texto": "**Recompensa:** estamina máxima maior para quem comeu, e uma tatuagem. Para os dois ganharem, repita com o outro personagem.",
         "fontes": [
-          "V7"
+          "V7",
+          "W51",
+          "W52"
         ]
       }
     ],
     "fontes": [
-      "V7"
+      "V7",
+      "W51",
+      "W52"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "hulk-vermelho",
@@ -433,11 +472,13 @@
             ]
           },
           {
-            "texto": "**Missão 3** (depois de ~5 dias ou mais, no cap. 2 ou 3): a polícia cerca o celeiro e o Kyle vira um Hulk vermelho",
+            "texto": "**Última missão:** o Kyle manda uma mensagem estranha. A polícia cerca o celeiro, e ele virou um Hulk vermelho. Um vídeo diz que ela vem uns 5 dias depois; um guia, só bem mais adiante na história",
             "fontes": [
               "V7",
-              "W1"
-            ]
+              "W1",
+              "W50"
+            ],
+            "duvida": "ultima-missao-do-kyle"
           },
           {
             "texto": "**Escolha:** matá-lo dá 5.000 da polícia. Deixá-lo vivo e abraçá-lo leva a um encontro no ponto onde você pegou a van (oportunidade de roubo no distrito Leonard, ao norte de Belville). Lá o local fica livre para roubar e há uma **moto lendária**",
@@ -459,35 +500,49 @@
     "fontes": [
       "V7",
       "W1",
-      "W3"
+      "W3",
+      "W50"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "duvida": "ultima-missao-do-kyle",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "fonte-da-juventude",
     "nome": "Fonte da Juventude",
     "categoria": "melhoria",
-    "pista": "Bônus de vida, estamina e foco: duração desconhecida",
+    "pista": "Bônus temporário de vida, estamina e foco: desde o capítulo 1",
     "spoiler": "secundario",
     "detalhes": [
-      "Local não detalhado"
+      "Parque no sul de Capri",
+      "A noroeste da loja de armas Woodhatch"
     ],
-    "recompensa": "Bônus de vida, estamina e foco",
-    "duvida": "fonte-da-juventude",
+    "recompensa": "Bônus temporário de vida, estamina e foco",
     "partes": [],
     "notas": [
       {
-        "texto": "A Fuente de la Eterna Juventud é um bebedouro com opções de beber que dão bônus de estamina, foco e vida. Os guias não dizem quanto nem por quanto tempo.",
+        "texto": "É um bebedouro dentro de um gazebo aberto, de telhado escuro. Beber enche e aumenta as três barras por um tempo, para quem bebeu.",
         "fontes": [
-          "W3"
-        ],
-        "duvida": "fonte-da-juventude"
+          "W3",
+          "W40",
+          "W41"
+        ]
+      },
+      {
+        "texto": "Não é permanente: o máximo dos atributos não muda. Volta a funcionar depois de alguns dias no jogo.",
+        "fontes": [
+          "W41"
+        ]
       }
     ],
     "fontes": [
-      "W3"
+      "W3",
+      "W40",
+      "W41"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "capituloMin": 1,
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "furacoes",
@@ -534,7 +589,7 @@
             ]
           },
           {
-            "texto": "Invada de novo e entre no bunker. Quando chegar o aviso de furacão, escolha **Ficar** (10.000) ou **Sair** (você vê o furacão na hora)",
+            "texto": "Invada de novo e entre no bunker. Quando chegar o aviso de furacão, escolha **Ficar** (passa dias no bunker) ou **Sair** (você vê o furacão na hora). O valor do pagamento varia entre os guias",
             "fontes": [
               "V9",
               "W5a",
@@ -556,11 +611,9 @@
         ]
       },
       {
-        "texto": "Um guia sugere sair se você quiser preservar o relacionamento atual.",
+        "texto": "Ficar piora o relacionamento de Jason e Lucia. Sair, não.",
         "fontes": [
-          "W5a",
-          "W5b",
-          "W5c"
+          "W5b"
         ]
       }
     ],
@@ -776,13 +829,16 @@
     "nome": "Faca de Tallaloko",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Andar de cima da Evergreen Cabin, Tallaloko Resort: porta com teclado. Um vídeo mostra o código 7304",
-    "recompensa": "Tallaloko Knife",
-    "duvida": "codigo-de-tallaloko",
+    "resumo": "Evergreen Cabin, Tallaloko Resort. Termine o capítulo 2 e fotografe dois e-mails com o celular: o de Zanda Burg, no laboratório submarino BURG (a oeste da Mile Zero), e o de Marcus Fielding, no escritório da Poppers Convenience, em Watson Bay. Depois, use 7304 na porta do andar de cima",
+    "recompensa": "Tallaloko Knife e joias",
     "fontes": [
-      "W3"
+      "W3",
+      "W42",
+      "W43"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "capituloMin": 2,
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "meteorito",
@@ -1061,13 +1117,15 @@
     "nome": "Ovo de Páscoa literal",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Ninho de ovos no topo da torre de rádio vermelha e branca mais alta (ao norte de Hamlet, ~6 min de subida). Jogue um ovo num carro para ver uma cena curta",
-    "duvida": "ovo-de-pascoa",
+    "resumo": "Ninho de ovos no topo da torre de rádio mais alta, ao norte de Hamlet (~6 min de subida). Pegue um ovo e arremesse lá de cima: uma cena curta mostra ele caindo num carro",
     "fontes": [
       "W1",
-      "W3"
+      "W3",
+      "W44",
+      "W45"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-19"
   },
   {
     "id": "placa-assman",

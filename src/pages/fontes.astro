@@ -8,6 +8,7 @@ const grupos = [
   { tipo: 'materia', titulo: 'Matérias' },
   { tipo: 'guia', titulo: 'Guias' },
   { tipo: 'geral', titulo: 'Informações gerais do jogo' },
+  { tipo: 'teste', titulo: 'Testes no jogo' },
 ].map((g) => ({
   ...g,
   itens: todas
@@ -37,7 +38,7 @@ const dia = (d: string) => d.split('-').reverse().join('/');
                   <td data-titulo="Código">{f.id}</td>
                   <td data-titulo="Fonte">
                     <div>
-                      <a href={f.url} rel="noopener">{f.titulo}</a>
+                      {f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}
                       {(f.autor || f.data) && (
                         <small>{[f.autor, f.data && dia(f.data)].filter(Boolean).join(', ')}</small>
                       )}
