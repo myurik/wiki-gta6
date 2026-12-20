@@ -4,27 +4,33 @@
     {"texto":"A história tem 5 capítulos e cerca de 91 missões principais (uma das fontes conta 95).","fontes":["G1","G4","G7","G6"]},
     {"texto":"Cada capítulo leva a dupla a outra parte de Leonida e libera áreas, contatos e mecânicas.","fontes":["G1","G4"]}],
   "secoes":[
-    {"id":"ritmo","nome":"Dica de ritmo","status":"nao-revisado","blocos":[
+    {"id":"ritmo","nome":"Antes de terminar o capítulo 1","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"A cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história","fontes":["G4"]}]}]},
-    {"id":"sem-capitulo-exato","nome":"Sem capítulo exato nos vídeos","status":"nao-revisado","blocos":[
+        {"texto":"**Guarde o dinheiro na poupança da família** do BuckMe. Esse passa para o capítulo 2; o que fica na mão ou em casa pode se perder","fontes":["W200"]},
+        {"texto":"**Faça os dois pedidos da Shirley**, a vizinha. Só existem no capítulo 1","fontes":["W199","W200"]},
+        {"texto":"**Medite com a Lucia** na casa do Jason quando ela convidar e leia as cinco revistas e livros da casa","fontes":["W200"]},
+        {"texto":"Pegue o rifle e o paraquedas na torre perto do trailer do Donnie, em Key Lento","fontes":["W200"]},
+        {"texto":"Faça um **salvamento separado** antes das últimas missões. O guia sugere parar antes de **Recalibration**","fontes":["W200"]},
+        {"texto":"A cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história","fontes":["G4","G7"]}]}]},
+    {"id":"sem-capitulo-exato","nome":"Quando chegam algumas ferramentas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Clonador de chave:** \"mais pra frente\"","fontes":["V2"]},
-        {"texto":"**Guincho** para arrancar caixa eletrônico: \"depois de um certo ponto\"","fontes":["V2"]},
-        {"texto":"**Conta no banco**","fontes":["V1"]}]}]}
+        {"texto":"**Binóculo:** você já tem no capítulo 1. Fica na roda de armas","fontes":["W109","W201"],"ver":{"titulo":"Invasão","rota":"/crimes/#invasao"}},
+        {"texto":"**Slim Jim**, para abrir carros sem barulho: na missão do Moses, no capítulo 2","fontes":["W155","W201"]},
+        {"texto":"**Clonador de chave**, para carros sem chave: mais adiante, numa missão da história","fontes":["V2","W201"]},
+        {"texto":"**Guincho:** compra numa oficina para a sua caminhonete. Serve para arrancar caixa eletrônico","fontes":["V2","W36","W114"],"ver":{"titulo":"Caixas eletrônicos","rota":"/crimes/#caixas-eletronicos"}}]}]}
   ]},
   {"id":"regioes","nome":"Regiões de Leonida","descricao":"As seis regiões do mapa de GTA 6 e o que há em cada uma.",
   "abre":[
-    {"texto":"Leonida tem 6 regiões, inspiradas em lugares reais.","fontes":["G5"]}],
+    {"texto":"Leonida tem 6 regiões, inspiradas em lugares reais.","fontes":["G5","W202"]}],
   "secoes":[
-    {"id":"as-seis-regioes","nome":"As 6 regiões","status":"nao-revisado","blocos":[
+    {"id":"as-seis-regioes","nome":"As 6 regiões","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"cartoes","itens":[
-        {"titulo":"Vice City","texto":"Inspirada em Miami. Metrópole, praias e vida noturna","fontes":["G5"]},
-        {"titulo":"Leonida Keys","texto":"Inspirada nas Florida Keys. Ilhas ligadas por pontes; onde a história do Jason começa","fontes":["G5"]},
-        {"titulo":"Grassrivers","texto":"Inspirada nos Everglades. Pântanos, mangues e jacarés; snorkel e empurrar carro ajudam aqui","fontes":["G5","V4"],"ver":{"titulo":"Snorkel","rota":"/veiculos/#personalizacao"}},
-        {"titulo":"Port Gellhorn","texto":"Litoral do Golfo. Cidade portuária decadente, motéis baratos","fontes":["G5"]},
-        {"titulo":"Ambrosia","texto":"Interior da Flórida. Região industrial, refinaria de açúcar, cultura motoqueira","fontes":["G5"]},
-        {"titulo":"Mount Kalaga","texto":"Norte da Flórida. Parque nacional com caça, pesca e trilhas off-road","fontes":["G5"]}]}]}
+        {"titulo":"Vice City","texto":"Inspirada em Miami. Metrópole, praias e vida noturna","fontes":["G5","W202"]},
+        {"titulo":"Leonida Keys","texto":"Inspirada nas Florida Keys. Ilhas ligadas por pontes; é onde começa a história do Jason","fontes":["G5","W202"]},
+        {"titulo":"Grassrivers","texto":"Inspirada nos Everglades. Pântanos, mangues e jacarés; snorkel e empurrar carro ajudam aqui","fontes":["G5","V4","W202"],"ver":{"titulo":"Snorkel","rota":"/veiculos/#personalizacao"}},
+        {"titulo":"Port Gellhorn","texto":"Inspirada no litoral do Golfo, perto de Panama City. Cidade portuária decadente, motéis baratos","fontes":["G5","W202"]},
+        {"titulo":"Ambrosia","texto":"Interior da Flórida. Região industrial, refinaria de açúcar, cultura motoqueira","fontes":["G5","W202"]},
+        {"titulo":"Mount Kalaga","texto":"Norte do mapa. Parque nacional com caça, pesca e trilhas off-road","fontes":["G5","W179"]}]}]}
   ]},
   {"id":"rotina","nome":"Rotina diária e atributos","descricao":"Como treinar, comer e subir força, estamina e foco em GTA 6, e como pescar.",
   "abre":[
@@ -382,8 +388,8 @@
     {"id":"dirigir","nome":"Dirigir melhor","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Câmera de veículo na altura **alta**","fontes":["V2"]},
-        {"texto":"**Capacete** na moto evita mortes em quedas","fontes":["V5"],"duvida":"dicas-de-veiculos"},
-        {"texto":"**Cavalo de pau** ({l2} + {r2}) para sair de lugares apertados","fontes":["V3"],"duvida":"dicas-de-veiculos"},
+        {"texto":"**Capacete** protege numa queda de moto. Dá para ligar o automático nas configurações","fontes":["V5","W141","W144"],"ver":{"titulo":"Capacete automático","rota":"/configuracoes/#capacete"}},
+        {"texto":"**Cavalo de pau** ({l2} + {r2}) para sair de lugares apertados","fontes":["V3"],"duvida":"comandos-so-em-video"},
         {"texto":"**Empurrar ou desvirar:** ande contra a frente ou a traseira (ou a lateral, para desvirar) e segure {quadrado} (no Clássico: {bola}). Gasta estamina. Veículos muito grandes não se movem","fontes":["F1","V3","V4","W9"]},
         {"texto":"**Barcos:** para desencalhar, ande contra a traseira e segure {quadrado} (outras fontes dizem {l1} ou {r1}). Use reboque numa caminhonete ou SUV para levar o barco por terra","fontes":["F1","W54","W6"],"duvida":"desencalhar"},
         {"texto":"**Aviões:** {l3} em voo recolhe ou baixa o trem de pouso","fontes":["F1","W6"]},

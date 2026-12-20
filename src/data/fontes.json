@@ -216,5 +216,11 @@
   {"id":"W195","tipo":"guia","titulo":"Motorista da Sahara","autor":"The Click","data":"2026-12-07","url":"https://www.theclick.gg/gta-6-sahara-driver/","assunto":"Easter egg","easterEggs":["sahara-delivery"]},
   {"id":"W196","tipo":"guia","titulo":"Super Mario Bros.","autor":"Dexerto","data":"2026-11-22","url":"https://www.dexerto.com/wikis/gta-6/easter-eggs/super-mario-bros/","assunto":"Easter egg","easterEggs":["bones-mario-e-luigi"]},
   {"id":"W197","tipo":"guia","titulo":"Scarface","autor":"Dexerto","data":"2026-11-24","url":"https://www.dexerto.com/wikis/gta-6/easter-eggs/scarface/","assunto":"Easter egg","easterEggs":["scarface"]},
+  {"id":"W198","tipo":"guia","titulo":"Foco e stealth","autor":"GTA Boom","data":"2026-11-22","url":"https://www.gtaboom.com/gta-6-focus-stealth-guide-02ba","assunto":"Foco e stealth, testado no jogo"},
+  {"id":"W199","tipo":"guia","titulo":"Lista de missões","autor":"Ranked Boost","data":"2026-12-20","url":"https://rankedboost.com/gta/missions/","assunto":"Missões por capítulo e o que se perde (contém spoilers da história)"},
+  {"id":"W200","tipo":"guia","titulo":"10 coisas para não perder no capítulo 1","autor":"DayOne","data":"2026-11-27","url":"https://playday.one/2026/11/25/gta-6-chapter-1-things-not-to-miss/","assunto":"O que fazer antes de sair do capítulo 1"},
+  {"id":"W201","tipo":"guia","titulo":"Lista de equipamentos","autor":"AllThings.How","data":"2026-12-16","url":"https://allthings.how/gta-6-equipment-list/","assunto":"Equipamentos, com telas do jogo (contém spoilers da história)"},
+  {"id":"W202","tipo":"guia","titulo":"Em que lugares o mapa se baseia","autor":"AllThings.How","data":"2026-07-01","url":"https://allthings.how/what-the-gta-6-map-is-based-on-vice-city-and-the-state-of-leonida/","assunto":"Regiões e inspirações reais"},
+  {"id":"W203","tipo":"guia","titulo":"Capacetes e Stock 305","autor":"The Click","data":"2026-12-08","url":"https://theclick.gg/gta-6-how-to-equip-a-helmet/","assunto":"Capacetes e lojas da Ultimate Edition"},
   {"id":"T1","tipo":"teste","titulo":"Teste do usuário, 19/12/2026","assunto":"Conserto do Joey e comandos de descansar e se apoiar"}
 ]

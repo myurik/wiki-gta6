@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento, com commit local a cada grupo de páginas. O usuário pediu para terminar a etapa inteira de uma vez e **parar antes da etapa 6**.
+**Situação em 20/12/2026:** etapas 1 a 5 prontas, com commit local. Nada foi enviado ao GitHub. A etapa 6 só começa com a aprovação do usuário.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -16,7 +16,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
 - [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
-- [ ] 5. Checagem dos fatos da v1 na web (em andamento; veja "Etapa 5, primeira rodada" e "segunda rodada")
+- [x] 5. Checagem dos fatos da v1 na web, em três rodadas
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
@@ -65,20 +65,6 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 
 **Testes do usuário no jogo:** código T1, tipo `teste`, a única fonte sem link. Um teste novo em outro dia vira T2. O Joey conserta sempre de graça; corrimão é L3; parede, veículo e descansar é Bola.
 
-**O que já foi checado e o que falta** (os números são de itens ou frases com fonte nova):
-
-| Página | Checado | Falta |
-|---|---|---|
-| Controles | 35 de 51 (1 em "Confirmar") | 16, quase todos truques dos vídeos que as tabelas de controles não citam |
-| Perfil criminal | 7 de 7 | Nada |
-| Jason e Lucia | 4 de 18 | Troca de personagem e ordens |
-| Easter eggs | 8 de 65 (os 5 de atributos, fonte, faca e ovo) | Os outros 57. Nos furacões, só a escolha final foi conferida |
-| Crimes, Combate, Exploração | 5 de 72 | Quase tudo |
-| Configurações | 1 de 17 | 16 |
-| Regiões, capítulos e trajes | Só o número de missões, a troca livre e os nomes das lojas | O resto |
-
-Uma página ainda mostra "não revisado" enquanto tiver seção sem checagem completa, mesmo que várias frases dela já tenham fonte nova.
-
 **Erros da v1 corrigidos:** botão de escanear no WAiNK ({r1}, não {r2}); olhar para trás é segurar {r3}; rastreador comum não mostra onde você está; o dinheiro do bolso se perde em qualquer ponto do jogo, ao ser preso ou morrer; perfil criminal tem cinco níveis; a Poupança Família não permite saque (a v1 não avisava); contêiner do cogumelo é laranja; a Fonte da Juventude é temporária.
 
 **Sites que recusaram o acesso (erro 403):** Insider Gaming, GameLeap, KeenGamer, AlcastHQ, games.gg, VGC, Mobalytics, MeowDB, Dot Esports, Red Bull e Kotaku. Não insistir: usar outra fonte.
@@ -102,13 +88,19 @@ Regras desta rodada: commit local ao fim de cada página ou grupo, com este arqu
 - [x] Exploração, Jason e Lucia (W126 a W137)
 - [x] Configurações e os 16 controles (W138 a W148)
 - [x] Easter eggs: os 57 que faltavam, não só os dos capítulos 1 e 2 (W149 a W197)
-- [ ] Regiões, capítulos e trajes
+- [x] Regiões, capítulos e trajes (W198 a W203)
+
+Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": só o vídeo V6 mostra as combinações. No do Arthur, o chapéu foi confirmado.
 
 **Dúvidas resolvidas:** `cor-da-seta` (vale o círculo).
 
 **Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1`, `combate-so-em-video`, `sinais-do-mapa`, `truques-da-troca`, `comandos-so-em-video`, `segredos-de-uma-fonte` e `horario-do-scarface`.
 
-**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra; ícone roxo é lugar de exploração, não treino de foco; o presente para a Lucia é um colar, não chocolate; em missão, a morte do parceiro é falha; o barco sozinho só mantém o rumo, não vai ao destino; legendas ligadas na primeira tela valem só para missões; nos furacões, a entrada é pelo túnel sob o contêiner laranja; cheats só funcionam depois da história.
+**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra; ícone roxo é lugar de exploração, não treino de foco; o presente para a Lucia é um colar, não chocolate; em missão, a morte do parceiro é falha; o barco sozinho só mantém o rumo, não vai ao destino; legendas ligadas na primeira tela valem só para missões; nos furacões, a entrada é pelo túnel sob o contêiner laranja; cheats só funcionam depois da história; a calça do Arthur é de uma loja só da Ultimate Edition.
+
+**"Teste no jogo":** toda dúvida que o usuário pode conferir jogando começa assim no campo `situacao`.
+
+**Não abriram nesta rodada:** TechWiser, That Love Podcast, PlayNews, Push Square, GamePro e RosenBerry Rooms, além do KeenGamer. O GTABase voltou a abrir.
 
 **Fontes W5a e W5c** (AlcastHQ e games.gg) não abrem: saíram das citações dos furacões. Cada passo agora cita só o que foi lido (W5b, W149 e W150).
 
@@ -161,7 +153,10 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
 - A versão 1 não tem botão de exportar. Se o usuário quiser trazer as marcas dela, acrescentar um em `legado/index.html` (só serve para a cópia aberta no mesmo endereço).
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
-- Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5. O W5b abriu e já foi usado sozinho na nota sobre o relacionamento; W5a e W5c recusaram o acesso.
 
 ## Próxima etapa
-**Etapa 5, terceira rodada:** seguir os itens sem marca em "Andamento", acima. Depois, resumo geral e parar antes da etapa 6. Cuidado para não citar no chat nada do capítulo 3 em diante.
+**Etapa 6: publicação no GitHub Pages.** Não começar sozinho:
+1. Lembrar o usuário dos testes de "Pendências do usuário" e registrar os resultados (fonte tipo `teste`, T2 em diante).
+2. Explicar o que será feito (criar o repositório, enviar, ligar o Pages) e esperar a aprovação.
+
+No chat, não citar nada do capítulo 3 em diante.
