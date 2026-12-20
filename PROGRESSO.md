@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 6 prontas. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 7 prontas. A etapa 7 está só em commits locais, esperando a aprovação do usuário para o push. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -17,7 +17,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
 - [x] 5. Checagem dos fatos da v1 na web, em três rodadas
 - [x] 6. Publicação no GitHub Pages (conta `myurik`)
-- [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
+- [x] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
 
 ## Feito na etapa 1
@@ -112,7 +112,7 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 - Conferido no ar, em 360 e 1280 px: páginas, busca, checklists, avisos fechados, 404 e HTTPS. A v1 (`legado/`) fica só no repositório, não no site.
 - GitHub CLI (`gh`) instalado e logado como `myurik`. Se o terminal não achar o `gh`, abrir um novo.
 
-## Etapa 7, em andamento
+## Etapa 7, concluída
 Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit local no fim de cada um. **Sem push** até o usuário aprovar. Parar antes da etapa 8.
 **Andamento:**
 - [x] Capítulo 2 e colecionáveis (W204 a W244)
@@ -125,7 +125,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Dinheiro e atividades (W369 a W385)
 - [x] Perfil criminal (W386 a W387)
 - [x] Relacionamento e finais (W388 a W390)
-- [ ] Missões dos outros capítulos
+- [x] Missões dos outros capítulos (W391)
 **Como as listas funcionam:** todas usam o modelo `ficha` (`src/lib/esquemas.ts`). `src/lib/fichas.ts` diz a página e os grupos de cada coleção. A página é `<Lista id="..." colecao="..." />` (guia + fichas + filtro a partir de 16 itens). Busca e testes já pegam coleção nova sozinhos. Ficha com spoiler vai para um aviso único no fim do grupo, sem nome nem quantidade. Do capítulo 3 em diante o build exige `spoiler: "historia"`, e o teste acusa o nome da ficha se aparecer fora do aviso.
 **Link `ver`** para página planejada que ainda não existe fica escondido até ela existir.
 **Grupo 1:** as 29 missões e tarefas do capítulo 2 ficam em `/capitulos/`. `/colecionaveis/` tem os requisitos dos 100%, meditação, leituras, WAiNK e naufrágios. Flamingos e cartas: só números e regiões, com link para a lista da fonte (copiar a lista inteira não dá). Checklists novos: `f` (antes de sair do capítulo 2) e `g` (rumo aos 100%).
@@ -139,6 +139,9 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 8:** página `/atividades/` (estandes, pesca, caça, esportes, corridas, drones e os 80 desafios) e a seção "O melhor em cada capítulo" em `/dinheiro/`. Coleção nova: `atividades`.
 **Grupo 9:** `/perfil-criminal/` ganhou o que leva a cada nível, o efeito no foco e como limpar o perfil. O efeito no final fica atrás de aviso.
 **Grupo 10:** página `/finais/` (só a preparação fica aberta; como conseguir e o que acontece ficam em avisos separados) e os quatro níveis do relacionamento em `/jason-e-lucia/`. Dúvida nova: `numero-de-finais`.
+**Grupo 11:** `/capitulos/` tem agora as missões dos cinco capítulos: o que fazer, com quem, o que libera e o que se perde. Do 3 em diante, tudo no aviso. No capítulo 1, a missão 18 tem aviso próprio.
+**Endereços conferidos no fim da etapa:** 200 de 201 fontes novas abriram. A W219 (ScreenHype) deu erro 500, do servidor deles: tentar de novo depois.
+**Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e cinco veículos especiais não têm local em nenhuma fonte lida.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -189,8 +192,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Etapa 7: pesquisa de conteúdo novo.** Esperar o usuário pedir para começar:
-1. Perguntar se há resultados dos testes de "Pendências do usuário" e registrar.
-2. Começar pelas missões e desbloqueios do capítulo 2 e pelos colecionáveis.
+**Antes de tudo:** pedir a aprovação do usuário para publicar a etapa 7 (push na `main`).
+
+**Etapa 8: mapa próprio** (Leaflet + SVG), com posições marcadas como exatas ou aproximadas. Esperar o usuário pedir para começar, e perguntar antes se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.

@@ -983,12 +983,12 @@
         {"texto":"Reserve uns 25 minutos para a última missão. Leve colete e granadas","fontes":["W385"]},
         {"texto":"Depois dos créditos, você volta para antes do final, com tudo liberado. Dá para refazer e ver outro","fontes":["W385","W388"]}]}]},
     {"id":"os-finais","nome":"Todos os finais","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
-      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais da ponte: como conseguir"},"linhas":[
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais principais: como conseguir"},"linhas":[
         {"celulas":["**Melhor final**","Swim for It, com nível 4, 2.000.000 e perfil limpo"],"fontes":["W385","W389","W388","W387"]},
         {"celulas":["**Final bom**","O mesmo, com menos de 2.000.000"],"fontes":["W385","W389","W388","W387"]},
         {"celulas":["**Fuga que falha**","Swim for It com perfil violento e sem apertar Exit"],"fontes":["W385","W389","W388"]},
         {"celulas":["**Sem rendição**","No Surrender na ponte, com qualquer perfil"],"fontes":["W385","W389","W388","W387"]}]},
-      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais da torre: como conseguir"},"linhas":[
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os outros finais: como conseguir"},"linhas":[
         {"celulas":["**O acordo**","Não atire no Méndez. Espere até um minuto e aceite **Take Deal**"],"fontes":["W385","W389","W390"]},
         {"celulas":["**Defender o Jason**","Chegue com o relacionamento ruim, atire no Méndez e escolha **Defend Jason**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
         {"celulas":["**O sacrifício**","O mesmo caminho, mas escolha **Stay Down**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
