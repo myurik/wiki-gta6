@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 19/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento: primeira rodada concluída, com commit local. A segunda começa quando o usuário pedir.
+**Situação em 20/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento: primeira rodada com commit local; segunda rodada começada (Rotina, Dinheiro, Polícia e Veículos prontas), com commit local. O resto da rodada começa quando o usuário pedir.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -16,7 +16,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
 - [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
-- [ ] 5. Checagem dos fatos da v1 na web (em andamento: 14 dos 16 pontos em aberto resolvidos; veja "Etapa 5, primeira rodada")
+- [ ] 5. Checagem dos fatos da v1 na web (em andamento; veja "Etapa 5, primeira rodada" e "segunda rodada")
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
@@ -70,10 +70,6 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 | Página | Checado | Falta |
 |---|---|---|
 | Controles | 35 de 51 (1 em "Confirmar") | 16, quase todos truques dos vídeos que as tabelas de controles não citam |
-| Dinheiro | 11 de 25 | Formas de ganhar, onde gastar e compras |
-| Rotina | 6 de 25 | Pesca, dormir, exercícios e boa parte da lista de foco |
-| Polícia | 11 de 25 | Bússola, técnica da jaqueta, helicóptero, mergulho com Zombix |
-| Veículos | 18 de 40 | Personalização (snorkel, pneus), truque dos dois carros |
 | Perfil criminal | 7 de 7 | Nada |
 | Jason e Lucia | 4 de 18 | Troca de personagem e ordens |
 | Easter eggs | 8 de 65 (os 5 de atributos, fonte, faca e ovo) | Os outros 57. Nos furacões, só a escolha final foi conferida |
@@ -86,6 +82,17 @@ Uma página ainda mostra "não revisado" enquanto tiver seção sem checagem com
 **Erros da v1 corrigidos:** botão de escanear no WAiNK ({r1}, não {r2}); olhar para trás é segurar {r3}; rastreador comum não mostra onde você está; o dinheiro do bolso se perde em qualquer ponto do jogo, ao ser preso ou morrer; perfil criminal tem cinco níveis; a Poupança Família não permite saque (a v1 não avisava); contêiner do cogumelo é laranja; a Fonte da Juventude é temporária.
 
 **Sites que recusaram o acesso (erro 403):** Insider Gaming, GameLeap, KeenGamer, AlcastHQ, games.gg, VGC, Mobalytics, MeowDB, Dot Esports, Red Bull e Kotaku. Não insistir: usar outra fonte.
+
+## Etapa 5, segunda rodada
+48 fontes novas (W55 a W102), todas abertas. Rotina, Dinheiro, Polícia e Veículos não têm mais seção "não revisada": cada uma está como confirmada ou "Confirmar".
+
+**Resolvido:** `dois-carros` (a W92 testou o passo a passo).
+
+**Dúvidas novas (11), quase todas fáceis de testar no jogo:** `repeticoes-do-treino`, `habitos-de-foco`, `lucia-volta`, `meta-de-5-mil`, `compras-no-porta-malas`, `sinais-da-policia`, `cor-da-seta`, `troca-de-traje`, `cura-debaixo-dagua`, `oficina-so-em-video` e `dicas-de-veiculos`. São coisas que só os vídeos dizem, ou em que as fontes discordam.
+
+**Erros da v1 corrigidos:** gancho comum não arranca caixa eletrônico (precisa de guincho); dá para pescar do barco; banho só dá bônus de foco passageiro; helicóptero recua com alguns tiros, e derrubar piora; o carro cinza no mapa é só o último que não é seu.
+
+**Não abriram:** GTABase (agora recusa, erro 403) e FandomWire. Dexerto (treino e polícia) e GamesRadar abriram sem o texto do guia.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
@@ -134,4 +141,4 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5. O W5b abriu e já foi usado sozinho na nota sobre o relacionamento; W5a e W5c recusaram o acesso.
 
 ## Próxima etapa
-**Etapa 5, segunda rodada:** terminar Rotina, Dinheiro, Polícia e Veículos; depois Crimes, Combate, Exploração, Configurações e os outros easter eggs dos capítulos 1 e 2. Cuidado para não citar no chat nada do capítulo 3 em diante.
+**Etapa 5, segunda rodada:** Rotina, Dinheiro, Polícia e Veículos estão prontas. Faltam Crimes, Combate, Exploração, Jason e Lucia, Configurações, os 16 controles e os outros easter eggs dos capítulos 1 e 2. Cuidado para não citar no chat nada do capítulo 3 em diante.

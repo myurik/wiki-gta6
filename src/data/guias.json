@@ -26,43 +26,54 @@
   {"id":"rotina","nome":"Rotina diária e atributos","descricao":"Como treinar, comer e subir força, estamina e foco em GTA 6, e como pescar.","abre":[
     {"texto":"Ordem ideal de cada dia: treinar, comer e só então sair para as missões. O progresso aparece no app Fitness do celular.","fontes":["V1","W33","W34"]}
   ],"secoes":[
-    {"id":"atributos","nome":"Os três atributos","status":"nao-revisado","blocos":[
+    {"id":"atributos","nome":"Os três atributos","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Força","texto":"Aumenta a vida máxima. Sobe com treino na varanda da casa do Jason ou na academia","fontes":["V1","V5","W33","W34"]},
-        {"titulo":"Cardio / estamina","texto":"Barra gasta ao correr, treinar e empurrar carros. Sobe com saco de boxe, corrida, natação e bicicleta; café ajuda","fontes":["V1","F1","W34"]},
-        {"titulo":"Foco","texto":"Alimenta o modo foco: pontos fracos, pistas, câmera lenta e pesca. Sobe com atividades leves","fontes":["V1","V2","V5"],"ver":{"titulo":"Usos do foco","rota":"/combate/#usos-do-foco"}}]}]},
-    {"id":"forca","nome":"Força: treino na varanda","status":"nao-revisado","blocos":[
+        {"titulo":"Cardio / estamina","texto":"Barra gasta ao correr, treinar e empurrar carros. Sobe com saco de boxe, corrida, natação e bicicleta; café recupera a barra na hora","fontes":["V1","F1","W34","W68","W69"]},
+        {"titulo":"Foco","texto":"Alimenta o modo foco: pontos fracos, pistas, câmera lenta e pesca. Tem quatro níveis e é **separado para cada personagem**","fontes":["V1","V2","V5","W64","W65","W67"],"ver":{"titulo":"Usos do foco","rota":"/combate/#usos-do-foco"}}]}]},
+    {"id":"forca","nome":"Força: treino na varanda","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Mais eficientes:** agachamento, levantamento terra e supino, com cerca de 3 repetições cada. A barra fixa pede 15 e compensa menos","fontes":["V1"]},
-        {"texto":"Sempre o **peso máximo**. Segure os gatilhos para levantar, aperte {x} no \"esforço extra\" e **solte devagar**, senão a série conta como malfeita","fontes":["V1"]},
-        {"texto":"**Termine o treino:** se parar no meio, o ganho se perde","fontes":["W33"]},
-        {"texto":"**Olho na estamina:** se acabar, a série falha. Espere recarregar","fontes":["V1"]},
-        {"texto":"**Academia com o parceiro:** os dois treinam juntos e os atributos sobem para ambos","fontes":["V5","W33"]}]}]},
-    {"id":"cardio","nome":"Cardio","status":"nao-revisado","blocos":[
-      {"tipo":"lista","itens":[{"texto":"Pegue o **saco de boxe** no armário do depósito e monte embaixo da casa. Socar nele sobe o cardio e a estamina a longo prazo","fontes":["V1"]}]}]},
-    {"id":"foco","nome":"Foco: todas as formas citadas","status":"nao-revisado","blocos":[
+        {"texto":"**Exercícios:** agachamento, levantamento terra e supino, que um vídeo diz serem os mais eficientes. Termine todas as repetições que o contador pedir: dois guias do mesmo site mostram de 8 a 10, e 10 na barra fixa","fontes":["V1","W59","W62"],"duvida":"repeticoes-do-treino"},
+        {"texto":"Segure {l2} + {r2} para levantar, aperte {x} no \"esforço extra\" e **solte devagar**: soltar rápido pode derrubar o peso","fontes":["V1","W59","W61","W63"]},
+        {"texto":"**Peso:** um vídeo manda usar sempre o máximo. Um guia sugere começar com o que você aguenta. Pesos maiores abrem conforme a força sobe","fontes":["V1","W61","W63"],"duvida":"repeticoes-do-treino"},
+        {"texto":"**Termine o treino:** a ajuda do jogo avisa que perder a janela ou parar no meio faz perder os ganhos","fontes":["W33","W59"]},
+        {"texto":"**Treine alimentado e descansado:** fome reduz o ganho","fontes":["W59","W60"]},
+        {"texto":"**Olho na estamina:** cada repetição gasta um pouco, e a série pode falhar. Espere recarregar","fontes":["V1","W62"]},
+        {"texto":"**Academia com o parceiro:** os dois treinam juntos e os atributos sobem para ambos","fontes":["V5","W33"]},
+        {"texto":"**Academia:** a maioria pede matrícula. Uma só vale para Jason e Lucia. Em casa é de graça","fontes":["W60","W59"]}]}]},
+    {"id":"cardio","nome":"Cardio","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
+      {"tipo":"lista","itens":[{"texto":"Pegue o **saco de boxe** no depósito embaixo da casa e pendure ali mesmo. É o cardio mais rápido, segundo um guia","fontes":["V1","W60","W61","W63"]},
+        {"texto":"Também vale correr, nadar, pedalar ou usar a esteira da academia","fontes":["W62","W68"]}]}]},
+    {"id":"foco","nome":"Foco: todas as formas citadas","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Alimentar a cobra Dolores (a opção aparece por volta do meio-dia)","fontes":["V1"]},
-        {"texto":"Tomar banho, que também recupera o foco gasto","fontes":["V1"]},
-        {"texto":"Basquete: {r2} de leve no anel rosa, 2% por acerto seguido","fontes":["V1"]},
-        {"texto":"Meditar com a Lucia ou nos locais do mapa (busca \"medite em Leonida\"; o jogo só descreve o lugar)","fontes":["V1"]},
-        {"texto":"Carinho, comida e análise de animais","fontes":["V1"]},
-        {"texto":"Missões roxas e favores para vizinhos","fontes":["V1"]},
-        {"texto":"Ler revistas e livros","fontes":["V1"]},
-        {"texto":"Estande de tiro, golfe, sinuca e pesca","fontes":["W33","W34"]}]}]},
-    {"id":"alimentacao","nome":"Recuperação e alimentação","status":"nao-revisado","blocos":[
+        {"texto":"Alimentar a cobra Dolores, uma vez por dia. Um vídeo diz que a opção aparece por volta do meio-dia, e um guia, que **só dá no capítulo 1**","fontes":["V1","W65","W66"],"duvida":"habitos-de-foco"},
+        {"texto":"**Tomar banho** ou usar a pia: recupera a barra e dá um bônus passageiro. Não sobe o nível","fontes":["V1","W64","W65","W66"]},
+        {"texto":"**Basquete:** cada cesta sobe um pouco. O vídeo ensina a soltar {r2} de leve no anel rosa e fala em 2% por acerto seguido","fontes":["V1","W62","W65","W66"],"duvida":"habitos-de-foco"},
+        {"texto":"**Meditar:** são 10 pontos e 18 meditações. No mapa, abra **Exploração** e procure a meditação em Leonida. O ícone roxo aparece quando você chega perto","fontes":["V1","W65","W85","W86"]},
+        {"texto":"**Não perca:** a meditação com a Lucia, na casa do Jason, só existe no **capítulo 1**, depois da missão Down to Earth. Se passar, outra aparece no capítulo 2. Ela não é exigida para o troféu","fontes":["W85","W86"]},
+        {"texto":"Carinho em animais: um guia diz que o bônus é passageiro. Comida e análise de animais só aparecem num vídeo","fontes":["V1","W66"],"duvida":"habitos-de-foco"},
+        {"texto":"Missões roxas e favores para vizinhos. A ajuda do jogo confirma que boas ações enchem a barra, conforme o perfil criminal","fontes":["V1","W64"]},
+        {"texto":"Ler revistas e livros","fontes":["V1"],"duvida":"habitos-de-foco"},
+        {"texto":"**Estande de tiro:** o jeito mais rápido. Cada desafio conta, mesmo se você falhar, e não há limite por dia","fontes":["W65","W67","W68"]},
+        {"texto":"Golfe, sinuca e pesca. Um peixe rendeu de 2% a 5%, conforme a fonte","fontes":["W33","W34","W55","W65","W67"]}]}]},
+    {"id":"alimentacao","nome":"Recuperação e alimentação","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Barra de proteína** (armário de cima da cozinha) acelera a recuperação depois do treino","fontes":["V1","W33"]},
-        {"texto":"Depois do treino: maçã, café (estamina e foco), shake de proteína ou vitamina da geladeira","fontes":["V1"]}]}]},
-    {"id":"pesca","nome":"Pesca","status":"nao-revisado","blocos":[
+        {"texto":"**Barra ou shake de proteína** logo depois do treino acelera a recuperação. Em casa é de graça: shake na geladeira, barra no armário da cozinha","fontes":["V1","W33","W61","W63","W69"]},
+        {"texto":"**Café** recupera estamina e foco. **Maçã** dá vida. Na loja, o ícone mostra o efeito: coração é vida, raio é estamina e olho é foco","fontes":["V1","W69","W75"]}]}]},
+    {"id":"pesca","nome":"Pesca","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"passos","itens":[
-        {"texto":"Ative o foco ({l3} + {r3}) para ver as manchas onde há peixe","fontes":["V1"]},
-        {"texto":"Fique num lugar com visão livre, longe do barco","fontes":["V1"]},
-        {"texto":"Segure {r2} para lançar: quanto mais tempo, mais longe","fontes":["V1"]},
-        {"texto":"Segure {l2} e mexa o analógico direito de leve para atrair","fontes":["V1"]},
-        {"texto":"Quando morder, {r2} para fisgar","fontes":["V1"]}]}]},
-    {"id":"dormir","nome":"Dormir e passar o tempo","status":"nao-revisado","blocos":[
-      {"tipo":"lista","itens":[{"texto":"Na cama do Jason, a qualquer hora, dá para dormir até manhã, meio-dia ou anoitecer. Normalmente a Lucia volta para casa se estava fora","fontes":["V1"]}]}]}
+        {"texto":"Segure {l1} e escolha a vara em Equipamento","fontes":["W55","W56","W58"]},
+        {"texto":"Com a vara na mão, ative o foco ({l3} + {r3}) para ver onde há peixe","fontes":["V1","W55","W56"]},
+        {"texto":"Fique bem perto da água, sem nada na frente do lançamento. Dá para pescar do barco parado","fontes":["W55","W57","W58"]},
+        {"texto":"Com {l2} apertado, segure {r2} para puxar a vara e **solte para lançar**. Quanto mais tempo, mais longe","fontes":["V1","W55","W57","W58"]},
+        {"texto":"Gire o analógico direito devagar para atrair","fontes":["V1","W55","W57","W58"]},
+        {"texto":"Quando morder, aperte {r2} para fisgar","fontes":["V1","W55","W56","W57","W58"]},
+        {"texto":"Puxe o analógico esquerdo contra o peixe até ele cansar e gire o direito rápido para recolher","fontes":["W55","W56","W57","W58"]},
+        {"texto":"{bola} recolhe a linha para lançar de novo. Durante a briga, corta a linha","fontes":["W55","W57"]}]}]},
+    {"id":"dormir","nome":"Dormir e passar o tempo","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
+      {"tipo":"lista","itens":[{"texto":"Na cama do Jason, segure {triangulo} para descansar e aperte {quadrado} para dormir. Dá para acordar às 7h, 12h30, 18h ou por volta da meia-noite. Um guia só viu as duas primeiras opções","fontes":["V1","W70","W71","W72"]},
+        {"texto":"**Dormir não substitui salvar:** use Pausa → Jogo → Salvar","fontes":["W70","W71"]},
+        {"texto":"Normalmente a Lucia volta para casa se estava fora","fontes":["V1"],"duvida":"lucia-volta"}]}]}
   ]},
   {"id":"jason-e-lucia","nome":"Jason e Lucia","descricao":"Relacionamento, troca de personagem e ordens ao parceiro em GTA 6.","abre":[
     {"texto":"Ter os dois juntos dá duas barras de estamina e foco, um parceiro que não morre e um motorista extra.","fontes":["V5"]}
@@ -109,43 +120,44 @@
   {"id":"dinheiro","nome":"Dinheiro","descricao":"Como ganhar, guardar e economizar dinheiro em GTA 6, com o passo a passo do BuckMe.","abre":[
     {"texto":"O dinheiro do bolso some se você for preso ou morrer. Deposite num caixa eletrônico sempre que juntar um bom valor.","fontes":["V1","W35"]}
   ],"secoes":[
-    {"id":"numeros","nome":"Números para lembrar","status":"nao-revisado","blocos":[
+    {"id":"numeros","nome":"Números para lembrar","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"5.000","texto":"Primeira meta na Poupança Família do BuckMe","fontes":["V1","W22","W23"]},
         {"titulo":"12.500","texto":"Plano premium do app de entregas de carro","fontes":["V2","V4","W10","W12"]},
         {"titulo":"3 ou 5 por dia","texto":"Serviços grátis do plano premium: cada entrega ou conserto gasta um","fontes":["V4","W10","W12"],"duvida":"entregas-gratis"},
         {"titulo":"0","texto":"Custo de consertar com o Joey, quantas vezes quiser","fontes":["V1","T1"]},
         {"titulo":"100","texto":"Pular uma viagem no RydeMe, além da tarifa","fontes":["V1","W26","W27"]}]}]},
-    {"id":"guardar","nome":"Receber e guardar","status":"nao-revisado","blocos":[
+    {"id":"guardar","nome":"Receber e guardar","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Caixa de correio** em frente à casa: onde cai o pagamento enquanto você não tem conta no banco","fontes":["V1"]},
-        {"texto":"**Esconderijo ao lado da cama:** deposite e saque dinheiro vivo","fontes":["V1"]},
+        {"texto":"**Caixa de correio** em frente à casa: onde cai o pagamento no começo. Pegue com {triangulo}; o dinheiro vai para o **bolso**. Depois do BuckMe, as vendas caem no banco","fontes":["V1","W73","W74","W82"]},
+        {"texto":"**Esconderijo ao lado da cama:** guarda dinheiro vivo em segurança","fontes":["V1","W72","W73"]},
+        {"texto":"**Limites:** cada um leva até 20.000 no bolso. A conta do BuckMe começa com limite de 15.000, que sobe para 100.000 no capítulo 2","fontes":["W74","W79"]},
         {"texto":"**Risco:** preso ou morto, você **perde todo o dinheiro do bolso**, em qualquer ponto do jogo","fontes":["V1","W19","W35"]},
         {"texto":"**Equilíbrio:** leve só o bastante para comprar um disfarce numa fuga e guarde o resto","fontes":["V1"]}]}]},
-    {"id":"buckme","nome":"BuckMe passo a passo","status":"nao-revisado","blocos":[
+    {"id":"buckme","nome":"BuckMe passo a passo","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"passos","itens":[
         {"texto":"Deposite o dinheiro vivo em qualquer caixa eletrônico; ele cai no BuckMe","fontes":["V1","W35","W23"]},
         {"texto":"No app, aba **Poupança Família** → Transferência → ajuste o valor com as setas","fontes":["V1","W22"]},
         {"texto":"**Atenção:** o que entra na Poupança Família **não pode ser sacado**. Mande só o que não vai usar","fontes":["W22","W23"]},
-        {"texto":"Bateu 5.000? Um vídeo diz que isso libera novas missões. A meta seguinte é 100.000","fontes":["V1","W22"]}]}]},
-    {"id":"ganhar","nome":"Formas de ganhar","status":"nao-revisado","blocos":[
+        {"texto":"Bateu 5.000? Um vídeo diz que isso libera novas missões. A meta seguinte é 100.000","fontes":["V1","W22"],"duvida":"meta-de-5-mil"}]}]},
+    {"id":"ganhar","nome":"Formas de ganhar","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Forma","Como"],"linhas":[
-        {"celulas":["Assaltar loja de conveniência","Disfarçado, aponte a arma e ameace várias vezes; paga em parcelas"],"fontes":["V1"],"ver":{"titulo":"Passo a passo","rota":"/crimes/#loja-de-conveniencia"}},
+        {"celulas":["Assaltar loja de conveniência","Disfarçado, aponte a arma, ameace e pegue o dinheiro aos poucos. O mapa mostra quanto cada loja rende: quase sempre de 500 a 2.000. O atendente pode reagir"],"fontes":["V1","W77","W78","W74"],"ver":{"titulo":"Passo a passo","rota":"/crimes/#loja-de-conveniencia"}},
         {"celulas":["Caixa eletrônico da loja","Atire na tela durante o assalto"],"fontes":["V2","V4"]},
-        {"celulas":["Operações ilegais","Derrote grupos marcados em amarelo e pegue armas, itens e dinheiro"],"fontes":["V1","W35"],"ver":{"titulo":"Como achar","rota":"/crimes/#operacoes-ilegais"}},
-        {"celulas":["Vender espólios","Pelo parceiro, na garagem pessoal ou nos pontos de venda"],"fontes":["V2","V4"],"ver":{"titulo":"Espólios","rota":"/crimes/#espolios"}},
-        {"celulas":["Entregar carros de luxo","Com bônus por conservação (truque dos dois carros)"],"fontes":["V2","V5"],"duvida":"dois-carros","ver":{"titulo":"O truque","rota":"/veiculos/#dois-carros"}},
-        {"celulas":["Arrancar caixa eletrônico","Com guincho, mais tarde na história"],"fontes":["V2"],"ver":{"titulo":"Como abrir","rota":"/crimes/#caixas-eletronicos"}}]}]},
-    {"id":"gastar","nome":"Onde gastar e onde economizar","status":"nao-revisado","blocos":[
+        {"celulas":["Operações ilegais","Derrote grupos marcados em amarelo e pegue armas, itens e dinheiro. Eles atiram: vá com a vida cheia"],"fontes":["V1","W35","W80","W81"],"ver":{"titulo":"Como achar","rota":"/crimes/#operacoes-ilegais"}},
+        {"celulas":["Vender espólios","Leve a bolsa a um receptador, ou deixe no porta-malas do seu carro e mande o parceiro vender, por um pouco menos. A venda pela garagem vem mais adiante"],"fontes":["V2","V4","W82","W83","W84"],"ver":{"titulo":"Espólios","rota":"/crimes/#espolios"}},
+        {"celulas":["Entregar carros de luxo","Mais adiante na história. Carro sem dano paga bônus: num teste, 7.500 (truque dos dois carros)"],"fontes":["V2","V5","W92","W93"],"ver":{"titulo":"O truque","rota":"/veiculos/#dois-carros"}},
+        {"celulas":["Arrancar caixa eletrônico","Com um caminhão ou picape com guincho, mais tarde na história. Rende notas marcadas, que você vende a um receptador"],"fontes":["V2","W36","W78"],"ver":{"titulo":"Como abrir","rota":"/crimes/#caixas-eletronicos"}}]}]},
+    {"id":"gastar","nome":"Onde gastar e onde economizar","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Vale pagar:** o premium do app de entregas. Consertos de carro caro saem 2.000–3.000, então se paga rápido","fontes":["V2","V3","V4"]},
-        {"texto":"**Posto:** só para abastecer. Quanto mais vazio o tanque, mais caro","fontes":["V1"]},
-        {"texto":"**Evite no começo:** consertar na oficina (caro) e pular viagem no RydeMe","fontes":["V1"]}]}]},
-    {"id":"compras","nome":"Mercado e compras","status":"nao-revisado","blocos":[
+        {"texto":"**Vale pagar:** o premium do app de entregas. Consertos de carro caro saem 2.000–3.000, então se paga rápido","fontes":["V2","V3","V4","W10","W12"]},
+        {"texto":"**Posto:** abasteça lá. O preço depende de quanto falta no tanque e do dano do carro","fontes":["V1","W98"]},
+        {"texto":"**Evite no começo:** consertar na oficina (caro) e pular viagem no RydeMe","fontes":["V1","W13","W26"]}]}]},
+    {"id":"compras","nome":"Mercado e compras","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"No mapa: **Comidas e bebidas → Loja de conveniência**","fontes":["V1"]},
-        {"texto":"Coloque as compras no **porta-malas**; em casa, o Jason guarda tudo sozinho","fontes":["V1"]},
-        {"texto":"Leve barras de proteína, maçã, café, shakes, comida de pet e **petisco para pet** (distrai cachorros)","fontes":["V1","V4"]}]}]}
+        {"texto":"No mapa: **Comidas e bebidas → Lojas de conveniência** (ícone de garfo e faca)","fontes":["V1","W75","W76"]},
+        {"texto":"As compras vão para a geladeira de casa. Um vídeo diz para deixar no **porta-malas**, que o Jason guarda sozinho","fontes":["V1","W76"],"duvida":"compras-no-porta-malas"},
+        {"texto":"**Preços:** barra de proteína 3, maçã 1, shake 6 e petiscos para pet 6 (dez unidades). O petisco distrai cachorros","fontes":["V1","V4","W75"]}]}]}
   ]},
   {"id":"crimes","nome":"Crimes","descricao":"Assaltos, invasões com stealth, caixas eletrônicos e venda de espólios em GTA 6.","abre":[
     {"texto":"Todo assalto segue o mesmo princípio: entrar disfarçado, fugir com o carro ligado e trocar de visual antes que a polícia saiba quem você é.","fontes":["V1","V3","V5"]}
@@ -183,47 +195,49 @@
       {"tipo":"lista","itens":[{"texto":"No foco, carro com **dinheiro aparece em verde** e com **arma em vermelho**","fontes":["V2"]}]}]},
     {"id":"espolios","nome":"Espólios","status":"nao-revisado","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Venda pelo **parceiro** (marque antes um ponto que pague bem), nos **pontos de venda** do mapa ou no caixote da **garagem pessoal**, onde você escolhe o comprador","fontes":["V2","V4"]},
+        {"texto":"Venda pelo **parceiro** (marque antes um ponto que pague bem) ou nos **pontos de venda** do mapa. Mais adiante, também no caixote da **garagem pessoal**, onde você escolhe o comprador","fontes":["V2","V4","W82","W83","W84"]},
         {"texto":"A garagem também dá acesso ao inventário e ao armário de armas","fontes":["V2","V4"]}]}]}
   ]},
   {"id":"policia","nome":"Polícia","descricao":"Como a polícia de GTA 6 te reconhece e como despistar: rosto, traje, veículo e rotas de fuga.","abre":[
     {"texto":"A polícia te reconhece principalmente por três coisas: **rosto, traje e veículo**. Arma à mostra, parceiro e câmeras também contam. Para despistar, neutralize o que ela sabe e saia da área de busca.","fontes":["V1","W19"]}
   ],"secoes":[
-    {"id":"acionamento","nome":"Como a polícia é acionada","status":"nao-revisado","blocos":[
+    {"id":"acionamento","nome":"Como a polícia é acionada","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Testemunhas:** sem ninguém por perto, muitas vezes ninguém chama","fontes":["V1","W19"]},
-        {"texto":"**Quem está ligando:** no foco, essa pessoa solta uma pulsação. Neutralize antes da ligação","fontes":["V5"]},
-        {"texto":"**Alarme:** chama a polícia se houver testemunhas; para sozinho depois","fontes":["V1"]},
+        {"texto":"**Quem está ligando:** no foco, essa pessoa solta uma pulsação. Neutralize antes da ligação","fontes":["V5"],"duvida":"sinais-da-policia"},
+        {"texto":"**Alarme:** chama a polícia se houver testemunhas; para sozinho depois","fontes":["V1"],"duvida":"sinais-da-policia"},
         {"texto":"**Rastreador:** o comum não mostra onde você está. O **avançado**, que aparece mais adiante, te entrega se você andar devagar ou parar","fontes":["V5","W18"]},
         {"texto":"**Duas armas longas à mostra:** largue uma e a polícia vai embora sem estrela. Pistola dá para esconder com {l1}; arma longa, não","fontes":["V4","W19"]},
         {"texto":"**Câmeras** registram o crime. Dá para destruir a gravação no local, menos a que vai para a nuvem","fontes":["V4","W19"]}]}]},
-    {"id":"seu-status","nome":"Lendo o seu status","status":"nao-revisado","blocos":[
+    {"id":"seu-status","nome":"Lendo o seu status","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"sinais","itens":[
-        {"sinal":"branco","titulo":"Círculo ou seta branca","texto":"Estão te vendo agora (polícia ou bandidos)","fontes":["V2","V5","W53"]},
-        {"sinal":"preto","titulo":"Círculo preto ou cinza escuro","texto":"Cor padrão; numa perseguição, perderam a visão de você","fontes":["V2","V5"]},
-        {"sinal":"cinza","titulo":"Círculo cinza claro","texto":"Você está escondido (carro, parede, arbusto). A ajuda do jogo fala em seta cinza","fontes":["V2","V5","W53"]}]},
+        {"sinal":"branco","titulo":"Círculo branco","texto":"Estão te vendo agora (polícia ou bandidos). Um guia que cita a ajuda do jogo fala em **seta** branca","fontes":["V2","V5","W53","W89"],"duvida":"cor-da-seta"},
+        {"sinal":"preto","titulo":"Círculo preto ou cinza escuro","texto":"Posição normal, com a seta branca no meio. Numa perseguição, perderam a visão de você","fontes":["V2","V5","W89"],"duvida":"cor-da-seta"},
+        {"sinal":"cinza","titulo":"Círculo cinza claro","texto":"Você está escondido (carro, parede, arbusto). A seta também fica cinza","fontes":["V2","V5","W53","W89"]}]},
       {"tipo":"lista","itens":[
-        {"texto":"**Ondinhas na setinha:** você está fazendo barulho","fontes":["V2"]},
-        {"texto":"**Bússola:** trecho vermelho = polícia nessa direção; fuja pelo preto","fontes":["V4"]},
-        {"texto":"**Mapa:** a área grande é onde procuram, com ícones de rosto, traje e veículo conhecidos","fontes":["V1"]}]}]},
-    {"id":"neutralizar","nome":"Neutralizando o que sabem","status":"nao-revisado","blocos":[
+        {"texto":"**Ondinhas na setinha:** você está fazendo barulho","fontes":["V2"],"duvida":"sinais-da-policia"},
+        {"texto":"**Bússola:** trecho vermelho = polícia nessa direção; fuja pelo preto","fontes":["V4"],"duvida":"sinais-da-policia"},
+        {"texto":"**Mapa:** a área vermelha é onde procuram; saia dela. Ícones em círculo vermelho mostram o que a polícia sabe: rosto, traje, arma, carro ou dupla","fontes":["V1","W87","W88","W89"]}]}]},
+    {"id":"neutralizar","nome":"Neutralizando o que sabem","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Conhecido","Como neutralizar"],"linhas":[
-        {"celulas":["Rosto","Boné + óculos ({l1} → Itens), ou compre numa loja de conveniência"],"fontes":["V1"]},
-        {"celulas":["Traje","Compre qualquer peça numa loja de roupa"],"fontes":["V1","W19"]},
-        {"celulas":["Traje, sem loja","Porta-malas → Inventário ({l1}) → Itens → Trajes → Usar"],"fontes":["V1","W19"],"ver":{"titulo":"Salvar trajes","rota":"/trajes/#guarda-roupa"}},
+        {"celulas":["Rosto","Ponha ou tire acessórios: boné, óculos ou máscara ({l1} → Itens). Uma loja de conveniência também vende"],"fontes":["V1","W53","W87","W88"]},
+        {"celulas":["Traje","Troque o **traje inteiro** numa loja de roupa ou no guarda-roupa. Um vídeo diz que basta uma peça, mas um guia diz que não"],"fontes":["V1","W19","W87"],"duvida":"troca-de-traje"},
+        {"celulas":["Traje, sem loja","Porta-malas → Inventário ({l1}) → Itens → Trajes → Usar"],"fontes":["V1","W19","W87"],"ver":{"titulo":"Salvar trajes","rota":"/trajes/#guarda-roupa"}},
         {"celulas":["Traje, na rua","Tire a roupa de academia ou o traje descartável roubado"],"fontes":["V2","V5"]},
-        {"celulas":["Traje, na rua","**Técnica da jaqueta:** com jaqueta ou blazer no traje, equipar o colete tira a jaqueta e conta como troca (assalto sem colete)"],"fontes":["V5"]},
-        {"celulas":["Veículo","Pegue outro carro ou chame o seu"],"fontes":["V1","W19"]},
-        {"celulas":["Veículo","Pinte com cor básica; depois a garagem especializada devolve a pintura original"],"fontes":["V5"]},
-        {"celulas":["Veículo, rosto não","Com o carro parado, abaixe quando a viatura passar (segurar {bola})"],"fontes":["V4","W19"]}]}]},
-    {"id":"fuga","nome":"Rotas de fuga","status":"nao-revisado","blocos":[
+        {"celulas":["Traje, na rua","**Técnica da jaqueta:** com jaqueta ou blazer no traje, equipar o colete tira a jaqueta e conta como troca (assalto sem colete)"],"fontes":["V5"],"duvida":"troca-de-traje"},
+        {"celulas":["Veículo","Abandone o carro conhecido, longe da polícia, e pegue outro ou chame o seu"],"fontes":["V1","W19","W87","W88"]},
+        {"celulas":["Veículo","Pinte o carro. Um vídeo sugere cor básica e diz que a garagem especializada devolve a pintura original"],"fontes":["V5","W87"],"duvida":"oficina-so-em-video"},
+        {"celulas":["Veículo, rosto não","Com o carro parado, abaixe quando a viatura passar (segurar {bola})"],"fontes":["V4","W19","W53","W100"]}]}]},
+    {"id":"fuga","nome":"Rotas de fuga","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Mergulhar:** debaixo d'água você some da vista, mesmo com 3–4 estrelas. Quando o fôlego acaba você perde vida, mas usar **Zombix**, o item de cura, dentro d'água regenera e te mantém submerso","fontes":["V5"]},
-        {"texto":"**Arbustos e folhagens** escondem bem; confira se o círculo ficou cinza","fontes":["V5","W19","W53"]},
-        {"texto":"**Helicóptero:** atire no **rotor de cauda**","fontes":["V5"]},
-        {"texto":"**Pedir passagem:** colado atrás de um carro com a seta esquerda ligada, muitos abrem espaço","fontes":["V4"]}]},
+        {"texto":"**Mergulhar:** vá até o fundo, no mar ou no pântano ({r1} mergulha). A polícia perde você de vista","fontes":["V5","W53","W90"]},
+        {"texto":"**Fôlego:** quando acaba, você perde vida. Um vídeo diz que usar **Zombix** debaixo d'água te mantém submerso","fontes":["V5"],"duvida":"cura-debaixo-dagua"},
+        {"texto":"**Arbustos e folhagens** escondem bem; confira se o círculo ficou cinza","fontes":["V5","W19","W53","W90"]},
+        {"texto":"**Helicóptero:** acerte alguns tiros, até de pistola, e o piloto recua. Evite derrubar, porque o nível de procurado sobe. Túnel e copas de árvore também escondem","fontes":["W53","W91"]},
+        {"texto":"**Viaturas:** atire nos pneus para atrasar a perseguição","fontes":["W53"]},
+        {"texto":"**Pedir passagem:** ligue a seta atrás de um carro, e muitos abrem espaço","fontes":["V4","W100"]}]},
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Mais uma opção de fuga, mais tarde no jogo"},"itens":[
-        {"texto":"**Separar a dupla** fica possível mais tarde no jogo","fontes":["V1"]}]}]}
+        {"texto":"**Separar a dupla** fica possível mais tarde no jogo","fontes":["V1","W87","W88"]}]}]}
   ]},
   {"id":"combate","nome":"Combate e stealth","descricao":"Onde atirar, usos do foco, técnicas de tiroteio, luta corpo a corpo e stealth em GTA 6.","abre":[
     {"texto":"Neutralizar sem matar compensa: a mira parcial e os pontos de incapacitação mantêm o perfil criminal no lado profissional.","fontes":["V1"],"ver":{"titulo":"Perfil criminal","rota":"/perfil-criminal/"}}
@@ -270,31 +284,31 @@
   {"id":"veiculos","nome":"Guia de veículos","descricao":"Como analisar, roubar, consertar, personalizar e dirigir veículos em GTA 6.","abre":[
     {"texto":"Antes de roubar, analise o carro no app. Para consertar de graça, ligue para o Joey. O plano premium do Scooter Bros também inclui conserto.","fontes":["V1","V3","V4","W12","T1"]}
   ],"secoes":[
-    {"id":"catalogar","nome":"Catalogar carros (app WAiNK)","status":"nao-revisado","blocos":[
+    {"id":"catalogar","nome":"Catalogar carros (app WAiNK)","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Segure {cima}, abra o app, mire e segure {r1}. Mostra **alarme, rastreador e clonador de chave** e soma na coleção (ex.: 7 de 29 sedãs). {r3} dá mais detalhes","fontes":["V1","W6","W37"]},
-        {"texto":"Vale para caminhões, picapes e veículos de emergência. Analise sempre que passar por um estacionamento","fontes":["V1"]}]}]},
-    {"id":"roubar","nome":"Roubar carros","status":"nao-revisado","blocos":[
+        {"texto":"Vale para caminhões, picapes e veículos de emergência. Analise sempre que passar por um estacionamento","fontes":["V1"],"duvida":"dicas-de-veiculos"}]}]},
+    {"id":"roubar","nome":"Roubar carros","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Tipo","O que acontece"],"linhas":[
-        {"celulas":["Sem alarme nem rastreador","O mais seguro"],"fontes":["V1"]},
-        {"celulas":["Com alarme","Quebrar a janela aciona; com testemunhas, chama a polícia. A gazua (Slim Jim) não aciona"],"fontes":["V1","W18"]},
+        {"celulas":["Sem alarme nem rastreador","O mais seguro"],"fontes":["V1","W18"]},
+        {"celulas":["Com alarme","Quebrar a janela pode acionar o alarme e chamar atenção. A gazua (Slim Jim) não aciona"],"fontes":["V1","W18","W89","W94"]},
         {"celulas":["Com rastreador comum","Não mostra onde você está. Só impede modificar o carro até você registrar"],"fontes":["W18"]},
         {"celulas":["Rastreador avançado (mais adiante)","A polícia te acha se você andar devagar ou parar"],"fontes":["V5","W18"]}]},
       {"tipo":"lista","itens":[
-        {"texto":"**Ligação direta:** depois de quebrar a janela, ache o ponto certo no minigame","fontes":["V1"]},
+        {"texto":"**Ligação direta:** depois de entrar, leve o analógico esquerdo para a direita e o direito para a esquerda. Pare no ponto certo e segure até encher","fontes":["V1","W94"]},
         {"texto":"**Gazua (Slim Jim):** você ganha no capítulo 2. Abre a maioria dos carros em silêncio","fontes":["W18"]},
-        {"texto":"**Clonador de chave** (mais tarde): serve para os carros mais caros, e os NPCs geralmente nem percebem","fontes":["V2","W18"]},
-        {"texto":"O último veículo usado fica em cinza no mapa","fontes":["V1"]}]}]},
-    {"id":"dois-carros","nome":"Truque dos dois carros (entrega sem dano)","status":"nao-revisado","blocos":[
+        {"texto":"**Clonador de chave** (mais tarde): carros sem chave física só ligam com ele. Os NPCs geralmente nem percebem","fontes":["V2","W18","W94"]},
+        {"texto":"O último veículo **que não é seu** fica em cinza no mapa. Só o mais recente é marcado","fontes":["V1","W89"]}]}]},
+    {"id":"dois-carros","nome":"Truque dos dois carros (entrega sem dano)","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"passos","itens":[
-        {"texto":"Entre no carro roubado com Jason e Lucia","fontes":["V2","V5"]},
-        {"texto":"Segure {direita} e mande o parceiro **esperar**","fontes":["V2","V5"]},
-        {"texto":"Pegue outro carro, chame o seu ou peça um RydeMe","fontes":["V2","V5"]},
-        {"texto":"Segure {direita} de novo e mande ele **te seguir**","fontes":["V2","V5"]},
-        {"texto":"Ele leva o carro sem acionar o rastreador avançado, e o dano no caminho não conta: **bônus máximo de conservação**. No RydeMe dá até para pular a viagem","fontes":["V2","V5"],"duvida":"dois-carros"}]},
+        {"texto":"Entre no carro roubado com o parceiro","fontes":["V2","V5","W92"]},
+        {"texto":"Segure {direita} e mande o parceiro **esperar dentro** do carro. Saia sem dirigir","fontes":["V2","V5","W92"]},
+        {"texto":"Vá até o ponto de entrega num RydeMe ou em outro carro. Dentro de condomínio o RydeMe não busca: saia pela entrada antes","fontes":["V2","V5","W92"]},
+        {"texto":"Ao chegar, segure {direita} e mande ele **dirigir até você**. No teste, o carro apareceu em 10 a 15 segundos","fontes":["W92"]},
+        {"texto":"Assuma o volante e entregue com cuidado. O carro chega inteiro e paga o **bônus de conservação**. A 250 metros do destino do teste, o rastreador desligou","fontes":["V2","V5","W92"]}]},
       {"tipo":"lista","itens":[
-        {"texto":"**Alternativa:** consertar no posto a caminho da entrega também dá o bônus de boa condição, segundo um vídeo. Lembre que o posto só faz consertos pequenos","fontes":["V2","W11"]},
-        {"texto":"Dá para usar dois carros a qualquer hora: o parceiro dirige um, você outro","fontes":["V4"]}]}]},
+        {"texto":"**Alternativa:** consertar num posto perto da entrega também ajuda a manter o bônus. Lembre que o posto só faz consertos pequenos","fontes":["V2","W11","W93"]},
+        {"texto":"**A qualquer hora:** mande o parceiro dirigir e entre em outro veículo. Ele segue você","fontes":["V2","V4","V5","W100"]}]}]},
     {"id":"conserto","nome":"Conserto: do mais barato ao mais caro","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Preço","Como"],"linhas":[
         {"celulas":["Grátis","**Ligar para o Joey** (liberado depois da 1ª ida à oficina): ele conserta ou entrega o carro, mesmo destruído, quantas vezes quiser"],"fontes":["V1","T1","W11"]},
@@ -302,33 +316,33 @@
         {"celulas":["Incluso no premium","3 ou 5 serviços por dia: cada entrega ou conserto gasta um"],"fontes":["V3","V4","W10","W12"],"duvida":"entregas-gratis"},
         {"celulas":["Pago","**Posto de gasolina:** só consertos pequenos. Bom para aguentar até a oficina"],"fontes":["V1","V3","W11","W13"]},
         {"celulas":["Caro","**Oficina e Pay 'n' Spray:** conserto completo, na hora"],"fontes":["V1","W11","W13"]}]}]},
-    {"id":"personalizacao","nome":"Personalização útil","status":"nao-revisado","blocos":[
+    {"id":"personalizacao","nome":"Personalização útil","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Oficina:** personalização profunda, até do interior; kits prontos (inclusive o Retro da Ultimate) ou peça por peça","fontes":["V1"]},
-        {"texto":"**Kit de pneus** (garagem especializada no seu tipo de carro): asfalto melhora muito as curvas mas piora no off-road, e vice-versa","fontes":["V5"]},
-        {"texto":"**Snorkel** (só caminhonetes e 4x4; oficina especializada, ícone azul → Lataria → Snorkel): anda na água sem estragar o motor, desde que o snorkel fique acima da água","fontes":["V4"]},
-        {"texto":"**Barras de proteção** nos para-choques (garagem do Willy, só na Ultimate Edition): reduzem muito o dano de batidas de frente e de trás, mas são feias","fontes":["V5"]},
-        {"texto":"**Gancho atrás:** permite arrancar caixas eletrônicos","fontes":["V2"]}]}]},
-    {"id":"piloto-automatico","nome":"Piloto automático","status":"nao-revisado","blocos":[
+        {"texto":"**Oficina:** muda visual, lataria, desempenho, rodas e interior. Há kits prontos (o Retro é grátis na Ultimate) ou peça por peça. O kit completo **apaga** as escolhas anteriores","fontes":["V1","W95","W97"]},
+        {"texto":"**Pneus e suspensão:** pneu de terra e carro alto ajudam no off-road; carro baixo ajuda no asfalto. O ganho de um lado custa no outro","fontes":["V5","W96","W97"]},
+        {"texto":"**Snorkel** (Wasteland Off-Road, em Port Gellhorn, de 310 a 395): anda na água sem estragar o motor. Um vídeo diz que só serve em caminhonetes e 4x4 e que a ponta tem que ficar acima da água","fontes":["V4","W95"],"duvida":"oficina-so-em-video"},
+        {"texto":"**Barras de proteção** (One-Eyed Willie's, só na Ultimate Edition, de 465 a 580): reduzem o dano das batidas","fontes":["V5","W95","W96"]},
+        {"texto":"**Guincho:** é ele que arranca caixas eletrônicos. O **gancho de reboque** serve para puxar carreta, como a do jet ski do Jason","fontes":["W36","W97"]}]}]},
+    {"id":"piloto-automatico","nome":"Piloto automático","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Sozinho","texto":"Marque o destino com o carro ligado. Segure {baixo} e aperte {options} para a câmera cinematográfica → segure {bola} (no Clássico: {quadrado}). {l2}/{r2} mudam entre 3 velocidades. Respeita o trânsito. Para usar fora do asfalto, mude Auto Drive para sem restrição em Configurações → Jogabilidade","fontes":["V3","V4","F1","W24","W25"]},
         {"titulo":"Com o parceiro","texto":"Com alguém no volante, troque para o carona, segure {direita} e escolha **acelerar**. Ele sai dirigindo, sem o limite do trânsito","fontes":["V3","V4","W25"]},
-        {"titulo":"Barco","texto":"Saia com {triangulo} duas vezes: ele segue sozinho até o ponto marcado","fontes":["V3"]}]}]},
-    {"id":"viagem-rapida","nome":"Viagem rápida","status":"nao-revisado","blocos":[
+        {"titulo":"Barco","texto":"Também funciona, se der para chegar pela água. Saia com {triangulo} duas vezes: ele segue sozinho até o ponto marcado","fontes":["V3","W99"]}]}]},
+    {"id":"viagem-rapida","nome":"Viagem rápida","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**RydeMe** (como Uber; existe também o Paradise Taxi): padrão ou premium. Chega ao celular junto com o BuckMe. Apressar custa ~5; **pular a viagem** (segurar {l2}, depois {triangulo}) custa 100, além da tarifa. Ao chegar, chame seu carro","fontes":["V1","W26","W27"]}]},
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Outra viagem rápida, mais tarde no jogo"},"itens":[
-        {"texto":"**Serviço de carro do apartamento** (cap. 4): viagem rápida grátis","fontes":["V2"]}]}]},
-    {"id":"dirigir","nome":"Dirigir melhor","status":"nao-revisado","blocos":[
+        {"texto":"**Serviço de carro do apartamento** (cap. 4): viagem rápida grátis, pedida no tablet da suíte","fontes":["V2","W102"]}]}]},
+    {"id":"dirigir","nome":"Dirigir melhor","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Câmera de veículo na altura **alta**","fontes":["V2"]},
-        {"texto":"**Capacete** na moto evita mortes em quedas","fontes":["V5"]},
-        {"texto":"**Cavalo de pau** ({l2} + {r2}) para sair de lugares apertados","fontes":["V3"]},
+        {"texto":"**Capacete** na moto evita mortes em quedas","fontes":["V5"],"duvida":"dicas-de-veiculos"},
+        {"texto":"**Cavalo de pau** ({l2} + {r2}) para sair de lugares apertados","fontes":["V3"],"duvida":"dicas-de-veiculos"},
         {"texto":"**Empurrar ou desvirar:** ande contra a frente ou a traseira (ou a lateral, para desvirar) e segure {quadrado} (no Clássico: {bola}). Gasta estamina. Veículos muito grandes não se movem","fontes":["F1","V3","V4","W9"]},
         {"texto":"**Barcos:** para desencalhar, ande contra a traseira e segure {quadrado} (outras fontes dizem {l1} ou {r1}). Use reboque numa caminhonete ou SUV para levar o barco por terra","fontes":["F1","W54","W6"],"duvida":"desencalhar"},
         {"texto":"**Aviões:** {l3} em voo recolhe ou baixa o trem de pouso","fontes":["F1","W6"]},
-        {"texto":"**Gasolina** quase nunca acaba; veja com {baixo} e ache postos pelo ícone de carro no mapa → direita","fontes":["V1"]},
-        {"texto":"**Farol alto no automático** baixa sozinho quando vem alguém na outra faixa","fontes":["V3"]}]}]}
+        {"texto":"**Gasolina:** demora a acabar, mas acaba, até no meio de uma fuga. Veja com {baixo}. No mapa, os postos ficam na aba de veículos. O Joey entrega o carro, mas não abastece","fontes":["V1","W98","W101"]},
+        {"texto":"**Farol alto no automático** baixa sozinho quando vem alguém na outra faixa","fontes":["V3"],"duvida":"dicas-de-veiculos"}]}]}
   ]},
   {"id":"exploracao","nome":"Exploração","descricao":"Como ler o mapa de GTA 6 e achar atividades, missões escondidas e coleções.","abre":[
     {"texto":"Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre.","fontes":["V1","V5"]}

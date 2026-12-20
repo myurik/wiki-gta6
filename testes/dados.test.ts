@@ -62,7 +62,7 @@ test('checklists mantêm os ids da versão 1', () => {
 
 test('recusa dúvida que não está aberta', () => {
   const frase = { texto: 'Teste', fontes: ['V1'] };
-  assert.ok(fato.safeParse({ ...frase, duvida: 'dois-carros' }).success);
+  assert.ok(fato.safeParse({ ...frase, duvida: 'desencalhar' }).success);
   assert.equal(fato.safeParse({ ...frase, duvida: 'botoes-do-carro' }).success, false);
   assert.equal(fato.safeParse({ ...frase, duvida: 'nao-existe' }).success, false);
 });
