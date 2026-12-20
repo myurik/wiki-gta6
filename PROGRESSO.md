@@ -2,13 +2,12 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 5 prontas, com commit local. Nada foi enviado ao GitHub. A etapa 6 só começa com a aprovação do usuário.
+**Situação em 20/12/2026:** etapas 1 a 6 prontas. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
 - O usuário está no **final do capítulo 1**. Até ele avisar, nada da história principal do **capítulo 3 em diante** pode aparecer aberto, **nem nomes de missões**. Vai atrás do botão de spoiler (`<Spoiler nivel="historia">`), com título que não entregue nada. Vale também para as respostas no chat.
 - Etapa 5: cada fato confirmado pede uma fonte linkada, de preferência duas. O que não der para confirmar fica como "Confirmar", com nota do que foi tentado (campo `tentativa` em `duvidas.json`). Prioridade: Controles, Dinheiro, Rotina, Polícia, Veículos e easter eggs dos capítulos 1 e 2. Mostrar o resumo antes do commit.
-- Etapa 6: antes de criar o repositório no GitHub ou publicar, explicar o que será feito e **esperar a aprovação**.
 - Etapa 7: começar pelas missões e desbloqueios do **capítulo 2** e pelos **colecionáveis**.
 
 ## Etapas
@@ -17,7 +16,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [x] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
 - [x] 5. Checagem dos fatos da v1 na web, em três rodadas
-- [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
+- [x] 6. Publicação no GitHub Pages (conta `myurik`)
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
 
@@ -106,6 +105,13 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 
 **Teste alterado:** a busca por "dexerto" deixou de ter um resultado único; o caso agora usa "prodigy gamers".
 
+## Feito na etapa 6
+- Repositório público `myurik/wiki-gta6`, com o histórico todo. O usuário aprovou manter o nome completo nos commits.
+- `.github/workflows/publicar.yml`: a cada push na `main`, roda `npm run build` com `BASE_PATH=/wiki-gta6` e publica no Pages. O `npm run testar` não roda lá: rodar no PC antes do push.
+- As páginas têm `noindex, nofollow`, a pedido do usuário ("por enquanto"). Para liberar o Google, apagar a linha `robots` em `src/layouts/Base.astro`.
+- Conferido no ar, em 360 e 1280 px: páginas, busca, checklists, avisos fechados, 404 e HTTPS. A v1 (`legado/`) fica só no repositório, não no site.
+- GitHub CLI (`gh`) instalado e logado como `myurik`. Se o terminal não achar o `gh`, abrir um novo.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -147,7 +153,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **TypeScript 6**, porque o `@astrojs/check` ainda não aceita o 7.
 
 ## Pendências do usuário
-- **Antes da etapa 6 (publicação), lembrar o usuário** de abrir o jogo e testar as dúvidas marcadas como "Teste no jogo" em "Pontos a confirmar" (`/a-confirmar/`), incluindo o **desencalhar barco** (Quadrado, L1 ou R1).
+- Testar no jogo as dúvidas marcadas como "Teste no jogo" em "Pontos a confirmar" (`/a-confirmar/`), incluindo o **desencalhar barco** (Quadrado, L1 ou R1). O usuário já foi lembrado e preferiu publicar antes. Registrar os resultados como fonte tipo `teste`, T2 em diante.
+- **Antes de sair do capítulo 1:** `operacoes-no-capitulo-1` e `habitos-de-foco` (a Dolores pode sumir depois).
 
 ## Pendências
 - **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
@@ -155,8 +162,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Etapa 6: publicação no GitHub Pages.** Não começar sozinho:
-1. Lembrar o usuário dos testes de "Pendências do usuário" e registrar os resultados (fonte tipo `teste`, T2 em diante).
-2. Explicar o que será feito (criar o repositório, enviar, ligar o Pages) e esperar a aprovação.
+**Etapa 7: pesquisa de conteúdo novo.** Esperar o usuário pedir para começar:
+1. Perguntar se há resultados dos testes de "Pendências do usuário" e registrar.
+2. Começar pelas missões e desbloqueios do capítulo 2 e pelos colecionáveis.
 
 No chat, não citar nada do capítulo 3 em diante.
