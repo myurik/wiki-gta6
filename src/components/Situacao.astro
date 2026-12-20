@@ -1,0 +1,11 @@
+---
+// Situação de um item. "Não revisado" fica de fora: o aviso no topo da página (AvisoRevisao) já diz isso.
+import Status from './Status.astro';
+
+interface Props {
+  valor: 'confirmado' | 'uma-fonte' | 'confirmar' | 'nao-revisado';
+}
+const { valor } = Astro.props;
+---
+
+{valor !== 'nao-revisado' && <>{' '}<Status valor={valor} /></>}

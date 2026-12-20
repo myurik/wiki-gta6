@@ -3,7 +3,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
-import { camposComuns, fato, fonte, regrasComuns } from '../src/lib/esquemas.ts';
+import * as esquemas from '../src/lib/esquemas.ts';
+
+const { camposComuns, fato, regrasComuns } = esquemas;
+const modelos: Record<string, z.ZodType> = {
+  'fontes.json': esquemas.fonte,
+  'controles.json': esquemas.controle,
+  'configuracoes.json': esquemas.configuracao,
+  'trajes.json': esquemas.traje,
+  'easter-eggs.json': esquemas.easterEgg,
+  'checklists.json': esquemas.checklist,
+  'duvidas.json': esquemas.pontoAberto,
+};
 
 const pasta = new URL('../src/data/', import.meta.url);
 const arquivos = readdirSync(pasta).filter((a) => a.endsWith('.json'));
@@ -19,8 +30,29 @@ for (const arquivo of arquivos) {
   });
 }
 
-test('fontes.json segue o modelo', () => {
-  z.array(fonte).parse(JSON.parse(readFileSync(new URL('fontes.json', pasta), 'utf8')));
+for (const arquivo of arquivos) {
+  test(`${arquivo} segue o modelo`, () => {
+    assert.ok(modelos[arquivo], 'Falta o modelo deste arquivo');
+    z.array(modelos[arquivo]).parse(JSON.parse(readFileSync(new URL(arquivo, pasta), 'utf8')));
+  });
+}
+
+// Trocar um destes ids apaga o que a pessoa já marcou. Itens novos entram no fim da lista.
+test('checklists mantêm os ids da versão 1', () => {
+  const listas: { id: string; itens: { id: string }[] }[] = JSON.parse(readFileSync(new URL('checklists.json', pasta), 'utf8'));
+  for (const [letra, total] of Object.entries({ a: 7, b: 7, c: 6, d: 6, e: 14 })) {
+    const ids = listas.find((l) => l.id === letra)?.itens.map((i) => i.id) ?? [];
+    assert.deepEqual(ids.slice(0, total), Array.from({ length: total }, (_, n) => letra + (n + 1)));
+  }
+  const todos = listas.flatMap((l) => l.itens.map((i) => i.id));
+  assert.equal(new Set(todos).size, todos.length);
+});
+
+test('recusa dúvida que não está aberta', () => {
+  const frase = { texto: 'Teste', fontes: ['V1'] };
+  assert.ok(fato.safeParse({ ...frase, duvida: 'empurrar-carro' }).success);
+  assert.equal(fato.safeParse({ ...frase, duvida: 'botoes-do-carro' }).success, false);
+  assert.equal(fato.safeParse({ ...frase, duvida: 'nao-existe' }).success, false);
 });
 
 test('item válido passa', () => {

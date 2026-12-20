@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
+import Fontes from '../components/Fontes.astro';
+import Situacao from '../components/Situacao.astro';
+import Texto from '../components/Texto.astro';
+import { listar } from '../lib/dados.ts';
+
+const opcoes = await listar('configuracoes');
+---
+
+<Base titulo="Configurações" descricao="O que ajustar em GTA 6 antes de jogar: mira, legendas, minimapa, câmera e unidades.">
+  <h1>Configurações recomendadas</h1>
+  <p class="abre">Ajuste isto logo no começo: muda a mira, a leitura da tela e a direção.</p>
+  <AvisoRevisao itens={opcoes} />
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Opção</th><th>Use</th><th>Por quê</th></tr></thead>
+      <tbody>
+        {
+          opcoes.map((o) => (
+            <tr id={o.id}>
+              <td data-titulo="Opção">{o.nome}</td>
+              <td data-titulo="Use"><strong>{o.recomendado}</strong></td>
+              <td data-titulo="Por quê">
+                <div><Texto valor={o.resumo} /><Fontes ids={o.fontes} /><Situacao valor={o.status} /></div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  @media (min-width: 641px) {
+    th:first-child { width: 28%; }
+    th:nth-child(2) { width: 25%; }
+  }
+</style>

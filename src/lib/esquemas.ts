@@ -1,9 +1,11 @@
 // Regras de validação dos arquivos em src/data. Se algo aqui falhar, o build para.
 import { z } from 'astro/zod';
+import listaDuvidas from '../data/duvidas.json' with { type: 'json' };
 import listaFontes from '../data/fontes.json' with { type: 'json' };
 import { lerTexto } from './texto.ts';
 
 const codigos = new Set(listaFontes.map((f) => f.id));
+const duvidasAbertas = new Set(listaDuvidas.filter((d) => !d.resolvida).map((d) => d.id));
 
 const data = z.iso.date();
 
@@ -35,11 +37,17 @@ export const fontes = z
   .min(1, 'Toda informação precisa de pelo menos uma fonte')
   .refine((l) => new Set(l).size === l.length, 'Fonte repetida');
 
+/** Id de um ponto ainda aberto em duvidas.json. Mostra a etiqueta "Confirmar" com link para ele. */
+const duvida = z
+  .string()
+  .refine((d) => duvidasAbertas.has(d), { error: (i) => `Dúvida não cadastrada ou já resolvida: ${i.input}` })
+  .optional();
+
 /** Uma frase, um passo ou uma observação com as próprias fontes. */
 export const fato = z.strictObject({
   texto,
   fontes,
-  confirmar: z.boolean().default(false),
+  duvida,
 });
 
 /** Campos comuns. Uso: z.strictObject({ ...camposComuns, outros }).superRefine(regrasComuns) */
@@ -66,3 +74,84 @@ export function regrasComuns(
     ctx.addIssue({ code: 'custom', path: ['verificadoEm'], message: 'Item revisado precisa da data da checagem' });
   }
 }
+
+const comSpoiler = z.enum(['secundario', 'historia']);
+
+export const controle = z
+  .strictObject({
+    ...camposComuns,
+    grupo: z.enum(['a-pe', 'combate', 'veiculo', 'barcos-e-avioes']),
+    comando: texto,
+    /** Só quando o botão muda no esquema Clássico. */
+    classico: texto.optional(),
+    duvida,
+  })
+  .superRefine(regrasComuns);
+
+/** O motivo da recomendação vai em "resumo". */
+export const configuracao = z
+  .strictObject({ ...camposComuns, resumo: texto, recomendado: z.string().min(1) })
+  .superRefine(regrasComuns);
+
+export const traje = z
+  .strictObject({
+    ...camposComuns,
+    duvida,
+    pecas: z
+      .array(
+        z.strictObject({
+          peca: z.string().min(1),
+          onde: texto,
+          escolha: texto,
+          /** Detalhe que entrega a história: fica atrás do botão de spoiler. */
+          historia: texto.optional(),
+        }),
+      )
+      .min(1),
+  })
+  .superRefine(regrasComuns);
+
+export const easterEgg = z
+  .strictObject({
+    ...camposComuns,
+    spoiler: comSpoiler,
+    categoria: z.enum(['melhoria', 'furacao', 'recompensa', 'terror', 'referencia', 'sem-passos']),
+    /** Título que aparece com o spoiler fechado. Não pode entregar o segredo. */
+    pista: z.string().min(1).optional(),
+    /** Etiquetas curtas: onde, quando e com quem. */
+    detalhes: z.array(z.string().min(1)).default([]),
+    recompensa: texto.optional(),
+    partes: z
+      .array(z.strictObject({ titulo: z.string().min(1).optional(), intro: fato.optional(), passos: z.array(fato).min(1) }))
+      .default([]),
+    notas: z.array(fato).default([]),
+    duvida,
+  })
+  .superRefine(regrasComuns)
+  .superRefine((item, ctx) => {
+    if ((item.categoria === 'melhoria' || item.categoria === 'furacao') && !item.pista) {
+      ctx.addIssue({ code: 'custom', path: ['pista'], message: 'Esta categoria precisa de um título sem spoiler' });
+    }
+  });
+
+/** Os ids são as chaves salvas no navegador (gta6wiki-ck): nunca mudar nem reaproveitar. */
+export const checklist = z.strictObject({
+  id: z.string().regex(/^[a-z]$/),
+  nome: z.string().min(1),
+  spoiler: comSpoiler.optional(),
+  itens: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z]\d+$/),
+        texto,
+        /** Página com os detalhes e as fontes. O link só aparece quando a página existe. */
+        ver: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/),
+      }),
+    )
+    .min(1),
+});
+
+/** O que cada fonte diz vai em "resumo". */
+export const pontoAberto = z
+  .strictObject({ ...camposComuns, resumo: texto, situacao: texto, resolvida: z.boolean() })
+  .superRefine(regrasComuns);

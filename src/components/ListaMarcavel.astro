@@ -1,0 +1,114 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from './Texto.astro';
+import { existe, planejada } from '../lib/menu.ts';
+import { lerTexto } from '../lib/texto.ts';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  lista: CollectionEntry<'checklists'>['data'];
+}
+const itens = Astro.props.lista.itens.map((i) => {
+  const rota = i.ver.split('#')[0]!;
+  if (!planejada(rota)) throw new Error(`Checklist ${i.id}: a rota ${rota} não está em src/lib/menu.ts`);
+  const semMarcas = lerTexto(i.texto).map((p) => p.valor).join('');
+  return { ...i, link: existe(rota) ? url(i.ver) : undefined, semMarcas };
+});
+---
+
+<div class="lista" data-lista>
+  <div class="cabeca">
+    <p data-feitos aria-live="polite">{`0 de ${itens.length}`}</p>
+    <button type="button" data-desmarcar disabled>Desmarcar tudo</button>
+  </div>
+  <ul>
+    {
+      itens.map((i) => (
+        <li>
+          <label>
+            <input type="checkbox" id={i.id} autocomplete="off" />
+            <span><Texto valor={i.texto} /></span>
+          </label>
+          {i.link && <a href={i.link} aria-label={`Ver: ${i.semMarcas}`}>Ver</a>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  // Mesma chave e mesmos ids da versão 1: { "a1": true, ... }
+  const CHAVE = 'gta6wiki-ck';
+  const ler = (): Record<string, boolean> => {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
+      return salvo && typeof salvo === 'object' && !Array.isArray(salvo) ? salvo : {};
+    } catch {
+      return {};
+    }
+  };
+  // Lê de novo antes de gravar, para não apagar o que outra aba marcou.
+  const gravar = (caixas: HTMLInputElement[]) => {
+    const tudo = ler();
+    for (const c of caixas) tudo[c.id] = c.checked;
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(tudo));
+    } catch {}
+  };
+
+  for (const lista of document.querySelectorAll<HTMLElement>('[data-lista]')) {
+    const caixas = [...lista.querySelectorAll<HTMLInputElement>('input')];
+    const feitos = lista.querySelector('[data-feitos]')!;
+    const botao = lista.querySelector<HTMLButtonElement>('[data-desmarcar]')!;
+    let desfazer: HTMLInputElement[] = [];
+
+    const mostrar = () => {
+      const n = caixas.filter((c) => c.checked).length;
+      feitos.textContent = `${n} de ${caixas.length}`;
+      botao.textContent = desfazer.length ? 'Desfazer' : 'Desmarcar tudo';
+      botao.disabled = !n && !desfazer.length;
+    };
+    const carregar = () => {
+      const salvo = ler();
+      for (const c of caixas) c.checked = salvo[c.id] === true;
+      desfazer = [];
+      mostrar();
+    };
+
+    for (const c of caixas) {
+      c.addEventListener('change', () => {
+        desfazer = [];
+        gravar([c]);
+        mostrar();
+      });
+    }
+    botao.addEventListener('click', () => {
+      const voltar = desfazer;
+      desfazer = voltar.length ? [] : caixas.filter((c) => c.checked);
+      for (const c of caixas) c.checked = voltar.includes(c);
+      gravar(caixas);
+      mostrar();
+    });
+    addEventListener('storage', (e) => {
+      if (e.key === CHAVE || e.key === null) carregar();
+    });
+    carregar();
+  }
+</script>
+
+<style>
+  .lista { margin: 12px 0; padding: 8px; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }
+  .cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 4px 12px; }
+  .cabeca p { margin: 0; color: var(--suave); font-size: 15px; font-weight: 600; }
+  button {
+    min-height: 44px; padding: 0 14px; background: none; border: 0; border-radius: 999px;
+    color: var(--rosa-texto); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { visibility: hidden; }
+  ul { margin: 0; padding: 0; list-style: none; max-width: none; }
+  li { display: flex; align-items: center; margin: 0; border-top: 1px solid var(--linha); }
+  label { flex: 1; display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 12px; cursor: pointer; }
+  input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--rosa); cursor: pointer; }
+  input:checked + span { color: var(--suave); text-decoration: line-through; }
+  a { flex: none; display: grid; place-items: center; min-width: 48px; min-height: 48px; font-size: 14px; font-weight: 600; }
+</style>

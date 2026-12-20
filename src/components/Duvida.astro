@@ -1,0 +1,16 @@
+---
+// Etiqueta "Confirmar", com link para o ponto em aberto. Sem id, não mostra nada.
+import { url } from '../lib/url.ts';
+
+interface Props {
+  id?: string | undefined;
+}
+const { id } = Astro.props;
+---
+
+{id && <>{' '}<a class="etiqueta" href={url(`/a-confirmar/#${id}`)}>Confirmar</a></>}
+
+<style>
+  a { background: var(--ambar-claro); color: var(--ambar-texto); }
+  a:hover { text-decoration: underline; }
+</style>

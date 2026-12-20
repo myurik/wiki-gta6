@@ -3,18 +3,35 @@
 interface Props {
   nivel: 'secundario' | 'historia';
   titulo: string;
+  id?: string;
 }
-const { nivel, titulo } = Astro.props;
+const { nivel, titulo, id } = Astro.props;
 const aviso = nivel === 'historia' ? 'Spoiler da história principal' : 'Spoiler de missão secundária';
 ---
 
-<details class={nivel}>
+<details class={nivel} id={id}>
   <summary>
     <span class="nomes"><span class="aviso">{aviso}</span><strong>{titulo}</strong></span>
     <span class="acao"><span class="mostrar">Mostrar</span><span class="esconder">Esconder</span></span>
   </summary>
   <div class="dentro"><slot /></div>
 </details>
+
+<script>
+  // Um link direto para um item abre os avisos em volta dele. Os da história principal continuam fechados.
+  const abrir = () => {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let aviso = alvo?.closest('details');
+    if (!alvo || !aviso) return;
+    for (; aviso; aviso = aviso.parentElement?.closest('details')) {
+      if (aviso.classList.contains('historia')) return;
+      aviso.open = true;
+    }
+    alvo.scrollIntoView();
+  };
+  abrir();
+  addEventListener('hashchange', abrir);
+</script>
 
 <style>
   details { margin: 14px 0; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }

@@ -92,3 +92,11 @@ a.cartao:hover { border-color: var(--rosa); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.tabela small { display: block; color: var(--suave); font-size: 14px; font-weight: 400; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; list-style: none; max-width: none; }
+.atalhos li { margin: 0; }
+.atalhos a {
+  display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--painel); border: 1px solid var(--linha); font-size: 15px; font-weight: 600; text-decoration: none;
+}

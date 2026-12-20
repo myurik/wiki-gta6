@@ -125,6 +125,32 @@ for (const l of links) {
 // Menu do celular e troca de tema.
 const ctx = await nav.newContext({ viewport: { width: 360, height: 740 }, colorScheme: 'light' });
 const pag = await ctx.newPage();
+
+// Checklists: usa as marcas da versão 1, salva, desfaz e não apaga chaves que não conhece.
+const salvo = () => pag.evaluate(() => JSON.parse(localStorage.getItem('gta6wiki-ck')));
+await pag.goto(origem + base);
+await pag.evaluate(() => localStorage.setItem('gta6wiki-ck', '{"a1":true,"a2":false,"z9":true}'));
+await pag.goto(`${origem}${base}checklists/`);
+if (!(await pag.isChecked('#a1'))) problemas.push('checklist: não leu a marca da versão 1');
+await pag.check('#a3');
+await pag.reload();
+if (!(await pag.isChecked('#a1')) || !(await pag.isChecked('#a3')) || (await pag.isChecked('#a2'))) problemas.push('checklist: não manteve as marcas ao recarregar');
+const botaoA = pag.locator('#lista-a [data-desmarcar]');
+await botaoA.click();
+let marcas = await salvo();
+if (marcas.a1 || marcas.a3 || !marcas.z9) problemas.push('checklist: "Desmarcar tudo" salvou errado');
+await botaoA.click();
+marcas = await salvo();
+if (!marcas.a1 || !marcas.a3 || marcas.a2) problemas.push('checklist: "Desfazer" não voltou as marcas');
+if ((await pag.textContent('#lista-a [data-feitos]')) !== '2 de 7') problemas.push('checklist: contagem errada');
+
+// Spoilers: fechados por padrão, e um link direto abre só o aviso em volta do item.
+await pag.goto(`${origem}${base}easter-eggs/`);
+if (await pag.locator('main details[open]').count()) problemas.push('há spoiler aberto ao entrar na página');
+await pag.goto(`${origem}${base}easter-eggs/#papagaio-falante`);
+await pag.reload();
+if (!(await pag.locator('#papagaio-falante').isVisible())) problemas.push('link direto não abre o spoiler');
+if ((await pag.locator('main details[open]').count()) !== 1) problemas.push('link direto abriu spoilers a mais');
 await pag.goto(origem + base);
 await pag.click('#abrir-menu');
 if (!(await pag.locator('#menu').isVisible())) problemas.push('o menu do celular não abre');

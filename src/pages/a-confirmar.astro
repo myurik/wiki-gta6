@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
+import Fontes from '../components/Fontes.astro';
+import Situacao from '../components/Situacao.astro';
+import Spoiler from '../components/Spoiler.astro';
+import Texto from '../components/Texto.astro';
+import { listar } from '../lib/dados.ts';
+
+const todos = await listar('duvidas');
+const ondes = { nenhum: '', secundario: ' nos easter eggs', historia: ' na história' } as const;
+const grupos = [false, true]
+  .flatMap((resolvida) =>
+    (['nenhum', 'secundario', 'historia'] as const).map((spoiler) => ({
+      titulo: (resolvida ? 'Resolvidos' : 'Em aberto') + ondes[spoiler],
+      coluna: resolvida ? 'Conclusão' : 'O que fazer',
+      spoiler,
+      itens: todos.filter((d) => d.resolvida === resolvida && d.spoiler === spoiler),
+    })),
+  )
+  .filter((g) => g.itens.length);
+---
+
+<Base titulo="Pontos a confirmar" descricao="Onde as fontes sobre GTA 6 discordam ou um nome pode estar errado.">
+  <h1>Pontos a confirmar</h1>
+  <p class="abre">Aqui as fontes discordam, ou um nome veio da legenda automática. Se puder, teste no seu jogo.</p>
+  <AvisoRevisao itens={todos} />
+  <p>
+    Nos botões de carro, a matéria da Flow Games<Fontes ids={['F1']} /> bate com o vídeo<Fontes ids={['V4']} />: devem
+    ser os do esquema Padrão. Este outro vídeo joga no Clássico<Fontes ids={['V3']} />.
+  </p>
+  {
+    grupos.map((g) => {
+      const tabela = (
+        <div class="tabela">
+          <table>
+            <thead><tr><th>Ponto</th><th>Fontes dizem</th><th>{g.coluna}</th></tr></thead>
+            <tbody>
+              {g.itens.map((d) => (
+                <tr id={d.id}>
+                  <td data-titulo="Ponto"><div>{d.nome}<Situacao valor={d.status} /></div></td>
+                  <td data-titulo="Fontes dizem"><div><Texto valor={d.resumo} /><Fontes ids={d.fontes} /></div></td>
+                  <td data-titulo={g.coluna}><div><Texto valor={d.situacao} /></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      return (
+        <section>
+          <h2>{g.titulo}</h2>
+          {g.spoiler === 'nenhum' ? tabela : <Spoiler nivel={g.spoiler} titulo="Cita segredos pelo nome">{tabela}</Spoiler>}
+        </section>
+      );
+    })
+  }
+</Base>
+
+<style>
+  @media (min-width: 641px) {
+    th:first-child { width: 25%; }
+    th:last-child { width: 30%; }
+  }
+</style>

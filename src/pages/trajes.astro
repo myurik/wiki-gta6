@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
+import Duvida from '../components/Duvida.astro';
+import Fato from '../components/Fato.astro';
+import Fontes from '../components/Fontes.astro';
+import Situacao from '../components/Situacao.astro';
+import Spoiler from '../components/Spoiler.astro';
+import Texto from '../components/Texto.astro';
+import { listar } from '../lib/dados.ts';
+
+const trajes = await listar('trajes');
+const salvar = [
+  { texto: 'No guarda-roupa do Jason, monte o traje', fontes: ['V1'] },
+  { texto: 'Em **Trajes salvos**, escolha um espaço e aperte {triangulo} (segure para excluir)', fontes: ['V1'] },
+  { texto: 'Aperte {quadrado} para guardar no **porta-malas** (aparece um carrinho)', fontes: ['V1'] },
+  { texto: 'Inclua boné e óculos escuros nos trajes de fuga', fontes: ['V1'] },
+];
+const dicas = [
+  { texto: 'Algumas peças têm estilos: jaqueta aberta ou fechada, mangas arregaçadas, com ou sem camiseta', fontes: ['V4'] },
+  {
+    texto: 'Há trajes por atividade: academia, caça e mergulho. Academia e mergulho funcionam como descartáveis. Roupas esportivas estão nas lojas de esporte de Vice City',
+    fontes: ['V2', 'V5'],
+  },
+];
+---
+
+<Base titulo="Trajes" descricao="Como salvar trajes de fuga no porta-malas e montar visuais temáticos para o Jason.">
+  <h1>Trajes</h1>
+  <p class="abre">
+    Salve trajes prontos no porta-malas para fugir<Fontes ids={['V1']} /> e monte os temáticos para o
+    Jason<Fontes ids={['V6']} />.
+  </p>
+  <AvisoRevisao itens={trajes} />
+
+  <h2 id="guarda-roupa">Guarda-roupa e trajes salvos</h2>
+  <ol>{salvar.map((f) => <li><Fato valor={f} /></li>)}</ol>
+  <ul>{dicas.map((f) => <li><Fato valor={f} /></li>)}</ul>
+
+  <h2>Trajes temáticos</h2>
+  <p>Os nomes das lojas vêm da legenda automática do vídeo e podem estar com a grafia errada.</p>
+  {
+    trajes.map((t) => (
+      <section id={t.id}>
+        <h3>{t.nome}<Fontes ids={t.fontes} /><Duvida id={t.duvida} /><Situacao valor={t.status} /></h3>
+        {t.resumo && <p><Texto valor={t.resumo} /></p>}
+        <div class="tabela">
+          <table>
+            <thead><tr><th>Peça</th><th>Onde</th><th>Escolha</th></tr></thead>
+            <tbody>
+              {t.pecas.map((p) => (
+                <tr>
+                  <td data-titulo="Peça">{p.peca}</td>
+                  <td data-titulo="Onde"><div><Texto valor={p.onde} /></div></td>
+                  <td data-titulo="Escolha"><div><Texto valor={p.escolha} /></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {t.pecas.map((p) => p.historia && (
+          <Spoiler nivel="historia" titulo={`${p.peca}: quando você consegue`}>
+            <p><Texto valor={p.historia} /><Fontes ids={t.fontes} /></p>
+          </Spoiler>
+        ))}
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  @media (min-width: 641px) {
+    th:first-child { width: 20%; }
+    th:nth-child(2) { width: 36%; }
+  }
+</style>

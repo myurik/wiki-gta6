@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
+import Duvida from '../components/Duvida.astro';
+import Fontes from '../components/Fontes.astro';
+import Situacao from '../components/Situacao.astro';
+import Texto from '../components/Texto.astro';
+import { listar } from '../lib/dados.ts';
+
+const todos = await listar('controles');
+const grupos = [
+  { id: 'a-pe', titulo: 'A pé' },
+  { id: 'combate', titulo: 'Combate' },
+  { id: 'veiculo', titulo: 'No veículo' },
+  { id: 'barcos-e-avioes', titulo: 'Barcos e aviões' },
+].map((g) => ({ ...g, itens: todos.filter((c) => c.grupo === g.id) }));
+---
+
+<Base titulo="Controles" descricao="Comandos de GTA 6 que o jogo não explica: a pé, em combate, no veículo, em barcos e aviões.">
+  <h1>Controles e atalhos</h1>
+  <p class="abre">
+    Os botões seguem o esquema <strong>Padrão</strong><Fontes ids={['F1']} />. Quando muda no Clássico, a variação
+    aparece na mesma linha<Fontes ids={['V3']} />.
+  </p>
+  <AvisoRevisao itens={todos} />
+  <ul class="atalhos">{grupos.map((g) => <li><a href={`#${g.id}`}>{g.titulo}</a></li>)}</ul>
+  {
+    grupos.map((g) => (
+      <section>
+        <h2 id={g.id}>{g.titulo}</h2>
+        <div class="tabela">
+          <table>
+            <thead><tr><th>Ação</th><th>Comando</th><th>Fonte</th></tr></thead>
+            <tbody>
+              {g.itens.map((c) => (
+                <tr id={c.id}>
+                  <td data-titulo="Ação">
+                    <div>
+                      {c.nome}
+                      {c.resumo && <small><Texto valor={c.resumo} /></small>}
+                    </div>
+                  </td>
+                  <td data-titulo="Comando">
+                    <div>
+                      <Texto valor={c.comando} />
+                      {c.classico && <>{' '}<span class="classico">(no Clássico: <Texto valor={c.classico} />)</span></>}
+                    </div>
+                  </td>
+                  <td data-titulo="Fonte">
+                    <div><Fontes ids={c.fontes} /><Duvida id={c.duvida} /><Situacao valor={c.status} /></div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .classico { color: var(--suave); }
+  @media (min-width: 641px) {
+    th:first-child { width: 34%; }
+    th:last-child { width: 22%; }
+  }
+</style>

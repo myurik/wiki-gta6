@@ -1,0 +1,19 @@
+[
+  {"id":"esquema","nome":"Controles → Esquema","recomendado":"Padrão (ou Clássico se vem do GTA V)","resumo":"Clássico corre no {x}; Canhoto espelha o Padrão, com tiro no {l2}. Dá para ver como fica a pé, em veículo e em aeronave","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"mira","nome":"Jogabilidade → Mira","recomendado":"Parcial","resumo":"Trava um pouco no alvo mas deixa mirar livre; facilita tiros não letais, bons para o perfil criminal","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"assistencia-de-disparo","nome":"Assistência de disparo","recomendado":"Ligada","resumo":"Ajuda a trocar de alvo e acerta sozinha quem está a 3–4 passos, só com {r2}","fontes":["V1","V4"],"status":"nao-revisado"},
+  {"id":"assistencia-em-veiculos","nome":"Assistência para atirar em veículos","recomendado":"Ligada","resumo":"Ajuda nas perseguições","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"sacar-rapido","nome":"Sacar arma rápido","recomendado":"Ligada","resumo":"{l2} + {r2} já saca a última arma usada","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"guardar-arma","nome":"Guardar arma no veículo","recomendado":"Automático no começo","resumo":"Manual só se quiser escolher arma por arma","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"danos-reduzidos","nome":"Danos reduzidos ao veículo","recomendado":"Desligado","resumo":"O próprio jogo avisa que muda a experiência","fontes":["V3"],"status":"nao-revisado"},
+  {"id":"segurar-ou-apertar","nome":"Acessibilidade → Segurar ou apertar","recomendado":"A gosto","resumo":"Troca \"segurar\" por \"apertar uma vez\" na mira, interações e inventário","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"assistencia-de-botao","nome":"Assistência para apertar/segurar botão","recomendado":"Ligada se não gosta de QTE","resumo":"Facilita academia e desarmar inimigos","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"legendas","nome":"Interface → Legendas","recomendado":"Sempre","resumo":"Muitos NPCs falam, e alguns dão missões","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"nome-de-quem-fala","nome":"Nome de quem fala","recomendado":"Ligado","resumo":"Evita confusão nos diálogos","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"minimapa","nome":"Minimapa","recomendado":"Dinâmico","resumo":"Aparece só com GPS ou quando você chama","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"bussola","nome":"Bússola","recomendado":"Sim ou Dinâmica","resumo":"Mostra em vermelho a direção da polícia numa fuga","fontes":["V4"],"status":"nao-revisado"},
+  {"id":"notificacoes","nome":"Notificações de progresso","recomendado":"Ligadas","resumo":"Avisa armas, veículos e animais novos","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"unidades","nome":"Unidades","recomendado":"Métrico, Celsius, 24 h","resumo":"O padrão vem em milhas e jardas","fontes":["V1"],"status":"nao-revisado"},
+  {"id":"altura-da-camera","nome":"Câmera → Altura dos veículos","recomendado":"Alta (terrestres e aquáticos)","resumo":"Você enxerga os carros à frente e bate menos","fontes":["V2"],"status":"nao-revisado"},
+  {"id":"capacete","nome":"Capacete automático","recomendado":"Ligado","resumo":"Capacete reduz muito o dano numa queda de moto","fontes":["V5"],"status":"nao-revisado"}
+]

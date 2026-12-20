@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaMarcavel from '../components/ListaMarcavel.astro';
+import Spoiler from '../components/Spoiler.astro';
+import { listar } from '../lib/dados.ts';
+
+const listas = await listar('checklists');
+---
+
+<Base titulo="Checklists" descricao="Roteiros de GTA 6 para marcar enquanto joga. Ficam salvos no navegador.">
+  <h1>Checklists</h1>
+  <p class="abre">Marque o que já fez. Fica salvo só neste navegador, neste aparelho.</p>
+  {
+    listas.map((l) => (
+      <section id={`lista-${l.id}`}>
+        <h2>{l.nome}</h2>
+        {l.spoiler ? (
+          <Spoiler nivel={l.spoiler} titulo="Os itens dizem o nome e a recompensa de cada segredo">
+            <ListaMarcavel lista={l} />
+          </Spoiler>
+        ) : (
+          <ListaMarcavel lista={l} />
+        )}
+      </section>
+    ))
+  }
+</Base>

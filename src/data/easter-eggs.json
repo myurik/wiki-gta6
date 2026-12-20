@@ -1,0 +1,1248 @@
+[
+  {
+    "id": "alienigena",
+    "nome": "Alienígena (o melhor de todos)",
+    "categoria": "melhoria",
+    "pista": "Vida, estamina e foco: capítulo 2 ou depois, de madrugada",
+    "spoiler": "secundario",
+    "capituloMin": 2,
+    "detalhes": [
+      "Kelly County, perto do Starlet Motel",
+      "22h–4h",
+      "Sozinho no início"
+    ],
+    "recompensa": "Vida, estamina e foco",
+    "duvida": "horario-do-alienigena",
+    "partes": [
+      {
+        "titulo": "Parte 1: a abdução",
+        "intro": {
+          "texto": "Vá sozinho, sem o parceiro, ou o evento não aparece.",
+          "fontes": [
+            "V7"
+          ]
+        },
+        "passos": [
+          {
+            "texto": "Saindo do motel do capítulo 2, vire à esquerda e siga a estrada. Um carro aberto com as luzes piscando significa que o evento está ativo. Se não estiver, saia, volte mais tarde ou tente na noite seguinte",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Siga a trilha de roupas para dentro da mata até a luz forte: uma nave abduzindo uma mulher",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "Ofereça ajuda. Ela pede que você traga o carro dela",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Ao chegar no carro, você é abduzido, ganha o troféu **The Truth Is Out There** e acorda 3 dias depois",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Parte 2 (opcional): o sonho",
+        "intro": {
+          "texto": "Durma algumas noites, geralmente 2 a 4, até o pesadelo começar.",
+          "fontes": [
+            "V7"
+          ]
+        },
+        "passos": [
+          {
+            "texto": "Na sala branca, entre pela passagem. Na sala dos ovos, ande **agachado e devagar**, sem passar perto deles; pelo lado esquerdo é mais fácil. Se um estourar, um tentáculo te puxa e você recomeça",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "No sistema solar, interaja com a Terra: ela mostra o local da base. Há também um planeta escondido no canto escuro",
+            "fontes": [
+              "V8"
+            ]
+          },
+          {
+            "texto": "No painel, conte os traços sobre cada espaço para descobrir o **código de 4 dígitos** (números de 1 a 4, sem repetir; muda em cada save)",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "Nos 4 botões, aperte **4-3-4-3-1** (da esquerda para a direita, de 1 a 4) até tudo ficar verde e puxe a alavanca",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Porta da **esquerda**: pegue o leite. Porta do **meio**: não entre, dá dano até matar. Porta da **direita**: coloque o leite. Você acorda",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Parte 3: a base",
+        "intro": {
+          "texto": "Leve o parceiro, para os dois ganharem a melhoria.",
+          "fontes": [
+            "V7"
+          ]
+        },
+        "passos": [
+          {
+            "texto": "Vá à base no sul de Hamlet (Mariana County), à direita da área do pântano. Os guias chamam a área de South Point Airfield",
+            "fontes": [
+              "V7",
+              "W1",
+              "W3"
+            ]
+          },
+          {
+            "texto": "Arrombe o portão com o carro (ou exploda) e entre pela direita",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "No teclado do elevador, digite o código do sonho. Sem ele, teste as 24 combinações possíveis",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "Desça e siga os túneis com lanterna. Na sala de controle há uma fita opcional que explica o estudo do alienígena",
+            "fontes": [
+              "V7",
+              "V8"
+            ]
+          },
+          {
+            "texto": "Repita o painel: botões 4-3-4-3-1, alavanca, leite da porta esquerda, máquina da porta direita",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Pegue o alienígena e fuja: o alarme toca e você toma dano até sair",
+            "fontes": [
+              "V7"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "**Recompensa:** vida, estamina e foco máximos maiores, para os dois personagens se estiverem juntos.",
+        "fontes": [
+          "V7",
+          "V8"
+        ]
+      },
+      {
+        "texto": "**Horário:** o V7 fala em 22h–4h, e o W1 diz depois das 2h.",
+        "fontes": [
+          "V7",
+          "W1"
+        ],
+        "duvida": "horario-do-alienigena"
+      }
+    ],
+    "fontes": [
+      "V7",
+      "V8",
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "satanas",
+    "nome": "Satanás (Círculos do Inferno, referência a Doom)",
+    "categoria": "melhoria",
+    "pista": "Vida e uma arma: capítulo 2 ou depois, entre 0h e 4h",
+    "spoiler": "secundario",
+    "capituloMin": 2,
+    "detalhes": [
+      "Garagem no norte de Port Gellhorn",
+      "0h–4h"
+    ],
+    "recompensa": "Vida + escopeta lendária Hellspawn Comshot 12",
+    "partes": [
+      {
+        "passos": [
+          {
+            "texto": "A garagem fica ao lado de um local de roubo, perto da safe house do capítulo 2. Ela só abre de madrugada, e nem sempre: se estiver fechada, saia e volte, ou tente na noite seguinte",
+            "fontes": [
+              "V7",
+              "W1"
+            ]
+          },
+          {
+            "texto": "Converse com os dois metaleiros ({x}) e diga que está se divertindo. Entre na van com eles",
+            "fontes": [
+              "V7",
+              "W1"
+            ]
+          },
+          {
+            "texto": "No local, olhe para a fogueira ({l2}): começa a alucinação no inferno, com escopeta de munição infinita",
+            "fontes": [
+              "V7",
+              "W1"
+            ]
+          },
+          {
+            "texto": "Mate os monstros. Prioridade para a **mulher rápida**: se ela te pegar, é difícil escapar. Se morrer, coma o cogumelo no trono para tentar de novo",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "**Chefe:** fique num canto e mate tudo o que nasce do seu lado, dando prioridade aos bichos grandes que explodem. Quando a barra do chefe ficar vermelha, atire nele",
+            "fontes": [
+              "V7"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "**Recompensa:** vida máxima maior, a escopeta lendária encostada no trono, tatuagens novas e a camiseta.",
+        "fontes": [
+          "V7",
+          "W1"
+        ]
+      }
+    ],
+    "fontes": [
+      "V7",
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "final-flush",
+    "nome": "Final Flush (#NOFLUSHERS, a descarga)",
+    "categoria": "melhoria",
+    "pista": "Estamina: desde o capítulo 1, em Corsair Key",
+    "spoiler": "secundario",
+    "capituloMin": 1,
+    "detalhes": [
+      "Banheiro de Corsair Key",
+      "Um personagem"
+    ],
+    "recompensa": "Estamina",
+    "partes": [
+      {
+        "passos": [
+          {
+            "texto": "Vá à ilha de Corsair Key, logo à frente da ilha inicial, e entre no banheiro masculino (à esquerda)",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Escaneie o QR code do cartaz com o app **WAiNK**. O mesmo cartaz existe na Ajax Gym, no posto Globe Oil de Hamlet e na boate NINE1NINE",
+            "fontes": [
+              "V7",
+              "W3"
+            ]
+          },
+          {
+            "texto": "Responda a mensagem com **VERDADE** (TRUTH). Vá à lanchonete indicada em Vice City (Frank's Waffles)",
+            "fontes": [
+              "V7",
+              "W3"
+            ]
+          },
+          {
+            "texto": "Pegue a van do Dr. Merle e siga as direções que ele fala (não aparecem no mapa) até a estação de tratamento de esgoto",
+            "fontes": [
+              "V7",
+              "W3"
+            ]
+          },
+          {
+            "texto": "Estacione longe, entre escondido pelo portão e vá ao prédio marcado",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "No 2º andar, deixe os 3 botões da máquina brilhante em verde e puxe a alavanca. Abre uma passagem no chão",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Na câmara, aperte o botão para ele e depois entre você mesmo, ignorando o alerta. Você acorda na safe house",
+            "fontes": [
+              "V7"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "**Recompensa:** estamina máxima maior.",
+        "fontes": [
+          "V7"
+        ]
+      },
+      {
+        "texto": "**Curiosidade:** há uma teoria de que Jason e Lucia seriam clones ligada a essa máquina.",
+        "fontes": [
+          "W2"
+        ]
+      }
+    ],
+    "fontes": [
+      "V7",
+      "W2",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "cogumelo",
+    "nome": "Cogumelo e parkour (as \"Backrooms\")",
+    "categoria": "melhoria",
+    "pista": "Estamina: a qualquer momento, perto do Lake Tallaloko",
+    "spoiler": "secundario",
+    "detalhes": [
+      "Qualquer momento",
+      "Obra ao lado do Lake Tallaloko, no norte",
+      "Um personagem"
+    ],
+    "recompensa": "Estamina",
+    "partes": [
+      {
+        "passos": [
+          {
+            "texto": "Entre no **contêiner amarelo** da área de construção e interaja com a caixa misteriosa: o personagem come um cogumelo e começa a alucinar",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Siga o caminho dentro dos contêineres. No fim, puxe a alavanca e volte na direção contrária",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Passe pela sala com coisas penduradas até a luz roxa. Na bifurcação, vá à **direita** e saia do contêiner",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Parkour estilo \"Only Up\": escale até o topo. Se cair, tente de novo",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Escorregue até a área de água e atravesse, evitando as águas-vivas por precaução",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Lá em cima você vê o próprio personagem alucinando no contêiner. Pule até ele para voltar",
+            "fontes": [
+              "V7"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "**Recompensa:** estamina máxima maior.",
+        "fontes": [
+          "V7"
+        ]
+      }
+    ],
+    "fontes": [
+      "V7"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "hulk-vermelho",
+    "nome": "Hulk Vermelho (fazenda do Kyle)",
+    "categoria": "melhoria",
+    "pista": "Estamina e um veículo: desde o capítulo 1, em Frogswater",
+    "spoiler": "secundario",
+    "capituloMin": 1,
+    "detalhes": [
+      "Precisa do contato do Kyle",
+      "Fazenda McKittrick, Frogswater",
+      "Faça com os dois"
+    ],
+    "recompensa": "Estamina + moto lendária",
+    "partes": [
+      {
+        "passos": [
+          {
+            "texto": "**Contato do Kyle:** panfleto na entrada do motel do capítulo 2, ou um anúncio dele no feed do Snapmatic já no capítulo 1. Ele aparece no mapa como \"KM\"",
+            "fontes": [
+              "V7",
+              "W1"
+            ]
+          },
+          {
+            "texto": "**Missão 1:** voe de avião espalhando fertilizante onde ele mandar",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "**Missão 2:** negocie uma van de produtos com os fazendeiros. As opções são pagar 5.000, pedir desconto, comprar fiado ou roubar. Fiado funcionou sem consequência. Alguns jogadores dizem que a mensagem só chega jogando de Lucia",
+            "fontes": [
+              "V7"
+            ]
+          },
+          {
+            "texto": "Entregue a van no celeiro. Troque para o personagem que deve ganhar o bônus e **coma o morango** que ele oferece",
+            "fontes": [
+              "V7",
+              "W3"
+            ]
+          },
+          {
+            "texto": "**Missão 3** (depois de ~5 dias ou mais, no cap. 2 ou 3): a polícia cerca o celeiro e o Kyle vira um Hulk vermelho",
+            "fontes": [
+              "V7",
+              "W1"
+            ]
+          },
+          {
+            "texto": "**Escolha:** matá-lo dá 5.000 da polícia. Deixá-lo vivo e abraçá-lo leva a um encontro no ponto onde você pegou a van (oportunidade de roubo no distrito Leonard, ao norte de Belville). Lá o local fica livre para roubar e há uma **moto lendária**",
+            "fontes": [
+              "V7"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "**Recompensa:** estamina máxima maior (pelo morango) e, poupando o Kyle, a moto lendária. O autor do V7 acha que a moto vale mais que os 5.000.",
+        "fontes": [
+          "V7"
+        ]
+      }
+    ],
+    "fontes": [
+      "V7",
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "fonte-da-juventude",
+    "nome": "Fonte da Juventude",
+    "categoria": "melhoria",
+    "pista": "Bônus de vida, estamina e foco: duração desconhecida",
+    "spoiler": "secundario",
+    "detalhes": [
+      "Local não detalhado"
+    ],
+    "recompensa": "Bônus de vida, estamina e foco",
+    "duvida": "fonte-da-juventude",
+    "partes": [],
+    "notas": [
+      {
+        "texto": "A Fuente de la Eterna Juventud é um bebedouro com opções de beber que dão bônus de estamina, foco e vida. Os guias não dizem quanto nem por quanto tempo.",
+        "fontes": [
+          "W3"
+        ],
+        "duvida": "fonte-da-juventude"
+      }
+    ],
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "furacoes",
+    "nome": "Furacões (missão do Freddie)",
+    "categoria": "furacao",
+    "pista": "Desbloquear furacões no clima do jogo",
+    "spoiler": "secundario",
+    "detalhes": [
+      "Qualquer capítulo",
+      "Bunker no noroeste de North Leonard County, ao norte do Lake Leonida"
+    ],
+    "recompensa": "Furacões + dinheiro + Dubsta do Freddie",
+    "partes": [
+      {
+        "passos": [
+          {
+            "texto": "Na primeira visita não há marcador. O bunker tem cerca elétrica, minas e drones",
+            "fontes": [
+              "V9",
+              "W5a",
+              "W5b",
+              "W5c"
+            ]
+          },
+          {
+            "texto": "Use o **foco** para ver as minas e atire nos drones antes que cheguem perto. Tenha itens de cura",
+            "fontes": [
+              "V9"
+            ]
+          },
+          {
+            "texto": "Entre pulando por cima da cerca: suba em algo alto ou, se a entrada estiver bloqueada, use a caçamba de uma escavadeira para pular. Chegue à porta e fale com o Freddie",
+            "fontes": [
+              "V9"
+            ]
+          },
+          {
+            "texto": "Depois de um tempo, ele manda mensagem: começa **Retest Freddie's Defenses** (Strangers & Freaks). Ele reforça as defesas e bloqueia o caminho que você usou antes",
+            "fontes": [
+              "V9",
+              "W5a",
+              "W5b",
+              "W5c"
+            ]
+          },
+          {
+            "texto": "Invada de novo e entre no bunker. Quando chegar o aviso de furacão, escolha **Ficar** (10.000) ou **Sair** (você vê o furacão na hora)",
+            "fontes": [
+              "V9",
+              "W5a",
+              "W5b",
+              "W5c"
+            ]
+          }
+        ]
+      }
+    ],
+    "notas": [
+      {
+        "texto": "As duas escolhas liberam os furacões para sempre; depois eles aparecem de vez em quando no mundo livre.",
+        "fontes": [
+          "V9",
+          "W5a",
+          "W5b",
+          "W5c"
+        ]
+      },
+      {
+        "texto": "Um guia sugere sair se você quiser preservar o relacionamento atual.",
+        "fontes": [
+          "W5a",
+          "W5b",
+          "W5c"
+        ]
+      }
+    ],
+    "fontes": [
+      "V9",
+      "W5a",
+      "W5b",
+      "W5c"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "portal-do-tommy",
+    "nome": "Portal para a Vice City de 2002 (Tommy Vercetti)",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Torre da Badger R&D, Key Lento: puxe a alavanca e aperte o botão. Visite as 12 subestações; as letras formam \"Life Is Passing Me By\". Depois, Reator 2 da usina Turtle Head, entre 19h e 6h. Viagem rápida, trocar de personagem ou morrer zera os interruptores",
+    "recompensa": "Camisa havaiana e moto do Tommy",
+    "fontes": [
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "eclipse-do-paul-walker",
+    "nome": "Eclipse do Paul Walker",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Garagem de uma casa no centro de Vespucci Island: entre pela porta lateral, desligue o alarme e faça ligação direta",
+    "recompensa": "Maibatsu Penumbra FF '97",
+    "capituloMin": 1,
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "cacada-em-hyde-island",
+    "nome": "Caçada em Hyde Island",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Explore a ilha: um dardo te apaga e você acorda num contêiner com coleira. Derrube o caçador com visão noturna",
+    "recompensa": "Rifle de precisão + 15.000 na casa de barcos + 15.000 no BuckMe",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "scarface",
+    "nome": "Scarface",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Quarto específico do Sunlite Motel, investigado no meio do dia",
+    "recompensa": "Dinheiro e a arma Little Friend W-10",
+    "fontes": [
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "pe-grande",
+    "nome": "Pé-Grande (Skunk Ape)",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Cartaz do Kirk no Rusty Anchor. Três etapas noturnas nos pântanos de Grassrivers; a caçada final é com a Lucia, no cap. 2",
+    "recompensa": "Fuzil Laird 350 camuflado",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "papagaio-falante",
+    "nome": "Papagaio falante",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Fundos da Three Sheets Liquor, Key Lento. Depois de levar o rum para a vizinha Shirley, aparece um ícone amarelo na loja",
+    "recompensa": "Mais de 2.000",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "cachorro-do-jet-ski",
+    "nome": "Cachorro do jet ski",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Fique à deriva longe da costa até um cachorro de óculos aparecer. Continue na garupa até a ilhota",
+    "recompensa": "Dinheiro escondido",
+    "fontes": [
+      "W1",
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "hotel-silent-hill",
+    "nome": "Hotel Silent Hill",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Marbelle Hotel, Crosstown: entre pelos fundos e suba ao último andar. A porta do terraço abre para uma cidade na neblina",
+    "recompensa": "Bilhete com o código do cofre do térreo: dinheiro e relógio",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "bunkers-do-presidente",
+    "nome": "Bunkers do presidente",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Um veterano no memorial Friends of Freedom (Downtown) indica o apartamento do presidente Russo (Little Cuba). As pistas levam a 2 bunkers",
+    "recompensa": "Um tanque para levar",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "mile-zero",
+    "nome": "Mile Zero Air Station",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Base em Goose Key: tanques Rhino destrancados no sul e caças P-996 Lazer no aeródromo",
+    "recompensa": "Troféu Challenging Tank, mas a perseguição começa na hora",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "bones-mario-e-luigi",
+    "nome": "Bonés de Mario e Luigi",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Ruínas da fábrica de papel Lawton Co., em Moreau: suba, pule da lona roxa e acerte por baixo o bloco quase invisível",
+    "recompensa": "Boné com J (Jason) e com L (Lucia)",
+    "fontes": [
+      "W1",
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "chapeu-do-arthur",
+    "nome": "Chapéu do Arthur Morgan",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Bazar no sul de Port Gellhorn, a partir do cap. 2. Combina com o traje do Arthur, na página Trajes",
+    "recompensa": "Genuine Cowboy Hat, ~35",
+    "capituloMin": 2,
+    "fontes": [
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "flamingos",
+    "nome": "Flamingos de cocaína",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "São 125 por Leonida. Atire só nos de bico preto e branco",
+    "recompensa": "50: cheat do flamingo inflável. 100: item dos 100%",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "veiculos-especiais",
+    "nome": "Veículos especiais",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Roubar um veículo diferente, como a escavadeira, libera um cheat para chamá-lo depois",
+    "recompensa": "Cheat do veículo",
+    "fontes": [
+      "V9"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "palhaco-do-elevador",
+    "nome": "Palhaço do elevador (Pennywise)",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Haymarket Building, West Ocean Beach, entre 22h e 2h: elevador da esquerda com aviso \"Out of Order\" e balão vermelho",
+    "recompensa": "Carnival Ticket (cupom de cueca grátis)",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "desaparecidos",
+    "nome": "Desaparecidos de Port Gellhorn",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Cartazes no motel do cap. 2: siga as pistas dos 3 moradores sumidos",
+    "recompensa": "Melhora o relacionamento de Jason e Lucia",
+    "capituloMin": 2,
+    "fontes": [
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "faca-de-tallaloko",
+    "nome": "Faca de Tallaloko",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Andar de cima da Evergreen Cabin, Tallaloko Resort: porta com teclado. Um vídeo mostra o código 7304",
+    "recompensa": "Tallaloko Knife",
+    "duvida": "codigo-de-tallaloko",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "meteorito",
+    "nome": "Meteorito",
+    "categoria": "recompensa",
+    "spoiler": "secundario",
+    "resumo": "Numa caverna",
+    "recompensa": "Item que as lojas de penhor compram",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "fantasma-da-estrada",
+    "nome": "Fantasma da estrada (Mount Kalaga)",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Dirija sozinho à noite por estradas como a Sassafrass Rd. Vem neblina verde, o carro para e uma mulher aparece. Dias depois o carro pode pegar fogo com ela dentro; quebrar o vidro a salva, mas você perde o carro",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "homem-planador",
+    "nome": "O Homem Planador (Mount Kalaga)",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Leia os diários das 4 torres de vigia de incêndio (Stone Hills, Switchback, Kalaga, Moreau). O de Stone Hills fica no galpão embaixo da torre. Ainda sem final conhecido",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "faroleiros-fantasmas",
+    "nome": "Faroleiros fantasmas (Little Hardin Island)",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Dois fantasmas verdes repetem um empurrando o outro do alto. O diário do faroleiro conta a história",
+    "fontes": [
+      "W2",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "navio-fantasma",
+    "nome": "Navio fantasma",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "À noite, no mar, um veleiro verde brilhante aparece pelo binóculo; há um naufrágio no fundo",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "cemiterio-de-animais",
+    "nome": "Cemitério de animais (Grayson)",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Um prédio na orla só abre à noite. Um gato preto leva a um círculo de velas; acenda a apagada e o gato volta à vida, e dá para fazer carinho",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "sala-do-ritual",
+    "nome": "Sala do ritual e pentagrama de Capri",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Sala com velas e caderno (\"sacrifice\"); numa casa de Capri há um pentagrama onde dá para oferecer um pedestre desacordado",
+    "fontes": [
+      "W2",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "jogos-mortais",
+    "nome": "Armadilha estilo Jogos Mortais",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Ao levar um sofá numa picape, um jogador foi apagado e acordou num contêiner com vídeo de um sósia do Jigsaw",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "killer-karen",
+    "nome": "Killer Karen",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Investigue 4 cenas de crime ao redor do Lake Bonner para achar a assassina",
+    "fontes": [
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "caranguejo-gigante",
+    "nome": "Caranguejo gigante (Pelican Valley)",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Ligue a energia na caixa externa, leia o diário no computador e se afaste: um caranguejo gigante cai em você",
+    "fontes": [
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "armazem-dos-robos",
+    "nome": "Armazém dos robôs",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Num armazém abandonado na borda de Vice City, robôs ganham vida e bloqueiam a saída até você lutar",
+    "fontes": [
+      "W2",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "prisao-de-capri",
+    "nome": "Fuga da prisão de Capri",
+    "categoria": "terror",
+    "spoiler": "secundario",
+    "resumo": "Deixe a polícia de Capri te prender e fuja de dentro da cadeia",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "barco-do-michael",
+    "nome": "Barco do Michael",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Quintal da casa do Jason, Key Lento: o GPS mostra Los Santos. Referência: GTA V",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "toque-wind-chimes",
+    "nome": "Toque \"Wind Chimes\"",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Celular → Configurações → Toque. Referência: toque do Michael no GTA V",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "monte-chiliad",
+    "nome": "Conversa sobre o Monte Chiliad",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Bar da missão com Donnie e Brian. Referência: mistério do GTA V",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "podcast-do-wade",
+    "nome": "Podcast com o Wade",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Podcast de conspiração no rádio. Referência: Wade, Franklin, Michael e Trevor",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "filme-do-michael",
+    "nome": "Filme do Michael e do Jimmy",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Righteous Slaughter: Overkill. Referência: paródia de Call of Duty",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "casa-de-san-andreas",
+    "nome": "Casa da foto de San Andreas",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Belville, Leonard County (anotações na garagem). Referência: GTA San Andreas",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "love-fist",
+    "nome": "Adesivo do Love Fist",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Porta do Starlet Motel. Referência: GTA Vice City",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "homenagens-a-tommy",
+    "nome": "Homenagens a Tommy Vercetti",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Ocean View Hotel; revólveres Hawk & Little Morgan na Ultimate. Referência: GTA Vice City",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "livro-de-red-dead",
+    "nome": "Livro de Red Dead e romance de New Austin",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Marina do Brian; Jacob's Tavern em Millport. Referência: Red Dead Redemption",
+    "fontes": [
+      "W1",
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "boneco-do-arthur",
+    "nome": "Boneco do Arthur Morgan",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Sobre um chihuahua num minigolfe. Referência: Red Dead Redemption 2",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "apartamento-do-dexter",
+    "nome": "Apartamento do Dexter",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Trinity Apartments, Washington Island: corda, faca e seringa no terraço. Referência: série Dexter",
+    "fontes": [
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "tartarugas-ninja",
+    "nome": "Tartarugas Ninja",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Represa Tallaloko: embaixo da escada da estação de bombeamento, ao entardecer. Referência: TMNT",
+    "fontes": [
+      "W1",
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "ovo-de-pascoa",
+    "nome": "Ovo de Páscoa literal",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Ninho de ovos no topo da torre de rádio vermelha e branca mais alta (ao norte de Hamlet, ~6 min de subida). Jogue um ovo num carro para ver uma cena curta",
+    "duvida": "ovo-de-pascoa",
+    "fontes": [
+      "W1",
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "placa-assman",
+    "nome": "Placa ASSMAN",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Carro da missão Unwanted Attention, pátio da polícia (cap. 1). Referência: Seinfeld",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "revista-rx-men",
+    "nome": "Revista RX-Men",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Lojas de conveniência. Referência: X-Men",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "corrida-colateral",
+    "nome": "Corrida estilo Colateral",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Vice Beach: passageiro pede para ir ao Harborside Park. Referência: filme de Michael Mann",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "ellie-e-joel",
+    "nome": "Ellie e Joel",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Em quadros pelo jogo. Referência: The Last of Us",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "supremacia-leonidiana",
+    "nome": "Monumento da Supremacia Leonidiana",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Colina no norte de Manifest Canyon, SR-73: o controle vibra e apita. É a escultura 23 do WAiNK (conta para os 100%)",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "deep-roots",
+    "nome": "Memorial Deep Roots",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Ao norte de Hamlet, a pé. Homenagem a parentes de desenvolvedores",
+    "fontes": [
+      "W1"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "casa-de-natal",
+    "nome": "Casa de Natal e poodle",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Sunset Dr, Key Lento, em frente à Nifty Threads: escaneie com o WAiNK. É uma curiosidade do app",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "arma-do-prologo",
+    "nome": "Arma do prólogo da Lucia",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Perto da loja do assalto inicial. É um colecionável",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "lucia-motivation",
+    "nome": "A Lucia odeia \"Motivation\"",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Quando toca no rádio, ela pede para trocar. A música é de Kelly Rowland e Lil Wayne",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "esqueleto-de-leviata",
+    "nome": "Esqueleto de leviatã",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "No fundo do mar. Faz parte do mundo submarino",
+    "fontes": [
+      "W2"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "tritao",
+    "nome": "Tritão",
+    "categoria": "referencia",
+    "spoiler": "secundario",
+    "resumo": "Praia de Shoeless Keys, se filmando. Dá para molhar a cauda ou estragar a gravação",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "ilha-do-sos",
+    "nome": "Ilha do SOS",
+    "categoria": "sem-passos",
+    "spoiler": "secundario",
+    "resumo": "Fica depois da Leonida Bay, com um celular embaixo das letras",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "represa-dawson",
+    "nome": "Controles da represa Dawson",
+    "categoria": "sem-passos",
+    "spoiler": "secundario",
+    "resumo": "Perto do Mount Kalaga; mudam o fluxo da água",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "sahara-delivery",
+    "nome": "Motorista da Sahara Delivery",
+    "categoria": "sem-passos",
+    "spoiler": "secundario",
+    "resumo": "Está parado na estrada: ajude e entregue 3 pacotes; a recompensa não foi informada",
+    "fontes": [
+      "W4"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "homem-na-torre",
+    "nome": "Homem na torre da R&D",
+    "categoria": "sem-passos",
+    "spoiler": "secundario",
+    "resumo": "Te embosca e rouba dinheiro",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  },
+  {
+    "id": "ladrao-de-banana",
+    "nome": "Ladrão de banana",
+    "categoria": "sem-passos",
+    "spoiler": "secundario",
+    "resumo": "Dizer ao atendente que é só uma banana daria itens grátis",
+    "fontes": [
+      "W3"
+    ],
+    "status": "nao-revisado"
+  }
+]

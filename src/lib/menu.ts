@@ -92,3 +92,5 @@ const filtrar = (pronta: boolean) =>
 export const menuPronto = filtrar(true);
 export const menuEmBreve = filtrar(false);
 export const existe = (rota: string) => rotas.has(rota);
+/** A rota faz parte do site, mesmo que a página ainda não esteja pronta. */
+export const planejada = (rota: string) => grupos.some((g) => g.itens.some((i) => i.rota === rota));

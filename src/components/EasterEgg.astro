@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Fato from './Fato.astro';
+import Situacao from './Situacao.astro';
+import Texto from './Texto.astro';
+
+interface Props {
+  item: CollectionEntry<'easter-eggs'>['data'];
+}
+const { item } = Astro.props;
+const { capituloMin: cap } = item;
+const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${cap}+`] : []), ...item.detalhes];
+---
+
+<h3>{item.nome}<Situacao valor={item.status} /></h3>
+{
+  (detalhes.length > 0 || item.recompensa) && (
+    <ul class="detalhes">
+      {detalhes.map((d) => <li>{d}</li>)}
+      {item.recompensa && (
+        <li class="recompensa"><span class="invisivel">Recompensa: </span><Texto valor={item.recompensa} /></li>
+      )}
+    </ul>
+  )
+}
+{item.resumo && <p><Fato valor={{ texto: item.resumo, fontes: item.fontes, duvida: item.duvida }} /></p>}
+{
+  item.partes.map((parte) => (
+    <>
+      {parte.titulo && <h4>{parte.titulo}</h4>}
+      {parte.intro && <p><Fato valor={parte.intro} /></p>}
+      <ol>{parte.passos.map((passo) => <li><Fato valor={passo} /></li>)}</ol>
+    </>
+  ))
+}
+{item.notas.map((nota) => <p><Fato valor={nota} /></p>)}
+
+<style>
+  h3 { margin: 0 0 8px; }
+  h4 { margin: 18px 0 6px; font-size: 17px; }
+  .detalhes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; max-width: none; }
+  .detalhes li { margin: 0; padding: 3px 10px; border-radius: 12px; background: var(--petroleo-claro); font-size: 14px; font-weight: 600; }
+  .detalhes .recompensa { position: relative; background: var(--rosa-claro); color: var(--rosa-texto); }
+  p:last-child { margin-bottom: 0; }
+</style>

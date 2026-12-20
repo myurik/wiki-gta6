@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 19/12/2026:** etapa 1 concluída, testada pelo usuário no iPhone e com commit local. Pode começar a etapa 2.
+**Situação em 19/12/2026:** etapa 1 concluída, com commit local. Etapa 2 concluída, testada pelo usuário no PC e no iPhone e com commit local. Pode começar a etapa 3.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -12,10 +12,10 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 
 ## Etapas
 - [x] 1. Base: Node, git, Astro, tema, menu, etiquetas e validação
-- [ ] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
+- [x] 2. Migração dos dados: controles, configurações, trajes, easter eggs, checklists e dúvidas (fontes já migradas)
 - [ ] 3. Migração dos guias: as outras seções, com conferência de que nada da v1 se perdeu
 - [ ] 4. Busca (MiniSearch) e exportar/importar o progresso dos checklists
-- [ ] 5. Checagem dos fatos da v1 na web, começando pelos 12 pontos a confirmar
+- [ ] 5. Checagem dos fatos da v1 na web, começando pelos 14 pontos em aberto de `duvidas.json`
 - [ ] 6. Publicação no GitHub Pages (conta `myurik`), só com aprovação
 - [ ] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
 - [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
@@ -28,6 +28,14 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Componentes prontos: `Botao`, `Texto`, `Fontes`, `Status`, `Spoiler`, `Menu`, `Capa`.
 - `src/data/fontes.json` com as 23 fontes.
 - Testes: 12 de dados e o teste de navegador, sem problemas em 360 e 1280 px, claro e escuro, na raiz e em subpasta.
+
+## Feito na etapa 2
+- Páginas novas: `/controles/`, `/configuracoes/`, `/trajes/`, `/easter-eggs/`, `/checklists/` e `/a-confirmar/`.
+- Dados: 51 controles, 17 configurações, 3 trajes, 65 easter eggs, 5 checklists (40 itens) e 16 dúvidas (14 abertas, 2 resolvidas).
+- Textos e etiquetas de fonte comparados com a v1 por script: nada se perdeu. "Desencalhar barco" aparecia duas vezes e ficou só em "Barcos e aviões".
+- Corrigido: a Fonte da Juventude não é mais tratada como permanente (são cinco melhorias permanentes, mais ela).
+- Quatro dúvidas novas, que na v1 só tinham a etiqueta: horário do alienígena, Fonte da Juventude, código de Tallaloko e ovo de Páscoa.
+- Checklists: contagem, "Desmarcar tudo" com "Desfazer" e link "Ver", que aparece sozinho quando a página de destino existir.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
@@ -47,7 +55,12 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/lib/url.ts`: todo link interno usa `url('/rota/')`, com barra no fim, para funcionar em subpasta.
 - Tabelas: usar a classe `.tabela` e `data-titulo` em cada `td`, para virar blocos no celular.
 
+- `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
+- `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
+
 ## Decisões
+- **Confirmar:** o campo `duvida` guarda o id de um ponto aberto em `duvidas.json`. Ao resolver um ponto (`resolvida: true`), o build acusa os itens que ainda apontam para ele.
+- **Easter eggs:** o título fechado vem do campo `pista`, sem entregar o segredo. Um link direto abre o aviso, menos os da história principal.
 - **Busca:** MiniSearch em vez de Pagefind, para levar direto ao item e ignorar acentos.
 - **Códigos de fonte:** W5 virou W5a (AlcastHQ), W5b (Dexerto) e W5c (games.gg). "Geral" virou G1 a G6. Ao migrar, trocar cada "Geral" da v1 pelo código certo.
 - **Status:** `confirmado` (duas fontes ou mais), `uma-fonte`, `confirmar` e `nao-revisado`. Tudo que vem da v1 entra como `nao-revisado` até a etapa 5.
@@ -59,8 +72,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 
 ## Pendências
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
-- Corrigir na migração: a v1 fala em 6 vídeos (são 9) e trata a Fonte da Juventude como melhoria permanente, sem que a duração seja conhecida.
+- Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5.
 - Conferir na etapa 5: o link da F1 usa a porta 2087, o que é incomum.
 
 ## Próxima etapa
-**Etapa 2:** criar os modelos e migrar controles, configurações, trajes, easter eggs, checklists e dúvidas de `legado/index.html`, com as páginas correspondentes. Easter eggs ficam atrás do botão de spoiler.
+**Etapa 3:** migrar os guias que faltam de `legado/index.html`: capítulos e mapa, rotina, Jason e Lucia, dinheiro, crimes, polícia, combate, veículos e mundo. Trocar cada "Geral" pelo código G certo, ligar as dúvidas de `duvidas.json` (premium, entregas, posto, item de cura, dois carros) e pôr o capítulo 3 em diante atrás de `<Spoiler nivel="historia">`.

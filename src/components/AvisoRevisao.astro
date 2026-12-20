@@ -1,0 +1,25 @@
+---
+// Conta quantos itens da página ainda não foram conferidos depois da versão 1. Some quando não sobrar nenhum.
+import Status from './Status.astro';
+
+interface Props {
+  itens: { status: string }[];
+}
+const { itens } = Astro.props;
+const faltam = itens.filter((i) => i.status === 'nao-revisado').length;
+---
+
+{
+  faltam > 0 && (
+    <p>
+      <Status valor="nao-revisado" />{' '}
+      {faltam === itens.length
+        ? 'O conteúdo desta página veio da versão 1 e ainda não foi conferido de novo.'
+        : `${faltam} de ${itens.length} itens vieram da versão 1 e ainda não foram conferidos de novo: são os que não têm etiqueta de situação.`}
+    </p>
+  )
+}
+
+<style>
+  p { color: var(--suave); font-size: 15px; }
+</style>
