@@ -818,5 +818,34 @@
         {"texto":"Cada vaga guarda um carro. Sem vaga, não dá para registrar","fontes":["W327","W328"]},
         {"texto":"Carro largado na rua, sem registro, some","fontes":["W328"]},
         {"texto":"Com todas as garagens, são até **26 carros**","fontes":["W327"]}]}]}
+  ]},
+  {"id":"lojas","nome":"Lojas","descricao":"Lojas de roupa, calçados, salões, tatuagem e eletrônicos de GTA 6, com preços e horários.",
+  "abre":[
+    {"texto":"No mapa, escolha o ícone de **camiseta** e aperte {direita}. A lista **Style** mostra as lojas que você já descobriu.","fontes":["W359","W17"]}],
+  "secoes":[
+    {"id":"antes-de-comprar","nome":"Antes de comprar","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Cada prateleira tem o próprio menu: chegue perto e aperte {triangulo}. Depois, {x} compra e já veste","fontes":["W359"]},
+        {"texto":"Prateleira com o nome da Lucia ou do Jason só atende aquele personagem. Troque antes de ir","fontes":["W359"]},
+        {"texto":"A roupa comprada vai para o guarda-roupa de casa. Também dá para deixar no porta-malas e trocar na fuga","fontes":["W17"]},
+        {"texto":"Precisa de disfarce barato? Vá a um **brechó**","fontes":["W359","W16"]},
+        {"texto":"Algumas Ammu-Nations e oficinas também vendem roupa","fontes":["W17"],"ver":{"titulo":"Armas","rota":"/armas/"}}]}]},
+    {"id":"horarios","nome":"Lojas que fecham","status":"uma-fonte","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Gator Plaza** (Slinger de Southside): 9h às 20h na semana, 10h às 18h no fim de semana","fontes":["W359"]},
+        {"texto":"**Kaimana Surf & Skate**, no Evergreen Mall: todo dia, 9h às 17h","fontes":["W359"]},
+        {"texto":"Pular a viagem no RydeMe adianta o relógio. Saia cedo","fontes":["W359"]}]}]},
+    {"id":"precos","nome":"Quanto custa","status":"uma-fonte","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Loja","Preço cheio"],"linhas":[
+        {"celulas":["**Hamlet Thrift**","Camiseta 10 a 19 · jeans 16 a 26 · tênis 26 a 46"],"fontes":["W359"]},
+        {"celulas":["**Key Lento Kahuna**","Óculos 21 · boné 39 a 41"],"fontes":["W359"]},
+        {"celulas":["**Slinger**","Boné 40 · camiseta 50 a 60 · jeans 115 a 148 · jaqueta 150 · conjunto 320"],"fontes":["W359"]},
+        {"celulas":["**Drip Drops**","Camiseta 135 a 145 · moletom 152"],"fontes":["W359"]},
+        {"celulas":["**Eris**","Legging 50 · tênis 195 a 335 · conjunto 340 a 465"],"fontes":["W359"]},
+        {"celulas":["**Stock 305**","Boné 210 a 225 · camiseta 310 · moletom 405 · conjunto 1.400"],"fontes":["W359"]},
+        {"celulas":["**Nola**","Cropped 229 a 369 · bota 3.599 · conjunto 4.249"],"fontes":["W359"]},
+        {"celulas":["**Ferruccio Tucci**","Salto 925 a 1.950 · vestido 1.350 a 2.825"],"fontes":["W359"]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"Na captura do guia, quase tudo aparece com uns 10% de desconto. O jogo mostra o preço cheio riscado","fontes":["W359"]}]}]}
   ]}
 ]

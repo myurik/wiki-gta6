@@ -92,6 +92,20 @@ export const LISTAS = {
       { id: 'de-graca', nome: 'Garagens de graça' },
     ],
   },
+  lojas: {
+    rota: '/lojas/',
+    grupos: [
+      { id: 'casual', nome: 'Casual e streetwear' },
+      { id: 'esportiva', nome: 'Roupa esportiva' },
+      { id: 'formal', nome: 'Formal' },
+      { id: 'brecho', nome: 'Brechós' },
+      { id: 'praia', nome: 'Praia e lembranças' },
+      { id: 'calcados', nome: 'Calçados' },
+      { id: 'saloes', nome: 'Salões e barbearias' },
+      { id: 'tatuagem', nome: 'Tatuagem' },
+      { id: 'eletronicos', nome: 'Eletrônicos' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;

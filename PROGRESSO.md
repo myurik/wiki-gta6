@@ -120,7 +120,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Troféus (W303 a W305)
 - [x] Armas (W306 a W314)
 - [x] Veículos e oficinas (W315 a W354)
-- [ ] Lojas
+- [x] Lojas (W355 a W359)
 - [ ] Cheats e códigos
 - [ ] Dinheiro e atividades
 - [ ] Perfil criminal
@@ -134,6 +134,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 3:** `/trofeus/` tem os 55, com tipo, pontos do Xbox e dicas. Os da história a partir do capítulo 3 ficam no aviso; os escondidos têm aviso próprio. Dúvida nova: `meditacao-do-trofeu`.
 **Grupo 4:** `/armas/` tem os números e preços das armas comuns, peças, estoque das lojas e todas as armas únicas com local conhecido. As das missões do capítulo 3 em diante ficam no aviso. Faltam nove variantes que o guia lista sem dizer onde estão.
 **Grupo 5:** página `/veiculos/lista/` (281 especiais em 25 categorias, modelos comuns por classe, aviões) e `/veiculos/oficinas/` (14 oficinas, 19 Pay 'n' Spray, 20 garagens). Coleções novas: `especiais` e `garagens`. Quatro especiais têm local divergente (dúvida `veiculos-em-dois-lugares`).
+**Grupo 6:** página `/lojas/` com 49 fichas (redes agrupadas), horários e preços. Coleção nova: `lojas`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
