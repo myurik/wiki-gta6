@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento: primeira rodada com commit local; segunda rodada começada (Rotina, Dinheiro, Polícia e Veículos prontas), com commit local. O resto da rodada começa quando o usuário pedir.
+**Situação em 20/12/2026:** etapas 1 a 4 com commit local. Etapa 5 em andamento, com commit local a cada grupo de páginas. O usuário pediu para terminar a etapa inteira de uma vez e **parar antes da etapa 6**.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -94,6 +94,22 @@ Uma página ainda mostra "não revisado" enquanto tiver seção sem checagem com
 
 **Não abriram:** GTABase (agora recusa, erro 403) e FandomWire. Dexerto (treino e polícia) e GamesRadar abriram sem o texto do guia.
 
+## Etapa 5, terceira rodada (final)
+Regras desta rodada: commit local ao fim de cada página ou grupo, com este arquivo atualizado antes. No fim, mostrar o resumo geral e parar antes da etapa 6.
+
+**Andamento:**
+- [x] Crimes e Combate (W103 a W125)
+- [ ] Exploração, Jason e Lucia
+- [ ] Configurações e os 16 controles
+- [ ] Easter eggs dos capítulos 1 e 2, depois os outros
+- [ ] Regiões, capítulos e trajes
+
+**Dúvidas resolvidas:** `cor-da-seta` (vale o círculo).
+
+**Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1` e `combate-so-em-video`.
+
+**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -134,6 +150,9 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Deploy em subpasta:** definir `BASE_PATH` (ex.: `/wiki-gta6`) no build.
 - **TypeScript 6**, porque o `@astrojs/check` ainda não aceita o 7.
 
+## Pendências do usuário
+- **Antes da etapa 6 (publicação), lembrar o usuário** de abrir o jogo e testar as dúvidas marcadas como "Teste no jogo" em "Pontos a confirmar" (`/a-confirmar/`), incluindo o **desencalhar barco** (Quadrado, L1 ou R1).
+
 ## Pendências
 - **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
 - A versão 1 não tem botão de exportar. Se o usuário quiser trazer as marcas dela, acrescentar um em `legado/index.html` (só serve para a cópia aberta no mesmo endereço).
@@ -141,4 +160,4 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - Nos furacões, a v1 citava "W5" sem dizer qual dos três guias. Os itens citam W5a, W5b e W5c; separar na etapa 5. O W5b abriu e já foi usado sozinho na nota sobre o relacionamento; W5a e W5c recusaram o acesso.
 
 ## Próxima etapa
-**Etapa 5, segunda rodada:** Rotina, Dinheiro, Polícia e Veículos estão prontas. Faltam Crimes, Combate, Exploração, Jason e Lucia, Configurações, os 16 controles e os outros easter eggs dos capítulos 1 e 2. Cuidado para não citar no chat nada do capítulo 3 em diante.
+**Etapa 5, terceira rodada:** seguir os itens sem marca em "Andamento", acima. Depois, resumo geral e parar antes da etapa 6. Cuidado para não citar no chat nada do capítulo 3 em diante.

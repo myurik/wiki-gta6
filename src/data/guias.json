@@ -1,19 +1,22 @@
 [
-  {"id":"capitulos","nome":"Capítulos","descricao":"Os capítulos de GTA 6, o que cada um libera e quantas missões tem, com a história protegida.","abre":[
+  {"id":"capitulos","nome":"Capítulos","descricao":"Os capítulos de GTA 6, o que cada um libera e quantas missões tem, com a história protegida.",
+  "abre":[
     {"texto":"A história tem 5 capítulos e cerca de 91 missões principais (uma das fontes conta 95).","fontes":["G1","G4","G7","G6"]},
-    {"texto":"Cada capítulo leva a dupla a outra parte de Leonida e libera áreas, contatos e mecânicas.","fontes":["G1","G4"]}
-  ],"secoes":[
+    {"texto":"Cada capítulo leva a dupla a outra parte de Leonida e libera áreas, contatos e mecânicas.","fontes":["G1","G4"]}],
+  "secoes":[
     {"id":"ritmo","nome":"Dica de ritmo","status":"nao-revisado","blocos":[
-      {"tipo":"lista","itens":[{"texto":"A cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história","fontes":["G4"]}]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"A cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história","fontes":["G4"]}]}]},
     {"id":"sem-capitulo-exato","nome":"Sem capítulo exato nos vídeos","status":"nao-revisado","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Clonador de chave:** \"mais pra frente\"","fontes":["V2"]},
         {"texto":"**Guincho** para arrancar caixa eletrônico: \"depois de um certo ponto\"","fontes":["V2"]},
         {"texto":"**Conta no banco**","fontes":["V1"]}]}]}
   ]},
-  {"id":"regioes","nome":"Regiões de Leonida","descricao":"As seis regiões do mapa de GTA 6 e o que há em cada uma.","abre":[
-    {"texto":"Leonida tem 6 regiões, inspiradas em lugares reais.","fontes":["G5"]}
-  ],"secoes":[
+  {"id":"regioes","nome":"Regiões de Leonida","descricao":"As seis regiões do mapa de GTA 6 e o que há em cada uma.",
+  "abre":[
+    {"texto":"Leonida tem 6 regiões, inspiradas em lugares reais.","fontes":["G5"]}],
+  "secoes":[
     {"id":"as-seis-regioes","nome":"As 6 regiões","status":"nao-revisado","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Vice City","texto":"Inspirada em Miami. Metrópole, praias e vida noturna","fontes":["G5"]},
@@ -23,9 +26,10 @@
         {"titulo":"Ambrosia","texto":"Interior da Flórida. Região industrial, refinaria de açúcar, cultura motoqueira","fontes":["G5"]},
         {"titulo":"Mount Kalaga","texto":"Norte da Flórida. Parque nacional com caça, pesca e trilhas off-road","fontes":["G5"]}]}]}
   ]},
-  {"id":"rotina","nome":"Rotina diária e atributos","descricao":"Como treinar, comer e subir força, estamina e foco em GTA 6, e como pescar.","abre":[
-    {"texto":"Ordem ideal de cada dia: treinar, comer e só então sair para as missões. O progresso aparece no app Fitness do celular.","fontes":["V1","W33","W34"]}
-  ],"secoes":[
+  {"id":"rotina","nome":"Rotina diária e atributos","descricao":"Como treinar, comer e subir força, estamina e foco em GTA 6, e como pescar.",
+  "abre":[
+    {"texto":"Ordem ideal de cada dia: treinar, comer e só então sair para as missões. O progresso aparece no app Fitness do celular.","fontes":["V1","W33","W34"]}],
+  "secoes":[
     {"id":"atributos","nome":"Os três atributos","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Força","texto":"Aumenta a vida máxima. Sobe com treino na varanda da casa do Jason ou na academia","fontes":["V1","V5","W33","W34"]},
@@ -42,7 +46,8 @@
         {"texto":"**Academia com o parceiro:** os dois treinam juntos e os atributos sobem para ambos","fontes":["V5","W33"]},
         {"texto":"**Academia:** a maioria pede matrícula. Uma só vale para Jason e Lucia. Em casa é de graça","fontes":["W60","W59"]}]}]},
     {"id":"cardio","nome":"Cardio","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
-      {"tipo":"lista","itens":[{"texto":"Pegue o **saco de boxe** no depósito embaixo da casa e pendure ali mesmo. É o cardio mais rápido, segundo um guia","fontes":["V1","W60","W61","W63"]},
+      {"tipo":"lista","itens":[
+        {"texto":"Pegue o **saco de boxe** no depósito embaixo da casa e pendure ali mesmo. É o cardio mais rápido, segundo um guia","fontes":["V1","W60","W61","W63"]},
         {"texto":"Também vale correr, nadar, pedalar ou usar a esteira da academia","fontes":["W62","W68"]}]}]},
     {"id":"foco","nome":"Foco: todas as formas citadas","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
@@ -71,13 +76,15 @@
         {"texto":"Puxe o analógico esquerdo contra o peixe até ele cansar e gire o direito rápido para recolher","fontes":["W55","W56","W57","W58"]},
         {"texto":"{bola} recolhe a linha para lançar de novo. Durante a briga, corta a linha","fontes":["W55","W57"]}]}]},
     {"id":"dormir","nome":"Dormir e passar o tempo","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
-      {"tipo":"lista","itens":[{"texto":"Na cama do Jason, segure {triangulo} para descansar e aperte {quadrado} para dormir. Dá para acordar às 7h, 12h30, 18h ou por volta da meia-noite. Um guia só viu as duas primeiras opções","fontes":["V1","W70","W71","W72"]},
+      {"tipo":"lista","itens":[
+        {"texto":"Na cama do Jason, segure {triangulo} para descansar e aperte {quadrado} para dormir. Dá para acordar às 7h, 12h30, 18h ou por volta da meia-noite. Um guia só viu as duas primeiras opções","fontes":["V1","W70","W71","W72"]},
         {"texto":"**Dormir não substitui salvar:** use Pausa → Jogo → Salvar","fontes":["W70","W71"]},
         {"texto":"Normalmente a Lucia volta para casa se estava fora","fontes":["V1"],"duvida":"lucia-volta"}]}]}
   ]},
-  {"id":"jason-e-lucia","nome":"Jason e Lucia","descricao":"Relacionamento, troca de personagem e ordens ao parceiro em GTA 6.","abre":[
-    {"texto":"Ter os dois juntos dá duas barras de estamina e foco, um parceiro que não morre e um motorista extra.","fontes":["V5"]}
-  ],"secoes":[
+  {"id":"jason-e-lucia","nome":"Jason e Lucia","descricao":"Relacionamento, troca de personagem e ordens ao parceiro em GTA 6.",
+  "abre":[
+    {"texto":"Ter os dois juntos dá duas barras de estamina e foco, um parceiro que não morre e um motorista extra.","fontes":["V5"]}],
+  "secoes":[
     {"id":"relacionamento","nome":"Relacionamento","status":"nao-revisado","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Antes de buscar a Lucia na prisão:** conserte a escada, o telhado com goteira e a casa. Quando chegar o aviso, compre flores e chocolate. Ela já chega **namorando**","fontes":["V1"]},
@@ -104,9 +111,10 @@
         {"texto":"**Alvos marcados:** o parceiro prioriza quem você marcou","fontes":["V4"]},
         {"texto":"**Traje do porta-malas** troca a roupa dos dois de uma vez","fontes":["V1"]}]}]}
   ]},
-  {"id":"perfil-criminal","nome":"Perfil criminal","descricao":"Como o jeito de jogar muda o perfil criminal do Jason e da Lucia em GTA 6.","abre":[
-    {"texto":"O perfil de cada personagem tem cinco níveis: do **Professional**, o mais limpo, ao **Irredeemable**, o pior. A mira parcial e os pontos de incapacitação ajudam a ficar no lado profissional.","fontes":["V1","W20","W21"],"ver":{"titulo":"Onde atirar","rota":"/combate/#onde-atirar"}}
-  ],"secoes":[
+  {"id":"perfil-criminal","nome":"Perfil criminal","descricao":"Como o jeito de jogar muda o perfil criminal do Jason e da Lucia em GTA 6.",
+  "abre":[
+    {"texto":"O perfil de cada personagem tem cinco níveis: do **Professional**, o mais limpo, ao **Irredeemable**, o pior. A mira parcial e os pontos de incapacitação ajudam a ficar no lado profissional.","fontes":["V1","W20","W21"],"ver":{"titulo":"Onde atirar","rota":"/combate/#onde-atirar"}}],
+  "secoes":[
     {"id":"como-funciona","nome":"Como funciona","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Fica no menu, em Jason e em Lucia, separado para cada um","fontes":["V1","W20"]},
@@ -117,9 +125,10 @@
         {"texto":"**Mais hostil:** matar sem necessidade, causar caos, crimes em série","fontes":["V1","W20","W21"]},
         {"texto":"**Amenizar:** entrou numa loja correndo ou agitado? Use a opção com o NPC para acalmar","fontes":["V1","W21"]}]}]}
   ]},
-  {"id":"dinheiro","nome":"Dinheiro","descricao":"Como ganhar, guardar e economizar dinheiro em GTA 6, com o passo a passo do BuckMe.","abre":[
-    {"texto":"O dinheiro do bolso some se você for preso ou morrer. Deposite num caixa eletrônico sempre que juntar um bom valor.","fontes":["V1","W35"]}
-  ],"secoes":[
+  {"id":"dinheiro","nome":"Dinheiro","descricao":"Como ganhar, guardar e economizar dinheiro em GTA 6, com o passo a passo do BuckMe.",
+  "abre":[
+    {"texto":"O dinheiro do bolso some se você for preso ou morrer. Deposite num caixa eletrônico sempre que juntar um bom valor.","fontes":["V1","W35"]}],
+  "secoes":[
     {"id":"numeros","nome":"Números para lembrar","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"5.000","texto":"Primeira meta na Poupança Família do BuckMe","fontes":["V1","W22","W23"]},
@@ -159,49 +168,70 @@
         {"texto":"As compras vão para a geladeira de casa. Um vídeo diz para deixar no **porta-malas**, que o Jason guarda sozinho","fontes":["V1","W76"],"duvida":"compras-no-porta-malas"},
         {"texto":"**Preços:** barra de proteína 3, maçã 1, shake 6 e petiscos para pet 6 (dez unidades). O petisco distrai cachorros","fontes":["V1","V4","W75"]}]}]}
   ]},
-  {"id":"crimes","nome":"Crimes","descricao":"Assaltos, invasões com stealth, caixas eletrônicos e venda de espólios em GTA 6.","abre":[
-    {"texto":"Todo assalto segue o mesmo princípio: entrar disfarçado, fugir com o carro ligado e trocar de visual antes que a polícia saiba quem você é.","fontes":["V1","V3","V5"]}
-  ],"secoes":[
-    {"id":"loja-de-conveniencia","nome":"Assalto a loja de conveniência","status":"nao-revisado","blocos":[
+  {"id":"crimes","nome":"Crimes","descricao":"Assaltos, invasões com stealth, caixas eletrônicos e venda de espólios em GTA 6.",
+  "abre":[
+    {"texto":"Todo assalto segue o mesmo princípio: entrar disfarçado, fugir com o carro ligado e trocar de visual antes que a polícia saiba quem você é.","fontes":["V1","V3","V5","W105","W106"]}],
+  "secoes":[
+    {"id":"loja-de-conveniencia","nome":"Assalto a loja de conveniência","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"passos","itens":[
-        {"texto":"Marque uma loja no mapa","fontes":["V1"]},
-        {"texto":"Saia do carro com {triangulo} duas vezes para deixá-lo ligado. Cuidado: destrancado, ele pode ser roubado","fontes":["V3","V4"]},
-        {"texto":"Entre de **boné e óculos escuros** (e bandana, se tiver), com **roupa de academia** ou **jaqueta** por cima","fontes":["V1","V5"]},
-        {"texto":"Para render o atendente andando rápido: {l2} + {r2} até a metade (PS5)","fontes":["V4"]},
-        {"texto":"Aponte e ameace várias vezes; ele paga em parcelas e depois chama a polícia","fontes":["V1"]},
-        {"texto":"Atire no caixa eletrônico da loja e pegue o extra","fontes":["V2"]},
-        {"texto":"Troque de traje antes de sair","fontes":["V1"]}]}]},
-    {"id":"loja-de-roupas","nome":"Loja de roupas","status":"nao-revisado","blocos":[
-      {"tipo":"lista","itens":[{"texto":"Rendendo o atendente, a roupa sai de graça e vira **traje descartável**: dá para tirar a qualquer momento ({l1} → Itens)","fontes":["V2","V4"]}]}]},
-    {"id":"operacoes-ilegais","nome":"Operações ilegais","status":"nao-revisado","blocos":[
+        {"texto":"Escolha a loja. Quase toda loja em que dá para entrar pode ser assaltada, mesmo sem marcador no mapa","fontes":["V1","W79"]},
+        {"texto":"Saia do carro com {triangulo} duas vezes para deixá-lo ligado. Cuidado: destrancado, ele pode ser roubado","fontes":["V3","V4","W99","W110"]},
+        {"texto":"Entre de **boné, óculos e máscara ou bandana**, com **roupa de academia** ou **jaqueta** por cima","fontes":["V1","V5","W105","W106","W107"]},
+        {"texto":"Aponte para o atendente e aperte {quadrado} para exigir o dinheiro. Mantenha distância: alguns reagem ou tentam tomar a arma","fontes":["W79","W105","W77"]},
+        {"texto":"Esvazie o caixa: aperte {triangulo} várias vezes. Depois alguém chama a polícia","fontes":["V1","W74","W77"]},
+        {"texto":"Para andar mais rápido mirando: {l2} + {r2} até a metade (PS5)","fontes":["V4"],"duvida":"combate-so-em-video"},
+        {"texto":"Procure o monitor das câmeras, quase sempre nos fundos, e destrua a gravação. A que vai para a nuvem não dá para apagar","fontes":["W74","W105"]},
+        {"texto":"Há caixa eletrônico na loja? Um vídeo diz que atirar nele rende um extra","fontes":["V2"],"duvida":"crimes-so-em-video"},
+        {"texto":"Troque de traje num lugar em que ninguém esteja vendo","fontes":["V1","W105","W107"]}]},
       {"tipo":"lista","itens":[
-        {"texto":"No mapa: **Dinheiro → Operações ilegais**","fontes":["V1"]},
-        {"texto":"**Amarelo** = disponível: derrote todos e pegue os drops","fontes":["V1"]},
-        {"texto":"**Cinza com relógio** = dissolvido por um tempo; depois volta","fontes":["V1"]},
-        {"texto":"No começo, os **Kingfishers** têm os melhores drops. Há fachadas, como uma loja de bebidas com animais exóticos no fundo","fontes":["V1"]}]}]},
-    {"id":"invasao","nome":"Invasão com stealth","status":"nao-revisado","blocos":[
+        {"texto":"Loja rende pouco: de 100 a 3.000. Depois de assaltada, ela fica fechada por um tempo","fontes":["W74","W78"]}]}]},
+    {"id":"loja-de-roupas","nome":"Loja de roupas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Aponte para o atendente: \"comprar\" vira \"pegar traje\", e a roupa sai de graça","fontes":["V2","W107","W108"]},
+        {"texto":"Ela fica por cima da sua e vira **traje descartável**. Para tirar e despistar: {l1} → Itens","fontes":["V4","W106","W107","W108"]},
+        {"texto":"Só dá para ter um de cada vez, e ele some depois de tirado","fontes":["W107","W108"]}]}]},
+    {"id":"operacoes-ilegais","nome":"Operações ilegais","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"No mapa: **Roubos → Alvos → Operações ilegais**","fontes":["W80","W81"]},
+        {"texto":"Um guia só viu a lista abrir no capítulo 2, jogando com a Lucia. Um vídeo fala dela no capítulo 1","fontes":["V1","W81"],"duvida":"operacoes-no-capitulo-1"},
+        {"texto":"**Amarelo** = disponível. Limpe o lugar e pegue os itens de valor listados no mapa. Olhe o cofre também","fontes":["V1","W80"]},
+        {"texto":"**Cinza com relógio** = já feita. Ela volta depois de um tempo","fontes":["V1","W80"]},
+        {"texto":"No começo, os **Kingfishers** são um bom alvo. O mapa mostra quanto cada lugar rende: um paga de 2.200 a 2.400, e o outro, de 4.800 a 6.700. Os dois têm segurança alta","fontes":["V1","W81"]},
+        {"texto":"Há fachadas, como a de animais exóticos nos fundos de uma loja de bebidas de Key Lento","fontes":["V1","W80"]}]}]},
+    {"id":"invasao","nome":"Invasão com stealth","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"passos","itens":[
-        {"texto":"Suba num ponto alto; carros e telhados servem de escada","fontes":["V4"]},
-        {"texto":"Marque todos com o **binóculo** ({l1}) e o foco. A marca fica, e o parceiro prioriza esses alvos","fontes":["V4"]},
-        {"texto":"No foco, **portas vermelhas têm alarme**. **Portas de garagem**, mesmo vermelhas, **não têm**. O foco também mostra câmeras","fontes":["V2","V4"]},
-        {"texto":"**Cachorros:** jogue petisco para pet perto deles","fontes":["V4"]},
-        {"texto":"**Assobie** ({triangulo} mirando) para atrair um inimigo e fazer o takedown. Às vezes ele traz outros","fontes":["V4"]},
-        {"texto":"**Portão com botão:** aperte de dentro do carro; se a opção não aparecer, atire no interruptor usando o foco","fontes":["V2","V5"]}]}]},
-    {"id":"caixas-eletronicos","nome":"Caixas eletrônicos","status":"nao-revisado","blocos":[
+        {"texto":"Suba num ponto alto; carros e telhados servem de escada","fontes":["V4","W53"]},
+        {"texto":"Marque todos com o **binóculo** ({l1}): mire e aperte {direita}. Eles viram pontos no minimapa, e o parceiro ajuda com os marcados","fontes":["V4","W109","W110","W111"]},
+        {"texto":"No foco, **porta branca** abre e **porta vermelha tem alarme**","fontes":["V2","V4","W28"]},
+        {"texto":"**Porta de garagem**, mesmo vermelha, não disparou alarme nos testes. Confira o aviso antes de abrir","fontes":["V4","W110"]},
+        {"texto":"**Cachorros:** mire com {l2} e aperte {triangulo} para jogar petisco. Compre no balcão de lojas de conveniência: 10 por 6. Não funciona com cão da polícia nem com cão que já está atacando","fontes":["V4","W104"]},
+        {"texto":"**Assobie** (mire com {l2}, sem arma na mão, e aperte {triangulo}) para atrair um guarda. Em geral só um vem; os outros olham","fontes":["V4","W109","W110","W125"]},
+        {"texto":"**Portão:** atire no controle dele para abrir depressa","fontes":["V2","W103"]},
+        {"texto":"Um vídeo mostra que também dá para apertar o botão do portão de dentro do carro","fontes":["V5"],"duvida":"crimes-so-em-video"}]}]},
+    {"id":"caixas-eletronicos","nome":"Caixas eletrônicos","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Atirar na tela** abre o caixa","fontes":["V2","V4"]},
-        {"texto":"**Guincho:** arranque o caixa da parede, arraste e abra atirando ou explodindo. Serve qualquer caminhão ou picape com guincho. O mapa mostra quais caixas saem da parede, na aba de roubos","fontes":["V2","W36"]}]}]},
-    {"id":"carros-com-itens","nome":"Carros com itens","status":"nao-revisado","blocos":[
-      {"tipo":"lista","itens":[{"texto":"No foco, carro com **dinheiro aparece em verde** e com **arma em vermelho**","fontes":["V2"]}]}]},
-    {"id":"espolios","nome":"Espólios","status":"nao-revisado","blocos":[
+        {"texto":"**Quais:** no mapa, em Roubos, abra a lista dos que saem da parede","fontes":["V2","W36","W114"]},
+        {"texto":"**Como:** dê ré devagar e reto, com um caminhão ou picape com guincho. Ele engata sozinho. Depois, acelere fundo por 6 a 8 segundos","fontes":["W36","W114"]},
+        {"texto":"**Abrir:** arraste pela rua até quebrar ou use explosivo. Atire nas caixas de dinheiro que caem","fontes":["V2","W36","W114","W115"]},
+        {"texto":"Vêm 2 estrelas logo depois que o caixa se solta","fontes":["W36"]},
+        {"texto":"O dinheiro sai marcado: venda num receptador","fontes":["W36","W114","W115"]},
+        {"texto":"**Atirar na tela** abriria o caixa sem guincho, segundo dois vídeos","fontes":["V2","V4"],"duvida":"crimes-so-em-video"}]}]},
+    {"id":"carros-com-itens","nome":"Carros com itens","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Venda pelo **parceiro** (marque antes um ponto que pague bem) ou nos **pontos de venda** do mapa. Mais adiante, também no caixote da **garagem pessoal**, onde você escolhe o comprador","fontes":["V2","V4","W82","W83","W84"]},
-        {"texto":"A garagem também dá acesso ao inventário e ao armário de armas","fontes":["V2","V4"]}]}]}
+        {"texto":"No foco, carro com **dinheiro aparece em verde** e com **arma em vermelho**","fontes":["V2"],"duvida":"crimes-so-em-video"}]}]},
+    {"id":"espolios","nome":"Espólios","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Cada um carrega até **duas bolsas**, mas a segunda ocupa uma das mãos. Se você morrer ou for preso, perde as bolsas","fontes":["W103","W113"]},
+        {"texto":"Guarde no porta-malas do carro registrado. Sedã pequeno leva duas; caminhonete, de quatro a seis. Moto não leva","fontes":["W112","W113"]},
+        {"texto":"Venda nos **pontos de venda** do mapa, ou mande o **parceiro**: ele cobra uma parte, e a opção nem sempre aparece. Marque antes um ponto que pague bem","fontes":["V2","V4","W83","W112"]},
+        {"texto":"Cada comprador paga melhor por um tipo de item. Compare no mapa antes de ir","fontes":["W82","W83","W84"]},
+        {"texto":"Mais adiante, também dá para vender pelo caixote da **garagem pessoal**, escolhendo o comprador e pagando uma taxa","fontes":["V2","V4","W82","W83","W84","W112"]}]}]}
   ]},
-  {"id":"policia","nome":"Polícia","descricao":"Como a polícia de GTA 6 te reconhece e como despistar: rosto, traje, veículo e rotas de fuga.","abre":[
-    {"texto":"A polícia te reconhece principalmente por três coisas: **rosto, traje e veículo**. Arma à mostra, parceiro e câmeras também contam. Para despistar, neutralize o que ela sabe e saia da área de busca.","fontes":["V1","W19"]}
-  ],"secoes":[
-    {"id":"acionamento","nome":"Como a polícia é acionada","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
+  {"id":"policia","nome":"Polícia","descricao":"Como a polícia de GTA 6 te reconhece e como despistar: rosto, traje, veículo e rotas de fuga.",
+  "abre":[
+    {"texto":"A polícia te reconhece principalmente por três coisas: **rosto, traje e veículo**. Arma à mostra, parceiro e câmeras também contam. Para despistar, neutralize o que ela sabe e saia da área de busca.","fontes":["V1","W19"]}],
+  "secoes":[
+    {"id":"acionamento","nome":"Como a polícia é acionada","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Testemunhas:** sem ninguém por perto, muitas vezes ninguém chama","fontes":["V1","W19"]},
         {"texto":"**Quem está ligando:** no foco, essa pessoa solta uma pulsação. Neutralize antes da ligação","fontes":["V5"],"duvida":"sinais-da-policia"},
@@ -209,26 +239,26 @@
         {"texto":"**Rastreador:** o comum não mostra onde você está. O **avançado**, que aparece mais adiante, te entrega se você andar devagar ou parar","fontes":["V5","W18"]},
         {"texto":"**Duas armas longas à mostra:** largue uma e a polícia vai embora sem estrela. Pistola dá para esconder com {l1}; arma longa, não","fontes":["V4","W19"]},
         {"texto":"**Câmeras** registram o crime. Dá para destruir a gravação no local, menos a que vai para a nuvem","fontes":["V4","W19"]}]}]},
-    {"id":"seu-status","nome":"Lendo o seu status","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
+    {"id":"seu-status","nome":"Lendo o seu status","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"sinais","itens":[
-        {"sinal":"branco","titulo":"Círculo branco","texto":"Estão te vendo agora (polícia ou bandidos). Um guia que cita a ajuda do jogo fala em **seta** branca","fontes":["V2","V5","W53","W89"],"duvida":"cor-da-seta"},
-        {"sinal":"preto","titulo":"Círculo preto ou cinza escuro","texto":"Posição normal, com a seta branca no meio. Numa perseguição, perderam a visão de você","fontes":["V2","V5","W89"],"duvida":"cor-da-seta"},
+        {"sinal":"branco","titulo":"Círculo branco","texto":"Estão te vendo agora (polícia ou bandidos)","fontes":["V2","V5","W53","W89","W110","W111"]},
+        {"sinal":"preto","titulo":"Círculo preto ou cinza escuro","texto":"Posição normal, com a seta branca no meio. Numa perseguição, perderam a visão de você","fontes":["V2","V5","W89","W110","W111"]},
         {"sinal":"cinza","titulo":"Círculo cinza claro","texto":"Você está escondido (carro, parede, arbusto). A seta também fica cinza","fontes":["V2","V5","W53","W89"]}]},
       {"tipo":"lista","itens":[
-        {"texto":"**Ondinhas na setinha:** você está fazendo barulho","fontes":["V2"],"duvida":"sinais-da-policia"},
+        {"texto":"**Ondinhas na setinha:** você está fazendo barulho","fontes":["V2","W110","W111"]},
         {"texto":"**Bússola:** trecho vermelho = polícia nessa direção; fuja pelo preto","fontes":["V4"],"duvida":"sinais-da-policia"},
         {"texto":"**Mapa:** a área vermelha é onde procuram; saia dela. Ícones em círculo vermelho mostram o que a polícia sabe: rosto, traje, arma, carro ou dupla","fontes":["V1","W87","W88","W89"]}]}]},
-    {"id":"neutralizar","nome":"Neutralizando o que sabem","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
+    {"id":"neutralizar","nome":"Neutralizando o que sabem","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Conhecido","Como neutralizar"],"linhas":[
         {"celulas":["Rosto","Ponha ou tire acessórios: boné, óculos ou máscara ({l1} → Itens). Uma loja de conveniência também vende"],"fontes":["V1","W53","W87","W88"]},
-        {"celulas":["Traje","Troque o **traje inteiro** numa loja de roupa ou no guarda-roupa. Um vídeo diz que basta uma peça, mas um guia diz que não"],"fontes":["V1","W19","W87"],"duvida":"troca-de-traje"},
+        {"celulas":["Traje","Troque o **traje inteiro** (em cima e embaixo) numa loja de roupa ou no guarda-roupa. Um vídeo diz que basta uma peça, mas dois guias dizem que não"],"fontes":["V1","W19","W87","W108"],"duvida":"troca-de-traje"},
         {"celulas":["Traje, sem loja","Porta-malas → Inventário ({l1}) → Itens → Trajes → Usar"],"fontes":["V1","W19","W87"],"ver":{"titulo":"Salvar trajes","rota":"/trajes/#guarda-roupa"}},
-        {"celulas":["Traje, na rua","Tire a roupa de academia ou o traje descartável roubado"],"fontes":["V2","V5"]},
-        {"celulas":["Traje, na rua","**Técnica da jaqueta:** com jaqueta ou blazer no traje, equipar o colete tira a jaqueta e conta como troca (assalto sem colete)"],"fontes":["V5"],"duvida":"troca-de-traje"},
+        {"celulas":["Traje, na rua","Tire a roupa de academia ou o traje descartável roubado"],"fontes":["V2","V5","W106","W107","W108"]},
+        {"celulas":["Traje, na rua","**Técnica da jaqueta:** com jaqueta ou blazer no traje, equipar o colete tira a jaqueta e conta como troca (assalto sem colete)"],"fontes":["V5","W107"]},
         {"celulas":["Veículo","Abandone o carro conhecido, longe da polícia, e pegue outro ou chame o seu"],"fontes":["V1","W19","W87","W88"]},
         {"celulas":["Veículo","Pinte o carro. Um vídeo sugere cor básica e diz que a garagem especializada devolve a pintura original"],"fontes":["V5","W87"],"duvida":"oficina-so-em-video"},
         {"celulas":["Veículo, rosto não","Com o carro parado, abaixe quando a viatura passar (segurar {bola})"],"fontes":["V4","W19","W53","W100"]}]}]},
-    {"id":"fuga","nome":"Rotas de fuga","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
+    {"id":"fuga","nome":"Rotas de fuga","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Mergulhar:** vá até o fundo, no mar ou no pântano ({r1} mergulha). A polícia perde você de vista","fontes":["V5","W53","W90"]},
         {"texto":"**Fôlego:** quando acaba, você perde vida. Um vídeo diz que usar **Zombix** debaixo d'água te mantém submerso","fontes":["V5"],"duvida":"cura-debaixo-dagua"},
@@ -239,51 +269,62 @@
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Mais uma opção de fuga, mais tarde no jogo"},"itens":[
         {"texto":"**Separar a dupla** fica possível mais tarde no jogo","fontes":["V1","W87","W88"]}]}]}
   ]},
-  {"id":"combate","nome":"Combate e stealth","descricao":"Onde atirar, usos do foco, técnicas de tiroteio, luta corpo a corpo e stealth em GTA 6.","abre":[
-    {"texto":"Neutralizar sem matar compensa: a mira parcial e os pontos de incapacitação mantêm o perfil criminal no lado profissional.","fontes":["V1"],"ver":{"titulo":"Perfil criminal","rota":"/perfil-criminal/"}}
-  ],"secoes":[
-    {"id":"onde-atirar","nome":"Onde atirar (modo foco)","status":"nao-revisado","blocos":[
+  {"id":"combate","nome":"Combate e stealth","descricao":"Onde atirar, usos do foco, técnicas de tiroteio, luta corpo a corpo e stealth em GTA 6.",
+  "abre":[
+    {"texto":"Neutralizar sem matar compensa: mantém o perfil criminal no lado profissional e, nesse perfil, ainda devolve foco.","fontes":["V1","W20","W118","W119"],"ver":{"titulo":"Perfil criminal","rota":"/perfil-criminal/"}}],
+  "secoes":[
+    {"id":"onde-atirar","nome":"Onde atirar (modo foco)","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Alvo","Efeito"],"linhas":[
-        {"celulas":["Partes em vermelho","Letal"],"fontes":["V2","V5","W20"]},
-        {"celulas":["Braços e pernas, como joelhos e cotovelos (amarelo)","Incapacita"],"fontes":["V5","W20"]},
-        {"celulas":["Ombros (sem marca)","Incapacita; o mais fácil, porque a mira puxa para o peito e é só subir um pouco"],"fontes":["V5"]},
-        {"celulas":["Quadril (sem marca)","Incapacita"],"fontes":["V5"]},
-        {"celulas":["Tanque de gasolina do carro","Poucos tiros e explode"],"fontes":["V5"]},
-        {"celulas":["Rotor de cauda do helicóptero","Cai ou foge"],"fontes":["V5"]}]}]},
-    {"id":"usos-do-foco","nome":"Outros usos do foco","status":"nao-revisado","blocos":[
+        {"celulas":["Cabeça e meio do peito (vermelho)","Letal"],"fontes":["V2","V5","W20","W118","W119"]},
+        {"celulas":["Braços e pernas, como joelhos e cotovelos (amarelo)","Incapacita"],"fontes":["V5","W20","W118","W119"]},
+        {"celulas":["Ombros e quadril (sem marca)","Um vídeo diz que incapacitam. No ombro é mais fácil: a mira puxa para o peito, e é só subir um pouco"],"fontes":["V5"],"duvida":"combate-so-em-video"},
+        {"celulas":["Tanque de gasolina do carro","Poucos tiros e explode. O foco mostra o tanque, o motor e os pneus"],"fontes":["V5","W118"]},
+        {"celulas":["Helicóptero","Alguns tiros fazem o piloto recuar. Derrubar piora a busca"],"fontes":["V5","W53","W91"],"ver":{"titulo":"Rotas de fuga","rota":"/policia/#fuga"}}]},
       {"tipo":"lista","itens":[
-        {"texto":"Pistas e objetos importantes do ambiente","fontes":["V2"]},
-        {"texto":"**Câmera lenta dirigindo** para ajuste fino; dura pouco e não salva de batida em cima da hora","fontes":["V2","V5"]},
-        {"texto":"Portas com alarme, câmeras, carros com itens, quem chama a polícia, peixes, NPCs com missão","fontes":["V1","V2","V4","V5"]},
-        {"texto":"**Foco \"infinito\":** alterne entre Jason e Lucia","fontes":["V2","V5"]}]}]},
-    {"id":"tiroteio","nome":"Técnicas de tiroteio","status":"nao-revisado","blocos":[
+        {"texto":"**Marca do acerto:** branca = pegou, amarela = incapacitou, vermelha = matou. Caiu com amarelo? Não atire de novo: pode contar como morte","fontes":["W88","W119"]}]}]},
+    {"id":"usos-do-foco","nome":"Outros usos do foco","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Trocar o ombro** ({esquerda} mirando) para espiar sem se expor","fontes":["V4","F1"]},
-        {"texto":"**Rolar** para sair da linha de tiro: mirando e se movendo, {x}","fontes":["F1"]},
-        {"texto":"**Sair do carro em cobertura:** {triangulo} e {r1} na animação","fontes":["V4"]},
-        {"texto":"**Arma e granada rápidas:** {triangulo} mirando; {l2} + segurar {r1}","fontes":["V4"]},
-        {"texto":"**Tiro automático de perto** com a assistência ligada: a 3–4 passos, só {r2}","fontes":["V4"]},
-        {"texto":"**Comparar armas** (segurar {l1} olhando): mostra dano, precisão, manuseio e alcance contra a sua do mesmo tipo","fontes":["V4"]},
-        {"texto":"**Silenciador** sai e volta a qualquer hora","fontes":["V4"]},
-        {"texto":"As armas também têm personalização detalhada","fontes":["V1"]}]}]},
-    {"id":"corpo-a-corpo","nome":"Luta corpo a corpo","status":"nao-revisado","blocos":[
+        {"texto":"Fora de combate, o foco **não gasta a barra**. Use à vontade para achar itens, pistas e barulhos","fontes":["V2","W118"]},
+        {"texto":"Também mostra portas com alarme, guardas, policiais por perto e objetos para arremessar","fontes":["V1","V2","V4","W28","W109","W118"]},
+        {"texto":"**Câmera lenta dirigindo** para ajuste fino. Dura pouco e não salva de batida em cima da hora","fontes":["V2","V5"]},
+        {"texto":"**Foco em dobro:** cada um tem a própria barra. Quando acabar, troque entre Jason e Lucia","fontes":["V2","V5","W119"]},
+        {"texto":"**Adrenalina** ({l1} + {triangulo}) enche vida, estamina e foco, e por um tempo você leva menos dano","fontes":["W103","W116","W118"]}]}]},
+    {"id":"tiroteio","nome":"Técnicas de tiroteio","status":"confirmar","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Soco e empurrão:** {quadrado}. Se parar de bater, você apanha","fontes":["V4"]},
-        {"texto":"**Chute:** um pouco fora do alcance do soco, {quadrado} ou direção + {quadrado}","fontes":["F1"]},
-        {"texto":"**Investida:** corra até o alvo e aperte {quadrado} para um golpe aéreo","fontes":["F1"]},
-        {"texto":"**Agarrar:** segure {r2}; com {quadrado} + direção do analógico você derruba ou empurra","fontes":["V4","F1"]},
-        {"texto":"**Mata-leão:** agarrado, segure {quadrado} e depois aperte várias vezes para finalizar","fontes":["F1"]},
-        {"texto":"Jason e Lucia têm animações de luta diferentes","fontes":["F1"]}]}]},
-    {"id":"stealth","nome":"Stealth","status":"nao-revisado","blocos":[
+        {"texto":"**Trocar o ombro** ({esquerda} mirando) para espiar sem se expor","fontes":["V4","F1","W122","W123"]},
+        {"texto":"**Rolar** para sair da linha de tiro: mirando e se movendo, {x}","fontes":["F1","W122","W123"]},
+        {"texto":"**Arma e granada rápidas:** {triangulo} mirando troca de arma; {l2} + segurar {r1} arremessa","fontes":["V4","W8","W122","W124"]},
+        {"texto":"**Tiro automático de perto** com a assistência ligada: a 3–4 passos, só {r2}","fontes":["V4","W110"],"ver":{"titulo":"Assistência de disparo","rota":"/configuracoes/#assistencia-de-disparo"}},
+        {"texto":"**Comparar armas** ({l1} perto de uma no chão): mostra dano, precisão, manuseio e alcance contra a sua","fontes":["V4","W120","W121","W124"]},
+        {"texto":"**Silenciador** e lanterna saem e voltam pela roda de armas, a qualquer hora. As outras peças, só na Ammu-Nation","fontes":["V1","V4","W112","W120","W121"]},
+        {"texto":"Munição é pouca: pegue a dos inimigos caídos","fontes":["W119"]},
+        {"texto":"**Sair do carro em cobertura:** {triangulo} e {r1} na animação","fontes":["V4"],"duvida":"combate-so-em-video"}]}]},
+    {"id":"corpo-a-corpo","nome":"Luta corpo a corpo","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Agache ({bola}), use cobertura ({r1}) e marque inimigos antes de agir","fontes":["V1","V4"]},
-        {"texto":"Arremesse objetos (troque de mão com {esquerda} para jogar de trás de uma quina) ou assobie para separar inimigos","fontes":["V4","F1"]},
-        {"texto":"Petisco para pet nos cachorros","fontes":["V4"]},
-        {"texto":"Arbustos escondem: o círculo do minimapa fica cinza","fontes":["V5"]}]}]}
+        {"texto":"**Soco e empurrão:** {quadrado}. Não fique só batendo: defenda também","fontes":["V4","W8","W116","W119"]},
+        {"texto":"**Esquiva:** {x} logo antes do golpe e, em seguida, {quadrado}. Segurar {x} mantém a guarda","fontes":["W116","W117","W119"]},
+        {"texto":"**Chute:** um pouco fora do alcance do soco, empurre o analógico e segure {quadrado}","fontes":["F1","W116"]},
+        {"texto":"**Investida:** corra até o alvo e aperte {quadrado}. O Jason dá uma voadora, e a Lucia, um chute giratório","fontes":["F1","W116","W117"]},
+        {"texto":"**Agarrar:** segure {r2}. Com direção e {quadrado} saem os golpes; com direção e {r2} de novo, você arremessa","fontes":["V4","F1","W116","W117"]},
+        {"texto":"**Mata-leão:** agarrado, segure {quadrado} e depois aperte várias vezes","fontes":["F1","W116","W117"]},
+        {"texto":"Inimigo forte se solta se estiver inteiro. Bata algumas vezes antes de agarrar","fontes":["W116"]},
+        {"texto":"Jason e Lucia têm golpes e animações diferentes","fontes":["F1","W116","W117"]},
+        {"texto":"No Clássico, o ataque passa do {quadrado} para o {bola}","fontes":["W116","W117"]}]}]},
+    {"id":"stealth","nome":"Stealth","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Agache ({bola}), use cobertura ({r1}) e marque inimigos antes de agir","fontes":["V1","V4","W109","W111"]},
+        {"texto":"**Nocaute silencioso:** chegue agachado por trás, segure {r2} e aperte {quadrado} várias vezes","fontes":["W109","W117","W125"]},
+        {"texto":"**Objeto arremessado** (garrafa, martelo) manda o guarda para longe. **Assobio** traz um até você","fontes":["V4","W111","W125"]},
+        {"texto":"Para jogar de trás de uma quina, troque o objeto de mão com {esquerda}","fontes":["F1","V4","W99","W123"]},
+        {"texto":"Petisco para pet nos cachorros","fontes":["V4","W104"],"ver":{"titulo":"Invasão","rota":"/crimes/#invasao"}},
+        {"texto":"Seta do minimapa soltando ondas brancas = você está fazendo barulho. Ande agachado","fontes":["V2","W110","W111"]},
+        {"texto":"Arbustos escondem: o círculo do minimapa escurece","fontes":["V5","W53","W110","W111"]},
+        {"texto":"Guarda vê o colega cair, mesmo com tiro silenciado. Espere eles se separarem","fontes":["W110"]}]}]}
   ]},
-  {"id":"veiculos","nome":"Guia de veículos","descricao":"Como analisar, roubar, consertar, personalizar e dirigir veículos em GTA 6.","abre":[
-    {"texto":"Antes de roubar, analise o carro no app. Para consertar de graça, ligue para o Joey. O plano premium do Scooter Bros também inclui conserto.","fontes":["V1","V3","V4","W12","T1"]}
-  ],"secoes":[
+  {"id":"veiculos","nome":"Guia de veículos","descricao":"Como analisar, roubar, consertar, personalizar e dirigir veículos em GTA 6.",
+  "abre":[
+    {"texto":"Antes de roubar, analise o carro no app. Para consertar de graça, ligue para o Joey. O plano premium do Scooter Bros também inclui conserto.","fontes":["V1","V3","V4","W12","T1"]}],
+  "secoes":[
     {"id":"catalogar","nome":"Catalogar carros (app WAiNK)","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Segure {cima}, abra o app, mire e segure {r1}. Mostra **alarme, rastreador e clonador de chave** e soma na coleção (ex.: 7 de 29 sedãs). {r3} dá mais detalhes","fontes":["V1","W6","W37"]},
@@ -344,9 +385,10 @@
         {"texto":"**Gasolina:** demora a acabar, mas acaba, até no meio de uma fuga. Veja com {baixo}. No mapa, os postos ficam na aba de veículos. O Joey entrega o carro, mas não abastece","fontes":["V1","W98","W101"]},
         {"texto":"**Farol alto no automático** baixa sozinho quando vem alguém na outra faixa","fontes":["V3"],"duvida":"dicas-de-veiculos"}]}]}
   ]},
-  {"id":"exploracao","nome":"Exploração","descricao":"Como ler o mapa de GTA 6 e achar atividades, missões escondidas e coleções.","abre":[
-    {"texto":"Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre.","fontes":["V1","V5"]}
-  ],"secoes":[
+  {"id":"exploracao","nome":"Exploração","descricao":"Como ler o mapa de GTA 6 e achar atividades, missões escondidas e coleções.",
+  "abre":[
+    {"texto":"Muito do conteúdo opcional só aparece no mapa depois que você lê uma revista, abre um post do Snapmatic ou escuta um NPC. Vale fazer isso sempre.","fontes":["V1","V5"]}],
+  "secoes":[
     {"id":"lendo-o-mapa","nome":"Lendo o mapa","status":"nao-revisado","blocos":[
       {"tipo":"tabela","colunas":["Sinal","Significado"],"linhas":[
         {"celulas":["Prédio azul escuro","Tem entrada ou interior (às vezes só uma garagem)"],"fontes":["V2","V4","W28"]},
