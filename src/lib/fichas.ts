@@ -106,6 +106,26 @@ export const LISTAS = {
       { id: 'eletronicos', nome: 'Eletrônicos' },
     ],
   },
+  cheats: {
+    rota: '/cheats/',
+    grupos: [
+      { id: 'jogador', nome: 'Jogador' },
+      { id: 'combate', nome: 'Combate' },
+      { id: 'veiculos-cheat', nome: 'Veículos' },
+      { id: 'ambiente', nome: 'Ambiente' },
+      { id: 'filtros', nome: 'Filtros de tela' },
+    ],
+  },
+  codigos: {
+    rota: '/codigos/',
+    grupos: [
+      { id: 'esconderijos', nome: 'Operações ilegais' },
+      { id: 'mundo', nome: 'Pelo mapa' },
+      { id: 'garagens-codigo', nome: 'Garagens com senha' },
+      { id: 'segredos', nome: 'Segredos' },
+      { id: 'historia', nome: 'Durante a história' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;

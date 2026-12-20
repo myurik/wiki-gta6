@@ -121,7 +121,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Armas (W306 a W314)
 - [x] Veículos e oficinas (W315 a W354)
 - [x] Lojas (W355 a W359)
-- [ ] Cheats e códigos
+- [x] Cheats e códigos (W360 a W368)
 - [ ] Dinheiro e atividades
 - [ ] Perfil criminal
 - [ ] Relacionamento e finais
@@ -135,6 +135,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 4:** `/armas/` tem os números e preços das armas comuns, peças, estoque das lojas e todas as armas únicas com local conhecido. As das missões do capítulo 3 em diante ficam no aviso. Faltam nove variantes que o guia lista sem dizer onde estão.
 **Grupo 5:** página `/veiculos/lista/` (281 especiais em 25 categorias, modelos comuns por classe, aviões) e `/veiculos/oficinas/` (14 oficinas, 19 Pay 'n' Spray, 20 garagens). Coleções novas: `especiais` e `garagens`. Quatro especiais têm local divergente (dúvida `veiculos-em-dois-lugares`).
 **Grupo 6:** página `/lojas/` com 49 fichas (redes agrupadas), horários e preços. Coleção nova: `lojas`.
+**Grupo 7:** páginas `/cheats/` (62 cheats; códigos cruzados entre PowerPyx e GTA BOOM) e `/codigos/` (46 códigos, com segredos e história atrás de aviso). Coleções novas: `cheats` e `codigos`. Dúvida nova: `cheats-divergentes`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 

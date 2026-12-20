@@ -847,5 +847,40 @@
         {"celulas":["**Ferruccio Tucci**","Salto 925 a 1.950 · vestido 1.350 a 2.825"],"fontes":["W359"]}]},
       {"tipo":"lista","itens":[
         {"texto":"Na captura do guia, quase tudo aparece com uns 10% de desconto. O jogo mostra o preço cheio riscado","fontes":["W359"]}]}]}
+  ]},
+  {"id":"cheats","nome":"Cheats","descricao":"Os códigos de cheats de GTA 6, como digitar e o que fazer para liberar cada um.",
+  "abre":[
+    {"texto":"Cheat só funciona **depois de terminar a história** e de cumprir o requisito de cada um.","fontes":["W360","W363","W364"]},
+    {"texto":"**Salve antes.** Usar um cheat desliga os troféus e impede de salvar até fechar o jogo.","fontes":["W360","W363","W364"]}],
+  "secoes":[
+    {"id":"como-digitar","nome":"Como digitar","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"passos","itens":[
+        {"texto":"Aperte {cima} para abrir o celular","fontes":["W360","W363","W362"]},
+        {"texto":"Segure {l1} e aperte {r1}","fontes":["W360","W363","W362"]},
+        {"texto":"Ainda segurando, digite o código no direcional","fontes":["W364","W360"]},
+        {"texto":"Uma mensagem na tela confirma","fontes":["W368"]}]}]},
+    {"id":"bom-saber","nome":"Bom saber","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"A lista aparece em **Progresso → Cheats**, só depois dos créditos","fontes":["W360","W363","W364"]},
+        {"texto":"Os códigos são iguais no PS5 e no Xbox","fontes":["W363","W364","W362"]},
+        {"texto":"Alguns cheats desligam outros, como **Foco infinito** e **Golpes que arremessam**","fontes":["W364"]},
+        {"texto":"Para voltar ao normal, feche o jogo e carregue o save","fontes":["W364"]},
+        {"texto":"Não existem cheats por número de telefone. Os que circulam são do GTA V","fontes":["W363"]}]}]}
+  ]},
+  {"id":"codigos","nome":"Códigos","descricao":"Códigos de cofres, portas e garagens de GTA 6, com os segredos atrás de aviso.",
+  "abre":[
+    {"texto":"Digite o zero da frente: **0300** tem quatro números.","fontes":["W365","W367"]},
+    {"texto":"Dá para usar o código sem achar a pista antes. Um guia testou no próprio save.","fontes":["W367"]}],
+  "secoes":[
+    {"id":"codigo-que-muda","nome":"Bancos e lojas: o código muda","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Cofre de banco, joalheria e loja de penhores tem **código sorteado**. Não copie da internet","fontes":["W365","W366","W367"]},
+        {"texto":"Procure no computador do escritório, em bilhetes ou no quadro de avisos","fontes":["W365","W366"]},
+        {"texto":"No assalto, use a opção **Safe Code?** com um funcionário. O código fica nas Notas","fontes":["W365"]},
+        {"texto":"Alguns cofres pequenos abrem com bomba adesiva, mas a explosão alerta os guardas e estraga parte do dinheiro","fontes":["W365"]}]}]},
+    {"id":"nao-abriu","nome":"Não abriu?","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Confira o nome do lugar: há duas Saber Shipping, com códigos diferentes","fontes":["W365","W366"]},
+        {"texto":"Teclado de missão só responde com a missão ativa","fontes":["W365"]}]}]}
   ]}
 ]
