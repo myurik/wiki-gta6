@@ -156,5 +156,16 @@
   {"id":"W135","tipo":"guia","titulo":"Como provocar NPCs","autor":"Shacknews","data":"2026-12-11","url":"https://www.shacknews.com/article/151644/how-yell-at-npcs-gta6","assunto":"Conversa com NPCs a pé e de carro"},
   {"id":"W136","tipo":"guia","titulo":"Missões escondidas no Snapmatic","autor":"iTech Post","data":"2026-11-30","url":"https://www.itechpost.com/articles/237919/20261130/gta-6-snapmatic-turns-game-social-media-scrolling-hidden-mission-discoveries.htm","assunto":"Snapmatic"},
   {"id":"W137","tipo":"guia","titulo":"Flamingos de cocaína","autor":"eGamers","data":"2026-11-23","url":"https://egamers.io/gta-6-cocaine-flamingos-total-count-which-ones-count-and-where-to-find-them/","assunto":"Easter egg e coleção: quais flamingos contam","easterEggs":["flamingos"]},
+  {"id":"W138","tipo":"guia","titulo":"Melhores configurações no console","autor":"Dexerto","data":"2026-11-19","url":"https://www.dexerto.com/wikis/gta-6/best-console-settings/","assunto":"Configurações"},
+  {"id":"W139","tipo":"guia","titulo":"Todas as opções do jogo","autor":"DayOne","data":"2026-11-18","url":"https://playday.one/2026/11/18/all-in-game-options-in-gta-6/","assunto":"Lista de configurações"},
+  {"id":"W140","tipo":"guia","titulo":"Opções de acessibilidade","autor":"AllThings.How","data":"2026-11-19","url":"https://allthings.how/gta-6-accessibility-options/","assunto":"Configurações, com telas do jogo"},
+  {"id":"W141","tipo":"guia","titulo":"Configurações para mudar antes de jogar","autor":"GamesFuze","data":"2026-11-22","url":"https://gamesfuze.com/how-to/gta-6-best-settings-to-change-before-you-play-ps5-xbox/","assunto":"Configurações"},
+  {"id":"W142","tipo":"guia","titulo":"Configurações de jogabilidade","autor":"Nerdschalk","data":"2026-11-22","url":"https://nerdschalk.com/all-gameplay-settings-grand-theft-auto-vi/","assunto":"Mira, assistências e câmera"},
+  {"id":"W143","tipo":"guia","titulo":"Minigames simplificados e assistência de toque","autor":"AllThings.How","data":"2026-11-27","url":"https://allthings.how/gta-6-simplified-mini-games-tap-assist/","assunto":"Acessibilidade"},
+  {"id":"W144","tipo":"guia","titulo":"Capacetes","autor":"AllThings.How","data":"2026-12-15","url":"https://allthings.how/gta-6-helmets/","assunto":"Capacete automático"},
+  {"id":"W145","tipo":"guia","titulo":"Recursos de acessibilidade","autor":"Rockstar Games","data":"2026-11-23","url":"https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features","assunto":"Página oficial de suporte"},
+  {"id":"W146","tipo":"guia","titulo":"Como ancorar o barco","autor":"AllThings.How","data":"2026-12-17","url":"https://allthings.how/gta-6-how-to-anchor-boat/","assunto":"Barcos, com avisos do jogo"},
+  {"id":"W147","tipo":"guia","titulo":"Como pôr um barco encalhado na água","autor":"Magic Game World","data":"2026-12-12","url":"https://www.magicgameworld.com/how-to-get-a-beached-boat-back-in-the-water-in-gta-6/","assunto":"Barcos e reboque"},
+  {"id":"W148","tipo":"guia","titulo":"Freio de mão e derrapagem","autor":"AllThings.How","data":"2026-11-24","url":"https://allthings.how/gta-6-how-to-handbrake-drift/","assunto":"Direção"},
   {"id":"T1","tipo":"teste","titulo":"Teste do usuário, 19/12/2026","assunto":"Conserto do Joey e comandos de descansar e se apoiar"}
 ]
