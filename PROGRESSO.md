@@ -108,7 +108,7 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 
 ## Feito na etapa 6
 - Repositório público `myurik/wiki-gta6`, com o histórico todo. O usuário aprovou manter o nome completo nos commits.
-- `.github/workflows/publicar.yml`: a cada push na `main`, roda `npm run build` com `BASE_PATH=/wiki-gta6` e publica no Pages. O `npm run testar` não roda lá: rodar no PC antes do push.
+- `.github/workflows/publicar.yml`: a cada push na `main`, roda `npm run build` e `npm run testar` (Chrome do runner) com `BASE_PATH=/wiki-gta6`, e só publica no Pages se o teste passar. Se falhar, as capturas ficam em Actions → Artifacts por 7 dias. Rodar o teste no PC antes do push continua valendo, para não travar a publicação. No Git Bash, use `MSYS_NO_PATHCONV=1` antes de `BASE_PATH=/wiki-gta6`, senão o caminho vira pasta do Windows.
 - As páginas têm `noindex, nofollow`, a pedido do usuário ("por enquanto"). Para liberar o Google, apagar a linha `robots` em `src/layouts/Base.astro`.
 - Conferido no ar, em 360 e 1280 px: páginas, busca, checklists, avisos fechados, 404 e HTTPS. A v1 (`legado/`) fica só no repositório, não no site.
 - GitHub CLI (`gh`) instalado e logado como `myurik`. Se o terminal não achar o `gh`, abrir um novo.
