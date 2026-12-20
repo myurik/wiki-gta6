@@ -551,50 +551,71 @@
     "pista": "Desbloquear furacões no clima do jogo",
     "spoiler": "secundario",
     "detalhes": [
-      "Qualquer capítulo",
-      "Bunker no noroeste de North Leonard County, ao norte do Lake Leonida"
+      "Desde o capítulo 1",
+      "Margem norte do Lake Leonida, em Leonard County"
     ],
-    "recompensa": "Furacões + dinheiro + Dubsta do Freddie",
+    "recompensa": "Furacões, 5.000 e o Dubsta do Freddie",
     "partes": [
       {
+        "titulo": "Primeira visita",
         "passos": [
           {
-            "texto": "Na primeira visita não há marcador. O bunker tem cerca elétrica, minas e drones",
+            "texto": "Na primeira vez não há marcador. O terreno tem cerca elétrica, minas e drones",
             "fontes": [
               "V9",
-              "W5a",
               "W5b",
-              "W5c"
+              "W149"
             ]
           },
           {
-            "texto": "Use o **foco** para ver as minas e atire nos drones antes que cheguem perto. Tenha itens de cura",
+            "texto": "No lado leste, use a **carregadeira** para empurrar o contêiner laranja. Ele esconde a entrada de um túnel que sai do lado de dentro",
             "fontes": [
-              "V9"
+              "W5b",
+              "W149"
             ]
           },
           {
-            "texto": "Entre pulando por cima da cerca: suba em algo alto ou, se a entrada estiver bloqueada, use a caçamba de uma escavadeira para pular. Chegue à porta e fale com o Freddie",
-            "fontes": [
-              "V9"
-            ]
-          },
-          {
-            "texto": "Depois de um tempo, ele manda mensagem: começa **Retest Freddie's Defenses** (Strangers & Freaks). Ele reforça as defesas e bloqueia o caminho que você usou antes",
+            "texto": "Use o **foco** para ver as minas: desvie ou atire de longe. Derrube os dois drones e fale com o Freddie no interfone do bunker",
             "fontes": [
               "V9",
-              "W5a",
               "W5b",
-              "W5c"
+              "W149"
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Segunda visita",
+        "passos": [
+          {
+            "texto": "Alguns dias depois, ele manda mensagem: começa **Retest Freddie's Defenses**. O túnel agora está fechado. Leve uma arma automática",
+            "fontes": [
+              "V9",
+              "W5b",
+              "W149"
             ]
           },
           {
-            "texto": "Invada de novo e entre no bunker. Quando chegar o aviso de furacão, escolha **Ficar** (passa dias no bunker) ou **Sair** (você vê o furacão na hora). O valor do pagamento varia entre os guias",
+            "texto": "Suba ao primeiro nível da **caixa-d'água**, no canto nordeste, e pule para o telhado de baixo",
+            "fontes": [
+              "W5b",
+              "W149"
+            ]
+          },
+          {
+            "texto": "Derrube cinco drones, em duas ondas, e abra a porta do bunker. Você leva um choque, mas sobrevive",
+            "fontes": [
+              "W5b",
+              "W149"
+            ]
+          },
+          {
+            "texto": "No aviso de furacão, escolha **Ficar** ou **Sair**. Quem sai vê o furacão na hora",
             "fontes": [
               "V9",
-              "W5a",
               "W5b",
-              "W5c"
+              "W149",
+              "W150"
             ]
           }
         ]
@@ -602,227 +623,301 @@
     ],
     "notas": [
       {
-        "texto": "As duas escolhas liberam os furacões para sempre; depois eles aparecem de vez em quando no mundo livre.",
+        "texto": "As duas escolhas liberam os furacões para sempre.",
         "fontes": [
           "V9",
-          "W5a",
           "W5b",
-          "W5c"
+          "W150"
         ]
       },
       {
-        "texto": "Ficar piora o relacionamento de Jason e Lucia. Sair, não.",
+        "texto": "Ficar irrita o parceiro e piora o relacionamento. Sair, não.",
         "fontes": [
-          "W5b"
+          "W5b",
+          "W149"
         ]
       }
     ],
     "fontes": [
       "V9",
-      "W5a",
       "W5b",
-      "W5c"
+      "W149",
+      "W150"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "portal-do-tommy",
     "nome": "Portal para a Vice City de 2002 (Tommy Vercetti)",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Torre da Badger R&D, Key Lento: puxe a alavanca e aperte o botão. Visite as 12 subestações; as letras formam \"Life Is Passing Me By\". Depois, Reator 2 da usina Turtle Head, entre 19h e 6h. Viagem rápida, trocar de personagem ou morrer zera os interruptores",
+    "resumo": "Suba na torre da Badger R&D, em Key Lento: puxe a alavanca e aperte o botão. Depois, ative um interruptor em cada uma das 12 subestações, na ordem: D, D, ponto, A, ponto, A, A, A, ponto, W, D, W (é o cheat \"Life Is Passing Me By\"). Chega uma mensagem, e o portal abre no Reator 2 da usina Turtle Head, a leste de Hamlet, entre 19h e 6h. Morrer, ser preso, usar viagem rápida ou trocar de personagem zera tudo",
     "recompensa": "Camisa havaiana e moto do Tommy",
     "fontes": [
       "W1",
-      "W3"
+      "W3",
+      "W151",
+      "W152",
+      "W153"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "eclipse-do-paul-walker",
     "nome": "Eclipse do Paul Walker",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Garagem de uma casa no centro de Vespucci Island: entre pela porta lateral, desligue o alarme e faça ligação direta",
+    "resumo": "Garagem de uma casa em Vespucci Island. Vá à noite: a porta lateral dispara o alarme, e o Slim Jim, do capítulo 2, abre o portão sem barulho. **Guarde o registro grátis do Moses** para ele: sem isso, custa 6.750. O registro exige repintar o carro",
     "recompensa": "Maibatsu Penumbra FF '97",
     "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W152",
+      "W154",
+      "W155"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "cacada-em-hyde-island",
     "nome": "Caçada em Hyde Island",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Explore a ilha: um dardo te apaga e você acorda num contêiner com coleira. Derrube o caçador com visão noturna",
-    "recompensa": "Rifle de precisão + 15.000 na casa de barcos + 15.000 no BuckMe",
+    "resumo": "Vá de barco e sozinho: um dardo te apaga, e você acorda num contêiner, sem armas e com uma coleira explosiva. Use a cobertura, pegue a escopeta nos pontos iluminados e derrube o caçador. O rifle precisa ser pego à mão",
+    "recompensa": "Rifle de precisão Island Poacher FF-50 e dinheiro na casa de barcos",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W156"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "scarface",
     "nome": "Scarface",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Quarto específico do Sunlite Motel, investigado no meio do dia",
-    "recompensa": "Dinheiro e a arma Little Friend W-10",
+    "resumo": "Sunlite Motel, na Shore Drive, em Ocean Beach, por volta do meio-dia e sozinho. Suba, tente abrir a primeira porta, dê a volta pela rua e suba de novo: a arma está no chão do quarto",
+    "recompensa": "Little Friend W-10 e cerca de 150",
+    "duvida": "horario-do-scarface",
     "fontes": [
-      "W4"
+      "W4",
+      "W151",
+      "W152",
+      "W157",
+      "W158",
+      "W197"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "pe-grande",
     "nome": "Pé-Grande (Skunk Ape)",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Cartaz do Kirk no Rusty Anchor. Três etapas noturnas nos pântanos de Grassrivers; a caçada final é com a Lucia, no cap. 2",
-    "recompensa": "Fuzil Laird 350 camuflado",
+    "resumo": "Leia o cartaz do Kirk no Rusty Anchor, em Key Lento, ou no Skeeter's, em Hamlet, e ligue para ele. São três etapas: a busca, à noite; três efígies em árvores de Pelican Valley; e a caçada em Cottonmouth Lake, à noite, com a Lucia, do capítulo 2 em diante",
+    "recompensa": "Laird 350 Mister Mangrove. Os 10.000 só vêm se você atirar na criatura no fim",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W159",
+      "W160"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "papagaio-falante",
     "nome": "Papagaio falante",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Fundos da Three Sheets Liquor, Key Lento. Depois de levar o rum para a vizinha Shirley, aparece um ícone amarelo na loja",
-    "recompensa": "Mais de 2.000",
-    "fontes": [
-      "W1"
+    "resumo": "Pátio nos fundos da Three Sheets Liquor, em Key Lento. Entre pelo beco e limpe os guardas. Pergunte ao papagaio vermelho sobre o dinheiro: está na **saída de ar ao lado do gerador**. O cofre da sala dos fundos é separado",
+    "recompensa": "De 1.200 a 1.400 na saída de ar; mais de 2.000 com o cofre",
+    "capituloMin": 1,
+    "notas": [
+      {
+        "texto": "Dá para ir antes de ajudar a Shirley. Mas o rum dela pode ser perdido: entregue antes de começar **Tourist Trap**.",
+        "fontes": [
+          "W162"
+        ]
+      }
     ],
-    "status": "nao-revisado"
+    "fontes": [
+      "W1",
+      "W161",
+      "W162"
+    ],
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "cachorro-do-jet-ski",
     "nome": "Cachorro do jet ski",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Fique à deriva longe da costa até um cachorro de óculos aparecer. Continue na garupa até a ilhota",
-    "recompensa": "Dinheiro escondido",
+    "resumo": "Vá de barco a Gambit Bay ou Partridge Bay, nade para longe e espere alguns minutos. Suba no jet ski e não desça na praia. Na ilha, siga o cachorro até ele desenterrar a carteira",
+    "recompensa": "1.218",
     "fontes": [
       "W1",
-      "W4"
+      "W4",
+      "W151",
+      "W152",
+      "W163",
+      "W164"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "hotel-silent-hill",
     "nome": "Hotel Silent Hill",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Marbelle Hotel, Crosstown: entre pelos fundos e suba ao último andar. A porta do terraço abre para uma cidade na neblina",
+    "resumo": "Marbelle Hotel, na NW 8th Street, em Crosstown: entre pelos fundos e suba até a escada do terraço. Quando uma porta abrir sozinha, passe por ela",
     "recompensa": "Bilhete com o código do cofre do térreo: dinheiro e relógio",
     "fontes": [
-      "W3"
+      "W3",
+      "W165"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "bunkers-do-presidente",
     "nome": "Bunkers do presidente",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Um veterano no memorial Friends of Freedom (Downtown) indica o apartamento do presidente Russo (Little Cuba). As pistas levam a 2 bunkers",
-    "recompensa": "Um tanque para levar",
+    "resumo": "Fale com o José, no memorial do centro de Vice City, e vasculhe o apartamento dele, em Little Cuba. **1º bunker**, em Sharktooth Island: código 010317 e cofre 2975. **2º bunker**, em Grassrivers: código 085355, com o blindado lá dentro",
+    "recompensa": "Blindado Hauners Ridgway, pistola do Russo e fuzil Cold War 556",
     "fontes": [
-      "W3"
+      "W3",
+      "W166",
+      "W167"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "mile-zero",
     "nome": "Mile Zero Air Station",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Base em Goose Key: tanques Rhino destrancados no sul e caças P-996 Lazer no aeródromo",
+    "resumo": "Base em Goose Key. Entre pela rampa ao lado do posto de controle, por cima da cerca, e vire à esquerda: os tanques Rhino estão perto dos hangares. Se o troféu não vier, atire em alvos militares",
     "recompensa": "Troféu Challenging Tank, mas a perseguição começa na hora",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W168"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "bones-mario-e-luigi",
     "nome": "Bonés de Mario e Luigi",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Ruínas da fábrica de papel Lawton Co., em Moreau: suba, pule da lona roxa e acerte por baixo o bloco quase invisível",
+    "resumo": "Ruínas da fábrica de papel Lawton Co., em Moreau. Use o **bong** em cima da lona roxa: aparece um bloco quase invisível no alto. Suba nas paredes e acerte por baixo, ou atire nele. Pegue os dois bonés. A caixa ao lado do bong tem 400",
     "recompensa": "Boné com J (Jason) e com L (Lucia)",
     "fontes": [
       "W1",
-      "W4"
+      "W4",
+      "W152",
+      "W169",
+      "W170",
+      "W196"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "chapeu-do-arthur",
     "nome": "Chapéu do Arthur Morgan",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Bazar no sul de Port Gellhorn, a partir do cap. 2. Combina com o traje do Arthur, na página Trajes",
+    "resumo": "Bazar numa casa azul da Orchard Avenue, no sul de Port Gellhorn, de manhã. O chapéu está em cima de um estojo de violão, no sofá. Se não houver bazar, volte outro dia. Serve nos dois. Combina com o traje do Arthur, na página Trajes",
     "recompensa": "Genuine Cowboy Hat, ~35",
     "capituloMin": 2,
     "fontes": [
       "W1",
-      "W3"
+      "W3",
+      "W151",
+      "W152",
+      "W171",
+      "W172"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "flamingos",
     "nome": "Flamingos de cocaína",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "São 125 por Leonida. Atire só nos de bico preto e branco",
+    "resumo": "São 125 por Leonida, e nenhum é perdível. Quebre só os de bico **preto e branco**; os de bico amarelo não contam",
     "recompensa": "50: cheat do flamingo inflável. 100: item dos 100%",
     "fontes": [
-      "W1"
+      "W1",
+      "W137",
+      "W173"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "veiculos-especiais",
     "nome": "Veículos especiais",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Roubar um veículo diferente, como a escavadeira, libera um cheat para chamá-lo depois",
+    "resumo": "Alguns cheats de veículo pedem que você descubra o veículo, como a escavadeira HVY Bulldozer. Ele fica registrado em Progresso. **Os cheats só funcionam depois de terminar a história**",
     "recompensa": "Cheat do veículo",
     "fontes": [
-      "V9"
+      "V9",
+      "W173",
+      "W174"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "palhaco-do-elevador",
     "nome": "Palhaço do elevador (Pennywise)",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Haymarket Building, West Ocean Beach, entre 22h e 2h: elevador da esquerda com aviso \"Out of Order\" e balão vermelho",
-    "recompensa": "Carnival Ticket (cupom de cueca grátis)",
+    "resumo": "Haymarket Building, em Ocean Beach, entre 22h e 2h. O elevador da esquerda tem um balão vermelho e o aviso de quebrado. Chame o **da direita**, entre e feche as portas",
+    "recompensa": "Susto e um Carnival Ticket (um dos guias diz que não há prêmio)",
     "fontes": [
-      "W2"
+      "W2",
+      "W1",
+      "W151",
+      "W152",
+      "W175"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "desaparecidos",
     "nome": "Desaparecidos de Port Gellhorn",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Cartazes no motel do cap. 2: siga as pistas dos 3 moradores sumidos",
+    "resumo": "Comece pelos cartazes ao lado da recepção do motel. No prédio ao norte da oficina do Moses, force a porta de enrolar e veja as três fotos. Os locais: carro afundado no lago a caminho da pista de pouso, porta-malas de um carro rosa ao lado do Pay 'n' Spray e trailer perto da caixa-d'água. Avise a polícia em cada um e volte ao prédio pela passagem no canto nordeste",
     "recompensa": "Melhora o relacionamento de Jason e Lucia",
     "capituloMin": 2,
     "fontes": [
-      "W4"
+      "W4",
+      "W151",
+      "W176",
+      "W177"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "faca-de-tallaloko",
@@ -845,80 +940,103 @@
     "nome": "Meteorito",
     "categoria": "recompensa",
     "spoiler": "secundario",
-    "resumo": "Numa caverna",
+    "resumo": "Há fragmentos em mais de um lugar: numa cratera perto do Hillside Campsite, no Mount Kalaga, e dois na ilha do SOS",
     "recompensa": "Item que as lojas de penhor compram",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W194"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "fantasma-da-estrada",
     "nome": "Fantasma da estrada (Mount Kalaga)",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Dirija sozinho à noite por estradas como a Sassafrass Rd. Vem neblina verde, o carro para e uma mulher aparece. Dias depois o carro pode pegar fogo com ela dentro; quebrar o vidro a salva, mas você perde o carro",
+    "resumo": "Dirija sozinho à noite. Vem neblina, o carro para e uma mulher aparece e some. Saia, use o aviso para chamar e volte ao carro: ele fica assombrado. Dias depois, ele pode pegar fogo e explodir",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W178"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "homem-planador",
     "nome": "O Homem Planador (Mount Kalaga)",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Leia os diários das 4 torres de vigia de incêndio (Stone Hills, Switchback, Kalaga, Moreau). O de Stone Hills fica no galpão embaixo da torre. Ainda sem final conhecido",
+    "resumo": "São quatro torres no Mount Kalaga: Kalaga, Moreau (queimada), Switchback e Stone Hills. Leia os diários. O galpão de Stone Hills abre com **69185**. Ninguém achou o final ainda",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W179"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "faroleiros-fantasmas",
     "nome": "Faroleiros fantasmas (Little Hardin Island)",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Dois fantasmas verdes repetem um empurrando o outro do alto. O diário do faroleiro conta a história",
+    "resumo": "Farol St. Lucia, em Little Hardin Island, à noite. Use o binóculo ou suba: um fantasma empurra o outro do alto",
     "fontes": [
       "W2",
-      "W3"
+      "W3",
+      "W151",
+      "W152",
+      "W180"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "navio-fantasma",
     "nome": "Navio fantasma",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "À noite, no mar, um veleiro verde brilhante aparece pelo binóculo; há um naufrágio no fundo",
+    "resumo": "Depois de ver os faroleiros, leia o livro azul na lareira da casa ao lado. À 1h30, vá de barco à ponta leste da ilha e mergulhe até o naufrágio. Suba no farol antes de amanhecer para ver o navio",
+    "recompensa": "Faca Cursed Knife",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W180"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "cemiterio-de-animais",
     "nome": "Cemitério de animais (Grayson)",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Um prédio na orla só abre à noite. Um gato preto leva a um círculo de velas; acenda a apagada e o gato volta à vida, e dá para fazer carinho",
+    "resumo": "Bosque no sul de Grayson, perto da SR-73. Escaneie as lápides com o WAiNK: é uma curiosidade do app. Com um ritual de velas, um gato volta à vida",
     "fontes": [
-      "W3"
+      "W3",
+      "W1",
+      "W4",
+      "W181"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "sala-do-ritual",
     "nome": "Sala do ritual e pentagrama de Capri",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Sala com velas e caderno (\"sacrifice\"); numa casa de Capri há um pentagrama onde dá para oferecer um pedestre desacordado",
+    "resumo": "Casa à beira do Tortoise Lake, em Capri, com um pentagrama e velas. Deixe ali um pedestre desacordado, sem matar, e começam as alucinações",
     "fontes": [
       "W2",
-      "W3"
+      "W3",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "jogos-mortais",
@@ -926,56 +1044,71 @@
     "categoria": "terror",
     "spoiler": "secundario",
     "resumo": "Ao levar um sofá numa picape, um jogador foi apagado e acordou num contêiner com vídeo de um sósia do Jigsaw",
+    "duvida": "segredos-de-uma-fonte",
     "fontes": [
       "W2"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "killer-karen",
     "nome": "Killer Karen",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Investigue 4 cenas de crime ao redor do Lake Bonner para achar a assassina",
+    "resumo": "Lake Bonner, depois da meia-noite: três cenas no bairro e uma num contêiner da obra ao lado, que só abre com uma ferramenta de corte, de mais adiante no jogo. A casa dela é a do canto noroeste",
     "fontes": [
-      "W4"
+      "W4",
+      "W151",
+      "W182"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "caranguejo-gigante",
     "nome": "Caranguejo gigante (Pelican Valley)",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Ligue a energia na caixa externa, leia o diário no computador e se afaste: um caranguejo gigante cai em você",
+    "resumo": "Posto de pesquisa em Gullet Marsh, ao norte das Keys. Ligue a energia na caixa externa, ache a senha riscada no chão da sala ao lado e leia o diário no computador. O caranguejo não pode ser morto",
+    "recompensa": "Submetralhadora Crabshack VF5, depois dos outros códigos",
     "fontes": [
       "W1",
-      "W3"
+      "W3",
+      "W4",
+      "W183"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "armazem-dos-robos",
     "nome": "Armazém dos robôs",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Num armazém abandonado na borda de Vice City, robôs ganham vida e bloqueiam a saída até você lutar",
+    "resumo": "Armazém Vice Noveltease, em Decoy District, à noite, com luz rosa lá dentro. Bonecas robô ganham vida: lute com martelo ou pé de cabra. Pegue a carta na mesa antes de sair",
     "fontes": [
       "W2",
-      "W3"
+      "W3",
+      "W184"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "prisao-de-capri",
     "nome": "Fuga da prisão de Capri",
     "categoria": "terror",
     "spoiler": "secundario",
-    "resumo": "Deixe a polícia de Capri te prender e fuja de dentro da cadeia",
+    "resumo": "Responda a um policial de Capri até ele te prender, ou se entregue com 1 ou 2 estrelas. Você acorda numa jaula: escape e solte os outros presos",
+    "recompensa": "Escopeta no porta-malas da viatura: pegue antes de sair",
     "fontes": [
-      "W2"
+      "W2",
+      "W151",
+      "W185"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "barco-do-michael",
@@ -983,10 +1116,15 @@
     "categoria": "referencia",
     "spoiler": "secundario",
     "resumo": "Quintal da casa do Jason, Key Lento: o GPS mostra Los Santos. Referência: GTA V",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W2",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "toque-wind-chimes",
@@ -994,10 +1132,13 @@
     "categoria": "referencia",
     "spoiler": "secundario",
     "resumo": "Celular → Configurações → Toque. Referência: toque do Michael no GTA V",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "monte-chiliad",
@@ -1006,9 +1147,11 @@
     "spoiler": "secundario",
     "resumo": "Bar da missão com Donnie e Brian. Referência: mistério do GTA V",
     "fontes": [
-      "W1"
+      "W1",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "podcast-do-wade",
@@ -1017,9 +1160,11 @@
     "spoiler": "secundario",
     "resumo": "Podcast de conspiração no rádio. Referência: Wade, Franklin, Michael e Trevor",
     "fontes": [
-      "W2"
+      "W2",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "filme-do-michael",
@@ -1028,20 +1173,25 @@
     "spoiler": "secundario",
     "resumo": "Righteous Slaughter: Overkill. Referência: paródia de Call of Duty",
     "fontes": [
-      "W2"
+      "W2",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "casa-de-san-andreas",
     "nome": "Casa da foto de San Andreas",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Belville, Leonard County (anotações na garagem). Referência: GTA San Andreas",
+    "resumo": "Casa com cerca branca na Grace Avenue, em Belville. Arrombe a garagem: o dono acha que vive num videogame. Referência: GTA San Andreas",
     "fontes": [
-      "W1"
+      "W1",
+      "W152",
+      "W186"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "love-fist",
@@ -1050,9 +1200,11 @@
     "spoiler": "secundario",
     "resumo": "Porta do Starlet Motel. Referência: GTA Vice City",
     "fontes": [
-      "W1"
+      "W1",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "homenagens-a-tommy",
@@ -1061,56 +1213,74 @@
     "spoiler": "secundario",
     "resumo": "Ocean View Hotel; revólveres Hawk & Little Morgan na Ultimate. Referência: GTA Vice City",
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "livro-de-red-dead",
     "nome": "Livro de Red Dead e romance de New Austin",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Marina do Brian; Jacob's Tavern em Millport. Referência: Red Dead Redemption",
+    "resumo": "O livro está no escritório da marina do Brian, em Key Lento, e na Jacob's Tavern, em Millport. Referência: Red Dead Redemption",
+    "capituloMin": 1,
     "fontes": [
       "W1",
-      "W2"
+      "W2",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "boneco-do-arthur",
     "nome": "Boneco do Arthur Morgan",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Sobre um chihuahua num minigolfe. Referência: Red Dead Redemption 2",
+    "resumo": "Sobre um chihuahua no Frontier Adventure Golf, em Waning Sands. Referência: Red Dead Redemption 2",
     "fontes": [
-      "W2"
+      "W2",
+      "W151",
+      "W152",
+      "W172"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "apartamento-do-dexter",
     "nome": "Apartamento do Dexter",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Trinity Apartments, Washington Island: corda, faca e seringa no terraço. Referência: série Dexter",
+    "resumo": "Trinity Apartments, em Washington Island: o apartamento fica trancado. No terraço há uma faca e 68 numa caixa laranja, e o barco dele está no cais. Referência: série Dexter",
     "fontes": [
       "W1",
-      "W3"
+      "W3",
+      "W151",
+      "W152",
+      "W187"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "tartarugas-ninja",
     "nome": "Tartarugas Ninja",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Represa Tallaloko: embaixo da escada da estação de bombeamento, ao entardecer. Referência: TMNT",
+    "resumo": "Estação de tratamento perto da represa Tallaloko, à noite. Use o binóculo de longe: o rato foge se você chegar perto. A rachadura na parede é uma curiosidade do WAiNK. Referência: TMNT",
     "fontes": [
       "W1",
-      "W2"
+      "W2",
+      "W4",
+      "W188"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "ovo-de-pascoa",
@@ -1133,43 +1303,56 @@
     "categoria": "referencia",
     "spoiler": "secundario",
     "resumo": "Carro da missão Unwanted Attention, pátio da polícia (cap. 1). Referência: Seinfeld",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "revista-rx-men",
     "nome": "Revista RX-Men",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Lojas de conveniência. Referência: X-Men",
+    "resumo": "Loja 24/7 no norte de Key Lento, perto do Rusty Anchor: revista na estante ao lado da porta. Referência: X-Men",
+    "capituloMin": 1,
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "corrida-colateral",
     "nome": "Corrida estilo Colateral",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Vice Beach: passageiro pede para ir ao Harborside Park. Referência: filme de Michael Mann",
+    "resumo": "Vice Beach: um homem de terno entra no carro e pede para ir ao Harborside Park. Só acontece uma vez. Referência: filme de Michael Mann",
     "fontes": [
-      "W1"
+      "W1",
+      "W151"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "ellie-e-joel",
     "nome": "Ellie e Joel",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Em quadros pelo jogo. Referência: The Last of Us",
+    "resumo": "Abrigo no sudoeste de Lummox County com violão, cogumelo e colete verde. Referência: The Last of Us",
     "fontes": [
-      "W2"
+      "W2",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "supremacia-leonidiana",
@@ -1178,9 +1361,12 @@
     "spoiler": "secundario",
     "resumo": "Colina no norte de Manifest Canyon, SR-73: o controle vibra e apita. É a escultura 23 do WAiNK (conta para os 100%)",
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W189"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "deep-roots",
@@ -1189,9 +1375,12 @@
     "spoiler": "secundario",
     "resumo": "Ao norte de Hamlet, a pé. Homenagem a parentes de desenvolvedores",
     "fontes": [
-      "W1"
+      "W1",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "casa-de-natal",
@@ -1200,20 +1389,27 @@
     "spoiler": "secundario",
     "resumo": "Sunset Dr, Key Lento, em frente à Nifty Threads: escaneie com o WAiNK. É uma curiosidade do app",
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W189"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "arma-do-prologo",
     "nome": "Arma do prólogo da Lucia",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Perto da loja do assalto inicial. É um colecionável",
+    "resumo": "Está no telhado ao lado da loja de empréstimos do assalto inicial, em Little Cuba, em cima de uma saída de ar. Só dá para buscar mais adiante no jogo",
+    "recompensa": "Low Point Nipper .38, uma versão única da pistola",
     "fontes": [
-      "W2"
+      "W2",
+      "W190",
+      "W191"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "lucia-motivation",
@@ -1221,43 +1417,55 @@
     "categoria": "referencia",
     "spoiler": "secundario",
     "resumo": "Quando toca no rádio, ela pede para trocar. A música é de Kelly Rowland e Lil Wayne",
+    "duvida": "segredos-de-uma-fonte",
     "fontes": [
       "W2"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "esqueleto-de-leviata",
     "nome": "Esqueleto de leviatã",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "No fundo do mar. Faz parte do mundo submarino",
+    "resumo": "No fundo do mar, a leste do mapa. Vá de dia, com equipamento de mergulho",
     "fontes": [
-      "W2"
+      "W2",
+      "W151",
+      "W152"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "tritao",
     "nome": "Tritão",
     "categoria": "referencia",
     "spoiler": "secundario",
-    "resumo": "Praia de Shoeless Keys, se filmando. Dá para molhar a cauda ou estragar a gravação",
+    "resumo": "Praia isolada em Shoeless Keys, a noroeste de Key Lento; vá de barco. Dá para molhar a cauda ou estragar a gravação",
+    "capituloMin": 1,
     "fontes": [
-      "W3"
+      "W3",
+      "W151",
+      "W192"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "ilha-do-sos",
     "nome": "Ilha do SOS",
     "categoria": "sem-passos",
     "spoiler": "secundario",
-    "resumo": "Fica depois da Leonida Bay, com um celular embaixo das letras",
+    "resumo": "Fica no oeste da Leonida Bay, com um celular ao lado das letras. O vídeo mostra o que houve com quem esteve lá. Há dois fragmentos de meteorito na praia",
     "fontes": [
-      "W3"
+      "W3",
+      "W193",
+      "W194"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "represa-dawson",
@@ -1265,21 +1473,26 @@
     "categoria": "sem-passos",
     "spoiler": "secundario",
     "resumo": "Perto do Mount Kalaga; mudam o fluxo da água",
+    "duvida": "segredos-de-uma-fonte",
     "fontes": [
       "W3"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "sahara-delivery",
     "nome": "Motorista da Sahara Delivery",
     "categoria": "sem-passos",
     "spoiler": "secundario",
-    "resumo": "Está parado na estrada: ajude e entregue 3 pacotes; a recompensa não foi informada",
+    "resumo": "Ajude o motorista parado na estrada, mais adiante no jogo. São três entregas, e cada uma só conta depois da **foto**",
+    "recompensa": "Foco e dinheiro (438 ou 700, conforme o relato)",
     "fontes": [
-      "W4"
+      "W4",
+      "W195"
     ],
-    "status": "nao-revisado"
+    "status": "confirmado",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "homem-na-torre",
@@ -1287,10 +1500,12 @@
     "categoria": "sem-passos",
     "spoiler": "secundario",
     "resumo": "Te embosca e rouba dinheiro",
+    "duvida": "segredos-de-uma-fonte",
     "fontes": [
       "W3"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   },
   {
     "id": "ladrao-de-banana",
@@ -1298,9 +1513,11 @@
     "categoria": "sem-passos",
     "spoiler": "secundario",
     "resumo": "Dizer ao atendente que é só uma banana daria itens grátis",
+    "duvida": "segredos-de-uma-fonte",
     "fontes": [
       "W3"
     ],
-    "status": "nao-revisado"
+    "status": "confirmar",
+    "verificadoEm": "2026-12-20"
   }
 ]

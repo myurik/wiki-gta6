@@ -259,7 +259,7 @@ const testarSegredos = async (largura, tema) => {
       V8: 'Alienígena',
       'como salvar um alien e maximizar': 'Alienígena',
       'tempestades como ativar': 'Furacões',
-      dexerto: 'Furacões',
+      'prodigy gamers': 'Ilha do SOS',
       meteorito: 'Meteorito',
     };
     for (const [q, nome] of Object.entries(casos)) {

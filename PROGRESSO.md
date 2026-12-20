@@ -101,14 +101,18 @@ Regras desta rodada: commit local ao fim de cada página ou grupo, com este arqu
 - [x] Crimes e Combate (W103 a W125)
 - [x] Exploração, Jason e Lucia (W126 a W137)
 - [x] Configurações e os 16 controles (W138 a W148)
-- [ ] Easter eggs dos capítulos 1 e 2, depois os outros
+- [x] Easter eggs: os 57 que faltavam, não só os dos capítulos 1 e 2 (W149 a W197)
 - [ ] Regiões, capítulos e trajes
 
 **Dúvidas resolvidas:** `cor-da-seta` (vale o círculo).
 
-**Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1`, `combate-so-em-video`, `sinais-do-mapa`, `truques-da-troca` e `comandos-so-em-video`.
+**Dúvidas novas:** `crimes-so-em-video`, `operacoes-no-capitulo-1`, `combate-so-em-video`, `sinais-do-mapa`, `truques-da-troca`, `comandos-so-em-video`, `segredos-de-uma-fonte` e `horario-do-scarface`.
 
-**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra; ícone roxo é lugar de exploração, não treino de foco; o presente para a Lucia é um colar, não chocolate; em missão, a morte do parceiro é falha; o barco sozinho só mantém o rumo, não vai ao destino; legendas ligadas na primeira tela valem só para missões.
+**Erros da v1 corrigidos:** a lista de operações ilegais fica em Mapa → Roubos → Alvos, não em Dinheiro; a troca de traje depois do assalto é fora da vista de todos, não dentro da loja; o assobio traz um guarda só; foco fora de combate não gasta a barra; ícone roxo é lugar de exploração, não treino de foco; o presente para a Lucia é um colar, não chocolate; em missão, a morte do parceiro é falha; o barco sozinho só mantém o rumo, não vai ao destino; legendas ligadas na primeira tela valem só para missões; nos furacões, a entrada é pelo túnel sob o contêiner laranja; cheats só funcionam depois da história.
+
+**Fontes W5a e W5c** (AlcastHQ e games.gg) não abrem: saíram das citações dos furacões. Cada passo agora cita só o que foi lido (W5b, W149 e W150).
+
+**Teste alterado:** a busca por "dexerto" deixou de ter um resultado único; o caso agora usa "prodigy gamers".
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
