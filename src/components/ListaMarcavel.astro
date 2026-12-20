@@ -2,17 +2,20 @@
 import type { CollectionEntry } from 'astro:content';
 import Texto from './Texto.astro';
 import { existe, planejada } from '../lib/menu.ts';
+import { rotaSegura } from '../lib/ancoras.ts';
 import { semMarcas } from '../lib/texto.ts';
 import { url } from '../lib/url.ts';
 
 interface Props {
   lista: CollectionEntry<'checklists'>['data'];
 }
-const itens = Astro.props.lista.itens.map((i) => {
-  const rota = i.ver.split('#')[0]!;
-  if (!planejada(rota)) throw new Error(`Checklist ${i.id}: a rota ${rota} não está em src/lib/menu.ts`);
-  return { ...i, link: existe(rota) ? url(i.ver) : undefined };
-});
+const itens = await Promise.all(
+  Astro.props.lista.itens.map(async (i) => {
+    const rota = i.ver.split('#')[0]!;
+    if (!planejada(rota)) throw new Error(`Checklist ${i.id}: a rota ${rota} não está em src/lib/menu.ts`);
+    return { ...i, link: existe(rota) ? url(await rotaSegura(i.ver)) : undefined };
+  }),
+);
 ---
 
 <div class="lista" data-lista={Astro.props.lista.nome}>
@@ -28,7 +31,7 @@ const itens = Astro.props.lista.itens.map((i) => {
             <input type="checkbox" id={i.id} autocomplete="off" />
             <span><Texto valor={i.texto} /></span>
           </label>
-          {i.link && <a href={i.link} aria-label={`Ver: ${semMarcas(i.texto)}`}>Ver</a>}
+          {i.link && <a href={i.link} aria-label={`Ver: ${semMarcas(i.texto, 'neutro')}`}>Ver</a>}
         </li>
       ))
     }

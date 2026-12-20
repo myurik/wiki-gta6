@@ -24,6 +24,8 @@ export const fonte = z
    * Na busca, a fonte leva ao card do segredo, sem mostrar o título original.
    */
   easterEggs: z.array(z.string().min(1)).min(1).optional(),
+  /** O título, o assunto ou o endereço citam algo deste capítulo (6 = fim do jogo): ficam neutros para quem ainda não chegou. */
+  capituloMin: z.int().min(2).max(6).optional(),
   })
   .refine((f) => (f.tipo === 'teste') === !f.url, { path: ['url'], error: 'Só fonte do tipo "teste" fica sem link' });
 
@@ -172,8 +174,11 @@ const ver = z
 const itemGuia = fato.extend({ ver });
 const cartao = itemGuia.extend({ titulo: z.string().min(1) });
 
-/** Põe o bloco inteiro atrás do botão de spoiler. O título não pode entregar nada. */
-const aviso = z.strictObject({ nivel: comSpoiler, titulo: z.string().min(1) }).optional();
+/**
+ * Põe o bloco inteiro atrás do botão de spoiler. O título não pode entregar nada.
+ * Com "capitulo" (6 = fim do jogo), o bloco aparece aberto para quem já chegou lá e recolhido para os outros.
+ */
+const aviso = z.strictObject({ nivel: comSpoiler, titulo: z.string().min(1), capitulo: z.int().min(2).max(6).optional() }).optional();
 
 const bloco = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('lista'), aviso, itens: z.array(itemGuia).min(1) }),
@@ -219,7 +224,7 @@ export const guia = z.strictObject({
     .refine((l) => new Set(l.map((s) => s.id)).size === l.length, 'Seção com id repetido'),
 });
 
-/** "resumo" diz onde o capítulo se passa. Do 3 em diante, tudo fica atrás do aviso de história. */
+/** "resumo" diz onde o capítulo se passa. Do 2 em diante, só aparece para quem já chegou ao capítulo. */
 export const capitulo = z
   .strictObject({
     ...camposComuns,
@@ -233,14 +238,13 @@ export const capitulo = z
   })
   .superRefine(regrasComuns)
   .superRefine((c, ctx) => {
-    if (c.numero >= 3 && c.spoiler !== 'historia') {
-      ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 3 em diante, use "historia"' });
-    }
+    if (c.spoiler !== 'nenhum') ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'O número do capítulo já esconde o que vem depois: tire "spoiler"' });
   });
 
 /**
  * Modelo único das listas (missões, colecionáveis, troféus, armas, veículos, lojas, cheats e códigos).
  * "grupo" precisa existir em src/lib/fichas.ts. Com spoiler, a ficha vai para dentro do aviso do grupo.
+ * Com "capituloMin" 2 ou mais, só aparece aberta para quem já chegou ao capítulo. Para os outros, entra na linha recolhida do grupo.
  */
 export const ficha = z
   .strictObject({
@@ -256,8 +260,8 @@ export const ficha = z
   })
   .superRefine(regrasComuns)
   .superRefine((f, ctx) => {
-    if ((f.capituloMin ?? 1) >= 3 && f.spoiler !== 'historia') {
-      ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 3 em diante, use "historia"' });
+    if ((f.capituloMin ?? 1) >= 2 && f.spoiler === 'historia') {
+      ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 2 em diante, o capítulo já esconde a ficha: tire "historia"' });
     }
     if (!f.resumo && (f.duvida || f.ver)) {
       ctx.addIssue({ code: 'custom', path: ['resumo'], message: '"duvida" e "ver" aparecem junto do resumo' });

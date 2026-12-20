@@ -1,0 +1,10 @@
+---
+// Trecho de texto de um capítulo futuro: quem ainda não chegou lê o texto neutro.
+interface Props {
+  cap: number;
+  neutro: string;
+}
+const { cap, neutro } = Astro.props;
+---
+
+<span class="cap-inline" data-cap={cap}><template><slot /></template><span class="cap-neutro">{neutro}</span></span>

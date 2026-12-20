@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
 import * as esquemas from '../src/lib/esquemas.ts';
 import { COLECOES, gruposDe } from '../src/lib/fichas.ts';
+import { capituloDoTexto, lerTexto, semMarcas } from '../src/lib/texto.ts';
 
 const { camposComuns, fato, regrasComuns } = esquemas;
 const modelos: Record<string, z.ZodType> = {
@@ -52,10 +53,11 @@ test('fichas em grupos que existem', () => {
   }
 });
 
-test('ficha do capítulo 3 em diante não passa sem aviso de história', () => {
+test('ficha do capítulo 2 em diante não usa o aviso de história', () => {
   const f = { ...valido, grupo: 'teste', capituloMin: 3 };
-  assert.equal(esquemas.ficha.safeParse(f).success, false);
-  assert.ok(esquemas.ficha.safeParse({ ...f, spoiler: 'historia' }).success);
+  assert.ok(esquemas.ficha.safeParse(f).success);
+  assert.equal(esquemas.ficha.safeParse({ ...f, spoiler: 'historia' }).success, false);
+  assert.ok(esquemas.ficha.safeParse({ ...f, capituloMin: 1, spoiler: 'historia' }).success);
 });
 
 // Sem isto, a busca mostraria o título original da fonte em vez do card selado.
@@ -117,10 +119,18 @@ test('recusa frase sem fonte', () => {
   assert.ok(fato.safeParse({ texto: 'Aperte {bola}', fontes: ['V1'] }).success);
 });
 
-test('capítulo 3 em diante não passa sem aviso de história', () => {
+test('capítulo não usa aviso de spoiler: o número já esconde', () => {
   const c = { ...valido, numero: 3, missoes: 1, resumo: 'Teste', libera: [{ texto: 'Teste', fontes: ['V1'] }] };
-  assert.equal(esquemas.capitulo.safeParse(c).success, false);
-  assert.ok(esquemas.capitulo.safeParse({ ...c, spoiler: 'historia' }).success);
+  assert.ok(esquemas.capitulo.safeParse(c).success);
+  assert.equal(esquemas.capitulo.safeParse({ ...c, spoiler: 'historia' }).success, false);
+});
+
+test('marca de capítulo no texto', () => {
+  assert.deepEqual(lerTexto('Depois de {cap3:Nome}'), [{ tipo: 'texto', valor: 'Depois de ' }, { tipo: 'capitulo', cap: 3, valor: 'Nome', neutro: 'uma missão do capítulo 3' }]);
+  assert.equal(semMarcas('Depois de {cap2:Nome|algo}', 'neutro'), 'Depois de algo');
+  assert.equal(semMarcas('Depois de {cap2:Nome|algo}'), 'Depois de Nome');
+  assert.equal(capituloDoTexto('a {cap2:X}', 'b {cap4:Y}'), 4);
+  assert.throws(() => lerTexto('{cap9:X}'));
 });
 
 test('seção de guia confirmada pede duas fontes', () => {

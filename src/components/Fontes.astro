@@ -2,6 +2,7 @@
 // Etiquetas de fonte: <Fontes ids={['V1', 'W3']} />. Código não cadastrado derruba o build.
 import { getEntry } from 'astro:content';
 import { url } from '../lib/url.ts';
+import { tituloDaFonte } from '../lib/capitulos.ts';
 
 interface Props {
   ids: string[];
@@ -22,8 +23,8 @@ const lista = await Promise.all(
       <a
         class:list={['etiqueta', { web: f.tipo === 'guia' || f.tipo === 'geral' }]}
         href={url(`/fontes/#${f.id}`)}
-        title={f.titulo}
-        aria-label={`Fonte ${f.id}: ${f.titulo}`}
+        title={tituloDaFonte(f)}
+        aria-label={`Fonte ${f.id}: ${tituloDaFonte(f)}`}
       >
         {f.id}
       </a>

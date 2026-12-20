@@ -14,7 +14,7 @@ interface Props {
 const { id, colecao } = Astro.props;
 const fichas = await listar(colecao);
 const grupos = gruposDe(colecao).filter((g) => fichas.some((f) => f.grupo === g.id));
-const abertas = fichas.filter((f) => f.spoiler === 'nenhum').length;
+const abertas = fichas.filter((f) => f.spoiler === 'nenhum' && (f.capituloMin ?? 1) <= 1).length;
 ---
 
 <Guia id={id} atalhos={grupos}>

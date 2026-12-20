@@ -126,3 +126,26 @@ a.cartao:hover { border-color: var(--rosa); }
   display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
   background: var(--painel); border: 1px solid var(--linha); font-size: 15px; font-weight: 600; text-decoration: none;
 }
+
+/* Spoilers por capítulo (src/lib/escolha-capitulo.ts). Linha recolhida: discreta, tracejada, sem borrar. */
+details.depois { margin: 12px 0; border: 1px dashed var(--suave); border-radius: 14px; }
+details.depois > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 8px 6px 8px 14px; list-style: none; cursor: pointer; border-radius: 14px;
+  color: var(--suave); font-size: 15px;
+}
+details.depois > summary::-webkit-details-marker { display: none; }
+details.depois > summary strong { color: var(--tinta); font-weight: 600; }
+details.depois .acao {
+  flex: none; display: grid; place-items: center; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; color: var(--rosa-texto); font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+details.depois .esconder, details.depois[open] > summary .mostrar { display: none; }
+details.depois[open] > summary .esconder { display: inline; }
+details.depois > .dentro { padding: 0 12px 4px; }
+details.depois.alvo { border-style: solid; border-color: var(--petroleo); box-shadow: 0 0 0 3px var(--petroleo-claro); }
+.etiqueta-cap {
+  padding: 1px 9px; border-radius: 12px; background: var(--rosa-claro); color: var(--rosa-texto);
+  font-size: 13px; font-weight: 700;
+}
+.cap-inline.liberado > .cap-neutro { display: none; }

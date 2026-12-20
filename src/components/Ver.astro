@@ -1,5 +1,9 @@
 ---
 // Link "Ver: ..." para outra parte do site. Página planejada que ainda não existe não vira link.
+// Link para uma ficha de capítulo futuro usa a âncora neutra dela, para o nome não ir parar no endereço.
+// O título aceita {cap2:Nome|texto neutro}.
+import Texto from './Texto.astro';
+import { rotaSegura } from '../lib/ancoras.ts';
 import { existe, planejada } from '../lib/menu.ts';
 import { url } from '../lib/url.ts';
 
@@ -9,9 +13,10 @@ interface Props {
 const { destino } = Astro.props;
 const rota = destino?.rota.split('#')[0] ?? '';
 if (destino && !planejada(rota) && !existe(rota)) throw new Error(`Link para uma rota que não está em src/lib/menu.ts: ${destino.rota}`);
+const href = destino ? await rotaSegura(destino.rota) : '';
 ---
 
-{destino && existe(rota) && <>{' '}<a href={url(destino.rota)}>Ver: {destino.titulo}</a></>}
+{destino && existe(rota) && <>{' '}<a href={url(href)}>Ver: <Texto valor={destino.titulo} /></a></>}
 
 <style>
   a { font-size: 0.93em; font-weight: 600; }

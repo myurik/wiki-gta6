@@ -2,11 +2,12 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 7 prontas. A etapa 7 está só em commits locais, esperando a aprovação do usuário para o push. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 7 prontas, mais os spoilers por capítulo. Tudo isso está só em commits locais, esperando o usuário ver o resultado e aprovar o push. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
-- O usuário está no **final do capítulo 1**. Até ele avisar, nada da história principal do **capítulo 3 em diante** pode aparecer aberto, **nem nomes de missões**. Vai atrás do botão de spoiler (`<Spoiler nivel="historia">`), com título que não entregue nada. Vale também para as respostas no chat.
+- O usuário está no **final do capítulo 1**. No chat, nada do **capítulo 3 em diante**, **nem nomes de missões**, até ele avisar.
+- O site é para outras pessoas, em pontos diferentes do jogo: cada item de história leva o capítulo em que fica seguro (ver "Spoilers por capítulo").
 - Etapa 5: cada fato confirmado pede uma fonte linkada, de preferência duas. O que não der para confirmar fica como "Confirmar", com nota do que foi tentado (campo `tentativa` em `duvidas.json`). Prioridade: Controles, Dinheiro, Rotina, Polícia, Veículos e easter eggs dos capítulos 1 e 2. Mostrar o resumo antes do commit.
 - Etapa 7: começar pelas missões e desbloqueios do **capítulo 2** e pelos **colecionáveis**.
 
@@ -142,6 +143,18 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 11:** `/capitulos/` tem agora as missões dos cinco capítulos: o que fazer, com quem, o que libera e o que se perde. Do 3 em diante, tudo no aviso. No capítulo 1, a missão 18 tem aviso próprio.
 **Endereços conferidos no fim da etapa:** 200 de 201 fontes novas abriram. A W219 (ScreenHype) deu erro 500, do servidor deles: tentar de novo depois.
 **Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e quatro veículos especiais não têm local em nenhuma fonte lida.
+## Spoilers por capítulo
+Pedido antes do push da etapa 7. Commit local, sem push até o usuário ver o resultado.
+- **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na primeira visita, faixa sob o cabeçalho; "Agora não" some só nesta visita. Sem escolha, vale o capítulo 1. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
+- **Como marcar:** fichas com `capituloMin` 2 ou mais; blocos de guia com `aviso.capitulo` (6 = fim do jogo); trechos de texto com `{cap2:Nome}` ou `{cap2:Nome|texto neutro}`; fontes com `capituloMin` quando o título, o assunto ou o endereço citam o capítulo. `spoiler: "historia"` agora é só para o que entrega algo dentro do próprio capítulo 1 (o build recusa nos outros). Capítulos não usam mais `spoiler`.
+- **Na página:** o que é de capítulo seguinte vai em `<template>` (`Depois.astro`, `Neutro.astro`), fora da tela e do Ctrl+F. `src/lib/escolha-capitulo.ts` mostra o que já pode e junta o resto numa linha tracejada por grupo ("3 troféus de capítulos que você ainda não jogou · Mostrar"). "Mostrar" vale só para aquela linha, naquela visita. Ao mostrar, cada ficha ganha a etiqueta "Cap. N".
+- **Âncoras:** fichas do capítulo 2 em diante usam âncora neutra (`c3-xxxx`, `ancoraNeutra`). Links "Ver" e dos checklists convertem sozinhos (`rotaSegura`). Link direto para item futuro leva à linha recolhida, destacada e fechada.
+- **Busca:** o índice tem tudo, com `cap` e `neutro`. Para quem não chegou, item futuro aparece selado (tracejado rosa, selo "Cap. N") e trecho marcado aparece neutro.
+- **Título, endereço e descrição** das páginas não mudam com a escolha: nunca citam nada além do capítulo 1.
+- **Easter eggs:** seguem selados como antes, em qualquer capítulo.
+- **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e o fluxo da faixa, do chip, do "Mostrar" e do aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
+- **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -192,7 +205,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Antes de tudo:** pedir a aprovação do usuário para publicar a etapa 7 (push na `main`).
+**Antes de tudo:** o usuário vai ver os spoilers por capítulo rodando localmente. Só depois, pedir a aprovação para publicar a etapa 7 e os spoilers (push na `main`).
 
 **Etapa 8: mapa próprio** (Leaflet + SVG), com posições marcadas como exatas ou aproximadas. Esperar o usuário pedir para começar, e perguntar antes se há resultados dos testes de "Pendências do usuário".
 

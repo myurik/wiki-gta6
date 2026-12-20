@@ -13,11 +13,11 @@
     {"texto":"Garagem em Port Gellhorn e o app de comprar garagens, depois de **Daily Driver**","fontes":["W204","W211"]},
     {"texto":"Trabalhos em dupla: casa de penhores, boliche, Mud Club e o cofre do Delights","fontes":["W204","W205"]},
     {"texto":"O que fazer antes de passar de capítulo","fontes":["W205","W207"],"ver":{"titulo":"Antes de terminar o capítulo 2","rota":"/capitulos/#antes-de-sair-do-2"}}]},
-  {"id":"capitulo-3","numero":3,"nome":"Tits, Ass, Drug Money","missoes":26,"resumo":"Vice City, o centro da história. É o capítulo mais longo","spoiler":"historia","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
+  {"id":"capitulo-3","numero":3,"nome":"Tits, Ass, Drug Money","missoes":26,"resumo":"Vice City, o centro da história. É o capítulo mais longo","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
     {"texto":"Jaqueta do Arthur Morgan dada automaticamente","fontes":["V6"],"ver":{"titulo":"Trajes","rota":"/trajes/#arthur-morgan"}},
     {"texto":"Carros de luxo com rastreador avançado para entregar","fontes":["V5"],"ver":{"titulo":"Truque dos dois carros","rota":"/veiculos/#dois-carros"}}]},
-  {"id":"capitulo-4","numero":4,"nome":"Vice City, Baby","missoes":25,"resumo":"Vice City, operações maiores","spoiler":"historia","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
+  {"id":"capitulo-4","numero":4,"nome":"Vice City, Baby","missoes":25,"resumo":"Vice City, operações maiores","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
     {"texto":"Apartamento com tablet e telefone ao lado da cama: leva ao carro e oferece carro com viagem rápida grátis","fontes":["V2"]}]},
-  {"id":"capitulo-5","numero":5,"nome":"Top of the World, Ma","missoes":7,"resumo":"Final","spoiler":"historia","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
+  {"id":"capitulo-5","numero":5,"nome":"Top of the World, Ma","missoes":7,"resumo":"Final","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
     {"texto":"O jogo tem mais de um final, e o vínculo entre Jason e Lucia pesa no desfecho","fontes":["G1","W29","W30"]}]}
 ]

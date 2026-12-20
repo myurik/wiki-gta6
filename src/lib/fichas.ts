@@ -8,6 +8,8 @@ export interface Grupo {
 
 interface Lista {
   rota: string;
+  /** Singular e plural, para a linha recolhida: "3 troféus de capítulos que você ainda não jogou". */
+  item: [string, string];
   grupos: Grupo[];
 }
 
@@ -15,10 +17,12 @@ export const LISTAS = {
   /** Aparecem dentro de cada capítulo. O grupo é o id do capítulo. */
   missoes: {
     rota: '/capitulos/',
+    item: ['missão', 'missões'],
     grupos: [1, 2, 3, 4, 5].map((n) => ({ id: `capitulo-${n}`, nome: `Missões do capítulo ${n}` })),
   },
   colecionaveis: {
     rota: '/colecionaveis/',
+    item: ['colecionável', 'colecionáveis'],
     grupos: [
       { id: 'meditacao', nome: 'Pontos de meditação', intro: 'São dez lugares. Menos na casa do Jason, cada um vale duas vezes: com o Jason e com a Lucia.' },
       { id: 'leitura', nome: 'Revistas, livros e quadrinhos', intro: 'Um lugar fixo para cada um dos 27. Muitos têm outras cópias, e cada título conta uma vez só.' },
@@ -30,6 +34,7 @@ export const LISTAS = {
   },
   secundarias: {
     rota: '/missoes-secundarias/',
+    item: ['missão secundária', 'missões secundárias'],
     grupos: [
       { id: 'qualquer-momento', nome: 'A qualquer momento' },
       { id: 'desde-o-capitulo-1', nome: 'Desde o capítulo 1' },
@@ -39,6 +44,7 @@ export const LISTAS = {
   },
   trofeus: {
     rota: '/trofeus/',
+    item: ['troféu', 'troféus'],
     grupos: [
       { id: 'completar', nome: 'Completar e colecionar' },
       { id: 'atividades', nome: 'Atividades e habilidade' },
@@ -49,6 +55,7 @@ export const LISTAS = {
   },
   armas: {
     rota: '/armas/',
+    item: ['arma', 'armas'],
     grupos: [
       { id: 'pelo-mapa', nome: 'Únicas: soltas pelo mapa' },
       { id: 'segredos', nome: 'Únicas: eventos e segredos' },
@@ -57,6 +64,7 @@ export const LISTAS = {
   },
   especiais: {
     rota: '/veiculos/lista/',
+    item: ['veículo', 'veículos'],
     grupos: [
       { id: 'ultra-luxe', nome: 'Ultra-Luxe' },
       { id: 'street-racer', nome: 'Street Racer' },
@@ -87,13 +95,15 @@ export const LISTAS = {
   },
   garagens: {
     rota: '/veiculos/oficinas/',
+    item: ['garagem', 'garagens'],
     grupos: [
-      { id: 'a-venda', nome: 'Garagens à venda', intro: 'O aplicativo Vice City Real Estate aparece depois de Daily Driver, no capítulo 2. As oito juntas custam 160.000.' },
+      { id: 'a-venda', nome: 'Garagens à venda', intro: 'O aplicativo Vice City Real Estate aparece depois de {cap2:Daily Driver|uma missão do capítulo 2}. As oito juntas custam 160.000.' },
       { id: 'de-graca', nome: 'Garagens de graça' },
     ],
   },
   lojas: {
     rota: '/lojas/',
+    item: ['loja', 'lojas'],
     grupos: [
       { id: 'casual', nome: 'Casual e streetwear' },
       { id: 'esportiva', nome: 'Roupa esportiva' },
@@ -108,6 +118,7 @@ export const LISTAS = {
   },
   cheats: {
     rota: '/cheats/',
+    item: ['cheat', 'cheats'],
     grupos: [
       { id: 'jogador', nome: 'Jogador' },
       { id: 'combate', nome: 'Combate' },
@@ -118,6 +129,7 @@ export const LISTAS = {
   },
   codigos: {
     rota: '/codigos/',
+    item: ['código', 'códigos'],
     grupos: [
       { id: 'esconderijos', nome: 'Operações ilegais' },
       { id: 'mundo', nome: 'Pelo mapa' },
@@ -128,6 +140,7 @@ export const LISTAS = {
   },
   atividades: {
     rota: '/atividades/',
+    item: ['atividade', 'atividades'],
     grupos: [
       { id: 'tiro', nome: 'Estandes de tiro' },
       { id: 'pesca', nome: 'Pesca e caça' },
@@ -154,3 +167,9 @@ export const avisoDoGrupo = (grupo: Grupo, nivel: 'historia' | 'secundario') => 
   id: `${grupo.id}-${nivel}`,
   titulo: `${grupo.nome}: ${FECHADOS[nivel]}`,
 });
+
+/** Na busca, o título de uma ficha de capítulo futuro: "Troféu de um capítulo que você ainda não jogou". */
+export const tituloNeutro = (colecao: ColecaoDeFichas) => {
+  const [um] = LISTAS[colecao].item;
+  return `${um[0]!.toUpperCase()}${um.slice(1)} de um capítulo que você ainda não jogou`;
+};

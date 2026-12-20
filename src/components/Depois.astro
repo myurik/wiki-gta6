@@ -1,0 +1,18 @@
+---
+// Conteúdo de um capítulo futuro (6 = fim do jogo). Fica dentro de <template>: fora da tela,
+// do Ctrl+F e do leitor de tela. No navegador, src/lib/escolha-capitulo.ts mostra para quem já chegou
+// ao capítulo; para os outros, junta os do mesmo grupo numa linha recolhida.
+interface Props {
+  cap: number;
+  /** Singular e plural, para a linha do grupo ("3 troféus de capítulos que você ainda não jogou"). */
+  item?: [string, string];
+  /** Linha própria, sem juntar com os vizinhos. O texto não pode entregar nada. */
+  aviso?: string;
+  detalhe?: string;
+  /** Id do item: o link direto para ele leva à linha recolhida. */
+  alvo?: string;
+}
+const { cap, item, aviso, detalhe, alvo } = Astro.props;
+---
+
+<template class="depois" data-cap={cap} data-um={item?.[0]} data-varios={item?.[1]} data-aviso={aviso} data-detalhe={detalhe} data-alvo={alvo}><slot /></template>

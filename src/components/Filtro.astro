@@ -14,14 +14,15 @@
   const campo = document.querySelector<HTMLInputElement>('#filtro')!;
   const total = document.querySelector('#filtro-total')!;
   const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
-  const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
+  // Lido a cada busca: as fichas dos capítulos já liberados entram na página depois de carregar.
+  const lerGrupos = () => [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
     grupo,
     fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(ficha.textContent ?? '') })),
   }));
   const filtrar = () => {
     const busca = palavras(campo.value);
     let achadas = 0;
-    for (const { grupo, fichas } of grupos) {
+    for (const { grupo, fichas } of lerGrupos()) {
       let neste = 0;
       for (const { ficha, tem } of fichas) {
         ficha.hidden = !busca.every((b) => tem.some((t) => t.startsWith(b)));
@@ -35,6 +36,7 @@
   campo.addEventListener('input', filtrar);
   // Voltar no navegador pode devolver o campo já preenchido.
   addEventListener('pageshow', filtrar);
+  addEventListener('capitulo', filtrar);
 </script>
 
 <style>

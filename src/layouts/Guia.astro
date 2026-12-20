@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import Base from './Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
 import Bloco from '../components/Bloco.astro';
+import Depois from '../components/Depois.astro';
 import Item from '../components/Item.astro';
 import Situacao from '../components/Situacao.astro';
 import Spoiler from '../components/Spoiler.astro';
@@ -33,7 +34,15 @@ const links = [...guia.secoes, ...atalhos];
       <section>
         <h2 id={s.id}>{s.nome}<Situacao valor={s.status} /></h2>
         {s.blocos.map((b, n) =>
-          b.aviso ? <Spoiler id={`${s.id}-${n + 1}`} nivel={b.aviso.nivel} titulo={b.aviso.titulo}><Bloco bloco={b} /></Spoiler> : <Bloco bloco={b} ancora={`${s.id}-${n + 1}`} />,
+          b.aviso?.capitulo ? (
+            <Depois cap={b.aviso.capitulo} aviso={b.aviso.titulo} alvo={`${s.id}-${n + 1}`}>
+              <div id={`${s.id}-${n + 1}`}><Bloco bloco={b} ancora={`${s.id}-${n + 1}`} /></div>
+            </Depois>
+          ) : b.aviso ? (
+            <Spoiler id={`${s.id}-${n + 1}`} nivel={b.aviso.nivel} titulo={b.aviso.titulo}><Bloco bloco={b} /></Spoiler>
+          ) : (
+            <Bloco bloco={b} ancora={`${s.id}-${n + 1}`} />
+          ),
         )}
       </section>
     ))

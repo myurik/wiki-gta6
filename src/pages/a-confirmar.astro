@@ -38,7 +38,7 @@ const grupos = [false, true]
             <tbody>
               {g.itens.map((d) => (
                 <tr id={d.id}>
-                  <td data-titulo="Ponto"><div>{d.nome}<Situacao valor={d.status} /></div></td>
+                  <td data-titulo="Ponto"><div><Texto valor={d.nome} /><Situacao valor={d.status} /></div></td>
                   <td data-titulo="Fontes dizem"><div><Texto valor={d.resumo} /><Fontes ids={d.fontes} /></div></td>
                   <td data-titulo={g.coluna}><div><Texto valor={d.situacao} />{d.tentativa && <small>Já tentado: <Texto valor={d.tentativa} /></small>}</div></td>
                 </tr>

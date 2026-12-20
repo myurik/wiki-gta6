@@ -5,17 +5,21 @@ import Fontes from './Fontes.astro';
 import Item from './Item.astro';
 import Situacao from './Situacao.astro';
 import Ver from './Ver.astro';
+import { ancoraNeutra, rotuloCap } from '../lib/capitulos.ts';
 import type { Ficha } from '../lib/esquemas.ts';
 
 interface Props {
   valor: Ficha;
+  /** Mostra "Cap. 3" ao lado do nome: a ficha é de um capítulo futuro. */
+  etiqueta?: boolean;
 }
-const { valor: f } = Astro.props;
+const { valor: f, etiqueta = false } = Astro.props;
 ---
 
-<article id={f.id} data-ficha>
+<article id={ancoraNeutra(f.id, f.capituloMin)} data-ficha>
   <div class="topo">
     <strong>{f.nome}</strong>
+    {etiqueta && f.capituloMin && <span class="etiqueta-cap">{rotuloCap(f.capituloMin)}</span>}
     {f.detalhes.map((d) => <span>{d}</span>)}
     <Situacao valor={f.status} />
     {!f.resumo && <Fontes ids={f.fontes} />}

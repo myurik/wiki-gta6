@@ -17,12 +17,12 @@
         {"texto":"**Pegue as três cartas do Starlet Motel**: Victor Maravilla (geladeira da cozinha), Vicki (banheiro do escritório) e Bryson Powers (lavanderia). Depois o motel fecha para você","fontes":["W207","W205"]},
         {"texto":"**Leia os dois livros do motel**, na recepção e na cafeteria. Há outras cópias em Leonida","fontes":["W207","W219"],"ver":{"titulo":"Leitura","rota":"/colecionaveis/#leitura"}},
         {"texto":"**Quite o quarto com a Linda** e recupere o colar","fontes":["W207","W205"]},
-        {"texto":"Billy, Kyle, Bret e Moses continuam depois. Faça os trabalhos deles pela grana, não por medo de perder","fontes":["W218","W207"]},
-        {"texto":"Faça um **salvamento separado** antes de usar a porta do banheiro em **Checking Out**: não dá para repetir missões","fontes":["W205","W206","W209"]}]}]},
+        {"texto":"{cap2:Billy, Kyle, Bret e Moses continuam depois|Os contatos do capítulo 2 continuam depois}. Faça os trabalhos deles pela grana, não por medo de perder","fontes":["W218","W207"]},
+        {"texto":"Faça um **salvamento separado** antes de usar a porta do banheiro {cap2:em Checking Out|na última missão do capítulo 2}: não dá para repetir missões","fontes":["W205","W206","W209"]}]}]},
     {"id":"sem-capitulo-exato","nome":"Quando chegam algumas ferramentas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Binóculo:** você já tem no capítulo 1. Fica na roda de armas","fontes":["W109","W201"],"ver":{"titulo":"Invasão","rota":"/crimes/#invasao"}},
-        {"texto":"**Slim Jim**, para abrir carros sem barulho: na missão do Moses, no capítulo 2","fontes":["W155","W201"]},
+        {"texto":"**Slim Jim**, para abrir carros sem barulho: {cap2:na missão do Moses|numa missão}, no capítulo 2","fontes":["W155","W201"]},
         {"texto":"**Clonador de chave**, para carros sem chave: mais adiante, numa missão da história","fontes":["V2","W201"]},
         {"texto":"**Guincho:** compra numa oficina para a sua caminhonete. Serve para arrancar caixa eletrônico","fontes":["V2","W36","W114"],"ver":{"titulo":"Caixas eletrônicos","rota":"/crimes/#caixas-eletronicos"}}]}]}
   ]},
@@ -33,10 +33,10 @@
   "secoes":[
     {"id":"quais-contam","nome":"Quais contam para o troféu","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Cinco você já pode achar:** Dr. Merle, Freddie, Kirk, Kyle e Alvan","fontes":["W218","W246","W247"]},
+        {"texto":"**Cinco você já pode achar:** Dr. Merle, Freddie, Kirk{cap2:, Kyle e Alvan| e mais dois contatos}","fontes":["W218","W246","W247"]},
         {"texto":"As outras três aparecem mais adiante. Estão no aviso do fim da página","fontes":["W218","W246","W247"]},
         {"texto":"Só a **última missão** da série soma. Olhe o contador do troféu antes e depois","fontes":["W218","W245"]},
-        {"texto":"Bret e Billy têm troféu próprio","fontes":["W218","W246"]}]}]},
+        {"texto":"{cap2:Bret e Billy têm|Dois contatos do capítulo 2 têm} troféu próprio","fontes":["W218","W246"]}]}]},
     {"id":"nao-aparece","nome":"A próxima não aparece?","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Espere.** Depois de uma missão, o contato leva de horas a semanas do jogo para chamar. Durma ou faça outras coisas","fontes":["W218","W245"]},
@@ -125,7 +125,7 @@
         {"texto":"Responda às mensagens, saiam juntos e façam serviços em dupla","fontes":["W126","W127","W128"]},
         {"texto":"São 4 níveis. O status aparece no menu e ao segurar {direita}","fontes":["V1","W29"]},
         {"texto":"**O que atrapalha:** ignorar mensagens, falhar serviços em dupla ou tratar mal o parceiro","fontes":["W29","W30","W128"]}]},
-      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o relacionamento"},"itens":[
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o relacionamento","capitulo":6},"itens":[
         {"texto":"O relacionamento também pesa no final. Um guia diz que o melhor final pede o nível mais alto","fontes":["W29","W30"]}]}]},
     {"id":"niveis-do-relacionamento","nome":"Os quatro níveis","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
@@ -188,7 +188,7 @@
       {"tipo":"lista","itens":[
         {"texto":"**Capítulo 1, missão Hey Arnold!:** atirar no Arnold leva o Jason a Hardened. Poupe e, mais tarde, ele rende 10.000","fontes":["W385"]}]},
       {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o perfil, mais adiante"},"itens":[
-        {"texto":"Em **Safe Word**, diga não ao diretor. Dizer sim pesa contra você com a Lucia","fontes":["W385"]},
+        {"texto":"{cap3:Em Safe Word|Numa missão do capítulo 3}, diga não ao diretor. Dizer sim pesa contra você com a Lucia","fontes":["W385"]},
         {"texto":"O perfil muda o final. Os melhores pedem os dois em **Professional**","fontes":["W385","W387"],"ver":{"titulo":"Finais","rota":"/finais/"}},
         {"texto":"Com perfil **Violent** ou pior, o final bom vira final ruim","fontes":["W385"]}]}]}
   ]},
@@ -220,16 +220,16 @@
       {"tipo":"tabela","colunas":["Quando","O que fazer"],"linhas":[
         {"celulas":["**Capítulo 1**","Não junte dinheiro: quase tudo some no fim do capítulo. Só a Poupança Família fica"],"fontes":["W369","W385"]},
         {"celulas":["**Capítulo 1, se precisar**","Operações ilegais e os tesouros do Kenton, de 200 a 2.600 cada"],"fontes":["W370","W369"]},
-        {"celulas":["**Capítulo 2**","Venda carros **sem rastreador** ao Moses: de 1.000 a 4.000 cada, em poucos minutos"],"fontes":["W369","W370","W371"]},
-        {"celulas":["**Capítulo 2, variando**","Cace para o Bret ou vença o derby da Ambrosia Raceway"],"fontes":["W371"]}]},
-      {"tipo":"tabela","colunas":["Mais adiante","Quanto paga"],"aviso":{"nivel":"historia","titulo":"Mais adiante na história: o que paga mais"},"linhas":[
+        {"celulas":["**Capítulo 2**","Venda carros **sem rastreador** {cap2:ao Moses|a um contato do capítulo 2}: de 1.000 a 4.000 cada, em poucos minutos"],"fontes":["W369","W370","W371"]},
+        {"celulas":["**Capítulo 2, variando**","Cace {cap2:para o Bret|para um contato do capítulo 2} ou vença o derby da Ambrosia Raceway"],"fontes":["W371"]}]},
+      {"tipo":"tabela","colunas":["Mais adiante","Quanto paga"],"aviso":{"nivel":"historia","titulo":"Mais adiante na história: o que paga mais","capitulo":3},"linhas":[
         {"celulas":["**Joalherias**, no capítulo 3","De 10.000 a 25.000. Abrem com os trabalhos da Yasmani. Entre pelos fundos com a Snap Gun, desligue as câmeras e ache o código do cofre"],"fontes":["W369","W370","W371"]},
         {"celulas":["**Carros com rastreador comum**, no capítulo 3","Uns 4.000 no Pay 'n' Spray"],"fontes":["W369","W370"]},
         {"celulas":["**Lista do Randy**, no capítulo 3","Mais de 30.000 por carro. Precisa do clonador. Dano baixa o preço"],"fontes":["W369","W370","W371"]},
         {"celulas":["**Lojas de empréstimo**, depois de Credit Check","De 2.000 a 25.000. São sete"],"fontes":["W373"]},
         {"celulas":["**Bancos pequenos**, depois de Credit Check","De 5.000 a 45.000. São 14"],"fontes":["W372","W371"]},
         {"celulas":["**Voos do Pilot Pete**, no capítulo 4","De 10.000 a 20.000, só com o Jason"],"fontes":["W371"]},
-        {"celulas":["**Cofres dos bancos grandes**, no fim do capítulo 4","De 65.000 a 205.000. São oito. Faça antes a opcional That's Where The Money Is…"],"fontes":["W372","W369","W370","W371"]},
+        {"celulas":["**Cofres dos bancos grandes**, no fim do capítulo 4","De 65.000 a 205.000. São oito. Faça antes {cap4:a opcional That's Where The Money Is…|uma missão opcional do capítulo 4}"],"fontes":["W372","W369","W370","W371"]},
         {"celulas":["O melhor cofre","Lombank de Downtown ou de Ocean Beach: até 205.000. Siga o carro-forte e entre quando o segurança abrir"],"fontes":["W372","W369"]}]}]},
     {"id":"ganhar","nome":"Formas de ganhar","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Forma","Como"],"linhas":[
@@ -454,7 +454,7 @@
     {"id":"viagem-rapida","nome":"Viagem rápida","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**RydeMe** (como Uber; existe também o Paradise Taxi): padrão ou premium. Chega ao celular junto com o BuckMe. Apressar custa ~5; **pular a viagem** (segurar {l2}, depois {triangulo}) custa 100, além da tarifa. Ao chegar, chame seu carro","fontes":["V1","W26","W27"]}]},
-      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Outra viagem rápida, mais tarde no jogo"},"itens":[
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Outra viagem rápida, mais tarde no jogo","capitulo":4},"itens":[
         {"texto":"**Serviço de carro do apartamento** (cap. 4): viagem rápida grátis, pedida no tablet da suíte","fontes":["V2","W102"]}]}]},
     {"id":"dirigir","nome":"Dirigir melhor","status":"confirmar","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"lista","itens":[
@@ -544,7 +544,7 @@
         {"celulas":["Corridas de drone","42 de 42"],"fontes":["W220","W221"]},
         {"celulas":["Manobras","300 de 397"],"fontes":["W220","W221"]},
         {"celulas":["Desafios","70 de 80"],"fontes":["W220","W221"]},
-        {"celulas":["Baralhos de alvos do Bret","15 de 15"],"fontes":["W220","W221"]},
+        {"celulas":["Baralhos de alvos {cap2:do Bret|de um contato do capítulo 2}","15 de 15"],"fontes":["W220","W221"]},
         {"celulas":["Sinuca, minigolfe e basquete","5 de 7 adversários, 2 de 3 campos e 90 de 100 cestas"],"fontes":["W220","W221"]},
         {"celulas":["Videogames","4 de 4"],"fontes":["W220","W221"]}]},
       {"tipo":"tabela","colunas":["Descobertas (1% cada)","Quanto precisa"],"linhas":[
@@ -797,7 +797,7 @@
         {"celulas":["**Burnished Alvino**","7,6 · a moto mais rápida. Starfish Island"],"fontes":["W320"]}]}]},
     {"id":"sem-rastreador","nome":"Bons e sem rastreador","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"Dá para registrar no Moses já no **capítulo 2**. Confira no WAiNK: o campo **Tracker** tem que dizer None","fontes":["W317","W328"]},
+        {"texto":"Dá para {cap2:registrar no Moses|registrar com um contato} já no **capítulo 2**. Confira no WAiNK: o campo **Tracker** tem que dizer None","fontes":["W317","W328"]},
         {"texto":"**Purple Drank Emerus** e **Royal Ruby Emerus**: os mais rápidos da lista. Os dois ficam em lugares com guardas","fontes":["W317","W319"]},
         {"texto":"**Charred Toros**, **Nightlight Schafter**, **Bourbon Windsor** e **Teniente Manana**: também em operações ilegais","fontes":["W317"]},
         {"texto":"**Black Moth Kamacho** e **Cultivator Sandking**: para terra","fontes":["W317"]},
@@ -858,7 +858,7 @@
         {"texto":"Mais adiante na história, ele também registra e compra carros","fontes":["W326","W328","W321"]}]}]},
     {"id":"registrar","nome":"Como ficar com um carro","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
-        {"texto":"**Sem rastreador:** registre com o Moses, em Port Gellhorn, desde o capítulo 2","fontes":["W328","W317"]},
+        {"texto":"**Sem rastreador:** {cap2:registre com o Moses|registre com um contato}, em Port Gellhorn, desde o capítulo 2","fontes":["W328","W317"]},
         {"texto":"**Rastreador amarelo:** avisa a polícia se você ficar parado. Dá para registrar mais adiante","fontes":["W321","W328"]},
         {"texto":"**Rastreador vermelho:** entrega sua posição se você andar devagar por uns cinco segundos. Só sai bem mais tarde","fontes":["W321"]},
         {"texto":"Cada vaga guarda um carro. Sem vaga, não dá para registrar","fontes":["W327","W328"]},
@@ -975,7 +975,7 @@
         {"texto":"Passe tempo com o parceiro: encontros, presentes, atividades e a reforma da casa","fontes":["W385"]},
         {"texto":"Faça **saves manuais** separados. Não dá para repetir missões, e o salvamento automático é um só","fontes":["W385"]}]}]},
     {"id":"antes-do-final","nome":"Antes do final","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
-      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Como se preparar para a última parte"},"itens":[
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Como se preparar para a última parte","capitulo":5},"itens":[
         {"texto":"O jogo pergunta se você está pronto. Dizer sim emenda as últimas missões até os créditos","fontes":["W385"]},
         {"texto":"Para o melhor final: nível 4, 2.000.000 na poupança e os dois em Professional","fontes":["W385","W389","W388"]},
         {"texto":"No fim de **Protective Custody**, atire assim que o botão {r2} aparecer. Esperar abre outro caminho, ruim","fontes":["W385","W389"]},
@@ -983,17 +983,17 @@
         {"texto":"Reserve uns 25 minutos para a última missão. Leve colete e granadas","fontes":["W385"]},
         {"texto":"Depois dos créditos, você volta para antes do final, com tudo liberado. Dá para refazer e ver outro","fontes":["W385","W388"]}]}]},
     {"id":"os-finais","nome":"Todos os finais","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
-      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais principais: como conseguir"},"linhas":[
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os finais principais: como conseguir","capitulo":5},"linhas":[
         {"celulas":["**Melhor final**","Swim for It, com nível 4, 2.000.000 e perfil limpo"],"fontes":["W385","W389","W388","W387"]},
         {"celulas":["**Final bom**","O mesmo, com menos de 2.000.000"],"fontes":["W385","W389","W388","W387"]},
         {"celulas":["**Fuga que falha**","Swim for It com perfil violento e sem apertar Exit"],"fontes":["W385","W389","W388"]},
         {"celulas":["**Sem rendição**","No Surrender na ponte, com qualquer perfil"],"fontes":["W385","W389","W388","W387"]}]},
-      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os outros finais: como conseguir"},"linhas":[
+      {"tipo":"tabela","colunas":["Final","Como conseguir"],"aviso":{"nivel":"historia","titulo":"Os outros finais: como conseguir","capitulo":5},"linhas":[
         {"celulas":["**O acordo**","Não atire no Méndez. Espere até um minuto e aceite **Take Deal**"],"fontes":["W385","W389","W390"]},
         {"celulas":["**Defender o Jason**","Chegue com o relacionamento ruim, atire no Méndez e escolha **Defend Jason**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
         {"celulas":["**O sacrifício**","O mesmo caminho, mas escolha **Stay Down**"],"fontes":["W385","W390"],"duvida":"numero-de-finais"},
         {"celulas":["**Jason escapa**","Termine o namoro no começo de Protective Custody, com 500.000 na poupança e os dois em Professional. Depois, atire no Méndez"],"fontes":["W385","W390"]}]},
-      {"tipo":"cartoes","aviso":{"nivel":"historia","titulo":"O que acontece em cada final"},"itens":[
+      {"tipo":"cartoes","aviso":{"nivel":"historia","titulo":"O que acontece em cada final","capitulo":6},"itens":[
         {"titulo":"Melhor final","texto":"A Lucia foge a nado e o Jason é preso. Dois anos depois, ela usa a poupança para tirá-lo da prisão, e os três vão embora com o filho, Tomás","fontes":["W385","W389","W388","W387"]},
         {"titulo":"Final bom","texto":"A Lucia fica livre e cria o Tomás. O Jason continua preso e os recebe na visita","fontes":["W385","W389","W388","W387"]},
         {"titulo":"Fuga que falha","texto":"O Jason sai do carro com a arma na mão, e a polícia mata os dois","fontes":["W385","W389","W388","W387"]},
@@ -1002,7 +1002,7 @@
         {"titulo":"Defender o Jason","texto":"A Lucia reage depois que o Jason é baleado, e os dois morrem","fontes":["W385","W389","W390"]},
         {"titulo":"O sacrifício","texto":"O Jason morre e a Lucia fica livre, mas volta à vida de antes","fontes":["W385","W390"]},
         {"titulo":"Jason escapa","texto":"Ele some com o cachorro Rocco. Um dia, deixa uma bolsa de dinheiro na porta da Lucia","fontes":["W385"]}]},
-      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Cenas extras e variações"},"itens":[
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Cenas extras e variações","capitulo":6},"itens":[
         {"texto":"Com 2.000.000 na poupança, os finais ruins da ponte ganham uma cena depois dos créditos: o dinheiro chega à família da Lucia","fontes":["W385","W388"]},
         {"texto":"Nos finais da ponte, espere os créditos: há uma cena com o Cal","fontes":["W385"]},
         {"texto":"Dois guias falam de uma versão com os papéis trocados. Outro não conseguiu ver","fontes":["W389","W390","W388"],"duvida":"numero-de-finais"}]}]}

@@ -20,6 +20,11 @@ export interface Entrada {
   aviso?: 'secundario' | 'historia' | undefined;
   /** Easter egg: aparece selado, com o nome e uma linha curta. */
   segredo?: true | undefined;
+  /** Capítulo a partir do qual o título e o texto podem aparecer (6 = fim do jogo). Antes, aparece "neutro". */
+  cap?: number | undefined;
+  neutro?: { titulo: string; texto?: string | undefined } | undefined;
+  /** O item inteiro é de um capítulo futuro: aparece selado, com a etiqueta do capítulo. */
+  futuro?: true | undefined;
 }
 export type Resultado = SearchResult & Omit<Entrada, 'chaves'>;
 
@@ -34,7 +39,7 @@ export const normalizar = (palavra: string) =>
 export function criarBusca(entradas: Entrada[]) {
   const indice = new MiniSearch<Entrada & { id: number }>({
     fields: ['titulo', 'texto', 'onde', 'chaves'],
-    storeFields: ['titulo', 'texto', 'onde', 'rota', 'confirmar', 'aviso', 'segredo'],
+    storeFields: ['titulo', 'texto', 'onde', 'rota', 'confirmar', 'aviso', 'segredo', 'cap', 'neutro', 'futuro'],
     processTerm: (termo) => {
       const t = normalizar(termo);
       return VAZIAS.has(t) ? null : t;

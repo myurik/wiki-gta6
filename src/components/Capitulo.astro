@@ -29,7 +29,7 @@ const temMissoes = (await listar('missoes')).some((m) => m.grupo === c.id);
   )
 }
 
-{temMissoes && <><h3 class="missoes">Missões, na ordem</h3><Fichas colecao="missoes" grupo={grupo} semAviso={c.spoiler !== 'nenhum'} /></>}
+{temMissoes && <><h3 class="missoes">Missões, na ordem</h3><Fichas colecao="missoes" grupo={grupo} semAviso={c.numero > 1} /></>}
 
 <style>
   h3 { margin: 0 0 4px; }

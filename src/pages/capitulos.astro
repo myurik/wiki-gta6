@@ -1,7 +1,7 @@
 ---
 import Guia from '../layouts/Guia.astro';
 import Capitulo from '../components/Capitulo.astro';
-import Spoiler from '../components/Spoiler.astro';
+import Depois from '../components/Depois.astro';
 import { listar } from '../lib/dados.ts';
 
 const capitulos = await listar('capitulos');
@@ -9,15 +9,15 @@ const capitulos = await listar('capitulos');
 
 <Guia id="capitulos" outros={capitulos}>
   {
-    capitulos.map((c) =>
-      c.spoiler === 'nenhum' ? (
-        <section>
-          <h2 id={c.id}>Capítulo {c.numero}</h2>
+    capitulos.map((c) => (
+      <section>
+        <h2 id={c.id}>Capítulo {c.numero}</h2>
+        {c.numero === 1 ? (
           <Capitulo valor={c} />
-        </section>
-      ) : (
-        <Spoiler id={c.id} nivel={c.spoiler} titulo={`Capítulo ${c.numero}`}><Capitulo valor={c} /></Spoiler>
-      ),
-    )
+        ) : (
+          <Depois cap={c.numero} aviso="Você ainda não chegou aqui." detalhe="Resumo e missões do capítulo."><div><Capitulo valor={c} /></div></Depois>
+        )}
+      </section>
+    ))
   }
 </Guia>

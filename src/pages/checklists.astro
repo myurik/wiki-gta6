@@ -4,7 +4,6 @@ import DesmarcarTudo from '../components/DesmarcarTudo.astro';
 import ListaMarcavel from '../components/ListaMarcavel.astro';
 import Progresso from '../components/Progresso.astro';
 import Spoiler from '../components/Spoiler.astro';
-import Toast from '../components/Toast.astro';
 import { listar } from '../lib/dados.ts';
 
 const listas = await listar('checklists');
@@ -29,5 +28,4 @@ const listas = await listar('checklists');
     ))
   }
   <Progresso />
-  <Toast />
 </Base>

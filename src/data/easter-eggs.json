@@ -478,7 +478,7 @@
               "W1",
               "W50"
             ],
-            "duvida": "ultima-missao-do-kyle"
+            "duvida": "ultima-missao-de-um-contato"
           },
           {
             "texto": "**Escolha:** matá-lo dá 5.000 da polícia. Deixá-lo vivo e abraçá-lo leva a um encontro no ponto onde você pegou a van (oportunidade de roubo no distrito Leonard, ao norte de Belville). Lá o local fica livre para roubar e há uma **moto lendária**",
@@ -504,7 +504,7 @@
       "W50"
     ],
     "status": "confirmar",
-    "duvida": "ultima-missao-do-kyle",
+    "duvida": "ultima-missao-de-um-contato",
     "verificadoEm": "2026-12-19"
   },
   {

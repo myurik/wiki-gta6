@@ -3,6 +3,8 @@ import '@fontsource-variable/archivo/wght.css';
 import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import CampoBusca from '../components/CampoBusca.astro';
+import EscolherCapitulo from '../components/EscolherCapitulo.astro';
+import Toast from '../components/Toast.astro';
 import Menu from '../components/Menu.astro';
 import { existe } from '../lib/menu.ts';
 import { url } from '../lib/url.ts';
@@ -37,6 +39,15 @@ const atalhos = [
       try {
         const tema = localStorage.getItem('gta6wiki-tema');
         if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
+        // Capítulo escolhido (src/lib/escolha-capitulo.ts): lido antes de desenhar, para o rótulo e a faixa não piscarem.
+        const raiz = document.documentElement;
+        raiz.classList.add('js');
+        const cap = Number(localStorage.getItem('gta6wiki-capitulo'));
+        if (cap >= 1 && cap <= 6) {
+          raiz.dataset.capitulo = String(cap);
+          raiz.dataset.capSalvo = '';
+        }
+        if (sessionStorage.getItem('gta6wiki-faixa')) raiz.dataset.faixaFechada = '';
       } catch {}
     </script>
   </head>
@@ -45,6 +56,7 @@ const atalhos = [
     <header class="topo">
       <a class="logo" href={url('/')}>Wiki <span>GTA 6</span></a>
       {!naBusca && <div class="busca-topo"><CampoBusca id="q-topo" /></div>}
+      <EscolherCapitulo parte="botao" />
       <button type="button" class="botao-tema" id="tema" aria-label="Tema: automático">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <g class="i-claro"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
@@ -54,6 +66,7 @@ const atalhos = [
         <span class="texto-tema">Tema: <span id="nome-tema">automático</span></span>
       </button>
     </header>
+    <EscolherCapitulo parte="faixa" />
 
     <slot name="capa" />
 
@@ -77,6 +90,8 @@ const atalhos = [
       <button type="button" id="abrir-menu" aria-haspopup="dialog">Menu</button>
     </nav>
 
+    <Toast />
+
     <dialog id="menu" aria-label="Menu">
       <div class="menu-topo">
         <strong>Menu</strong>
@@ -86,6 +101,10 @@ const atalhos = [
     </dialog>
 
     <script>
+      import { aplicar, irParaAncora } from '../lib/escolha-capitulo.ts';
+      aplicar();
+      irParaAncora();
+
       const raiz = document.documentElement;
       const botao = document.querySelector<HTMLButtonElement>('#tema')!;
       const rotulo = document.querySelector('#nome-tema')!;

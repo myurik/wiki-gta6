@@ -42,12 +42,45 @@ const paginas = readdirSync(dist, { recursive: true })
   .filter((a) => a.endsWith('.html'))
   .map((a) => base + relative('.', a).replaceAll(sep, '/').replace(/index\.html$/, ''));
 
-// Capítulos, missões e outras fichas da história: o nome não pode aparecer fora de um aviso.
-const nomesOcultos = readdirSync(join(raiz, 'src/data'))
-  .filter((a) => a !== 'fontes.json' && a !== 'duvidas.json')
-  .flatMap((a) => JSON.parse(readFileSync(join(raiz, 'src/data', a), 'utf8')))
+const dados = Object.fromEntries(
+  readdirSync(join(raiz, 'src/data')).map((a) => [a.replace('.json', ''), JSON.parse(readFileSync(join(raiz, 'src/data', a), 'utf8'))]),
+);
+// Fichas com aviso de história no próprio capítulo 1: o nome não pode aparecer fora do aviso.
+const nomesOcultos = Object.entries(dados)
+  .filter(([a]) => a !== 'fontes' && a !== 'duvidas')
+  .flatMap(([, l]) => l)
   .filter((c) => c.spoiler === 'historia')
   .map((c) => c.nome);
+// Nomes de capítulos futuros: fichas com capituloMin, nomes dos capítulos e trechos marcados com {capN:...}.
+// Quem escolheu um capítulo antes não pode ver nenhum deles: nem no texto, nem no título, nem num endereço.
+// Easter eggs ficam de fora: seguem selados, com o nome à mostra, em qualquer capítulo.
+// Palavras comuns que também são nome de ficha não contam.
+const COMUNS = new Set(['Caça']);
+const futuros = new Map();
+const anotar = (nome, cap) => nome.length > 3 && !COMUNS.has(nome) && futuros.set(nome, Math.min(cap, futuros.get(nome) ?? 9));
+for (const [a, l] of Object.entries(dados)) {
+  if (a === 'easter-eggs') continue;
+  for (const i of l) {
+    if (a === 'capitulos' && i.numero > 1) anotar(i.nome, i.numero);
+    else if (i.capituloMin > 1 && a !== 'fontes') anotar(i.nome, i.capituloMin);
+  }
+  for (const [, cap, nome] of JSON.stringify(l).matchAll(/\{cap([2-6]):([^|}]+)/g)) anotar(nome, Number(cap));
+}
+const fatia = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Nomes que quem está no capítulo "cap" ainda não pode ver. */
+const proibidos = (cap) => [...futuros].filter(([, c]) => c > cap).map(([nome]) => nome);
+/** Abre todos os avisos, inclusive os que aparecem ao abrir outro. */
+const abrirTudo = () =>
+  new Promise((ok) => {
+    let voltas = 0;
+    const passo = () => {
+      const fechados = [...document.querySelectorAll('details:not([open])')];
+      fechados.forEach((d) => (d.open = true));
+      if (!fechados.length || ++voltas > 5) return ok();
+      setTimeout(passo, 30);
+    };
+    passo();
+  });
 
 rmSync(capturas, { recursive: true, force: true });
 mkdirSync(capturas);
@@ -98,17 +131,16 @@ for (const largura of [360, 1280]) {
         if (u.protocol.startsWith('http') && u.origin !== origem) problemas.push(`${onde}: pedido externo: ${u.origin}`);
       });
       await pag.goto(origem + caminho, { waitUntil: 'load' });
-      // Do capítulo 3 em diante, nada pode aparecer fora de um aviso fechado.
+      // Fichas com aviso de história no capítulo 1: nada fora do aviso fechado.
       const aberto = await pag.evaluate(() => {
         const copia = document.body.cloneNode(true);
         copia.querySelectorAll('details, script').forEach((d) => d.remove());
         return [copia.textContent, document.title, document.querySelector('meta[name=description]').content].join(' ');
       });
-      for (const n of nomesOcultos) if (aberto.includes(n)) problemas.push(`${onde}: nome de capítulo futuro aberto: ${n}`);
-      if (/cap(ítulo|\.)\s*[345]/i.test(aberto)) problemas.push(`${onde}: cita o capítulo 3 em diante fora de um aviso`);
+      for (const n of nomesOcultos) if (aberto.includes(n)) problemas.push(`${onde}: nome oculto aberto: ${n}`);
       await pag.evaluate(() => document.fonts.ready);
-      // Abre os avisos de spoiler para medir também o que está dentro deles.
-      await pag.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      // Abre os avisos e as linhas recolhidas para medir também o que está dentro deles.
+      await pag.evaluate(abrirTudo);
       const info = await pag.evaluate(() => {
         const limite = document.documentElement.clientWidth;
         return {
@@ -167,13 +199,131 @@ await pag.goto(`${origem}${base}easter-eggs/#papagaio-falante`);
 await pag.reload();
 if (!(await pag.locator('#papagaio-falante').isVisible())) problemas.push('link direto não abre o spoiler');
 if ((await pag.locator('main details[open]').count()) !== 1) problemas.push('link direto abriu spoilers a mais');
-// Avisos da história: continuam fechados mesmo com link direto.
-await pag.goto(`${origem}${base}capitulos/#capitulo-3`);
-if (!(await pag.locator('#capitulo-3').count())) problemas.push('falta o aviso do capítulo 3');
-if (await pag.locator('main details[open]').count()) problemas.push('link direto abriu um aviso da história');
+
+// Spoilers por capítulo: em cada escolha (1 a 5 e "Terminei"), nenhum nome de capítulo seguinte aparece em lugar nenhum
+// da página: texto (mesmo dentro de avisos fechados, que o Ctrl+F acha), título, descrição, ids, links e rótulos.
+const entradas = JSON.parse(readFileSync(join(dist, 'busca.json'), 'utf8'));
+for (const cap of [1, 2, 3, 4, 5, 6]) {
+  const modo = await nav.newContext({ viewport: { width: 360, height: 740 } });
+  await modo.addInitScript((c) => localStorage.setItem('gta6wiki-capitulo', c), String(cap));
+  const p = await modo.newPage();
+  p.on('pageerror', (e) => problemas.push(`capítulo ${cap}: erro de script: ${e.message}`));
+  const nomes = proibidos(cap);
+  const fatias = nomes.map(fatia).filter((f) => f.length > 5);
+  for (const caminho of paginas) {
+    await p.goto(origem + caminho, { waitUntil: 'load' });
+    const tudo = await p.evaluate(() => {
+      const copia = document.documentElement.cloneNode(true);
+      // Os easter eggs seguem selados como antes, em qualquer capítulo: o conteúdo deles fica de fora.
+      copia.querySelectorAll('script, template, details.segredo > :not(summary)').forEach((s) => s.remove());
+      const atributos = [...copia.querySelectorAll('*')].flatMap((e) => [...e.attributes].filter((a) => a.name !== 'class' && a.name !== 'style').map((a) => a.value));
+      return { texto: [copia.textContent, ...atributos].join(' '), enderecos: atributos.join(' ').toLowerCase() };
+    });
+    for (const n of nomes) if (tudo.texto.includes(n)) problemas.push(`capítulo ${cap} ${caminho}: aparece um nome de capítulo seguinte: ${n}`);
+    for (const f of fatias) if (tudo.enderecos.includes(f)) problemas.push(`capítulo ${cap} ${caminho}: id ou endereço com nome de capítulo seguinte: ${f}`);
+  }
+  // Título da página e descrição para pré-visualização: nunca além do capítulo 1, escolha o que escolher.
+  if (cap === 6) {
+    for (const caminho of paginas) {
+      await p.goto(origem + caminho);
+      const cabeca = await p.evaluate(() => [document.title, document.querySelector('meta[name=description]').content, location.pathname].join(' '));
+      for (const n of proibidos(1)) if (cabeca.includes(n) || cabeca.toLowerCase().includes(fatia(n))) problemas.push(`${caminho}: título, descrição ou endereço cita um capítulo seguinte: ${n}`);
+    }
+  }
+  await modo.close();
+}
+// O índice da busca tem tudo, mas o que é de capítulo seguinte só aparece com "cap", e a versão neutra não entrega nada.
+for (const e of entradas) {
+  const quem = e.rota;
+  for (const n of proibidos(1)) {
+    const cap = futuros.get(n);
+    if (e.onde.includes(n)) problemas.push(`busca ${quem}: o caminho cita ${n}`);
+    if (`${e.titulo} ${e.texto ?? ''}`.includes(n) && !((e.cap ?? 1) >= cap && e.neutro)) problemas.push(`busca ${quem}: cita ${n} sem esconder até o capítulo ${cap}`);
+    if (e.neutro && JSON.stringify(e.neutro).includes(n)) problemas.push(`busca ${quem}: a versão neutra cita ${n}`);
+    if (e.rota.toLowerCase().includes(fatia(n)) && fatia(n).length > 5) problemas.push(`busca ${quem}: a âncora tem o nome ${n}`);
+  }
+}
+
+// Escolha do capítulo: faixa na primeira visita, linha recolhida, "Mostrar", troca pelo cabeçalho e aviso rápido.
+const testarCapitulos = async (largura, tema) => {
+  const sufixo = `${largura}-${tema === 'light' ? 'claro' : 'escuro'}`;
+  const erro = (m) => problemas.push(`capítulos ${sufixo}: ${m}`);
+  const outro = await nav.newContext({ viewport: { width: largura, height: largura === 360 ? 740 : 800 }, colorScheme: tema });
+  try {
+    const p = await outro.newPage();
+    p.setDefaultTimeout(10_000);
+    p.on('pageerror', (e) => erro(`erro de script: ${e.message}`));
+    const foto = async (nome, alvo) => {
+      for (const c of await p.evaluate(medirContraste)) erro(`${nome}: contraste baixo: ${c}`);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) erro(`${nome}: passa da largura`);
+      if (alvo) await p.locator(alvo).first().scrollIntoViewIfNeeded();
+      await p.screenshot({ path: join(capturas, `${nome}-${sufixo}.png`) });
+    };
+    const salvo = () => p.evaluate(() => localStorage.getItem('gta6wiki-capitulo'));
+    await p.goto(`${origem}${base}trofeus/`);
+    if (!(await p.locator('.faixa').isVisible())) erro('a faixa não aparece na primeira visita');
+    const rotulo = () => p.locator('.chip .rotulo:visible').innerText();
+    if ((await rotulo()) !== 'Cap. 1') erro('sem escolha, o rótulo não é "Cap. 1"');
+    await foto('capitulo-faixa');
+    const linha = p.locator('details.depois').last();
+    const resumo = (await linha.locator('summary').innerText()).replace(/\s+/g, ' ');
+    if (!/^\d+ troféus? de capítulos que você ainda não jogou Mostrar$/.test(resumo)) erro(`linha recolhida estranha: ${resumo}`);
+    await foto('capitulo-recolhido', 'details.depois');
+    await linha.locator('summary').click();
+    await linha.locator('[data-ficha]').first().waitFor();
+    if (!(await linha.locator('.etiqueta-cap').first().isVisible())) erro('ao mostrar, falta a etiqueta do capítulo');
+    await foto('capitulo-mostrado', 'details.depois[open]');
+    if ((await salvo()) !== null) erro('"Mostrar" mudou o capítulo salvo');
+    await p.reload();
+    if (await p.locator('details.depois[open]').count()) erro('"Mostrar" continuou aberto depois de recarregar');
+    // Troca pelo cabeçalho.
+    await p.click('.chip');
+    await p.locator('#menu-capitulo').waitFor();
+    await foto('capitulo-menu');
+    await p.click('#menu-capitulo [data-capitulo="2"]');
+    const aviso = await p.locator('#toast p').innerText();
+    if (aviso !== 'Mostrando conteúdo até o Cap. 2') erro(`aviso da troca: "${aviso}"`);
+    if ((await salvo()) !== '2') erro('a troca não ficou salva');
+    if (await p.locator('.faixa').isVisible()) erro('a faixa continua depois de escolher');
+    if ((await rotulo()) !== 'Cap. 2') erro('o rótulo não mudou para "Cap. 2"');
+    await foto('capitulo-aviso');
+    await p.goto(`${origem}${base}capitulos/`);
+    const secao = (n) => p.locator(`section:has(> #capitulo-${n})`);
+    if (await secao(2).locator('details.depois').count()) erro('com "Cap. 2", o capítulo 2 continua recolhido');
+    if (!(await secao(2).locator('[data-ficha]').first().isVisible())) erro('com "Cap. 2", as missões do capítulo 2 não aparecem');
+    if ((await secao(3).locator('details.depois').count()) !== 1) erro('com "Cap. 2", o capítulo 3 não está recolhido');
+    await foto('capitulo-2-missoes', '#capitulo-3');
+    // Link direto para um item de capítulo seguinte: leva à linha recolhida, sem abrir.
+    const alvo = entradas.find((e) => e.futuro && e.cap === 4 && e.rota.startsWith('/trofeus/#'));
+    await p.goto(origem + base + alvo.rota.slice(1));
+    await p.locator('details.depois.alvo').waitFor();
+    if (await p.locator('details.depois[open]').count()) erro('link direto abriu a linha recolhida');
+    // Busca: o item de capítulo seguinte aparece selado, com o título neutro e o capítulo.
+    const missao = entradas.find((e) => e.futuro && e.cap === 3 && e.rota.startsWith('/capitulos/#c3-'));
+    await p.goto(`${origem}${base}busca/?q=${encodeURIComponent(missao.titulo)}`);
+    await p.locator('#resultados a').first().waitFor();
+    const lista = await p.locator('#resultados').innerText();
+    if (lista.includes(missao.titulo)) erro('a busca mostra o nome de um item de capítulo seguinte');
+    const selado = p.locator('#resultados a.futuro').first();
+    if ((await selado.locator('.selo-cap').innerText()) !== 'Cap. 3') erro('o resultado selado não mostra "Cap. 3"');
+    await foto('capitulo-busca');
+    await p.click('.chip');
+    await p.click('#menu-capitulo [data-capitulo="6"]');
+    if ((await p.locator('#toast p').innerText()) !== 'Mostrando tudo, até o fim do jogo') erro('aviso de "Terminei" errado');
+    // Com "Terminei", a busca refaz os resultados e mostra o nome.
+    await p.waitForFunction((t) => [...document.querySelectorAll('#resultados a:not(.futuro) strong')].some((s) => s.textContent === t), missao.titulo, { timeout: 10_000 });
+    await p.evaluate(() => localStorage.removeItem('gta6wiki-capitulo'));
+  } catch (e) {
+    erro(`o teste parou: ${e.message}`);
+  } finally {
+    await outro.close();
+  }
+};
+await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => testarCapitulos(largura, tema))));
 
 // Busca: cada entrada do índice precisa existir aberta no lugar para onde aponta, ou ser só o título de um aviso.
-const entradas = JSON.parse(readFileSync(join(dist, 'busca.json'), 'utf8'));
+// Com "Terminei", para todos os capítulos aparecerem.
+await pag.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '6'));
 const porPagina = Map.groupBy(entradas.filter((e) => e.onde !== 'Página'), (e) => e.rota.split(/[?#]/)[0]);
 const semEntrada = new Set(['/', '/busca/', '/404.html', '/como-ler/']);
 for (const p of paginas) {
@@ -237,7 +387,8 @@ await pag.getByText('Nada encontrado').waitFor();
 await pag.goto(`${origem}${base}busca/?q=mais+tarde+no+jogo`);
 await pag.locator('#resultados .aviso.historia').first().waitFor();
 await pag.screenshot({ path: join(capturas, 'busca-aviso-360-claro.png') });
-for (const n of nomesOcultos) if (JSON.stringify(entradas).includes(n)) problemas.push(`busca: nome de capítulo futuro no índice: ${n}`);
+for (const n of nomesOcultos) if (JSON.stringify(entradas).includes(n)) problemas.push(`busca: nome oculto no índice: ${n}`);
+await pag.evaluate(() => localStorage.removeItem('gta6wiki-capitulo'));
 
 // Easter eggs: selados na busca e na página, em 360 e 1280 px, claro e escuro.
 const testarSegredos = async (largura, tema) => {

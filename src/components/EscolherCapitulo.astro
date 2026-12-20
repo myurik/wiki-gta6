@@ -1,0 +1,120 @@
+---
+// "Estou no: Cap. X" no cabeçalho, e a faixa da primeira visita (slot "faixa", logo abaixo do cabeçalho).
+// A escolha fica salva no aparelho (gta6wiki-capitulo). Sem escolha, vale o capítulo 1.
+// O rótulo certo aparece antes de desenhar a página: o script do <head> põe data-capitulo no <html>.
+import { FIM, rotuloCap } from '../lib/capitulos.ts';
+
+interface Props {
+  parte: 'botao' | 'faixa';
+}
+const opcoes = [1, 2, 3, 4, 5, FIM];
+const nomeLongo = (n: number) => (n === FIM ? 'Terminei o jogo' : `Capítulo ${n}`);
+const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
+---
+
+{
+  Astro.props.parte === 'botao' ? (
+    <div class="escolha">
+      <button type="button" class="chip" popovertarget="menu-capitulo" aria-haspopup="true">
+        <span class="invisivel">Estou no </span>
+        {opcoes.map((n) => <span class="rotulo" data-v={n}>{nomeCurto(n)}</span>)}
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+      </button>
+      <div id="menu-capitulo" popover aria-label="Em que capítulo você está">
+        <p>Estou no</p>
+        {opcoes.map((n) => <button type="button" data-capitulo={n} aria-pressed="false">{nomeLongo(n)}</button>)}
+        <p class="nota">Fica salvo neste aparelho. O que vem depois fica recolhido.</p>
+      </div>
+    </div>
+  ) : (
+    <div class="faixa" role="region" aria-label="Escolha do capítulo">
+      <p>Em que capítulo você está? O que vem depois fica recolhido.</p>
+      <div class="opcoes">
+        {opcoes.map((n) => <button type="button" data-capitulo={n}>{n === FIM ? 'Terminei' : n}</button>)}
+        <button type="button" class="agora-nao">Agora não</button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { avisoDaTroca, salvarCapitulo, lerCapitulo } from '../lib/escolha-capitulo.ts';
+  import { mostrarToast } from '../lib/toast.ts';
+
+  const menu = document.querySelector<HTMLElement>('#menu-capitulo');
+  const marcar = () => {
+    const { cap, salvo } = lerCapitulo();
+    menu?.querySelectorAll<HTMLButtonElement>('[data-capitulo]').forEach((b) => b.setAttribute('aria-pressed', String(salvo && Number(b.dataset.capitulo) === cap)));
+  };
+  marcar();
+  const escolher = (cap: number) => {
+    salvarCapitulo(cap);
+    marcar();
+    mostrarToast(avisoDaTroca(cap));
+  };
+  menu?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-capitulo]');
+    if (!b) return;
+    menu.hidePopover();
+    escolher(Number(b.dataset.capitulo));
+  });
+  const faixa = document.querySelector<HTMLElement>('.faixa');
+  faixa?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.capitulo) escolher(Number(b.dataset.capitulo));
+    else {
+      // "Agora não": some só nesta visita. Continua valendo o capítulo 1.
+      try {
+        sessionStorage.setItem('gta6wiki-faixa', 'fechada');
+      } catch {}
+      document.documentElement.dataset.faixaFechada = '';
+    }
+    document.querySelector<HTMLElement>('#conteudo')?.focus({ preventScroll: true });
+  });
+</script>
+
+<style>
+  .escolha { margin-left: auto; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px;
+    background: var(--painel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 999px;
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .rotulo { display: none; }
+  /* Sem escolha salva, o rótulo é o do capítulo 1. */
+  :global(html:not([data-capitulo])) .rotulo[data-v='1'],
+  :global(html[data-capitulo='1']) .rotulo[data-v='1'],
+  :global(html[data-capitulo='2']) .rotulo[data-v='2'],
+  :global(html[data-capitulo='3']) .rotulo[data-v='3'],
+  :global(html[data-capitulo='4']) .rotulo[data-v='4'],
+  :global(html[data-capitulo='5']) .rotulo[data-v='5'],
+  :global(html[data-capitulo='6']) .rotulo[data-v='6'] { display: inline; }
+
+  [popover] {
+    position: fixed; inset: calc(var(--topo) - 4px) var(--margem) auto auto; margin: 0;
+    width: 230px; padding: 6px; background: var(--painel); color: var(--tinta);
+    border: 1px solid var(--linha); border-radius: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  }
+  [popover] p { margin: 6px 10px 4px; color: var(--suave); font-size: 13px; font-weight: 600; }
+  [popover] .nota { margin-top: 8px; font-weight: 400; }
+  [popover] button {
+    display: block; width: 100%; min-height: 44px; padding: 0 12px; text-align: left;
+    background: none; color: inherit; border: 0; border-radius: 10px; font-size: 15px; cursor: pointer;
+  }
+  [popover] button:hover { background: var(--rosa-claro); }
+  [popover] button[aria-pressed='true'] { color: var(--rosa-texto); font-weight: 700; }
+  [popover] button[aria-pressed='true']::after { content: ' ✓'; }
+
+  /* Faixa só para quem ainda não escolheu, com JavaScript ligado e sem "Agora não" nesta visita. */
+  .faixa { display: none; padding: 10px var(--margem); background: var(--rosa-claro); }
+  :global(html.js:not([data-cap-salvo]):not([data-faixa-fechada])) .faixa { display: block; }
+  .faixa p { margin: 0 auto 8px; max-width: 1200px; font-size: 15px; font-weight: 600; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1200px; margin: 0 auto; }
+  .opcoes button {
+    min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--painel); color: var(--tinta);
+    border: 1px solid var(--linha); border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .opcoes .agora-nao { background: none; border-color: transparent; color: var(--tinta); font-weight: 400; text-decoration: underline; }
+  @media (min-width: 960px) { .escolha { margin-left: auto; margin-right: -4px; } }
+</style>

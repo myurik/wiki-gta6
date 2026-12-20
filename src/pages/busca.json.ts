@@ -1,12 +1,25 @@
 // Índice da busca, montado a partir dos dados no build.
 // Regra: de tudo que fica atrás de um aviso de spoiler, só entra o título do aviso.
+// O que é de capítulo futuro entra inteiro, com "cap" e um título neutro: o navegador mostra o neutro
+// para quem ainda não chegou ao capítulo. Marcas {capN:...} nos textos fazem o mesmo, só com o trecho.
 // Os easter eggs entram com o nome e uma linha curta. O campo "chaves" serve para achar, mas nunca aparece.
 import { listar } from '../lib/dados.ts';
 import type { Entrada } from '../lib/busca.ts';
-import { avisoDoGrupo, COLECOES, gruposDe, LISTAS } from '../lib/fichas.ts';
+import { avisoDoGrupo, COLECOES, gruposDe, LISTAS, tituloNeutro } from '../lib/fichas.ts';
 import { existe, menuPronto } from '../lib/menu.ts';
 import { ancora, linha, nomeCurto, rotulo } from '../lib/segredos.ts';
-import { semMarcas } from '../lib/texto.ts';
+import { ancoraNeutra, tituloDaFonte } from '../lib/capitulos.ts';
+import { capituloDoTexto, semMarcas as tirarMarcas } from '../lib/texto.ts';
+
+/** Tira as marcas, menos as de capítulo: elas viram "cap" e "neutro" no fim. */
+const semMarcas = (t: string) => tirarMarcas(t, 'manter');
+/** Uma entrada com marcas {capN:...}: guarda o capítulo e a versão neutra. */
+const resolverMarcas = (e: Entrada): Entrada => {
+  const cap = capituloDoTexto(e.titulo, e.texto);
+  if (cap < 2) return e;
+  const neutro = e.neutro ?? { titulo: tirarMarcas(e.titulo, 'neutro'), texto: e.texto && tirarMarcas(e.texto, 'neutro') };
+  return { ...e, titulo: tirarMarcas(e.titulo), texto: e.texto && tirarMarcas(e.texto), cap: Math.max(cap, e.cap ?? 1), neutro };
+};
 import { dicas, salvar } from '../lib/trajes.ts';
 
 const paginas = menuPronto.flatMap((g) => g.itens);
@@ -73,12 +86,9 @@ export async function GET() {
 
   for (const c of await listar('capitulos')) {
     const nome = `Capítulo ${c.numero}`;
-    if (c.spoiler !== 'nenhum') {
-      incluir('/capitulos/', undefined, { titulo: nome, aviso: c.spoiler }, c.id);
-      continue;
-    }
-    incluir('/capitulos/', undefined, { titulo: `${nome}: ${c.nome}`, texto: juntar(`${c.missoes} missões`, c.resumo), confirmar: marca(c.duvida) }, c.id);
-    for (const f of c.libera) incluir('/capitulos/', nome, { titulo: semMarcas(f.texto), confirmar: marca(f.duvida) }, c.id);
+    const futuro = c.numero > 1 ? { cap: c.numero, futuro: true as const, neutro: { titulo: nome } } : {};
+    incluir('/capitulos/', undefined, { titulo: `${nome}: ${c.nome}`, texto: juntar(`${c.missoes} missões`, c.resumo), confirmar: marca(c.duvida), ...futuro }, c.id);
+    for (const f of c.libera) incluir('/capitulos/', nome, { titulo: semMarcas(f.texto), confirmar: marca(f.duvida), ...futuro }, c.id);
   }
 
   for (const g of await listar('guias')) {
@@ -89,7 +99,18 @@ export async function GET() {
       incluir(rota, undefined, { titulo: s.nome }, s.id);
       s.blocos.forEach((b, n) => {
         const ancora = `${s.id}-${n + 1}`;
-        if (b.aviso) {
+        if (b.aviso?.capitulo) {
+          const futuro = { cap: b.aviso.capitulo, futuro: true as const, neutro: { titulo: b.aviso.titulo } };
+          if (b.tipo === 'tabela') {
+            b.linhas.forEach((l, i) => incluir(rota, s.nome, { titulo: semMarcas(l.celulas[0]), texto: semMarcas(l.celulas[1]), ...futuro }, `${ancora}-${i + 1}`));
+          } else {
+            b.itens.forEach((i, k) => {
+              const texto = semMarcas(i.texto);
+              const corpo = 'titulo' in i && typeof i.titulo === 'string' ? { titulo: i.titulo, texto } : { titulo: texto };
+              incluir(rota, s.nome, { ...corpo, ...futuro }, `${ancora}-${k + 1}`);
+            });
+          }
+        } else if (b.aviso) {
           incluir(rota, s.nome, { titulo: b.aviso.titulo, aviso: b.aviso.nivel }, ancora);
         } else if (b.tipo === 'tabela') {
           b.linhas.forEach((l, i) =>
@@ -106,22 +127,23 @@ export async function GET() {
     }
   }
 
-  const capitulosFechados = new Set((await listar('capitulos')).filter((c) => c.spoiler !== 'nenhum').map((c) => c.id));
   for (const colecao of COLECOES) {
     const { rota } = LISTAS[colecao];
     const fichas = await listar(colecao);
     for (const g of gruposDe(colecao)) {
-      if (colecao === 'missoes' && capitulosFechados.has(g.id)) continue; // o capítulo inteiro já está atrás de um aviso
       const doGrupo = fichas.filter((f) => f.grupo === g.id);
+      const cap = (f: (typeof fichas)[number]) => f.capituloMin ?? 1;
       for (const f of doGrupo) {
-        if (f.spoiler !== 'nenhum') continue;
+        // Ficha de capítulo futuro com spoiler secundário: fica fora, para não abrir o spoiler pela busca.
+        if (f.spoiler !== 'nenhum' && (cap(f) < 2 || f.spoiler === 'secundario')) continue;
         const texto = juntar(...f.detalhes, f.resumo, ...f.linhas.map((l) => `${l.rotulo}: ${l.texto}`), ...f.passos.map((p) => p.texto));
         const duvida = [f, ...f.linhas, ...f.passos].find((i) => i.duvida)?.duvida;
-        incluir(rota, g.nome, { titulo: f.nome, texto, confirmar: marca(duvida) }, f.id);
+        const futuro = cap(f) > 1 ? { cap: cap(f), futuro: true as const, neutro: { titulo: tituloNeutro(colecao) } } : {};
+        incluir(rota, g.nome, { titulo: f.nome, texto, confirmar: marca(duvida), ...futuro }, ancoraNeutra(f.id, f.capituloMin));
       }
       for (const nivel of ['secundario', 'historia'] as const) {
         const aviso = avisoDoGrupo(g, nivel);
-        if (doGrupo.some((f) => f.spoiler === nivel)) incluir(rota, undefined, { titulo: aviso.titulo, aviso: nivel }, aviso.id);
+        if (doGrupo.some((f) => cap(f) < 2 && f.spoiler === nivel)) incluir(rota, undefined, { titulo: aviso.titulo, aviso: nivel }, aviso.id);
       }
     }
   }
@@ -136,8 +158,9 @@ export async function GET() {
   }
   for (const f of fontes) {
     if (f.easterEggs) continue; // já leva ao card do segredo
-    incluir('/fontes/', undefined, { titulo: `${f.id}: ${f.titulo}`, texto: juntar(f.autor, f.assunto) }, f.id);
+    const neutro = f.capituloMin ? { cap: f.capituloMin, neutro: { titulo: `${f.id}: ${tituloDaFonte(f)}`, texto: f.autor } } : {};
+    incluir('/fontes/', undefined, { titulo: `${f.id}: ${f.titulo}`, texto: juntar(f.autor, f.assunto), ...neutro }, f.id);
   }
 
-  return new Response(JSON.stringify(entradas), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+  return new Response(JSON.stringify(entradas.map(resolverMarcas)), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 }

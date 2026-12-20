@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Neutro from '../components/Neutro.astro';
+import { tituloDaFonte } from '../lib/capitulos.ts';
 
 const todas = (await getCollection('fontes')).map((f) => f.data);
 const grupos = [
@@ -38,13 +40,19 @@ const dia = (d: string) => d.split('-').reverse().join('/');
                   <td data-titulo="Código">{f.id}</td>
                   <td data-titulo="Fonte">
                     <div>
-                      {f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}
+                      {f.capituloMin ? (
+                        <Neutro cap={f.capituloMin} neutro={tituloDaFonte(f)}><a href={f.url} rel="noopener">{f.titulo}</a></Neutro>
+                      ) : f.url ? (
+                        <a href={f.url} rel="noopener">{f.titulo}</a>
+                      ) : (
+                        f.titulo
+                      )}
                       {(f.autor || f.data) && (
                         <small>{[f.autor, f.data && dia(f.data)].filter(Boolean).join(', ')}</small>
                       )}
                     </div>
                   </td>
-                  <td data-titulo="Assunto">{f.assunto}</td>
+                  <td data-titulo="Assunto">{f.capituloMin ? <Neutro cap={f.capituloMin} neutro="Aparece quando você chegar ao capítulo">{f.assunto}</Neutro> : f.assunto}</td>
                 </tr>
               ))}
             </tbody>
