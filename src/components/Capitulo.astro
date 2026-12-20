@@ -1,6 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { listar } from '../lib/dados.ts';
+import { gruposDe } from '../lib/fichas.ts';
 import Duvida from './Duvida.astro';
+import Fichas from './Fichas.astro';
 import Fontes from './Fontes.astro';
 import Item from './Item.astro';
 import Situacao from './Situacao.astro';
@@ -11,6 +14,8 @@ interface Props {
   valor: CollectionEntry<'capitulos'>['data'];
 }
 const { valor: c } = Astro.props;
+const grupo = gruposDe('missoes').find((g) => g.id === c.id)!;
+const temMissoes = (await listar('missoes')).some((m) => m.grupo === c.id);
 ---
 
 <h3>{c.nome}<Situacao valor={c.status} /></h3>
@@ -24,7 +29,10 @@ const { valor: c } = Astro.props;
   )
 }
 
+{temMissoes && <><h3 class="missoes">Missões, na ordem</h3><Fichas colecao="missoes" grupo={grupo} semAviso={c.spoiler !== 'nenhum'} /></>}
+
 <style>
   h3 { margin: 0 0 4px; }
+  .missoes { margin-top: 20px; }
   p { color: var(--suave); }
 </style>

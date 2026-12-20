@@ -1,0 +1,21 @@
+---
+// As fichas de um grupo. As que têm spoiler ficam juntas, atrás de um aviso no fim.
+import Ficha from './Ficha.astro';
+import Spoiler from './Spoiler.astro';
+import { listar } from '../lib/dados.ts';
+import { avisoDoGrupo, type ColecaoDeFichas, type Grupo } from '../lib/fichas.ts';
+
+interface Props {
+  colecao: ColecaoDeFichas;
+  grupo: Grupo;
+  /** Já está dentro de um aviso (capítulos): mostra tudo em sequência. */
+  semAviso?: boolean;
+}
+const { colecao, grupo, semAviso = false } = Astro.props;
+const todas = (await listar(colecao)).filter((f) => f.grupo === grupo.id);
+const abertas = semAviso ? todas : todas.filter((f) => f.spoiler === 'nenhum');
+const fechadas = semAviso ? [] : (['secundario', 'historia'] as const).map((nivel) => ({ nivel, itens: todas.filter((f) => f.spoiler === nivel), ...avisoDoGrupo(grupo, nivel) })).filter((a) => a.itens.length);
+---
+
+{abertas.map((f) => <Ficha valor={f} />)}
+{fechadas.map((a) => <Spoiler id={a.id} nivel={a.nivel} titulo={a.titulo}>{a.itens.map((f) => <Ficha valor={f} />)}</Spoiler>)}

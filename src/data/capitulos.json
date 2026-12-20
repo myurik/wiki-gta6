@@ -6,9 +6,13 @@
     {"texto":"Contato do Joey depois da primeira ida à oficina","fontes":["V1"],"ver":{"titulo":"Conserto","rota":"/veiculos/#conserto"}},
     {"texto":"App BuckMe, com a poupança da família","fontes":["V1","W200"],"ver":{"titulo":"BuckMe","rota":"/dinheiro/#buckme"}},
     {"texto":"O que fazer antes de passar para o capítulo 2","fontes":["W199","W200"],"ver":{"titulo":"Antes de terminar o capítulo 1","rota":"/capitulos/#ritmo"}}]},
-  {"id":"capitulo-2","numero":2,"nome":"Paradise Lost","missoes":11,"resumo":"Port Gellhorn","historia":[{"texto":"O capítulo prepara a ida a Vice City","fontes":["G1"]}],"fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
+  {"id":"capitulo-2","numero":2,"nome":"Paradise Lost","missoes":11,"resumo":"Port Gellhorn, com base no Starlet Motel","historia":[{"texto":"O capítulo prepara a ida a Vice City","fontes":["G1"]}],"fontes":["G1","G4","G7","W199","W204","W205"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
+    {"texto":"**Slim Jim**, registro de carros e venda ao Moses, na missão **Moses**","fontes":["W204","W210"]},
     {"texto":"App **Scooter Bros**, de entrega de carros, com plano premium. Aparece quando você registra o primeiro carro","fontes":["V3","W10"],"ver":{"titulo":"Conserto","rota":"/veiculos/#conserto"}},
-    {"texto":"A missão **Coffee Break** libera a troca livre entre Jason e Lucia","fontes":["G3","G8","W31"]}]},
+    {"texto":"A missão **Coffee Break** libera a troca livre entre Jason e Lucia","fontes":["G3","G8","W31"]},
+    {"texto":"Garagem em Port Gellhorn e o app de comprar garagens, depois de **Daily Driver**","fontes":["W204","W211"]},
+    {"texto":"Trabalhos em dupla: casa de penhores, boliche, Mud Club e o cofre do Delights","fontes":["W204","W205"]},
+    {"texto":"O que fazer antes de passar de capítulo","fontes":["W205","W207"],"ver":{"titulo":"Antes de terminar o capítulo 2","rota":"/capitulos/#antes-de-sair-do-2"}}]},
   {"id":"capitulo-3","numero":3,"nome":"Tits, Ass, Drug Money","missoes":26,"resumo":"Vice City, o centro da história. É o capítulo mais longo","spoiler":"historia","fontes":["G1","G4","G7","W199"],"status":"confirmado","verificadoEm":"2026-12-20","libera":[
     {"texto":"Jaqueta do Arthur Morgan dada automaticamente","fontes":["V6"],"ver":{"titulo":"Trajes","rota":"/trajes/#arthur-morgan"}},
     {"texto":"Carros de luxo com rastreador avançado para entregar","fontes":["V5"],"ver":{"titulo":"Truque dos dois carros","rota":"/veiculos/#dois-carros"}}]},

@@ -1,0 +1,38 @@
+---
+// Uma ficha das listas: nome, etiquetas, resumo, linhas com rótulo e passos.
+import Fato from './Fato.astro';
+import Fontes from './Fontes.astro';
+import Item from './Item.astro';
+import Situacao from './Situacao.astro';
+import Ver from './Ver.astro';
+import type { Ficha } from '../lib/esquemas.ts';
+
+interface Props {
+  valor: Ficha;
+}
+const { valor: f } = Astro.props;
+---
+
+<article id={f.id} data-ficha>
+  <div class="topo">
+    <strong>{f.nome}</strong>
+    {f.detalhes.map((d) => <span>{d}</span>)}
+    <Situacao valor={f.status} />
+    {!f.resumo && <Fontes ids={f.fontes} />}
+  </div>
+  {f.resumo && <p><Fato valor={{ texto: f.resumo, fontes: f.fontes, duvida: f.duvida }} /><Ver destino={f.ver} /></p>}
+  {f.linhas.length > 0 && <ul class="linhas">{f.linhas.map((l) => <li><b>{l.rotulo}:</b> <Item valor={l} /></li>)}</ul>}
+  {f.passos.length > 0 && <ol>{f.passos.map((p) => <li><Fato valor={p} /></li>)}</ol>}
+</article>
+
+<style>
+  article { margin: 10px 0; padding: 12px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow-wrap: anywhere; }
+  article:target { border-color: var(--petroleo); box-shadow: 0 0 0 3px var(--petroleo-claro); }
+  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  strong { font: 700 18px/1.25 var(--titulo); }
+  .topo span:not([class]) { padding: 1px 9px; border: 1px solid var(--linha); border-radius: 12px; font-size: 14px; font-weight: 600; }
+  p { margin: 4px 0 0; }
+  .linhas { margin: 6px 0 0; padding: 0; list-style: none; }
+  .linhas li { margin: 4px 0; }
+  ol { margin: 8px 0 0; }
+</style>

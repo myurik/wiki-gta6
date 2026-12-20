@@ -1,0 +1,48 @@
+---
+// Filtra as fichas abertas da página enquanto digita, sem acento. O que está atrás de aviso fica como está.
+---
+
+<div class="filtro">
+  <label for="filtro">Filtrar esta lista</label>
+  <input id="filtro" type="search" autocomplete="off" placeholder="Nome, lugar ou efeito" />
+  <p id="filtro-total" role="status"></p>
+</div>
+
+<script>
+  import { normalizar } from '../lib/busca.ts';
+
+  const campo = document.querySelector<HTMLInputElement>('#filtro')!;
+  const total = document.querySelector('#filtro-total')!;
+  const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
+  const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
+    grupo,
+    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(ficha.textContent ?? '') })),
+  }));
+  const filtrar = () => {
+    const busca = palavras(campo.value);
+    let achadas = 0;
+    for (const { grupo, fichas } of grupos) {
+      let neste = 0;
+      for (const { ficha, tem } of fichas) {
+        ficha.hidden = !busca.every((b) => tem.some((t) => t.startsWith(b)));
+        if (!ficha.hidden) neste++;
+      }
+      grupo.hidden = busca.length > 0 && !neste;
+      achadas += neste;
+    }
+    total.textContent = busca.length ? `${achadas} ${achadas === 1 ? 'item' : 'itens'}` : '';
+  };
+  campo.addEventListener('input', filtrar);
+  // Voltar no navegador pode devolver o campo já preenchido.
+  addEventListener('pageshow', filtrar);
+</script>
+
+<style>
+  .filtro { display: grid; gap: 6px; margin: 24px 0 0; }
+  label { font-weight: 600; }
+  input {
+    width: 100%; max-width: 420px; min-height: 48px; padding: 0 16px; border: 1px solid var(--linha); border-radius: 12px;
+    background: var(--painel); color: inherit; font: inherit;
+  }
+  p { margin: 0; min-height: 1.5em; color: var(--suave); font-size: 15px; }
+</style>

@@ -12,6 +12,13 @@
         {"texto":"Pegue o rifle e o paraquedas na torre perto do trailer do Donnie, em Key Lento","fontes":["W200"]},
         {"texto":"Faça um **salvamento separado** antes das últimas missões. O guia sugere parar antes de **Recalibration**","fontes":["W200"]},
         {"texto":"A cada troca de capítulo o mundo muda bastante. Vale dar uma volta por Leonida antes de seguir a história","fontes":["G4","G7"]}]}]},
+    {"id":"antes-de-sair-do-2","nome":"Antes de terminar o capítulo 2","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Pegue as três cartas do Starlet Motel**: Victor Maravilla (geladeira da cozinha), Vicki (banheiro do escritório) e Bryson Powers (lavanderia). Depois o motel fecha para você","fontes":["W207","W205"]},
+        {"texto":"**Leia os dois livros do motel**, na recepção e na cafeteria. Há outras cópias em Leonida","fontes":["W207","W219"],"ver":{"titulo":"Leitura","rota":"/colecionaveis/#leitura"}},
+        {"texto":"**Quite o quarto com a Linda** e recupere o colar","fontes":["W207","W205"]},
+        {"texto":"Billy, Kyle, Bret e Moses continuam depois. Faça os trabalhos deles pela grana, não por medo de perder","fontes":["W218","W207"]},
+        {"texto":"Faça um **salvamento separado** antes de usar a porta do banheiro em **Checking Out**: não dá para repetir missões","fontes":["W205","W206","W209"]}]}]},
     {"id":"sem-capitulo-exato","nome":"Quando chegam algumas ferramentas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"**Binóculo:** você já tem no capítulo 1. Fica na roda de armas","fontes":["W109","W201"],"ver":{"titulo":"Invasão","rota":"/crimes/#invasao"}},
@@ -426,16 +433,118 @@
     {"id":"colecoes","nome":"Coleções (Menu → Progresso)","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"cartoes","itens":[
         {"titulo":"Carros","texto":"App WAiNK, por categoria","fontes":["V1"],"ver":{"titulo":"Catalogar","rota":"/veiculos/#catalogar"}},
-        {"titulo":"Animais","texto":"Estude com o binóculo: dê zoom e segure {r1}","fontes":["V1","W132"]},
+        {"titulo":"Animais","texto":"Estude com o binóculo: dê zoom e segure {r1}","fontes":["V1","W132"],"ver":{"titulo":"Animais e peixes","rota":"/colecionaveis/#animais"}},
         {"titulo":"Peixes","texto":"Pesca com foco","fontes":["V1"],"ver":{"titulo":"Como pescar","rota":"/rotina/#pesca"}},
-        {"titulo":"Livros e revistas","texto":"São 27 para ler. Os 100% pedem 30, contando as trocas de livros. O jogo não mostra quais você já leu","fontes":["V1","W133"]},
-        {"titulo":"Meditação","texto":"São 18 pontos, e os 100% pedem 15","fontes":["V1","W85","W86"]},
-        {"titulo":"Flamingos","texto":"Quebre 100 dos 125. Só valem os de bico preto e branco","fontes":["W1","W137"]}]}]},
+        {"titulo":"Livros e revistas","texto":"São 27 para ler. Os 100% pedem 30, contando as trocas de livros. O jogo não mostra quais você já leu","fontes":["V1","W133"],"ver":{"titulo":"Onde ler","rota":"/colecionaveis/#leitura"}},
+        {"titulo":"Meditação","texto":"São 18 pontos, e os 100% pedem 15","fontes":["V1","W85","W86"],"ver":{"titulo":"Os dez lugares","rota":"/colecionaveis/#meditacao"}},
+        {"titulo":"Flamingos","texto":"Quebre 100 dos 125. Só valem os de bico preto e branco","fontes":["W1","W137"],"ver":{"titulo":"Por região","rota":"/colecionaveis/#flamingos"}}]}]},
     {"id":"npcs-e-extras","nome":"NPCs e extras","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Segure {l2} olhando para alguém para cumprimentar, provocar ou **amenizar**. No carro, segure {cima}","fontes":["V1","V4","W53","W135"]},
         {"texto":"Provocar pode começar uma briga: alguns até puxam você para fora do carro","fontes":["V1","V4","W135"]},
         {"texto":"Há rádios e podcasts no carro. Um deles toca Anitta","fontes":["V1","V5"]},
         {"texto":"**Rádio a pé:** compre e equipe fones de ouvido para ouvir as estações andando pela cidade","fontes":["F1","W99","W122","W123"]}]}]}
+  ]},
+  {"id":"colecionaveis","nome":"Colecionáveis","descricao":"Tudo que conta para os 100% de GTA 6: quantos existem, quantos precisa e onde achar.",
+  "abre":[
+    {"texto":"A lista dos 100% só aparece **depois da história**, em Progresso → Stats → 100% Completion. O que você fizer antes já conta.","fontes":["W220","W221"]},
+    {"texto":"**Nada é perdível para os 100%**: dá para completar tudo no mundo aberto depois do fim.","fontes":["W220","W218"]}],
+  "secoes":[
+    {"id":"comece-ja","nome":"Faça desde já","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Escaneie todo veículo novo** com o WAiNK, barco e avião também. Os 200 vêm quase sozinhos","fontes":["W220","W37"],"ver":{"titulo":"Catalogar","rota":"/veiculos/#catalogar"}},
+        {"texto":"**Estude cada animal novo** com o binóculo: zoom e segurar {r1}. Não precisa caçar","fontes":["W220","W132"]},
+        {"texto":"**Ande a pé nas áreas novas**: o aviso de ponto do WAiNK e os ícones roxos só aparecem de perto","fontes":["W228","W85"]},
+        {"texto":"**Pegue cartas dentro das casas.** Pode vender na casa de penhores: a coleção guarda o registro","fontes":["W232","W233"]},
+        {"texto":"Quase tudo tem contador no menu Progresso","fontes":["W220","W239"]}]}]},
+    {"id":"cem-por-cento","nome":"O que conta para os 100%","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"A história vale **50%**, as tarefas 27%, exploração e atividades 20%, e descobertas 3%","fontes":["W220","W222"]}]},
+      {"tipo":"tabela","colunas":["Tarefas","Quanto precisa"],"linhas":[
+        {"celulas":["Tarefas opcionais (6%)","100. Contam ícones roxos e missões opcionais, entregas de carro inclusive"],"fontes":["W220","W221"]},
+        {"celulas":["Operações das gangues (3%)","39 de 39"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/crimes/"}},
+        {"celulas":["Assaltos (2% cada tipo)","22 bancos, 7 lojas de empréstimo, 34 de 35 quebra-vitrines, 50 de 91 lojas e 8 cofres-fortes"],"fontes":["W220","W221"]},
+        {"celulas":["Vendas a receptadores (2% cada)","100 mil em drogas, 100 mil em joias, 250 mil em notas marcadas e 200 mil em veículos"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/dinheiro/"}}]},
+      {"tipo":"tabela","colunas":["Exploração e atividades (1% cada)","Quanto precisa"],"linhas":[
+        {"celulas":["Tesouros do Kenton","5 de 7 conjuntos"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#naufragios"}},
+        {"celulas":["Conjuntos de cartas","15 de 18"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#cartas"}},
+        {"celulas":["Pontos do WAiNK","100 de 108"],"fontes":["W220","W228"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#esculturas"}},
+        {"celulas":["Descobertas submersas","33 de 33"],"fontes":["W220","W229"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#submersas"}},
+        {"celulas":["Revistas, livros e quadrinhos","30 de 34"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#leitura"}},
+        {"celulas":["Meditação","15 de 18"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#meditacao"}},
+        {"celulas":["Flamingos de cocaína","100 de 125"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#flamingos"}},
+        {"celulas":["Playlists únicas","2 de 2"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#playlists"}},
+        {"celulas":["Estilos","70 de 79"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#estilos"}},
+        {"celulas":["Corridas","30 de 40 vitórias, e 10 de 13 medalhas de ouro nos desafios"],"fontes":["W220","W221"]},
+        {"celulas":["Estande de tiro","42 de 42 medalhas de ouro"],"fontes":["W220","W221"]},
+        {"celulas":["Corridas de drone","42 de 42"],"fontes":["W220","W221"]},
+        {"celulas":["Manobras","300 de 397"],"fontes":["W220","W221"]},
+        {"celulas":["Desafios","70 de 80"],"fontes":["W220","W221"]},
+        {"celulas":["Baralhos de alvos do Bret","15 de 15"],"fontes":["W220","W221"]},
+        {"celulas":["Sinuca, minigolfe e basquete","5 de 7 adversários, 2 de 3 campos e 90 de 100 cestas"],"fontes":["W220","W221"]},
+        {"celulas":["Videogames","4 de 4"],"fontes":["W220","W221"]}]},
+      {"tipo":"tabela","colunas":["Descobertas (1% cada)","Quanto precisa"],"linhas":[
+        {"celulas":["Veículos escaneados","200 de 277"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/veiculos/#catalogar"}},
+        {"celulas":["Armas comuns","50 de 66"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/armas/"}},
+        {"celulas":["Animais estudados","100 de 255"],"fontes":["W220","W221"],"ver":{"titulo":"Ver","rota":"/colecionaveis/#animais"}}]}]},
+    {"id":"podem-sumir","nome":"Locais que somem com a história","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Casa do Jason, capítulo 1:** cinco leituras e a meditação com a Lucia","fontes":["W219","W85"],"ver":{"titulo":"Antes de terminar o capítulo 1","rota":"/capitulos/#ritmo"}},
+        {"texto":"**Starlet Motel, capítulo 2:** três cartas e dois livros","fontes":["W207","W219"],"ver":{"titulo":"Antes de terminar o capítulo 2","rota":"/capitulos/#antes-de-sair-do-2"}},
+        {"texto":"Todo livro tem outra cópia em lugar fixo, e a lista desta página usa só esses","fontes":["W223","W133"]},
+        {"texto":"A meditação da casa do Jason não faz falta: os 100% pedem 15 de 18","fontes":["W220","W86"]},
+        {"texto":"O Kenton some do mapa por um tempo depois do capítulo 1, mas volta","fontes":["W230"]}]}]},
+    {"id":"flamingos","nome":"Flamingos de cocaína","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Quebre **100 dos 125**. Só contam os de bico **preto e branco**","fontes":["W137","W235"]},
+        {"texto":"Não aparecem no mapa, e cada um solta um pacote que dá para vender","fontes":["W137","W236"]}]},
+      {"tipo":"tabela","colunas":["Condado","Quantos"],"linhas":[
+        {"celulas":["Mariana","37. Os grupos maiores ficam em Belpoint (10), Watson Bay (6) e Capri (6)"],"fontes":["W235"]},
+        {"celulas":["Vice-Dale","39, com Vice City inclusa"],"fontes":["W235"]},
+        {"celulas":["Kelly","19. Dez deles em Port Gellhorn"],"fontes":["W235"]},
+        {"celulas":["Leonard","13. Oito nas Featherstone Islands"],"fontes":["W235"]},
+        {"celulas":["Lummox","17"],"fontes":["W235"]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"O local de cada um está nos guias da fonte","fontes":["W235","W236"]}]}]},
+    {"id":"cartas","nome":"Cartas colecionáveis","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"São 480 cartas em 18 conjuntos. **Três** conjuntos dão o troféu Don't Touch My Deck; **quinze** contam para os 100%","fontes":["W232","W233"]},
+        {"texto":"Dentro de prédios ficam em móveis e paredes. Na rua, em **caixas amarelas** de telefone ou de ferramentas","fontes":["W232","W234"]},
+        {"texto":"A mesma carta em outra cor (bronze, prata, ouro) conta separado","fontes":["W232","W233"]},
+        {"texto":"Comece pelos menores. Os quinze menores somam 372 cartas","fontes":["W232"]}]},
+      {"tipo":"tabela","colunas":["Cartas no conjunto","Conjuntos"],"linhas":[
+        {"celulas":["12","Backyard Wrestling"],"fontes":["W232","W233"]},
+        {"celulas":["18","Delights Dancers"],"fontes":["W232","W233"]},
+        {"celulas":["24","Vice City Flamingos, Vice City Narcos, Vice City Manatees, Liberty City Swingers, Liberty City Penetrators, Liberty City Wrath, Los Santos Corkers, Los Santos Panic, Los Santos Pounders e America's Next Top Hooker"],"fontes":["W232","W233"]},
+        {"celulas":["30","Vice City Club De Fútbol"],"fontes":["W232","W233"]},
+        {"celulas":["36","Jack of Hearts Dancers, Nine1Nine Dancers, The Legends of Ratface, Right Wing: America's Hero e Ed Comics Universe"],"fontes":["W232","W233"]}]}]},
+    {"id":"playlists","nome":"Playlists únicas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**The Vault Radio:** escaneie o cartaz vermelho na entrada do The Vault, em Downtown, à noite","fontes":["W237","W238"]},
+        {"texto":"**The Sniper of La Perle:** escaneie os quatro cartazes, em Aunt Zola's, Twa Ponya Tattoo, Drip Drops e Jack of Hearts","fontes":["W237","W238"]}]}]},
+    {"id":"estilos","nome":"Estilos","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"São 79: 13 visuais de revista do Jason, 15 da Lucia, 17 tatuagens e 34 relógios de luxo","fontes":["W239","W240"]},
+        {"texto":"Escaneie com o WAiNK as revistas de estilo que achar: elas liberam visuais e tatuagens","fontes":["W133","W108"],"ver":{"titulo":"Trajes","rota":"/trajes/"}},
+        {"texto":"Relógios de luxo ficam em quartos e móveis de casas em que dá para entrar","fontes":["W244","W219"]}]}]},
+    {"id":"animais","nome":"Animais e peixes","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Use o binóculo: dê zoom e segure {r1}. Peixe se estuda nadando perto dele","fontes":["W132","W243"]},
+        {"texto":"As versões raras (albinas, douradas, \"únicas\") contam como espécies separadas","fontes":["W132"]}]},
+      {"tipo":"tabela","colunas":["Categoria","Quantos"],"linhas":[
+        {"celulas":["Caça","61"],"fontes":["W132","W241"]},
+        {"celulas":["Aves","60"],"fontes":["W242","W241"]},
+        {"celulas":["Peixes","35"],"fontes":["W243","W242"]},
+        {"celulas":["Cães e gatos","34"],"fontes":["W242","W241"]},
+        {"celulas":["Outros","23"],"fontes":["W242","W241"]},
+        {"celulas":["Mamíferos","18"],"fontes":["W242","W241"]},
+        {"celulas":["Aquáticos","18"],"fontes":["W242","W241"]},
+        {"celulas":["Répteis e anfíbios","6"],"fontes":["W242","W241"]}]}]},
+    {"id":"submersas","nome":"Descobertas submersas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"São **33, e os 100% pedem todas**. Quase todas (29) ficam em Mariana County","fontes":["W229","W220"]},
+        {"texto":"Duas em Kelly, uma em Vice-Dale e uma em Leonard","fontes":["W229"]},
+        {"texto":"Leve um barco com **equipamento de mergulho** na parte de trás: sem ele, o fôlego não chega","fontes":["W229","W230"]},
+        {"texto":"No mapa, o filtro de exploração mostra cada uma pelo nome","fontes":["W229"]}]}]}
   ]}
 ]

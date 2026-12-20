@@ -237,3 +237,30 @@ export const capitulo = z
       ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 3 em diante, use "historia"' });
     }
   });
+
+/**
+ * Modelo único das listas (missões, colecionáveis, troféus, armas, veículos, lojas, cheats e códigos).
+ * "grupo" precisa existir em src/lib/fichas.ts. Com spoiler, a ficha vai para dentro do aviso do grupo.
+ */
+export const ficha = z
+  .strictObject({
+    ...camposComuns,
+    grupo: camposComuns.id,
+    /** Etiquetas curtas: quanto vale, quem joga, quando. */
+    detalhes: z.array(z.string().min(1)).default([]),
+    /** Linhas com rótulo: "Onde: ...", "Libera: ...". */
+    linhas: z.array(itemGuia.extend({ rotulo: z.string().min(1) })).default([]),
+    passos: z.array(fato).default([]),
+    duvida,
+    ver,
+  })
+  .superRefine(regrasComuns)
+  .superRefine((f, ctx) => {
+    if ((f.capituloMin ?? 1) >= 3 && f.spoiler !== 'historia') {
+      ctx.addIssue({ code: 'custom', path: ['spoiler'], message: 'Do capítulo 3 em diante, use "historia"' });
+    }
+    if (!f.resumo && (f.duvida || f.ver)) {
+      ctx.addIssue({ code: 'custom', path: ['resumo'], message: '"duvida" e "ver" aparecem junto do resumo' });
+    }
+  });
+export type Ficha = z.infer<typeof ficha>;

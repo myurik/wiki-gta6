@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
 import * as esquemas from '../src/lib/esquemas.ts';
+import { COLECOES, gruposDe } from '../src/lib/fichas.ts';
 
 const { camposComuns, fato, regrasComuns } = esquemas;
 const modelos: Record<string, z.ZodType> = {
@@ -16,6 +17,7 @@ const modelos: Record<string, z.ZodType> = {
   'guias.json': esquemas.guia,
   'checklists.json': esquemas.checklist,
   'duvidas.json': esquemas.pontoAberto,
+  ...Object.fromEntries(COLECOES.map((c) => [`${c}.json`, esquemas.ficha])),
 };
 
 const pasta = new URL('../src/data/', import.meta.url);
@@ -38,6 +40,23 @@ for (const arquivo of arquivos) {
     z.array(modelos[arquivo]).parse(JSON.parse(readFileSync(new URL(arquivo, pasta), 'utf8')));
   });
 }
+
+// O id da ficha e o do grupo viram âncoras: não podem se repetir na mesma página.
+test('fichas em grupos que existem', () => {
+  for (const colecao of COLECOES) {
+    const grupos = new Set(gruposDe(colecao).map((g) => g.id));
+    for (const f of JSON.parse(readFileSync(new URL(`${colecao}.json`, pasta), 'utf8'))) {
+      assert.ok(grupos.has(f.grupo), `${colecao}/${f.id}: ${f.grupo}`);
+      assert.ok(!grupos.has(f.id), `${colecao}/${f.id}: id igual ao de um grupo`);
+    }
+  }
+});
+
+test('ficha do capítulo 3 em diante não passa sem aviso de história', () => {
+  const f = { ...valido, grupo: 'teste', capituloMin: 3 };
+  assert.equal(esquemas.ficha.safeParse(f).success, false);
+  assert.ok(esquemas.ficha.safeParse({ ...f, spoiler: 'historia' }).success);
+});
 
 // Sem isto, a busca mostraria o título original da fonte em vez do card selado.
 test('fontes de easter eggs dizem de qual segredo tratam', () => {

@@ -3,6 +3,7 @@
 // Os easter eggs entram com o nome e uma linha curta. O campo "chaves" serve para achar, mas nunca aparece.
 import { listar } from '../lib/dados.ts';
 import type { Entrada } from '../lib/busca.ts';
+import { avisoDoGrupo, COLECOES, gruposDe, LISTAS } from '../lib/fichas.ts';
 import { existe, menuPronto } from '../lib/menu.ts';
 import { ancora, linha, nomeCurto, rotulo } from '../lib/segredos.ts';
 import { semMarcas } from '../lib/texto.ts';
@@ -99,6 +100,26 @@ export async function GET() {
           });
         }
       });
+    }
+  }
+
+  const capitulosFechados = new Set((await listar('capitulos')).filter((c) => c.spoiler !== 'nenhum').map((c) => c.id));
+  for (const colecao of COLECOES) {
+    const { rota } = LISTAS[colecao];
+    const fichas = await listar(colecao);
+    for (const g of gruposDe(colecao)) {
+      if (colecao === 'missoes' && capitulosFechados.has(g.id)) continue; // o capítulo inteiro já está atrás de um aviso
+      const doGrupo = fichas.filter((f) => f.grupo === g.id);
+      for (const f of doGrupo) {
+        if (f.spoiler !== 'nenhum') continue;
+        const texto = juntar(...f.detalhes, f.resumo, ...f.linhas.map((l) => `${l.rotulo}: ${l.texto}`), ...f.passos.map((p) => p.texto));
+        const duvida = [f, ...f.linhas, ...f.passos].find((i) => i.duvida)?.duvida;
+        incluir(rota, g.nome, { titulo: f.nome, texto, confirmar: marca(duvida) }, f.id);
+      }
+      for (const nivel of ['secundario', 'historia'] as const) {
+        const aviso = avisoDoGrupo(g, nivel);
+        if (doGrupo.some((f) => f.spoiler === nivel)) incluir(rota, undefined, { titulo: aviso.titulo, aviso: nivel }, aviso.id);
+      }
     }
   }
 

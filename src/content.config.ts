@@ -1,9 +1,13 @@
 import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
-import { capitulo, checklist, configuracao, controle, easterEgg, fonte, guia, pontoAberto, traje } from './lib/esquemas.ts';
+import { capitulo, checklist, configuracao, controle, easterEgg, ficha, fonte, guia, pontoAberto, traje } from './lib/esquemas.ts';
+import { COLECOES, type ColecaoDeFichas } from './lib/fichas.ts';
+
+const deFichas = (nome: string) => defineCollection({ loader: file(`src/data/${nome}.json`), schema: ficha });
 
 // Cada arquivo novo em src/data vira uma coleção aqui, com o mesmo nome do arquivo.
 export const collections = {
+  ...(Object.fromEntries(COLECOES.map((c) => [c, deFichas(c)])) as Record<ColecaoDeFichas, ReturnType<typeof deFichas>>),
   fontes: defineCollection({ loader: file('src/data/fontes.json'), schema: fonte }),
   controles: defineCollection({ loader: file('src/data/controles.json'), schema: controle }),
   configuracoes: defineCollection({ loader: file('src/data/configuracoes.json'), schema: configuracao }),

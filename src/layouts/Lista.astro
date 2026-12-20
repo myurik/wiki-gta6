@@ -1,0 +1,33 @@
+---
+// Página de guia seguida das listas de fichas, com filtro quando são muitas.
+import Fichas from '../components/Fichas.astro';
+import Filtro from '../components/Filtro.astro';
+import Texto from '../components/Texto.astro';
+import Guia from './Guia.astro';
+import { listar } from '../lib/dados.ts';
+import { gruposDe, type ColecaoDeFichas } from '../lib/fichas.ts';
+
+interface Props {
+  id: string;
+  colecao: ColecaoDeFichas;
+}
+const { id, colecao } = Astro.props;
+const fichas = await listar(colecao);
+const grupos = gruposDe(colecao).filter((g) => fichas.some((f) => f.grupo === g.id));
+const abertas = fichas.filter((f) => f.spoiler === 'nenhum').length;
+---
+
+<Guia id={id} atalhos={grupos}>
+  <Fragment slot="fim">
+    {abertas > 15 && <Filtro />}
+    {
+      grupos.map((g) => (
+        <section data-grupo>
+          <h2 id={g.id}>{g.nome}</h2>
+          {g.intro && <p><Texto valor={g.intro} /></p>}
+          <Fichas colecao={colecao} grupo={g} />
+        </section>
+      ))
+    }
+  </Fragment>
+</Guia>

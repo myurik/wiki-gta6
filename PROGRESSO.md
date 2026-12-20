@@ -112,6 +112,24 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 - Conferido no ar, em 360 e 1280 px: páginas, busca, checklists, avisos fechados, 404 e HTTPS. A v1 (`legado/`) fica só no repositório, não no site.
 - GitHub CLI (`gh`) instalado e logado como `myurik`. Se o terminal não achar o `gh`, abrir um novo.
 
+## Etapa 7, em andamento
+Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit local no fim de cada um. **Sem push** até o usuário aprovar. Parar antes da etapa 8.
+**Andamento:**
+- [x] Capítulo 2 e colecionáveis (W204 a W244)
+- [ ] Missões secundárias
+- [ ] Troféus
+- [ ] Armas
+- [ ] Veículos e oficinas
+- [ ] Lojas
+- [ ] Cheats e códigos
+- [ ] Dinheiro e atividades
+- [ ] Perfil criminal
+- [ ] Relacionamento e finais
+- [ ] Missões dos outros capítulos
+**Como as listas funcionam:** todas usam o modelo `ficha` (`src/lib/esquemas.ts`). `src/lib/fichas.ts` diz a página e os grupos de cada coleção. A página é `<Lista id="..." colecao="..." />` (guia + fichas + filtro a partir de 16 itens). Busca e testes já pegam coleção nova sozinhos. Ficha com spoiler vai para um aviso único no fim do grupo, sem nome nem quantidade. Do capítulo 3 em diante o build exige `spoiler: "historia"`, e o teste acusa o nome da ficha se aparecer fora do aviso.
+**Link `ver`** para página planejada que ainda não existe fica escondido até ela existir.
+**Grupo 1:** as 29 missões e tarefas do capítulo 2 ficam em `/capitulos/`. `/colecionaveis/` tem os requisitos dos 100%, meditação, leituras, WAiNK e naufrágios. Flamingos e cartas: só números e regiões, com link para a lista da fonte (copiar a lista inteira não dá). Checklists novos: `f` (antes de sair do capítulo 2) e `g` (rumo aos 100%).
+**Dúvidas novas do grupo 1:** `travas-da-checking-out`, `aluguel-do-motel`, `pagamento-do-daily-driver` e `briga-no-lava-rapido`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 

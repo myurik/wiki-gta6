@@ -42,7 +42,10 @@ const paginas = readdirSync(dist, { recursive: true })
   .filter((a) => a.endsWith('.html'))
   .map((a) => base + relative('.', a).replaceAll(sep, '/').replace(/index\.html$/, ''));
 
-const nomesOcultos = JSON.parse(readFileSync(join(raiz, 'src/data/capitulos.json'), 'utf8'))
+// Capítulos, missões e outras fichas da história: o nome não pode aparecer fora de um aviso.
+const nomesOcultos = readdirSync(join(raiz, 'src/data'))
+  .filter((a) => a !== 'fontes.json' && a !== 'duvidas.json')
+  .flatMap((a) => JSON.parse(readFileSync(join(raiz, 'src/data', a), 'utf8')))
   .filter((c) => c.spoiler === 'historia')
   .map((c) => c.nome);
 
@@ -234,7 +237,7 @@ await pag.getByText('Nada encontrado').waitFor();
 await pag.goto(`${origem}${base}busca/?q=mais+tarde+no+jogo`);
 await pag.locator('#resultados .aviso.historia').first().waitFor();
 await pag.screenshot({ path: join(capturas, 'busca-aviso-360-claro.png') });
-for (const n of nomesOcultos) if (JSON.stringify(entradas).includes(n)) problemas.push('busca: nome de capítulo futuro no índice');
+for (const n of nomesOcultos) if (JSON.stringify(entradas).includes(n)) problemas.push(`busca: nome de capítulo futuro no índice: ${n}`);
 
 // Easter eggs: selados na busca e na página, em 360 e 1280 px, claro e escuro.
 const testarSegredos = async (largura, tema) => {
