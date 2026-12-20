@@ -29,6 +29,8 @@ const atalhos = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{inicio ? titulo : `${titulo} · Wiki GTA 6`}</title>
     <meta name="description" content={descricao} />
+    {/* Fora dos buscadores por enquanto. Para aparecer no Google, apague a linha abaixo. */}
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#d62a62" />
     <link rel="icon" type="image/svg+xml" href={url('/icone.svg')} />
     <script is:inline>

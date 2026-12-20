@@ -1,9 +1,27 @@
-# Como abrir no Claude Code
+# Wiki GTA 6
 
-1. Descompacte esta pasta onde quiser, por exemplo em `Documentos/wiki-gta6`.
-2. Abra o terminal nessa pasta e rode `claude` (ou abra a pasta no app do Claude Code).
-3. O Claude Code lê o `CLAUDE.md` sozinho. Para começar, cole:
+Site de fã, em português do Brasil, para consulta rápida enquanto joga. Sem ligação com a Rockstar Games.
 
-> Leia o CLAUDE.md, o FONTES.md e o legado/index.html. Proponha a estrutura da v2 do site (páginas, modelos de dados em JSON e tecnologia) e uma lista de etapas. Não comece a construir antes de eu aprovar.
+**No ar:** https://myurik.github.io/wiki-gta6/
 
-Dica: crie um repositório no GitHub logo no começo (`git init`) para ter histórico de tudo e publicar grátis depois.
+> **Cuidado com spoilers:** no site, eles ficam atrás de um aviso. Nos arquivos deste repositório (`src/data/` e `legado/`), aparecem abertos.
+
+## Rodar no computador
+Precisa do Node.js 22.23.4 ou mais novo.
+
+| Comando | O que faz |
+|---|---|
+| `npm install` | Instala os pacotes (só na primeira vez) |
+| `npm run dev` | Abre o site local, em http://localhost:4321 |
+| `npm run build` | Valida os dados e gera o site em `dist/` |
+| `npm run testar` | Depois do build, confere todas as páginas no navegador |
+
+## Publicar
+Todo push na `main` valida, gera e publica o site sozinho (`.github/workflows/publicar.yml`). Se a validação falhar, o site antigo continua no ar.
+
+Para testar como no endereço publicado, defina `BASE_PATH=/wiki-gta6` no build e no teste.
+
+O site pede aos buscadores que não o listem. Para mudar, apague a linha `robots` em `src/layouts/Base.astro`.
+
+## Continuar o projeto
+O andamento está em `PROGRESSO.md`, as regras em `CLAUDE.md` e as primeiras fontes em `FONTES.md`.
