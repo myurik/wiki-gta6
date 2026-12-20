@@ -126,6 +126,20 @@ export const LISTAS = {
       { id: 'historia', nome: 'Durante a história' },
     ],
   },
+  atividades: {
+    rota: '/atividades/',
+    grupos: [
+      { id: 'tiro', nome: 'Estandes de tiro' },
+      { id: 'pesca', nome: 'Pesca e caça' },
+      { id: 'esportes', nome: 'Basquete' },
+      { id: 'sinuca', nome: 'Sinuca' },
+      { id: 'golfe', nome: 'Golfe' },
+      { id: 'corridas', nome: 'Corridas' },
+      { id: 'medalhas', nome: 'Medalhas de corrida' },
+      { id: 'drones', nome: 'Corridas de drone', intro: 'Três corridas em cada lugar, com o tempo a bater.' },
+      { id: 'desafios', nome: 'Os 80 desafios' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;

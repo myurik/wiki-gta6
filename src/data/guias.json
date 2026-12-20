@@ -185,6 +185,21 @@
         {"texto":"No app, aba **Poupança Família** → Transferência → ajuste o valor com as setas","fontes":["V1","W22"]},
         {"texto":"**Atenção:** o que entra na Poupança Família **não pode ser sacado**. Mande só o que não vai usar","fontes":["W22","W23"]},
         {"texto":"Bateu 5.000? Um vídeo diz que isso libera novas missões. A meta seguinte é 100.000","fontes":["V1","W22"],"duvida":"meta-de-5-mil"}]}]},
+    {"id":"por-capitulo","nome":"O melhor em cada capítulo","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Quando","O que fazer"],"linhas":[
+        {"celulas":["**Capítulo 1**","Não junte dinheiro: quase tudo some no fim do capítulo. Só a Poupança Família fica"],"fontes":["W369","W385"]},
+        {"celulas":["**Capítulo 1, se precisar**","Operações ilegais e os tesouros do Kenton, de 200 a 2.600 cada"],"fontes":["W370","W369"]},
+        {"celulas":["**Capítulo 2**","Venda carros **sem rastreador** ao Moses: de 1.000 a 4.000 cada, em poucos minutos"],"fontes":["W369","W370","W371"]},
+        {"celulas":["**Capítulo 2, variando**","Cace para o Bret ou vença o derby da Ambrosia Raceway"],"fontes":["W371"]}]},
+      {"tipo":"tabela","colunas":["Mais adiante","Quanto paga"],"aviso":{"nivel":"historia","titulo":"Mais adiante na história: o que paga mais"},"linhas":[
+        {"celulas":["**Joalherias**, no capítulo 3","De 10.000 a 25.000. Abrem com os trabalhos da Yasmani. Entre pelos fundos com a Snap Gun, desligue as câmeras e ache o código do cofre"],"fontes":["W369","W370","W371"]},
+        {"celulas":["**Carros com rastreador comum**, no capítulo 3","Uns 4.000 no Pay 'n' Spray"],"fontes":["W369","W370"]},
+        {"celulas":["**Lista do Randy**, no capítulo 3","Mais de 30.000 por carro. Precisa do clonador. Dano baixa o preço"],"fontes":["W369","W370","W371"]},
+        {"celulas":["**Lojas de empréstimo**, depois de Credit Check","De 2.000 a 25.000. São sete"],"fontes":["W373"]},
+        {"celulas":["**Bancos pequenos**, depois de Credit Check","De 5.000 a 45.000. São 14"],"fontes":["W372","W371"]},
+        {"celulas":["**Voos do Pilot Pete**, no capítulo 4","De 10.000 a 20.000, só com o Jason"],"fontes":["W371"]},
+        {"celulas":["**Cofres dos bancos grandes**, no fim do capítulo 4","De 65.000 a 205.000. São oito. Faça antes a opcional That's Where The Money Is…"],"fontes":["W372","W369","W370","W371"]},
+        {"celulas":["O melhor cofre","Lombank de Downtown ou de Ocean Beach: até 205.000. Siga o carro-forte e entre quando o segurança abrir"],"fontes":["W372","W369"]}]}]},
     {"id":"ganhar","nome":"Formas de ganhar","status":"confirmado","verificadoEm":"2026-12-19","blocos":[
       {"tipo":"tabela","colunas":["Forma","Como"],"linhas":[
         {"celulas":["Assaltar loja de conveniência","Disfarçado, aponte a arma, ameace e pegue o dinheiro aos poucos. O mapa mostra quanto cada loja rende: quase sempre de 500 a 2.000. O atendente pode reagir"],"fontes":["V1","W77","W78","W74"],"ver":{"titulo":"Passo a passo","rota":"/crimes/#loja-de-conveniencia"}},
@@ -882,5 +897,34 @@
       {"tipo":"lista","itens":[
         {"texto":"Confira o nome do lugar: há duas Saber Shipping, com códigos diferentes","fontes":["W365","W366"]},
         {"texto":"Teclado de missão só responde com a missão ativa","fontes":["W365"]}]}]}
+  ]},
+  {"id":"atividades","nome":"Atividades","descricao":"Esportes, tiro, pesca, caça, corridas, drones e os 80 desafios de GTA 6.",
+  "abre":[
+    {"texto":"No mapa, abra a aba **Atividades**, com o ícone de halter. Muitos pontos só aparecem quando você passa perto.","fontes":["W378","W381","W384"]},
+    {"texto":"O andamento fica em **Progresso → Atividades**.","fontes":["W384","W377"]}],
+  "secoes":[
+    {"id":"para-os-100","nome":"O que os 100% pedem","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Atividade","Quantas"],"linhas":[
+        {"celulas":["Estandes de tiro","Os 42 ouros"],"fontes":["W380"]},
+        {"celulas":["Corridas","30 das 40"],"fontes":["W379"]},
+        {"celulas":["Medalhas de corrida","10 ouros dos 13"],"fontes":["W378"]},
+        {"celulas":["Drones","As 42 corridas"],"fontes":["W381"]},
+        {"celulas":["Basquete","90 das 100 cestas"],"fontes":["W376"]},
+        {"celulas":["Sinuca","5 dos 7 adversários"],"fontes":["W377"]},
+        {"celulas":["Minigolfe","2 dos 3 campos"],"fontes":["W375"]},
+        {"celulas":["Desafios","70 dos 80"],"fontes":["W382"]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"Com 50 desafios, sai um troféu","fontes":["W382"],"ver":{"titulo":"Troféus","rota":"/trofeus/"}}]}]},
+    {"id":"o-que-vale","nome":"O que cada uma melhora","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Foco:** tiro, pesca, sinuca, minigolfe, basquete e meditação","fontes":["W383","W384"]},
+        {"texto":"**Força e cardio:** academia. Há aparelhos grátis na casa do Jason","fontes":["W383","W384"],"ver":{"titulo":"Rotina","rota":"/rotina/"}},
+        {"texto":"Academias públicas cobram uns 600 de mensalidade","fontes":["W383"]}]}]},
+    {"id":"dicas-das-provas","nome":"Antes das provas","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Tiro:** compre o passe de 5 no balcão. A arma alugada, por 10, já basta para o ouro","fontes":["W380"]},
+        {"texto":"**Corrida no asfalto:** moto Nagasaki SFB 1000, com nitro, da Two Wheel Fury","fontes":["W378"],"ver":{"titulo":"Oficinas","rota":"/veiculos/oficinas/"}},
+        {"texto":"**Corrida na terra:** moto Maibatsu Sanchez, com nitro, da Dirt Merchants","fontes":["W378"]},
+        {"texto":"**Drone:** bata o tempo nas duas primeiras. Na terceira, basta terminar","fontes":["W381"]}]}]}
   ]}
 ]
