@@ -159,7 +159,32 @@
         {"texto":"Nos dois primeiros níveis, incapacitar sem matar também aumenta o foco","fontes":["W20","W21"]},
         {"texto":"**Mais profissional:** abates não letais (tiro na perna, briga), agachar, cobertura, silêncio","fontes":["V1","W20","W21"]},
         {"texto":"**Mais hostil:** matar sem necessidade, causar caos, crimes em série","fontes":["V1","W20","W21"]},
-        {"texto":"**Amenizar:** entrou numa loja correndo ou agitado? Use a opção com o NPC para acalmar","fontes":["V1","W21"]}]}]}
+        {"texto":"**Amenizar:** entrou numa loja correndo ou agitado? Use a opção com o NPC para acalmar","fontes":["V1","W21"]}]}]},
+    {"id":"cinco-niveis","nome":"O que leva a cada nível","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Nível","Como se chega"],"linhas":[
+        {"celulas":["**Professional**","Crime limpo: ninguém ferido, sem alarme, fitas destruídas e fuga sem perseguição"],"fontes":["W386","W20"]},
+        {"celulas":["**Hardened**","Usa a força, mas não mata: tiro na perna ou no ombro. A marca amarela diz que o inimigo caiu"],"fontes":["W386","W20"]},
+        {"celulas":["**Violent**","Mata inimigos, policiais e civis, ou termina quem já caiu"],"fontes":["W386","W20"]},
+        {"celulas":["**Psycho**","Mata em série, mata cães e gatos, passa por cima de túmulos. A polícia pode atirar sem aviso"],"fontes":["W386","W20"]},
+        {"celulas":["**Irredeemable**","Psycho por tempo demais. É **para sempre**: a polícia atira ao ver você e não dá mais para se render"],"fontes":["W386","W20","W385"]}]}]},
+    {"id":"foco-por-nivel","nome":"O que muda no jogo","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Professional e Hardened:** derrubar em silêncio aumenta o foco máximo","fontes":["W386","W20","W21"]},
+        {"texto":"**Violent e Psycho:** tiro na cabeça aumenta o foco máximo","fontes":["W386","W20"]},
+        {"texto":"**Irredeemable:** nenhuma ação em combate aumenta o foco","fontes":["W386"]},
+        {"texto":"Fora isso e da reação da polícia, quase nada muda durante o jogo","fontes":["W386"]}]}]},
+    {"id":"como-limpar","nome":"Como limpar o perfil","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Assalte sem ferir: ameace, pegue o dinheiro e saia antes do alarme","fontes":["W386"]},
+        {"texto":"Nas operações ilegais, atire nas pernas e não termine quem caiu","fontes":["W386"]},
+        {"texto":"Evite atropelar pedestres na fuga. Civil morto também conta","fontes":["W386","W20"]},
+        {"texto":"Cuide dos **dois**: o perfil do Jason não ajuda o da Lucia","fontes":["W386","W385"]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"**Capítulo 1, missão Hey Arnold!:** atirar no Arnold leva o Jason a Hardened. Poupe e, mais tarde, ele rende 10.000","fontes":["W385"]}]},
+      {"tipo":"lista","aviso":{"nivel":"historia","titulo":"Para que serve o perfil, mais adiante"},"itens":[
+        {"texto":"Em **Safe Word**, diga não ao diretor. Dizer sim pesa contra você com a Lucia","fontes":["W385"]},
+        {"texto":"O perfil muda o final. Os melhores pedem os dois em **Professional**","fontes":["W385","W387"],"ver":{"titulo":"Finais","rota":"/finais/"}},
+        {"texto":"Com perfil **Violent** ou pior, o final bom vira final ruim","fontes":["W385"]}]}]}
   ]},
   {"id":"dinheiro","nome":"Dinheiro","descricao":"Como ganhar, guardar e economizar dinheiro em GTA 6, com o passo a passo do BuckMe.",
   "abre":[
