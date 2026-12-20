@@ -116,7 +116,7 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit local no fim de cada um. **Sem push** até o usuário aprovar. Parar antes da etapa 8.
 **Andamento:**
 - [x] Capítulo 2 e colecionáveis (W204 a W244)
-- [ ] Missões secundárias
+- [x] Missões secundárias (W245 a W302)
 - [ ] Troféus
 - [ ] Armas
 - [ ] Veículos e oficinas
@@ -130,6 +130,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Link `ver`** para página planejada que ainda não existe fica escondido até ela existir.
 **Grupo 1:** as 29 missões e tarefas do capítulo 2 ficam em `/capitulos/`. `/colecionaveis/` tem os requisitos dos 100%, meditação, leituras, WAiNK e naufrágios. Flamingos e cartas: só números e regiões, com link para a lista da fonte (copiar a lista inteira não dá). Checklists novos: `f` (antes de sair do capítulo 2) e `g` (rumo aos 100%).
 **Dúvidas novas do grupo 1:** `travas-da-checking-out`, `aluguel-do-motel`, `pagamento-do-daily-driver` e `briga-no-lava-rapido`.
+**Grupo 2:** `/missoes-secundarias/` tem uma ficha por contato, com os passos da série. Das oito que contam para o troféu, cinco ficam abertas e três no aviso do fim. Os desfechos do Kirk e do Kyle têm aviso próprio. Dúvida nova: `final-do-kirk-no-capitulo-1`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 

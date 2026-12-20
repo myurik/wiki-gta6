@@ -26,6 +26,24 @@
         {"texto":"**Clonador de chave**, para carros sem chave: mais adiante, numa missão da história","fontes":["V2","W201"]},
         {"texto":"**Guincho:** compra numa oficina para a sua caminhonete. Serve para arrancar caixa eletrônico","fontes":["V2","W36","W114"],"ver":{"titulo":"Caixas eletrônicos","rota":"/crimes/#caixas-eletronicos"}}]}]}
   ]},
+  {"id":"missoes-secundarias","nome":"Missões secundárias","descricao":"Strangers & Freaks de GTA 6: onde cada contato começa, quanto paga e quais contam para o troféu.",
+  "abre":[
+    {"texto":"São séries de missões de um mesmo contato. O troféu Strangers & Freaks pede **oito séries completas**, e só oito contam.","fontes":["W218","W246","W247"]},
+    {"texto":"Quase tudo continua disponível depois da história. O que some não faz falta para troféu nem para os 100%.","fontes":["W218","W246"]}],
+  "secoes":[
+    {"id":"quais-contam","nome":"Quais contam para o troféu","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Cinco você já pode achar:** Dr. Merle, Freddie, Kirk, Kyle e Alvan","fontes":["W218","W246","W247"]},
+        {"texto":"As outras três aparecem mais adiante. Estão no aviso do fim da página","fontes":["W218","W246","W247"]},
+        {"texto":"Só a **última missão** da série soma. Olhe o contador do troféu antes e depois","fontes":["W218","W245"]},
+        {"texto":"Bret e Billy têm troféu próprio","fontes":["W218","W246"]}]}]},
+    {"id":"nao-aparece","nome":"A próxima não aparece?","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Espere.** Depois de uma missão, o contato leva de horas a semanas do jogo para chamar. Durma ou faça outras coisas","fontes":["W218","W245"]},
+        {"texto":"**Troque de personagem.** Alguns só ligam para o Jason ou só para a Lucia","fontes":["W245","W246"]},
+        {"texto":"**Vá sozinho.** Várias só abrem sem o parceiro por perto","fontes":["W218","W246"]},
+        {"texto":"Ícone de **cadeado**: o contato está ocupado. **Ampulheta**: tem prazo, faça antes de seguir a história","fontes":["W277","W218","W245"]}]}]}
+  ]},
   {"id":"regioes","nome":"Regiões de Leonida","descricao":"As seis regiões do mapa de GTA 6 e o que há em cada uma.",
   "abre":[
     {"texto":"Leonida tem 6 regiões, inspiradas em lugares reais.","fontes":["G5","W202"]}],

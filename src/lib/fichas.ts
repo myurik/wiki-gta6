@@ -28,6 +28,15 @@ export const LISTAS = {
       { id: 'naufragios', nome: 'Tesouros do Kenton', intro: 'Começam depois de Island Dreams, com o detector de metal. Entregue os achados na loja dele para o próximo aparecer.' },
     ],
   },
+  secundarias: {
+    rota: '/missoes-secundarias/',
+    grupos: [
+      { id: 'qualquer-momento', nome: 'A qualquer momento' },
+      { id: 'desde-o-capitulo-1', nome: 'Desde o capítulo 1' },
+      { id: 'desde-o-capitulo-2', nome: 'Desde o capítulo 2' },
+      { id: 'contatos-novos', nome: 'Contatos novos' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;
