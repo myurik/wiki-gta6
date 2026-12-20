@@ -47,6 +47,14 @@ export const LISTAS = {
       { id: 'da-historia', nome: 'Da história' },
     ],
   },
+  armas: {
+    rota: '/armas/',
+    grupos: [
+      { id: 'pelo-mapa', nome: 'Únicas: soltas pelo mapa' },
+      { id: 'segredos', nome: 'Únicas: eventos e segredos' },
+      { id: 'da-historia', nome: 'Únicas: nas missões' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;

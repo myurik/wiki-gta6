@@ -118,7 +118,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Capítulo 2 e colecionáveis (W204 a W244)
 - [x] Missões secundárias (W245 a W302)
 - [x] Troféus (W303 a W305)
-- [ ] Armas
+- [x] Armas (W306 a W314)
 - [ ] Veículos e oficinas
 - [ ] Lojas
 - [ ] Cheats e códigos
@@ -132,6 +132,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Dúvidas novas do grupo 1:** `travas-da-checking-out`, `aluguel-do-motel`, `pagamento-do-daily-driver` e `briga-no-lava-rapido`.
 **Grupo 2:** `/missoes-secundarias/` tem uma ficha por contato, com os passos da série. Das oito que contam para o troféu, cinco ficam abertas e três no aviso do fim. Os desfechos do Kirk e do Kyle têm aviso próprio. Dúvida nova: `final-do-kirk-no-capitulo-1`.
 **Grupo 3:** `/trofeus/` tem os 55, com tipo, pontos do Xbox e dicas. Os da história a partir do capítulo 3 ficam no aviso; os escondidos têm aviso próprio. Dúvida nova: `meditacao-do-trofeu`.
+**Grupo 4:** `/armas/` tem os números e preços das armas comuns, peças, estoque das lojas e todas as armas únicas com local conhecido. As das missões do capítulo 3 em diante ficam no aviso. Faltam nove variantes que o guia lista sem dizer onde estão.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
