@@ -18,6 +18,9 @@ const nomePagina = (rota: string) => {
 const juntar = (...partes: (string | undefined)[]) => partes.filter(Boolean).map((p) => semMarcas(p!)).join(' · ') || undefined;
 const marca = (duvida?: string) => (duvida ? (true as const) : undefined);
 
+// Guias cujo endereço não é o próprio id.
+const ROTA_DO_GUIA: Record<string, string> = { 'lista-de-veiculos': '/veiculos/lista/', oficinas: '/veiculos/oficinas/' };
+
 export async function GET() {
   const entradas: Entrada[] = paginas.map((p) => ({ titulo: p.titulo, texto: p.descricao, onde: 'Página', rota: p.rota }));
   const incluir = (rota: string, secao: string | undefined, e: Omit<Entrada, 'onde' | 'rota'>, ancora?: string) =>
@@ -79,7 +82,7 @@ export async function GET() {
   }
 
   for (const g of await listar('guias')) {
-    const rota = `/${g.id}/`;
+    const rota = ROTA_DO_GUIA[g.id] ?? `/${g.id}/`;
     if (!existe(rota)) throw new Error(`Busca: o guia ${g.id} não tem página`);
     for (const f of g.abre) incluir(rota, undefined, { titulo: semMarcas(f.texto), confirmar: marca(f.duvida) });
     for (const s of g.secoes) {

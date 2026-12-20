@@ -734,5 +734,89 @@
         {"celulas":["**Chromium W-10**","Trap House, La Perle: quarto sudeste"],"fontes":["W306"]},
         {"celulas":["**San4San Gorse 425**","Parlor Apartments, Rockridge: cozinha"],"fontes":["W306"]},
         {"celulas":["**Chronic Vatra**","Industrial Weed Grow: área cercada do térreo"],"fontes":["W306"]}]}]}
+  ]},
+  {"id":"lista-de-veiculos","nome":"Lista de veículos","descricao":"Os mais rápidos, os sem rastreador, aviões e os 281 veículos especiais de GTA 6.",
+  "abre":[
+    {"texto":"São 277 modelos comuns e 281 especiais. Para os 100%, escaneie **200 modelos comuns**. Os especiais não contam.","fontes":["W322","W316"]},
+    {"texto":"Escanear com o WAiNK ou dirigir uma vez já registra.","fontes":["W322","W315"]}],
+  "secoes":[
+    {"id":"mais-rapidos","nome":"Os mais rápidos","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Veículo","Velocidade e onde"],"linhas":[
+        {"celulas":["**Andrew Node's Thrax**","9,2 · Starfish Island, depois de 10 tags No Flusher"],"fontes":["W319","W320"]},
+        {"celulas":["**Black Widow Emerus**","8,9 · porto de Vice City, num contêiner"],"fontes":["W319","W320","W316"]},
+        {"celulas":["**Status RSX**","8,7 · Gellhorn Raceway. Precisa do clonador"],"fontes":["W320","W316"]},
+        {"celulas":["**Royal Ruby Emerus**","8,6 · Vespucci Mansion. Aberto e sem rastreador"],"fontes":["W319","W317","W316"]},
+        {"celulas":["**Emerus comum**","8,3 · o modelo comum mais rápido no Dexerto. O GamesFuze põe o Thrax na frente, com 8,7"],"fontes":["W318","W316"]},
+        {"celulas":["**Gold Rope Infernus**","8,3 · norte de Ambrosia"],"fontes":["W320"]},
+        {"celulas":["**Burnished Alvino**","7,6 · a moto mais rápida. Starfish Island"],"fontes":["W320"]}]}]},
+    {"id":"sem-rastreador","nome":"Bons e sem rastreador","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Dá para registrar no Moses já no **capítulo 2**. Confira no WAiNK: o campo **Tracker** tem que dizer None","fontes":["W317","W328"]},
+        {"texto":"**Purple Drank Emerus** e **Royal Ruby Emerus**: os mais rápidos da lista. Os dois ficam em lugares com guardas","fontes":["W317","W319"]},
+        {"texto":"**Charred Toros**, **Nightlight Schafter**, **Bourbon Windsor** e **Teniente Manana**: também em operações ilegais","fontes":["W317"]},
+        {"texto":"**Black Moth Kamacho** e **Cultivator Sandking**: para terra","fontes":["W317"]},
+        {"texto":"**Red Hot Hustler**: no hotel La Costa, em Capri. Tem alarme, mas ninguém armado","fontes":["W317"]}]}]},
+    {"id":"nao-apareceu","nome":"Se o especial não aparecer","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Salve no manual e carregue de novo, ou volte em outro horário","fontes":["W322"]},
+        {"texto":"**Contêiner amarelo**, garagem trancada e carro sem chave pedem ferramentas que chegam mais adiante","fontes":["W319","W320"]},
+        {"texto":"Nas operações ilegais, o carro só volta quando o ícone voltar","fontes":["W315","W317"]}]}]},
+    {"id":"avioes-e-helicopteros","nome":"Aviões e helicópteros","status":"uma-fonte","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Onde","O que tem"],"linhas":[
+        {"celulas":["**Pista de Key Lento**, perto da casa do Jason","Avião. O melhor do começo, e o combustível dura"],"fontes":["W323"]},
+        {"celulas":["**Pista ao sul de Port Gellhorn**","Avião e helicóptero"],"fontes":["W323"]},
+        {"celulas":["**Centro e norte de Kelly**","Aviões nas pistas"],"fontes":["W323"]},
+        {"celulas":["**Heliponto a leste de Hamlet**","Helicóptero"],"fontes":["W323"]},
+        {"celulas":["**Norte de Ambrosia** e extremo norte de Lummox","Helicóptero"],"fontes":["W323"]},
+        {"celulas":["**Prédios com a letra H** em Vice City","Helicóptero. Suba pelo elevador do saguão"],"fontes":["W323"]}]},
+      {"tipo":"lista","itens":[
+        {"texto":"**Evite o aeroporto internacional:** jato com rastreador chama caças","fontes":["W323"]}]}]},
+    {"id":"modelos-por-classe","nome":"Modelos comuns por classe","status":"uma-fonte","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Classe","Do mais rápido ao mais lento"],"linhas":[
+        {"celulas":["**Superesportivos**","Thrax 8,7 · Emerus 8,3 · Vitello 8,2 · Furia 7,8 · Tempesta 7,6 · Itali RSX 7,5 · Zorrusso 7,5 · Infernus '96 7,1 · Cheetah '95 6,6"],"fontes":["W316"]},
+        {"celulas":["**Esportivos**","Comet S2 7,7 · Neon 7,1 · Coquette D10 7 · Mamba GT '64 6,9 · Carbonizzare 6,3 · Comet '88 6,1 · Coquette 6,1 · Banshee 6 · Schafter V12 6 · Growler 5,5 · Sultan 4,9 · Sentinel '85 4,7"],"fontes":["W316"]},
+        {"celulas":["**Muscle**","Gauntlet Hellfire 7,8 · Vigero ZX Convertible 6,6 · Dominator GT 6,3 · Coquette '64 5,9 · Dominator ASP 5,7 · Dominator 5,6 · Hermes '50 5,5 · Stallion '68 5,5 · Gauntlet Custom '69 5,4 · Deviant '72 5,1 · Dominator '65 5,1 · Picador '72 5,1 · Tulip '72 5,1 · Ganado '70 4,7 · Transgressor '67 4,5 · DeVanity '59 4,4 · Vamos '74 4,4 · Phoenix '77 4,3 · Buccaneer '65 4,2 · Chino '65 3,9 · Manana '77 3,7 · Tulip M-100 '78 3,7 · Yosemite '67 3,7 · Slamvan '56 3,2 · Bobcat 500 '55 3"],"fontes":["W316"]},
+        {"celulas":["**Cupês**","Schutzen 6,7 · Cypher 6,5 · Paragon 6,2 · Windsor Drop 6 · Vectre 5,6 · Elegy '90 5,5 · 8F Drafter 5,3 · FR36 5,3 · Penumbra 5,3 · Penumbra FF '97 5,1 · Apoc 4,8 · Arcturus '93 4,7 · Lasso '90 4,7 · Blista '85 4,5 · Ruiner '82 4,5 · Akane 4,3 · Futo '85 4,3 · Hustler '32 3,2"],"fontes":["W316"]},
+        {"celulas":["**Sedãs**","V-STR 7 · Raiden 6,7 · Jugular 6,5 · PMP 700 5,8 · Buffalo '19 5,5 · Intruder 5,5 · Buffalo '07 5,2 · Chavos XS 5,2 · Feroci '98 5 · Sugoi 5 · Lowline 4,8 · Schafter S 4,8 · Tailgater S 4,8 · Transient 4,8 · Animus 4,6 · Impaler '20 4,6 · Impaler SZ '95 4,5 · Stanier '98 4,5 · Stanier G2 4,5 · Asterope GZ 4,4 · Greta 4,3 · Bogan 4,2 · Grouse '92 4,1 · Impaler '80 4,1 · Primo 4 · Woodland '85 3,8 · Sungrazer '61 3,6 · Parkland '71 3,5 · Emperor '85 3,3"],"fontes":["W316"]},
+        {"celulas":["**SUVs**","Toros 6 · Jubilee 5,4 · Astron 5,3 · Baller ST-D 5,3 · Baller 5,1 · Cavalcade XL 4,7 · Dubsta 4,7 · Rebla GTS 4,7 · Landstalker XL 4,4 · Mesa 4,4 · XLS 4,4 · Aleutian 4,3 · Gresley XT 4,3 · Granger 3600LX 4 · Montagne 4 · Montagne XL 3,8 · Dorado 3,7 · Kamacho 3,7 · Allander 3,6 · Granger 3,6 · Hellion '95 3,1 · Riata '70 2,8 · Crawler '82 2,7"],"fontes":["W316"]},
+        {"celulas":["**Off-road**","Dominator Buggy '67 5 · Injection '73 5 · Bandito '77 3,6 · Marshall 3,3 · Outlaw 3,3 · Wastelander 3,1 · Blast 2 · Swamp Blaster 1,7"],"fontes":["W316"]},
+        {"celulas":["**Picapes**","Contender 4,5 · Riata 4,4 · Yosemite 1500 4,3 · Bison 4,2 · Bobcat XL '84 4,2 · Caracara 4x4 4,2 · Bison 900 '95 4,1 · Bison 1800 4 · Reclaimer 4 · Rebel '84 3,8 · Walton '81 3,8 · Sandking XL 3,6 · Sandking XT 3,6 · Bison 3800 3,5 · Montagne Pickup 3,5 · Rancher '86 3,1 · Reclaimer '70 2,6"],"fontes":["W316"]},
+        {"celulas":["**Vans**","Sojourn 4,5 · Vivanite 4,5 · Shifter 3,6 · Burrito '98 3,4 · Speedo 3,4 · Rumpo 3,2 · Youga XL '79 3,2 · Youga '74 3 · Shuttle 2,9 · Boxville 2,6 · Moocher '83 2,5 · Journey '78 2,4 · Trotter '95 2,4 · Spritz 2,3"],"fontes":["W316"]},
+        {"celulas":["**Motos**","SFB 1000 7,1 · Alvino V1 6,9 · Carbon RS 6,7 · Lectro 6,4 · Double-T 6,3 · FCR 1000 5,9 · Esskey 5,7 · Cliffhanger '72 4,9 · Sovereign 107 4,9 · Nightblade 4,4 · Zombie Bobber 4,4 · Enduro '72 3,9 · Manchez 3,9 · Sanchez 3,9 · Avarus 3,6 · Street Blazer 2,8 · Verus 2,8 · Nimbe 2,6 · Ragno 2,6 · Aphid 2,1 · Fan-E 0,7 · Boomazoom 0,2"],"fontes":["W316"]}]}]}
+  ]},
+  {"id":"oficinas","nome":"Oficinas e garagens","descricao":"Que oficina atende cada veículo, onde repintar e como ter garagens em GTA 6.",
+  "abre":[
+    {"texto":"Cada oficina é boa num tipo de veículo. Vá à certa: as peças mudam.","fontes":["W324","W326"]},
+    {"texto":"No mapa: **Veículos → Mod Shops** ou **Pay 'n' Sprays**.","fontes":["W324","W325"]}],
+  "secoes":[
+    {"id":"qual-oficina","nome":"Qual oficina procurar","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"tabela","colunas":["Veículo","Oficina"],"linhas":[
+        {"celulas":["Retrô","**Coastal Auto Care**, em Key Lento"],"fontes":["W324","W326"]},
+        {"celulas":["Muscle","**Capri Classic**, em Capri"],"fontes":["W324","W326"]},
+        {"celulas":["Esportivo de rua","**Vice Auto Customs**, em Rockridge"],"fontes":["W324","W326"]},
+        {"celulas":["Luxo","**Euroform Automotive**, em Little Cuba"],"fontes":["W324","W326"]},
+        {"celulas":["Lowrider","**Lowballers Customs**, em Salton"],"fontes":["W324","W326"]},
+        {"celulas":["Hot rod","**Stockyard Speedshop**, em Stockyard"],"fontes":["W324","W326"]},
+        {"celulas":["Adesivo e envelopamento","**Vice Vinyl**, em Stockyard"],"fontes":["W324","W326"]},
+        {"celulas":["Corrida","**Whisler Motorsport**, em Gellhorn"],"fontes":["W324","W326"]},
+        {"celulas":["Off-road","**Wasteland Off-Road**, em Port Gellhorn"],"fontes":["W324","W326"]},
+        {"celulas":["Moto esportiva","**Two Wheel Fury Motorsport**, em Vice-Dale"],"fontes":["W324","W326"]},
+        {"celulas":["Moto de trilha","**Dirt Merchants**, em Gellhorn"],"fontes":["W324","W326"]},
+        {"celulas":["Chopper","**Ledford Motorcycle Workshop**, em Lummox"],"fontes":["W324","W326"]},
+        {"celulas":["Só na Ultimate","**Rideout Customs** (donks) e **One-Eyed Willie's** (off-road)"],"fontes":["W324","W326"]}]}]},
+    {"id":"pay-n-spray","nome":"Pay 'n' Spray","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"Conserta e troca a cor: a polícia **deixa de reconhecer o carro**","fontes":["W325","W326"]},
+        {"texto":"**Fora da cidade:** Southwind, Key Lento, Watson Bay, Grassrivers, Hamlet, Waning Sands, Port Gellhorn, Ambrosia, Grayson e Millport","fontes":["W325"]},
+        {"texto":"**Em Vice City:** Salton, Downtown, Balsero, La Perle, Stockyard, Waxman Island, Ocean Beach, Washington Beach e o oeste de Vice-Dale","fontes":["W325"]},
+        {"texto":"Mais adiante na história, ele também registra e compra carros","fontes":["W326","W328","W321"]}]}]},
+    {"id":"registrar","nome":"Como ficar com um carro","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Sem rastreador:** registre com o Moses, em Port Gellhorn, desde o capítulo 2","fontes":["W328","W317"]},
+        {"texto":"**Rastreador amarelo:** avisa a polícia se você ficar parado. Dá para registrar mais adiante","fontes":["W321","W328"]},
+        {"texto":"**Rastreador vermelho:** entrega sua posição se você andar devagar por uns cinco segundos. Só sai bem mais tarde","fontes":["W321"]},
+        {"texto":"Cada vaga guarda um carro. Sem vaga, não dá para registrar","fontes":["W327","W328"]},
+        {"texto":"Carro largado na rua, sem registro, some","fontes":["W328"]},
+        {"texto":"Com todas as garagens, são até **26 carros**","fontes":["W327"]}]}]}
   ]}
 ]

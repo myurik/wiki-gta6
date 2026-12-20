@@ -55,6 +55,43 @@ export const LISTAS = {
       { id: 'da-historia', nome: 'Únicas: nas missões' },
     ],
   },
+  especiais: {
+    rota: '/veiculos/lista/',
+    grupos: [
+      { id: 'ultra-luxe', nome: 'Ultra-Luxe' },
+      { id: 'street-racer', nome: 'Street Racer' },
+      { id: 'stock-car', nome: 'Stock Car' },
+      { id: 'race-bikes', nome: 'Race Bikes' },
+      { id: 'demolition-derby', nome: 'Demolition Derby' },
+      { id: 'mudder', nome: 'Mudder' },
+      { id: 'donks', nome: 'Donks' },
+      { id: 'lowriders', nome: 'Lowriders' },
+      { id: 'hot-rods', nome: 'Hot Rods' },
+      { id: 'ripped-shredded', nome: 'Ripped & Shredded' },
+      { id: 'retro', nome: 'Retro' },
+      { id: 'all-terrain', nome: 'All-Terrain' },
+      { id: 'driveshaft-famous', nome: 'DriveShaft Famous' },
+      { id: 'chopper', nome: 'Chopper' },
+      { id: 'topper', nome: 'Topper' },
+      { id: 'blinged-up', nome: 'Blinged Up' },
+      { id: 'girlypop', nome: 'Girlypop' },
+      { id: 'patriot', nome: 'Patriot' },
+      { id: 'swamp-style', nome: 'Swamp Style' },
+      { id: 'leonida-man', nome: 'Leonida Man' },
+      { id: 'fine-art', nome: 'Fine Art' },
+      { id: 'law-order', nome: 'Law & Order' },
+      { id: 'clout-chaser', nome: 'Clout Chaser' },
+      { id: 'pedal-power', nome: 'Pedal Power' },
+      { id: 'throwback', nome: 'Throwback' },
+    ],
+  },
+  garagens: {
+    rota: '/veiculos/oficinas/',
+    grupos: [
+      { id: 'a-venda', nome: 'Garagens à venda', intro: 'O aplicativo Vice City Real Estate aparece depois de Daily Driver, no capítulo 2. As oito juntas custam 160.000.' },
+      { id: 'de-graca', nome: 'Garagens de graça' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;
