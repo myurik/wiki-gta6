@@ -134,14 +134,14 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 3:** `/trofeus/` tem os 55, com tipo, pontos do Xbox e dicas. Os da história a partir do capítulo 3 ficam no aviso; os escondidos têm aviso próprio. Dúvida nova: `meditacao-do-trofeu`.
 **Grupo 4:** `/armas/` tem os números e preços das armas comuns, peças, estoque das lojas e todas as armas únicas com local conhecido. As das missões do capítulo 3 em diante ficam no aviso. Faltam nove variantes que o guia lista sem dizer onde estão.
 **Grupo 5:** página `/veiculos/lista/` (281 especiais em 25 categorias, modelos comuns por classe, aviões) e `/veiculos/oficinas/` (14 oficinas, 19 Pay 'n' Spray, 20 garagens). Coleções novas: `especiais` e `garagens`. Quatro especiais têm local divergente (dúvida `veiculos-em-dois-lugares`).
-**Grupo 6:** página `/lojas/` com 49 fichas (redes agrupadas), horários e preços. Coleção nova: `lojas`.
+**Grupo 6:** página `/lojas/` com 48 fichas (redes agrupadas), horários e preços. Coleção nova: `lojas`.
 **Grupo 7:** páginas `/cheats/` (62 cheats; códigos cruzados entre PowerPyx e GTA BOOM) e `/codigos/` (46 códigos, com segredos e história atrás de aviso). Coleções novas: `cheats` e `codigos`. Dúvida nova: `cheats-divergentes`.
 **Grupo 8:** página `/atividades/` (estandes, pesca, caça, esportes, corridas, drones e os 80 desafios) e a seção "O melhor em cada capítulo" em `/dinheiro/`. Coleção nova: `atividades`.
 **Grupo 9:** `/perfil-criminal/` ganhou o que leva a cada nível, o efeito no foco e como limpar o perfil. O efeito no final fica atrás de aviso.
 **Grupo 10:** página `/finais/` (só a preparação fica aberta; como conseguir e o que acontece ficam em avisos separados) e os quatro níveis do relacionamento em `/jason-e-lucia/`. Dúvida nova: `numero-de-finais`.
 **Grupo 11:** `/capitulos/` tem agora as missões dos cinco capítulos: o que fazer, com quem, o que libera e o que se perde. Do 3 em diante, tudo no aviso. No capítulo 1, a missão 18 tem aviso próprio.
 **Endereços conferidos no fim da etapa:** 200 de 201 fontes novas abriram. A W219 (ScreenHype) deu erro 500, do servidor deles: tentar de novo depois.
-**Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e cinco veículos especiais não têm local em nenhuma fonte lida.
+**Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e quatro veículos especiais não têm local em nenhuma fonte lida.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
