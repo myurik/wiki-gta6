@@ -37,6 +37,16 @@ export const LISTAS = {
       { id: 'contatos-novos', nome: 'Contatos novos' },
     ],
   },
+  trofeus: {
+    rota: '/trofeus/',
+    grupos: [
+      { id: 'completar', nome: 'Completar e colecionar' },
+      { id: 'atividades', nome: 'Atividades e habilidade' },
+      { id: 'crimes', nome: 'Crimes e polícia' },
+      { id: 'curiosos', nome: 'Escondidos' },
+      { id: 'da-historia', nome: 'Da história' },
+    ],
+  },
 } satisfies Record<string, Lista>;
 
 export type ColecaoDeFichas = keyof typeof LISTAS;

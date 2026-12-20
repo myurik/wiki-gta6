@@ -117,7 +117,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Andamento:**
 - [x] Capítulo 2 e colecionáveis (W204 a W244)
 - [x] Missões secundárias (W245 a W302)
-- [ ] Troféus
+- [x] Troféus (W303 a W305)
 - [ ] Armas
 - [ ] Veículos e oficinas
 - [ ] Lojas
@@ -131,6 +131,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 1:** as 29 missões e tarefas do capítulo 2 ficam em `/capitulos/`. `/colecionaveis/` tem os requisitos dos 100%, meditação, leituras, WAiNK e naufrágios. Flamingos e cartas: só números e regiões, com link para a lista da fonte (copiar a lista inteira não dá). Checklists novos: `f` (antes de sair do capítulo 2) e `g` (rumo aos 100%).
 **Dúvidas novas do grupo 1:** `travas-da-checking-out`, `aluguel-do-motel`, `pagamento-do-daily-driver` e `briga-no-lava-rapido`.
 **Grupo 2:** `/missoes-secundarias/` tem uma ficha por contato, com os passos da série. Das oito que contam para o troféu, cinco ficam abertas e três no aviso do fim. Os desfechos do Kirk e do Kyle têm aviso próprio. Dúvida nova: `final-do-kirk-no-capitulo-1`.
+**Grupo 3:** `/trofeus/` tem os 55, com tipo, pontos do Xbox e dicas. Os da história a partir do capítulo 3 ficam no aviso; os escondidos têm aviso próprio. Dúvida nova: `meditacao-do-trofeu`.
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 

@@ -564,5 +564,18 @@
         {"texto":"Duas em Kelly, uma em Vice-Dale e uma em Leonard","fontes":["W229"]},
         {"texto":"Leve um barco com **equipamento de mergulho** na parte de trás: sem ele, o fôlego não chega","fontes":["W229","W230"]},
         {"texto":"No mapa, o filtro de exploração mostra cada uma pelo nome","fontes":["W229"]}]}]}
+  ]},
+  {"id":"trofeus","nome":"Troféus","descricao":"Os 55 troféus e conquistas de GTA 6, com dicas para os difíceis e os da história protegidos.",
+  "abre":[
+    {"texto":"São 55: 1 platina, 2 de ouro, 6 de prata e 46 de bronze. No Xbox, somam 1.000 pontos.","fontes":["W303","W305"]},
+    {"texto":"**Nenhum é perdível**: dá para pegar todos depois da história, sem online.","fontes":["W303"]}],
+  "secoes":[
+    {"id":"antes-de-comecar","nome":"Antes de correr atrás","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+      {"tipo":"lista","itens":[
+        {"texto":"**Não use cheats** no salvamento da platina: eles desligam os troféus e o salvamento","fontes":["W303","W305"]},
+        {"texto":"O jogo não repete missões. Guarde um **salvamento manual** no começo e no fim de cada capítulo. São 15 espaços","fontes":["W303"]},
+        {"texto":"Ligue os avisos de progresso em Configurações, em UI","fontes":["W303"]},
+        {"texto":"Ordem boa: história com as opcionais, depois os 100%, e por fim o que sobrar","fontes":["W303","W304"]},
+        {"texto":"Demora um pouco para aparecer: vários só vêm depois de escapar da polícia ou se afastar","fontes":["W303"]}]}]}
   ]}
 ]
