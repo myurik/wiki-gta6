@@ -44,20 +44,31 @@ export function criarBusca(entradas: Entrada[]) {
       const t = normalizar(termo);
       return VAZIAS.has(t) ? null : t;
     },
-    searchOptions: {
-      boost: { titulo: 3, chaves: 3, onde: 1.5 },
-      prefix: true,
-      fuzzy: (termo) => (termo.length > 4 ? 0.2 : false),
-      maxFuzzy: 2,
-    },
+    searchOptions: { boost: { titulo: 3, chaves: 3, onde: 1.5 } },
   });
   indice.addAll(entradas.map((e, id) => ({ ...e, id })));
+  const exata = { prefix: false, fuzzy: false } as const;
+  const comeco = { prefix: true, fuzzy: false } as const;
+  const parecida = { prefix: true, fuzzy: (termo: string) => (termo.length > 4 ? 0.2 : false), maxFuzzy: 2 } as const;
   return (consulta: string): Resultado[] => {
-    // Primeiro, itens com todas as palavras. Se forem poucos, completa com os que têm só parte delas.
-    const todas = indice.search(consulta, { combineWith: 'AND' });
-    if (todas.length >= 5) return todas as Resultado[];
-    const jaTem = new Set(todas.map((r) => r.id));
-    const parte = indice.search(consulta, { combineWith: 'OR' }).filter((r) => !jaTem.has(r.id));
-    return [...todas, ...parte] as Resultado[];
+    const lista: SearchResult[] = [];
+    const jaTem = new Set<number>();
+    const juntar = (rs: SearchResult[]) => {
+      for (const r of rs) if (!jaTem.has(r.id)) (jaTem.add(r.id), lista.push(r));
+    };
+    // 1. A palavra exata (sem acento), com todas as palavras; depois, palavras que começam assim (quem ainda está digitando).
+    juntar(indice.search(consulta, { ...exata, combineWith: 'AND' }));
+    juntar(indice.search(consulta, { ...comeco, combineWith: 'AND' }));
+    // 2. Se forem poucos, completa com os que têm só parte das palavras, na mesma ordem.
+    if (lista.length < 5) {
+      juntar(indice.search(consulta, { ...exata, combineWith: 'OR' }));
+      juntar(indice.search(consulta, { ...comeco, combineWith: 'OR' }));
+    }
+    // 3. Erro de digitação só entra quando nada bate: assim "furacao" não traz "duração".
+    if (!lista.length) {
+      juntar(indice.search(consulta, { ...parecida, combineWith: 'AND' }));
+      juntar(indice.search(consulta, { ...parecida, combineWith: 'OR' }));
+    }
+    return lista as Resultado[];
   };
 }

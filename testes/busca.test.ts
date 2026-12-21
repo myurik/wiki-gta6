@@ -22,6 +22,17 @@ test('busca põe na frente quem tem todas as palavras e ignora as vazias', () =>
 test('busca junta singular e plural em -ão', () => {
   assert.equal(normalizar('Furacões'), normalizar('furacao'));
 });
+test('palavra exata vem antes; erro de digitação só entra sem resultado exato', () => {
+  const b = criarBusca([
+    { titulo: 'Fonte da juventude', texto: 'Aumenta a duração do bônus', onde: 'Easter eggs', rota: '/fonte/' },
+    { titulo: 'Furacões', texto: 'Tempestades', onde: 'Easter eggs', rota: '/furacao/' },
+    { titulo: 'Furacão grande', onde: 'Mundo', rota: '/mundo/' },
+  ]);
+  const r = (q: string) => b(q).map((x) => x.rota);
+  assert.deepEqual(r('furacao'), ['/furacao/', '/mundo/']);
+  assert.deepEqual(r('duracao'), ['/fonte/']);
+  assert.ok(r('furacaoo').length > 0, 'sem exato, ainda aceita erro de digitação');
+});
 test('sem item com todas as palavras, aceita parte delas', () => {
   assert.deepEqual(rotas('pneus xyzxyz'), ['/veiculos/#a']);
 });
