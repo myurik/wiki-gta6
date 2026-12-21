@@ -1,0 +1,19 @@
+---
+// Link "Ver no Map Genie", em nova aba. Ver src/lib/mapa-externo.ts.
+import { MAP_GENIE } from '../lib/mapa-externo.ts';
+---
+
+<a class="mapa-externo" href={MAP_GENIE} target="_blank" rel="noopener noreferrer" data-mapa-externo>
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+  Ver no Map Genie<span class="invisivel"> (abre em nova aba)</span>
+  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
+</a>
+
+<style>
+  .mapa-externo {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 8px; padding: 4px 14px;
+    font-size: 14px; font-weight: 700; text-decoration: none; color: var(--petroleo-texto);
+    background: var(--petroleo-claro); border-radius: 999px;
+  }
+  .mapa-externo:hover { text-decoration: underline; }
+</style>

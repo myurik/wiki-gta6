@@ -58,7 +58,7 @@ const grupos: { titulo: string; itens: ItemMenu[] }[] = [
   {
     titulo: 'Mundo',
     itens: [
-      { titulo: 'Mapa', rota: '/mapa/', descricao: 'Marcadores por categoria' },
+      { titulo: 'Mapa', rota: '/mapa/', descricao: 'Qual mapa interativo usar' },
       { titulo: 'Exploração', rota: '/exploracao/', descricao: 'Ler o mapa e achar o que está escondido' },
       { titulo: 'Regiões', rota: '/regioes/', descricao: 'As áreas de Leonida' },
       { titulo: 'Lojas', rota: '/lojas/', descricao: 'Roupas, armas e serviços' },

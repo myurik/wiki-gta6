@@ -872,6 +872,7 @@
   },
   {
     "id": "veiculos-especiais",
+    "semLugar": true,
     "nome": "Veículos especiais",
     "categoria": "recompensa",
     "spoiler": "secundario",
@@ -952,6 +953,7 @@
   },
   {
     "id": "fantasma-da-estrada",
+    "semLugar": true,
     "nome": "Fantasma da estrada (Mount Kalaga)",
     "categoria": "terror",
     "spoiler": "secundario",
@@ -1040,6 +1042,7 @@
   },
   {
     "id": "jogos-mortais",
+    "semLugar": true,
     "nome": "Armadilha estilo Jogos Mortais",
     "categoria": "terror",
     "spoiler": "secundario",
@@ -1097,6 +1100,7 @@
   },
   {
     "id": "prisao-de-capri",
+    "semLugar": true,
     "nome": "Fuga da prisão de Capri",
     "categoria": "terror",
     "spoiler": "secundario",
@@ -1128,6 +1132,7 @@
   },
   {
     "id": "toque-wind-chimes",
+    "semLugar": true,
     "nome": "Toque \"Wind Chimes\"",
     "categoria": "referencia",
     "spoiler": "secundario",
@@ -1142,6 +1147,7 @@
   },
   {
     "id": "monte-chiliad",
+    "semLugar": true,
     "nome": "Conversa sobre o Monte Chiliad",
     "categoria": "referencia",
     "spoiler": "secundario",
@@ -1155,6 +1161,7 @@
   },
   {
     "id": "podcast-do-wade",
+    "semLugar": true,
     "nome": "Podcast com o Wade",
     "categoria": "referencia",
     "spoiler": "secundario",
@@ -1168,6 +1175,7 @@
   },
   {
     "id": "filme-do-michael",
+    "semLugar": true,
     "nome": "Filme do Michael e do Jimmy",
     "categoria": "referencia",
     "spoiler": "secundario",
@@ -1299,6 +1307,7 @@
   },
   {
     "id": "placa-assman",
+    "semLugar": true,
     "nome": "Placa ASSMAN",
     "categoria": "referencia",
     "spoiler": "secundario",
@@ -1413,6 +1422,7 @@
   },
   {
     "id": "lucia-motivation",
+    "semLugar": true,
     "nome": "A Lucia odeia \"Motivation\"",
     "categoria": "referencia",
     "spoiler": "secundario",

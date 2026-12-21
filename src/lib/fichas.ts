@@ -11,6 +11,8 @@ interface Lista {
   /** Singular e plural, para a linha recolhida: "3 troféus de capítulos que você ainda não jogou". */
   item: [string, string];
   grupos: Grupo[];
+  /** Grupos cujas fichas são lugares do mapa (true = todos). Elas ganham o link do mapa. Ver src/lib/mapa-externo.ts. */
+  comLugar?: true | readonly string[];
 }
 
 export const LISTAS = {
@@ -23,6 +25,7 @@ export const LISTAS = {
   colecionaveis: {
     rota: '/colecionaveis/',
     item: ['colecionável', 'colecionáveis'],
+    comLugar: true,
     grupos: [
       { id: 'meditacao', nome: 'Pontos de meditação', intro: 'São dez lugares. Menos na casa do Jason, cada um vale duas vezes: com o Jason e com a Lucia.' },
       { id: 'leitura', nome: 'Revistas, livros e quadrinhos', intro: 'Um lugar fixo para cada um dos 27. Muitos têm outras cópias, e cada título conta uma vez só.' },
@@ -35,6 +38,7 @@ export const LISTAS = {
   secundarias: {
     rota: '/missoes-secundarias/',
     item: ['missão secundária', 'missões secundárias'],
+    comLugar: true,
     grupos: [
       { id: 'qualquer-momento', nome: 'A qualquer momento' },
       { id: 'desde-o-capitulo-1', nome: 'Desde o capítulo 1' },
@@ -96,6 +100,7 @@ export const LISTAS = {
   garagens: {
     rota: '/veiculos/oficinas/',
     item: ['garagem', 'garagens'],
+    comLugar: true,
     grupos: [
       { id: 'a-venda', nome: 'Garagens à venda', intro: 'O aplicativo Vice City Real Estate aparece depois de {cap2:Daily Driver|uma missão do capítulo 2}. As oito juntas custam 160.000.' },
       { id: 'de-graca', nome: 'Garagens de graça' },
@@ -104,6 +109,7 @@ export const LISTAS = {
   lojas: {
     rota: '/lojas/',
     item: ['loja', 'lojas'],
+    comLugar: true,
     grupos: [
       { id: 'casual', nome: 'Casual e streetwear' },
       { id: 'esportiva', nome: 'Roupa esportiva' },
@@ -141,6 +147,7 @@ export const LISTAS = {
   atividades: {
     rota: '/atividades/',
     item: ['atividade', 'atividades'],
+    comLugar: ['tiro', 'pesca', 'esportes', 'sinuca', 'golfe', 'corridas', 'medalhas', 'drones'],
     grupos: [
       { id: 'tiro', nome: 'Estandes de tiro' },
       { id: 'pesca', nome: 'Pesca e caça' },

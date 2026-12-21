@@ -3,6 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import Fato from './Fato.astro';
 import Situacao from './Situacao.astro';
 import Texto from './Texto.astro';
+import MapaExterno from './MapaExterno.astro';
+import { segredoTemLugar } from '../lib/mapa-externo.ts';
 import { nomeCurto } from '../lib/segredos.ts';
 
 interface Props {
@@ -36,6 +38,8 @@ const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${ca
   ))
 }
 {item.notas.map((nota) => <p><Fato valor={nota} /></p>)}
+{/* Dentro do card selado: só aparece depois de "Mostrar". */}
+{segredoTemLugar(item) && <p class="mapa"><MapaExterno /></p>}
 
 <style>
   h4 { margin: 0 0 8px; font-size: 19px; }

@@ -835,7 +835,7 @@
     {"texto":"Cada oficina é boa num tipo de veículo. Vá à certa: as peças mudam.","fontes":["W324","W326"]},
     {"texto":"No mapa: **Veículos → Mod Shops** ou **Pay 'n' Sprays**.","fontes":["W324","W325"]}],
   "secoes":[
-    {"id":"qual-oficina","nome":"Qual oficina procurar","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+    {"id":"qual-oficina","mapa":true,"nome":"Qual oficina procurar","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"tabela","colunas":["Veículo","Oficina"],"linhas":[
         {"celulas":["Retrô","**Coastal Auto Care**, em Key Lento"],"fontes":["W324","W326"]},
         {"celulas":["Muscle","**Capri Classic**, em Capri"],"fontes":["W324","W326"]},
@@ -850,7 +850,7 @@
         {"celulas":["Moto de trilha","**Dirt Merchants**, em Gellhorn"],"fontes":["W324","W326"]},
         {"celulas":["Chopper","**Ledford Motorcycle Workshop**, em Lummox"],"fontes":["W324","W326"]},
         {"celulas":["Só na Ultimate","**Rideout Customs** (donks) e **One-Eyed Willie's** (off-road)"],"fontes":["W324","W326"]}]}]},
-    {"id":"pay-n-spray","nome":"Pay 'n' Spray","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
+    {"id":"pay-n-spray","mapa":true,"nome":"Pay 'n' Spray","status":"confirmado","verificadoEm":"2026-12-20","blocos":[
       {"tipo":"lista","itens":[
         {"texto":"Conserta e troca a cor: a polícia **deixa de reconhecer o carro**","fontes":["W325","W326"]},
         {"texto":"**Fora da cidade:** Southwind, Key Lento, Watson Bay, Grassrivers, Hamlet, Waning Sands, Port Gellhorn, Ambrosia, Grayson e Millport","fontes":["W325"]},

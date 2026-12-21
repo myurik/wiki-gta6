@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 7 prontas, mais os spoilers por capítulo. Tudo publicado (commit `67c6481`), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo. Até a etapa 7, tudo publicado (commit `67c6481`). A etapa 8 tem só commit local, **sem push**: o usuário quer ver antes, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -19,7 +19,8 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - [x] 5. Checagem dos fatos da v1 na web, em três rodadas
 - [x] 6. Publicação no GitHub Pages (conta `myurik`)
 - [x] 7. Pesquisa: missões do cap. 2 e colecionáveis primeiro; depois secundárias, troféus, armas, veículos e oficinas, lojas, cheats e códigos, dinheiro e atividades, perfil criminal, relacionamento e finais, e missões dos outros capítulos
-- [ ] 8. Mapa próprio (Leaflet + SVG), com posições marcadas como exatas ou aproximadas
+- [x] 8. Link "Ver no Map Genie" nas fichas com lugar e página `/mapa/` curta (o mapa esquemático foi descartado)
+- [ ] 9. Mapa próprio estilo Map Genie, a partir de capturas do mapa do jogo (quando o usuário voltar a jogar)
 
 ## Feito na etapa 1
 - Node.js 26.15.1 LTS instalado pelo winget; git local na branch `main`, sem repositório remoto.
@@ -143,6 +144,24 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Grupo 11:** `/capitulos/` tem agora as missões dos cinco capítulos: o que fazer, com quem, o que libera e o que se perde. Do 3 em diante, tudo no aviso. No capítulo 1, a missão 18 tem aviso próprio.
 **Endereços conferidos no fim da etapa:** 200 de 201 fontes novas abriram. A W219 (ScreenHype) deu erro 500, do servidor deles: tentar de novo depois.
 **Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e quatro veículos especiais não têm local em nenhuma fonte lida.
+## Etapa 8: link para o Map Genie
+**Mudança de plano:** a primeira ideia (mapa esquemático desenhado à mão, com Leaflet) chegou a ter uma prévia local, mas o usuário descartou. Nada dela foi para o git, e o Leaflet saiu do `package.json`.
+- **Link:** `MapaExterno.astro` mostra "Ver no Map Genie", que abre em nova aba (`target=_blank`, `rel=noopener noreferrer`). Endereço único em `src/lib/mapa-externo.ts`. Nada do Map Genie é copiado: nem imagem, nem coordenada, nem texto.
+- **Sempre o mapa geral:** o Map Genie recusa leitura automática, então não deu para confirmar se há endereços que abrem num ponto ou numa categoria. Se o usuário achar um formato no navegador, basta trocar em `mapa-externo.ts`.
+- **Quem ganha o link:** em `src/lib/fichas.ts`, `comLugar` diz os grupos de cada lista (`true` = todos). Hoje: colecionáveis, lojas, garagens e missões secundárias inteiras; em atividades, todos os grupos menos `desafios`. A ficha que não é um lugar leva `semLugar: true` (10 secundárias: desfechos, mensagens e ligações). Nos guias, a seção com `mapa: true` ganha o link abaixo do título (as tabelas de oficinas e de Pay 'n' Spray).
+- **Easter eggs:** o link fica dentro do card selado, então só aparece depois de "Mostrar". Ficam sem link os `sem-passos` e os 10 com `semLugar` (rádio, celular, missão, acontece em qualquer lugar).
+- **Contagem no build:** 106 colecionáveis, 48 lojas, 22 em oficinas (20 garagens e 2 seções), 50 atividades, 17 secundárias e 50 easter eggs.
+- **Página `/mapa/`:** curta. Recomenda o Map Genie, explica o botão, avisa que lá não há filtro por capítulo e diz que o mapa próprio está em preparação. Ela não tem item na busca (fica em `semEntrada` no teste, como `/como-ler/`).
+- **Teste:** o `npm run testar` confere o link (endereço, nova aba e mínimo de links visíveis por página), a falta dele nos desafios e num easter egg sem lugar, e que nos easter eggs ele só aparece depois de "Mostrar".
+
+## Etapa 9 (planejada): mapa próprio estilo Map Genie
+Para quando o usuário voltar a jogar. Não começar sem ele pedir.
+- **Imagem do mapa:** o usuário captura o mapa do jogo no PS5 com a placa de captura, em partes, com o mesmo zoom. Eu junto as capturas numa imagem só e corto em blocos para o zoom (Leaflet com `CRS.Simple`, ou parecido). As capturas são do próprio usuário: não usar imagem de outro site.
+- **Como vai ser:** zoom e arrastar; barra lateral de categorias com contagem (folha que sobe no celular); busca; filtros; card ao tocar no pino; "marcar como encontrado" salvo no aparelho; respeitar o capítulo escolhido (o que é de capítulo futuro fica recolhido, com "Mostrar") e os easter eggs selados.
+- **Pinos:** entram aos poucos pela ferramenta `?marcar` (tocar no mapa mostra a posição), com o usuário conferindo no jogo. Cada pino leva fonte (teste do usuário, T2 em diante) e a ficha a que pertence. Nada de coordenadas de outros sites.
+- **Quando existir:** os botões viram "Ver no mapa" (levando ao pino da ficha) e o Map Genie fica como alternativa.
+- Ideias da prévia descartada que ainda servem: dados do mapa num `/mapa.json` com `cap`, como o índice da busca; linha "N pontos de capítulos que você ainda não jogou · Mostrar" por categoria; pinos no mesmo lugar em roda, com número; escolhas salvas em `gta6wiki-mapa`.
+
 ## Spoilers por capítulo
 Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto com a etapa 7.
 - **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na primeira visita, faixa sob o cabeçalho; "Agora não" some só nesta visita. Sem escolha, vale o capítulo 1. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
@@ -180,6 +199,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/lib/segredos.ts` + `Segredo.astro`: rótulo, linha curta e âncora dos easter eggs, para a página e para a busca.
 - `src/lib/trajes.ts`: dicas gerais da página de trajes, usadas também pela busca.
 - `src/data/capitulos.json`: um item por capítulo. Do 3 em diante, o build exige `spoiler: "historia"`.
+- `src/lib/mapa-externo.ts` + `MapaExterno.astro`: link do mapa externo e a regra de quem ganha o link (`comLugar`, `semLugar`, `mapa` nas seções de guia).
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
@@ -205,6 +225,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Etapa 8: mapa próprio** (Leaflet + SVG), com posições marcadas como exatas ou aproximadas. Esperar o usuário pedir para começar, e perguntar antes se há resultados dos testes de "Pendências do usuário".
+**Etapa 8:** commit local feito, esperando o usuário ver para fazer o push.
+
+**Etapa 9: mapa próprio** (ver a seção acima), só quando o usuário voltar a jogar e mandar as capturas. Antes, perguntar se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.

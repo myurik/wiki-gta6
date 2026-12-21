@@ -8,6 +8,7 @@ import Depois from '../components/Depois.astro';
 import Item from '../components/Item.astro';
 import Situacao from '../components/Situacao.astro';
 import Spoiler from '../components/Spoiler.astro';
+import MapaExterno from '../components/MapaExterno.astro';
 
 interface Props {
   id: string;
@@ -33,6 +34,7 @@ const links = [...guia.secoes, ...atalhos];
     guia.secoes.map((s) => (
       <section>
         <h2 id={s.id}>{s.nome}<Situacao valor={s.status} /></h2>
+        {s.mapa && <p class="mapa-da-secao"><MapaExterno /></p>}
         {s.blocos.map((b, n) =>
           b.aviso?.capitulo ? (
             <Depois cap={b.aviso.capitulo} aviso={b.aviso.titulo} alvo={`${s.id}-${n + 1}`}>

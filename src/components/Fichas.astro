@@ -6,6 +6,7 @@ import Ficha from './Ficha.astro';
 import Spoiler from './Spoiler.astro';
 import { listar } from '../lib/dados.ts';
 import { ancoraNeutra } from '../lib/capitulos.ts';
+import { temLugar } from '../lib/mapa-externo.ts';
 import { avisoDoGrupo, LISTAS, type ColecaoDeFichas, type Grupo } from '../lib/fichas.ts';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 }
 const { colecao, grupo, semAviso = false } = Astro.props;
 const todas = (await listar(colecao)).filter((f) => f.grupo === grupo.id);
+const lugar = (f: (typeof todas)[number]) => temLugar(colecao, grupo.id, f);
 const futura = (f: (typeof todas)[number]) => !semAviso && (f.capituloMin ?? 1) > 1;
 const fechadas = semAviso
   ? []
@@ -29,14 +31,14 @@ const fechadas = semAviso
     futura(f) ? (
       <Depois cap={f.capituloMin!} item={LISTAS[colecao].item} alvo={ancoraNeutra(f.id, f.capituloMin)}>
         {f.spoiler === 'nenhum' ? (
-          <Ficha valor={f} etiqueta />
+          <Ficha valor={f} etiqueta mapa={lugar(f)} />
         ) : (
-          <Spoiler nivel={f.spoiler} titulo={avisoDoGrupo(grupo, f.spoiler).titulo}><Ficha valor={f} etiqueta /></Spoiler>
+          <Spoiler nivel={f.spoiler} titulo={avisoDoGrupo(grupo, f.spoiler).titulo}><Ficha valor={f} etiqueta mapa={lugar(f)} /></Spoiler>
         )}
       </Depois>
     ) : (
-      (semAviso || f.spoiler === 'nenhum') && <Ficha valor={f} />
+      (semAviso || f.spoiler === 'nenhum') && <Ficha valor={f} mapa={lugar(f)} />
     ),
   )
 }
-{fechadas.map((a) => <Spoiler id={a.id} nivel={a.nivel} titulo={a.titulo}>{a.itens.map((f) => <Ficha valor={f} />)}</Spoiler>)}
+{fechadas.map((a) => <Spoiler id={a.id} nivel={a.nivel} titulo={a.titulo}>{a.itens.map((f) => <Ficha valor={f} mapa={lugar(f)} />)}</Spoiler>)}

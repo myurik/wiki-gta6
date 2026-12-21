@@ -1,0 +1,29 @@
+---
+// Página curta: por enquanto o mapa recomendado é o do Map Genie. O mapa próprio é a etapa 9 (PROGRESSO.md).
+import Base from '../layouts/Base.astro';
+import MapaExterno from '../components/MapaExterno.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Base titulo="Mapa" descricao="Qual mapa interativo usar enquanto o mapa próprio da wiki não fica pronto.">
+  <h1>Mapa</h1>
+  <p class="abre">Por enquanto, o mapa interativo que recomendamos é o do <strong>Map Genie</strong>. Ele é de outro site, sem ligação com esta wiki.</p>
+  <p class="botao-mapa"><MapaExterno /></p>
+
+  <h2>Como usar junto com a wiki</h2>
+  <ul>
+    <li>Fichas com lugar no mapa têm o botão <strong>Ver no Map Genie</strong>: colecionáveis, lojas, oficinas e garagens, atividades, missões secundárias e easter eggs.</li>
+    <li>O botão abre o mapa geral em outra aba. Lá, busque pelo nome do lugar ou da ficha.</li>
+    <li>Nos <a href={url('/easter-eggs/')}>easter eggs</a>, o botão só aparece depois de <strong>Mostrar</strong>.</li>
+  </ul>
+
+  <h2>Cuidado com spoilers</h2>
+  <p>O Map Genie mostra tudo de uma vez, de qualquer capítulo. Se você ainda está no começo, deixe desligadas as categorias de história e de segredos.</p>
+
+  <h2>Mapa próprio</h2>
+  <p>Um mapa da própria wiki está em preparação: com filtros, busca, "marcar como encontrado" e respeitando o capítulo que você escolheu. Quando ficar pronto, os botões passam a abrir ele, e o Map Genie fica como alternativa.</p>
+</Base>
+
+<style>
+  .botao-mapa :global(.mapa-externo) { min-height: 48px; padding: 8px 20px; font-size: 16px; }
+</style>

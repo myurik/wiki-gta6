@@ -136,6 +136,8 @@ export const easterEgg = z
       .default([]),
     notas: z.array(fato).default([]),
     duvida,
+    /** Não é um lugar do mapa (rádio, celular, acontece em qualquer lugar): fica sem o link do mapa. */
+    semLugar: z.literal(true).optional(),
   })
   .superRefine(regrasComuns)
   .superRefine((item, ctx) => {
@@ -205,6 +207,8 @@ const secao = z
     nome: camposComuns.nome,
     status: camposComuns.status,
     verificadoEm: camposComuns.verificadoEm,
+    /** A seção lista lugares do mapa: ganha o link do mapa abaixo do título. */
+    mapa: z.literal(true).optional(),
     blocos: z.array(bloco).min(1),
   })
   .superRefine((s, ctx) => {
@@ -257,6 +261,8 @@ export const ficha = z
     passos: z.array(fato).default([]),
     duvida,
     ver,
+    /** Num grupo de lugares (comLugar em src/lib/fichas.ts), a ficha que não é um lugar: resultado, mensagem, ligação. */
+    semLugar: z.literal(true).optional(),
   })
   .superRefine(regrasComuns)
   .superRefine((f, ctx) => {

@@ -192,6 +192,23 @@ marcas = await salvo();
 if (!marcas.a1 || !marcas.a3 || marcas.a2) problemas.push('checklist: "Desfazer" não voltou as marcas');
 if ((await pag.textContent('#lista-a [data-feitos]')) !== '2 de 7') problemas.push('checklist: contagem errada');
 
+// Link do mapa externo: em nova aba, nas fichas com lugar, e escondido nos easter eggs até "Mostrar".
+const MAP_GENIE = 'https://mapgenie.io/grand-theft-auto-6/maps/leonida';
+for (const [rota, minimo] of [['colecionaveis/', 50], ['lojas/', 20], ['veiculos/oficinas/', 10], ['atividades/', 20], ['missoes-secundarias/', 4], ['mapa/', 1]]) {
+  await pag.goto(`${origem}${base}${rota}`);
+  const mapas = await pag.$$eval('main [data-mapa-externo]', (l) => l.map((a) => ({ href: a.href, alvo: a.target, rel: a.rel, visivel: a.checkVisibility() })));
+  const visiveis = mapas.filter((m) => m.visivel).length;
+  if (visiveis < minimo) problemas.push(`mapa: só ${visiveis} links visíveis em /${rota} (esperado ${minimo} ou mais)`);
+  if (mapas.some((m) => m.href !== MAP_GENIE || m.alvo !== '_blank' || !m.rel.includes('noopener'))) problemas.push(`mapa: link errado em /${rota}`);
+}
+await pag.goto(`${origem}${base}atividades/`);
+if (await pag.locator('#atv-desafios-combate [data-mapa-externo]').count()) problemas.push('mapa: os desafios não deveriam ter link do mapa');
+await pag.goto(`${origem}${base}easter-eggs/`);
+if (await pag.locator('main [data-mapa-externo]:visible').count()) problemas.push('mapa: link de easter egg visível antes de "Mostrar"');
+await pag.locator('#papagaio-falante > summary').click();
+if (!(await pag.locator('#papagaio-falante [data-mapa-externo]').isVisible())) problemas.push('mapa: link do easter egg não aparece depois de "Mostrar"');
+if (await pag.locator('#podcast-do-wade [data-mapa-externo]').count()) problemas.push('mapa: easter egg sem lugar ganhou link');
+
 // Spoilers: fechados por padrão, e um link direto abre só o aviso em volta do item.
 await pag.goto(`${origem}${base}easter-eggs/`);
 if (await pag.locator('main details[open]').count()) problemas.push('há spoiler aberto ao entrar na página');
@@ -325,7 +342,7 @@ await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) 
 // Com "Terminei", para todos os capítulos aparecerem.
 await pag.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '6'));
 const porPagina = Map.groupBy(entradas.filter((e) => e.onde !== 'Página'), (e) => e.rota.split(/[?#]/)[0]);
-const semEntrada = new Set(['/', '/busca/', '/404.html', '/como-ler/']);
+const semEntrada = new Set(['/', '/busca/', '/404.html', '/como-ler/', '/mapa/']);
 for (const p of paginas) {
   const rota = '/' + p.slice(base.length);
   if (!semEntrada.has(rota) && !porPagina.has(rota)) problemas.push(`busca: nenhum item de ${rota}`);
