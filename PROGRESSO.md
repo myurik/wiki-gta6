@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 7 prontas, mais os spoilers por capítulo. Tudo isso está só em commits locais, esperando o usuário ver o resultado e aprovar o push. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 7 prontas, mais os spoilers por capítulo. Tudo publicado (commit `67c6481`), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -113,7 +113,7 @@ Nenhum item está como "não revisado". Os 3 trajes ficaram como "uma fonte": s�
 - Conferido no ar, em 360 e 1280 px: páginas, busca, checklists, avisos fechados, 404 e HTTPS. A v1 (`legado/`) fica só no repositório, não no site.
 - GitHub CLI (`gh`) instalado e logado como `myurik`. Se o terminal não achar o `gh`, abrir um novo.
 
-## Etapa 7, concluída
+## Etapa 7, concluída e publicada
 Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit local no fim de cada um. **Sem push** até o usuário aprovar. Parar antes da etapa 8.
 **Andamento:**
 - [x] Capítulo 2 e colecionáveis (W204 a W244)
@@ -144,7 +144,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 **Endereços conferidos no fim da etapa:** 200 de 201 fontes novas abriram. A W219 (ScreenHype) deu erro 500, do servidor deles: tentar de novo depois.
 **Ficou de fora:** a página `/primeiras-horas/` continua só planejada, e quatro veículos especiais não têm local em nenhuma fonte lida.
 ## Spoilers por capítulo
-Pedido antes do push da etapa 7. Commit local, sem push até o usuário ver o resultado.
+Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto com a etapa 7.
 - **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na primeira visita, faixa sob o cabeçalho; "Agora não" some só nesta visita. Sem escolha, vale o capítulo 1. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
 - **Como marcar:** fichas com `capituloMin` 2 ou mais; blocos de guia com `aviso.capitulo` (6 = fim do jogo); trechos de texto com `{cap2:Nome}` ou `{cap2:Nome|texto neutro}`; fontes com `capituloMin` quando o título, o assunto ou o endereço citam o capítulo. `spoiler: "historia"` agora é só para o que entrega algo dentro do próprio capítulo 1 (o build recusa nos outros). Capítulos não usam mais `spoiler`.
 - **Na página:** o que é de capítulo seguinte vai em `<template>` (`Depois.astro`, `Neutro.astro`), fora da tela e do Ctrl+F. `src/lib/escolha-capitulo.ts` mostra o que já pode e junta o resto numa linha tracejada por grupo ("3 troféus de capítulos que você ainda não jogou · Mostrar"). "Mostrar" vale só para aquela linha, naquela visita. Ao mostrar, cada ficha ganha a etiqueta "Cap. N".
@@ -205,8 +205,6 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Antes de tudo:** o usuário vai ver os spoilers por capítulo rodando localmente. Só depois, pedir a aprovação para publicar a etapa 7 e os spoilers (push na `main`).
-
 **Etapa 8: mapa próprio** (Leaflet + SVG), com posições marcadas como exatas ou aproximadas. Esperar o usuário pedir para começar, e perguntar antes se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.
