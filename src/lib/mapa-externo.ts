@@ -1,6 +1,5 @@
 // Mapa interativo recomendado enquanto o mapa próprio (etapa 9) não existe. Só o link: nada do site deles é copiado.
-// O Map Genie recusa leitura automática, então não deu para confirmar endereços que abram num ponto ou numa categoria.
-// Por isso todo link vai para o mapa geral. Quando o mapa próprio existir, o botão vira "Ver no mapa".
+// O Map Genie não muda o endereço ao filtrar nem ao abrir um ponto (testado pelo usuário), então todo link vai para o mapa geral. Quando o mapa próprio existir, o botão vira "Ver no mapa".
 import { LISTAS, type ColecaoDeFichas } from './fichas.ts';
 
 export const MAP_GENIE = 'https://mapgenie.io/grand-theft-auto-6/maps/leonida';

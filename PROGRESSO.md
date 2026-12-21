@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo. Até a etapa 7, tudo publicado (commit `67c6481`). A etapa 8 tem só commit local, **sem push**: o usuário quer ver antes, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo. Tudo publicado até a etapa 8 (commit `c0143cb`), com o teste de navegador passando no GitHub e as páginas da etapa 8 conferidas no ar, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -147,7 +147,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 ## Etapa 8: link para o Map Genie
 **Mudança de plano:** a primeira ideia (mapa esquemático desenhado à mão, com Leaflet) chegou a ter uma prévia local, mas o usuário descartou. Nada dela foi para o git, e o Leaflet saiu do `package.json`.
 - **Link:** `MapaExterno.astro` mostra "Ver no Map Genie", que abre em nova aba (`target=_blank`, `rel=noopener noreferrer`). Endereço único em `src/lib/mapa-externo.ts`. Nada do Map Genie é copiado: nem imagem, nem coordenada, nem texto.
-- **Sempre o mapa geral:** o Map Genie recusa leitura automática, então não deu para confirmar se há endereços que abrem num ponto ou numa categoria. Se o usuário achar um formato no navegador, basta trocar em `mapa-externo.ts`.
+- **Sempre o mapa geral:** o usuário testou no navegador: o Map Genie não muda o endereço ao filtrar nem ao abrir um ponto. Não há link mais específico.
 - **Quem ganha o link:** em `src/lib/fichas.ts`, `comLugar` diz os grupos de cada lista (`true` = todos). Hoje: colecionáveis, lojas, garagens e missões secundárias inteiras; em atividades, todos os grupos menos `desafios`. A ficha que não é um lugar leva `semLugar: true` (10 secundárias: desfechos, mensagens e ligações). Nos guias, a seção com `mapa: true` ganha o link abaixo do título (as tabelas de oficinas e de Pay 'n' Spray).
 - **Easter eggs:** o link fica dentro do card selado, então só aparece depois de "Mostrar". Ficam sem link os `sem-passos` e os 10 com `semLugar` (rádio, celular, missão, acontece em qualquer lugar).
 - **Contagem no build:** 106 colecionáveis, 48 lojas, 22 em oficinas (20 garagens e 2 seções), 50 atividades, 17 secundárias e 50 easter eggs.
@@ -225,8 +225,6 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Etapa 8:** commit local feito, esperando o usuário ver para fazer o push.
-
 **Etapa 9: mapa próprio** (ver a seção acima), só quando o usuário voltar a jogar e mandar as capturas. Antes, perguntar se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.
