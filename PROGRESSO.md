@@ -2,7 +2,7 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo. Tudo publicado até a etapa 8 (commit `c0143cb`), com o teste de navegador passando no GitHub e as páginas da etapa 8 conferidas no ar, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar (com as etapas 1 a 6) em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo e o ajuste da busca. Tudo publicado (último commit de código: `7843aa1`, a busca), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -48,7 +48,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Os links "Ver" dos checklists agora levam à seção certa. Os ids não mudaram.
 
 ## Feito na etapa 4
-- Página `/busca/`: resultados enquanto digita, sem acento, com começo de palavra e pequenos erros de digitação. Primeiro vêm os itens com todas as palavras; se forem menos de 5, completa com os parciais. A pesquisa fica no endereço (`?q=`), e o botão Voltar traz os resultados de novo.
+- Página `/busca/`: resultados enquanto digita, sem acento. A ordem é: palavra exata; depois começo de palavra (quem ainda está digitando); erro de digitação só entra quando nada bate, para "furacao" não trazer "duração". Em cada nível, primeiro os itens com todas as palavras; se forem menos de 5, completa com os parciais. Regras em `src/lib/busca.ts`, com teste em `testes/busca.test.ts`. A pesquisa fica no endereço (`?q=`), e o botão Voltar traz os resultados de novo.
 - Campo de busca no topo (PC), no início (celular) e atalho "Buscar" na barra inferior.
 - Cada resultado leva direto ao item, que aparece destacado. Os itens dos guias ganharam id automático: `secao-bloco-item`.
 - Spoilers: do que está fechado, o resultado mostra só o título do aviso.
@@ -220,7 +220,6 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Antes de sair do capítulo 1:** `operacoes-no-capitulo-1` e `habitos-de-foco` (a Dolores pode sumir depois).
 
 ## Pendências
-- **Busca aproximada:** às vezes traz resultados demais. Ex.: "furacao" também mostra a Fonte da Juventude, por causa de "duração". Os resultados exatos devem vir antes dos aproximados. Ajustar em `src/lib/busca.ts`.
 - A versão 1 não tem botão de exportar. Se o usuário quiser trazer as marcas dela, acrescentar um em `legado/index.html` (só serve para a cópia aberta no mesmo endereço).
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
