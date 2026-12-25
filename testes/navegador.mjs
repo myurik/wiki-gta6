@@ -1120,6 +1120,39 @@ const testarTopo = async (largura, tema) => {
     await foto('filtro');
     await p.fill('#filtro', 'qqqwww');
     if (!/^Nada encontrado/.test(await p.textContent('#filtro-total'))) erro('o filtro não avisa quando nada é encontrado');
+    // Sem resultado: o link abre a busca do site com o que foi digitado, inclusive sinais, e Voltar devolve a página.
+    const naWiki = p.locator('#filtro-busca');
+    for (const texto of ['<b>"R&B" #1 + 50% ção?', 'x'.repeat(100)]) {
+      await p.fill('#filtro', texto);
+      if ((await naWiki.innerText()).trim() !== `Buscar por “${texto}” na wiki toda`) erro(`o link da busca diz "${await naWiki.innerText()}"`);
+      if ((await naWiki.boundingBox()).height < 44) erro('o link da busca tem menos de 44 px');
+      if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) erro('o link da busca passa da largura');
+      if (texto.length === 100) break;
+      await tocar(naWiki);
+      await p.waitForURL('**/busca/?q=*');
+      if ((await p.inputValue('#q')) !== texto) erro(`a busca abre com "${await p.inputValue('#q')}"`);
+      await p.goBack();
+      await p.waitForURL('**/cheats/');
+    }
+    await p.fill('#filtro', '?!');
+    if (await naWiki.isVisible()) erro('o link da busca aparece sem palavra digitada');
+    await p.goto(`${origem}${base}codigos/`);
+    await p.fill('#filtro', ' joalheria ');
+    await foto('filtro-sem-resultado');
+    await tocar(naWiki);
+    await p.waitForURL('**/busca/?q=joalheria');
+    await p.locator('#resultados li').first().waitFor();
+    // Nome de capítulo seguinte: o link e a busca só repetem o que a pessoa digitou.
+    await p.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '1'));
+    const secreto = dados.trofeus.find((t) => t.capituloMin > 1 && proibidos(1).includes(t.nome)).nome;
+    await p.goto(`${origem}${base}trofeus/`);
+    await p.fill('#filtro', secreto);
+    await tocar(naWiki);
+    await p.waitForURL('**/busca/?q=*');
+    await p.waitForFunction(() => /resultado|Nada/.test(document.querySelector('#resumo').textContent));
+    if ((await p.textContent('#resultados')).includes(secreto)) erro('a busca aberta pelo filtro mostra um nome de capítulo seguinte');
+    await p.goto(`${origem}${base}cheats/`);
+    await p.fill('#filtro', 'qqqwww');
     // Link para uma parte escondida pelo filtro: limpa o filtro.
     await p.evaluate(() => (location.hash = '#combate'));
     await p.waitForTimeout(60);
@@ -1204,7 +1237,8 @@ for (const rota of ['armas', 'lojas']) if (!comFiltro.includes(`${base}${rota}/`
 /** Roda dentro da página. "secretos" são nomes que a pessoa ainda não pode ver. */
 const conferirFiltro = (secretos) => {
   const erros = [];
-  const [campo, total] = [document.querySelector('#filtro'), document.querySelector('#filtro-total')];
+  const semNada = new Set();
+  const [campo, total, naWiki] = ['#filtro', '#filtro-total', '#filtro-busca'].map((s) => document.querySelector(s));
   const digitar = (t) => { campo.value = t; campo.dispatchEvent(new Event('input')); };
   const simples = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((p) => p.replace(/[oa]es$/, 'ao'));
   // Só os textos à vista, um por um, sem os botões "N fontes" e as setas dos códigos.
@@ -1235,8 +1269,14 @@ const conferirFiltro = (secretos) => {
       if (visivel(e) && !bate(busca, [...i.tem, ...i.titulo])) erros.push(`${onde} mostra ${i.nome}, que não combina`);
     }
     const n = achados.length;
-    const espera = !n ? /^Nada encontrado/ : linhas ? new RegExp(`^${n} resultados?$`) : new RegExp(`^${n} (?!resultado)`);
+    const espera = !n ? /^Nada encontrado nas listas desta página\.$/ : linhas ? new RegExp(`^${n} resultados?$`) : new RegExp(`^${n} (?!resultado)`);
     if (!espera.test(total.textContent)) erros.push(`${onde}: a contagem diz "${total.textContent}", com ${n} à vista`);
+    // Sem resultado, o link para a busca do site é sempre o mesmo, com só o que foi digitado: não entrega se há algo recolhido.
+    if (visivel(naWiki) !== !n) erros.push(`${onde}: o link para a busca ${n ? 'sobra' : 'falta'}`);
+    if (!n) {
+      semNada.add(`${total.textContent}|${naWiki.innerText.trim().replace(texto.replace(/\s+/g, ' '), '')}`);
+      if (new URL(naWiki.href).searchParams.get('q') !== texto || !naWiki.innerText.includes(texto.replace(/\s+/g, ' '))) erros.push(`${onde}: o link leva a "${naWiki.href}"`);
+    }
     for (const s of document.querySelectorAll('main > section')) {
       const neste = achados.some((e) => s.contains(e));
       if (visivel(s) !== neste) erros.push(`${onde}: a seção ${s.querySelector('h2').textContent} ${neste ? 'sumiu' : 'ficou sem resultado'}`);
@@ -1259,8 +1299,9 @@ const conferirFiltro = (secretos) => {
   const fechados = todos().filter((e) => !itens.has(e)).map((e) => e.querySelector('strong, td'));
   for (const nome of new Set([...secretos, ...[...guardados, ...fechados].map((e) => e.textContent.trim())])) if (simples(nome).length) conferir(nome);
   if (conferir('qqqwww')) erros.push('acha uma palavra que não existe');
+  if (semNada.size !== 1) erros.push(`sem resultado, a página diz coisas diferentes: ${[...semNada].join(' / ')}`);
   digitar('');
-  if (todos().filter(visivel).length !== itens.size || total.textContent) erros.push('limpar o filtro não traz tudo de volta');
+  if (todos().filter(visivel).length !== itens.size || total.textContent || visivel(naWiki)) erros.push('limpar o filtro não traz tudo de volta');
   if ([...document.querySelectorAll('main section [hidden]')].length) erros.push('limpar o filtro deixa algo escondido');
   return { erros: [...new Set(erros)], fichas: [...itens.keys()].filter((e) => !e.matches('tr')).length, linhas: [...itens.keys()].filter((e) => e.matches('tr')).length };
 };
