@@ -2,9 +2,9 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`) e o filtro que também procura nas tabelas (merge da `filtro-tabelas`). Tudo publicado, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`), o filtro que também procura nas tabelas (`590e6d6`) e o link do filtro para a busca (merge da `busca-pelo-filtro`). Tudo publicado, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
-**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer primeiro o merge da `filtro-tabelas` e depois o `5bbd725`, com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
+**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer os merges do mais novo para o mais antigo (`busca-pelo-filtro`, `filtro-tabelas` e `5bbd725`), com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -242,6 +242,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
   - Com algo digitado, ficam o título da seção, o cabeçalho da tabela e as linhas que combinam. Os textos do guia somem e **não** são procurados: para eles, há a busca do site.
   - Se nenhuma ficha ou linha da lista combinar, vale o título da seção: "pistola" mostra a tabela "Números: pistolas e revólveres" inteira.
   - A contagem soma fichas e linhas: "13 cheats" só com fichas, "5 resultados" quando há linhas.
+  - Sem resultado, diz "Nada encontrado nas listas desta página." e um link, "Buscar por “...” na wiki toda", leva o que foi digitado para `/busca/?q=...`. Ele é sempre igual, para não entregar se há algo recolhido na página.
   - O que está em aviso fechado ou de capítulo futuro não é procurado nem contado. Aberto pela pessoa, passa a ser.
   - O teste (`conferirFiltro`, em `testes/navegador.mjs`) acha sozinho as páginas com filtro e procura cada ficha e cada linha, nos capítulos 1 e "Terminei", em 360 e 1280 px.
 - `LinhaDoTempo.astro`: escolha do capítulo na home.

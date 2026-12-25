@@ -1,6 +1,9 @@
 ---
 // Filtra as fichas e as linhas das tabelas da página enquanto digita, sem acento. O que está atrás de aviso fechado fica como está.
 // Fica perto do topo (NestaPagina.astro). Com algo digitado, os textos e os atalhos sem resultado se escondem.
+// Sem resultado, oferece a busca do site com o mesmo texto. O link é sempre igual: não diz se há algo recolhido na página.
+import { url } from '../lib/url.ts';
+
 interface Props {
   /** Singular e plural do que a lista tem. */
   item: readonly [string, string];
@@ -10,15 +13,20 @@ const { item } = Astro.props;
 
 <div class="filtro">
   <label class="invisivel" for="filtro">Filtrar {item[1]}</label>
-  <input id="filtro" type="search" autocomplete="off" placeholder={item[1].length > 10 ? 'Filtrar itens' : `Filtrar ${item[1]}`} data-um={item[0]} data-varios={item[1]} />
+  <input id="filtro" type="search" autocomplete="off" maxlength="100" placeholder={item[1].length > 10 ? 'Filtrar itens' : `Filtrar ${item[1]}`} data-um={item[0]} data-varios={item[1]} />
 </div>
 <p id="filtro-total" role="status"></p>
+<a id="filtro-busca" href={url('/busca/')} hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4.5 4.5" /></svg>
+  <span></span>
+</a>
 
 <script>
   import { normalizar } from '../lib/busca.ts';
 
   const campo = document.querySelector<HTMLInputElement>('#filtro')!;
   const total = document.querySelector('#filtro-total')!;
+  const naWiki = document.querySelector<HTMLAnchorElement>('#filtro-busca')!;
   const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
   // Fora os botões "N fontes" e as setas dos códigos, que não são o que a pessoa procura, e o texto neutro de um capítulo já liberado.
   // O espaço em volta de cada parte separa as células, que no HTML ficam coladas.
@@ -66,7 +74,15 @@ const { item } = Astro.props;
     const n = fichas + linhas;
     // Uma linha de tabela pode ser loja, preço ou lugar: aí o nome da lista não serve.
     const nome = linhas ? (n === 1 ? 'resultado' : 'resultados') : n === 1 ? um : varios;
-    total.textContent = !busca.length ? '' : n ? `${n} ${nome}` : 'Nada encontrado. Tente outro nome, lugar ou efeito.';
+    total.textContent = !busca.length ? '' : n ? `${n} ${nome}` : 'Nada encontrado nas listas desta página.';
+    naWiki.hidden = !busca.length || n > 0;
+    if (!naWiki.hidden) {
+      const texto = campo.value.trim();
+      const destino = new URL(naWiki.href);
+      destino.searchParams.set('q', texto);
+      naWiki.href = destino.href;
+      naWiki.querySelector('span')!.textContent = `Buscar por “${texto}” na wiki toda`;
+    }
   };
   campo.addEventListener('input', filtrar);
   // Voltar no navegador pode devolver o campo já preenchido.
@@ -95,4 +111,14 @@ const { item } = Astro.props;
   p { flex-basis: 100%; max-width: none; margin: 0; color: var(--suave); font-size: var(--texto-2); }
   /* Vazio, não ocupa uma linha, mas o leitor de tela continua acompanhando. */
   p:empty { position: absolute; }
+  a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border-radius: 24px;
+    background: var(--rosa-claro); color: var(--rosa-texto); font-size: var(--texto-2); font-weight: 700; line-height: 1.35; text-decoration: none;
+    transition: background var(--rapido), transform var(--rapido);
+  }
+  svg { flex: none; }
+  /* Texto comprido e sem espaços também quebra a linha. */
+  span { min-width: 0; overflow-wrap: anywhere; }
+  a:active { background: color-mix(in srgb, var(--rosa) 22%, var(--rosa-claro)); transform: scale(0.97); }
+  @media (hover: hover) { a:hover:not(:active) { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); text-decoration: underline; } }
 </style>
