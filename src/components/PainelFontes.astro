@@ -82,7 +82,8 @@ for (const id of ids) {
       const b = (e.target as Element).closest<HTMLElement>('.fontes');
       if (!b) return;
       // Tocar de novo no mesmo botão fecha. O navegador pode já ter fechado ao tocar fora do painel.
-      if (dono === b) return painel.hidePopover();
+      // No teclado (detail 0) isso não acontece: Esc e Espaço em seguida reabrem.
+      if (dono === b && (e.detail || painel.matches(':popover-open'))) return painel.hidePopover();
       if (dono) painel.hidePopover();
       const ids = b.dataset.fontes!.split(',');
       painel.querySelector('strong')!.textContent = quantas(ids.length);

@@ -173,7 +173,8 @@ export const pontoAberto = z
   .superRefine(regrasComuns);
 
 const ver = z
-  .strictObject({ titulo: z.string().min(1), rota: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/) })
+  // O link já começa com "Ver:". O título diz para onde ele leva.
+  .strictObject({ titulo: z.string().min(1).refine((t) => t !== 'Ver', 'Diga para onde o link leva'), rota: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/) })
   .optional();
 
 /** Fato com link opcional para outra parte do site. */

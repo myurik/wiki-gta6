@@ -47,6 +47,8 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: calc(var(--topo) + 16px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Quem anda com Tab não perde o foco atrás da barra de atalhos. */
+@media (max-width: 959px) { html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
 body {
   margin: 0;
   background: var(--fundo);
@@ -55,7 +57,7 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.15; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; }
+h1 { font-weight: 800; } /* o tamanho fica na capa e na faixa */
 h2 { font-size: var(--texto-5); font-weight: 800; margin: 32px 0 12px; }
 h3 { font-size: var(--texto-4); font-weight: 700; margin: 24px 0 8px; }
 p { margin: 0 0 12px; max-width: 70ch; }
@@ -100,7 +102,7 @@ main li:target > .cartao { border-color: var(--petroleo); }
   .tabela thead { display: none; }
   .tabela tr { display: block; padding: 10px 16px; }
   .tabela tr + tr { border-top: 1px solid var(--linha); }
-  .tabela td { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; padding: 3px 0; border: 0; }
+  .tabela td { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 3px 0; border: 0; }
   .tabela td::before { content: attr(data-titulo); color: var(--suave); font-size: var(--texto-1); font-weight: 600; line-height: 1.85; }
 }
 
@@ -147,6 +149,11 @@ a.cartao:active { background: var(--rosa-claro); border-color: var(--rosa); }
   border-radius: var(--pilula); white-space: nowrap; text-decoration: none; vertical-align: 1px;
 }
 
+/* Tablet: na coluna de fontes, "1 fonte" e "Confirmar" podem ficar um embaixo do outro. Cada linha tem 44 px, sem crescer quando é uma só. */
+@media (pointer: coarse) and (min-width: 641px) {
+  .tabela td[data-titulo='Fonte'] > div { margin-block: -10px; line-height: 44px; }
+}
+
 /* Botão "N fontes" (Fontes.astro). Nas listas e tabelas, só texto; nas fichas, com contorno. */
 .fontes {
   position: relative; display: inline-block; padding: 0; vertical-align: baseline;
@@ -173,8 +180,10 @@ a.cartao:active { background: var(--rosa-claro); border-color: var(--rosa); }
 }
 /* Em tela de toque, os itens se afastam para as áreas de 44 px não se encostarem. */
 @media (pointer: coarse) {
+  /* Links no meio do texto: a área cresce sem mexer na altura da linha. */
+  :where(main p, main li, main td, main dd) a { padding-block: 12px; }
   main :is(ul, ol):not([class]) > li:has(.fontes) + li { margin-top: 18px; }
-  main p:has(.fontes) + :is(p, ul, ol) { margin-top: 19px; }
+  main :is(p, ul, ol):has(.fontes, a.etiqueta) + :is(p, ul, ol) { margin-top: 24px; }
   main [data-ficha] ol > li:has(.fontes) + li { margin-top: 22px; }
   [data-ficha] dl > div:has(.fontes) + div:has(.fontes) > * { padding-top: 16px; }
 }

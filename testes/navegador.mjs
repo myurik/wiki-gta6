@@ -71,6 +71,8 @@ for (const [a, l] of Object.entries(dados)) {
 const fatia = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** Nomes que quem está no capítulo "cap" ainda não pode ver. */
 const proibidos = (cap) => [...futuros].filter(([, c]) => c > cap).map(([nome]) => nome);
+/** Títulos de fontes que citam capítulos seguintes. */
+const titulosFuturos = (cap) => dados.fontes.filter((f) => f.capituloMin > cap).map((f) => f.titulo);
 /** Abre todos os avisos, inclusive os que aparecem ao abrir outro. */
 const abrirTudo = () =>
   new Promise((ok) => {
@@ -248,6 +250,17 @@ const conferirCapitulo = async (escolha) => {
       const atributos = [...copia.querySelectorAll('*')].flatMap((e) => [...e.attributes].filter((a) => a.name !== 'class' && a.name !== 'style').map((a) => a.value));
       return { texto: [copia.textContent, ...atributos].join(' '), enderecos: atributos.join(' ').toLowerCase() };
     });
+    // O painel "N fontes" de cada dica à mostra também não entrega nada.
+    const paineis = await p.evaluate(() => {
+      const vistos = new Set();
+      return [...document.querySelectorAll('main .fontes')].filter((b) => !b.closest('.segredo') && !vistos.has(b.dataset.fontes) && vistos.add(b.dataset.fontes)).map((b) => {
+        b.click();
+        const texto = document.querySelector('#painel-fontes').innerHTML;
+        b.click();
+        return texto;
+      }).join(' ');
+    });
+    for (const n of [...nomes, ...titulosFuturos(cap)]) if (paineis.includes(n)) problemas.push(`capítulo ${cap} ${caminho}: o painel de fontes cita um capítulo seguinte: ${n}`);
     if (!escolha) {
       const inicio = await p.evaluate(() => ({ salvo: localStorage.getItem('gta6wiki-capitulo'), rotulo: [...document.querySelectorAll('.chip .rotulo')].filter((r) => r.checkVisibility()).map((r) => r.textContent).join(), pergunta: document.body.innerText.includes('Em que capítulo você está?') }));
       if (inicio.salvo !== null) problemas.push(`primeira visita ${caminho}: salvou o capítulo sozinho`);
@@ -279,6 +292,60 @@ for (const e of entradas) {
     if (e.rota.toLowerCase().includes(fatia(n)) && fatia(n).length > 5) problemas.push(`busca ${quem}: a âncora tem o nome ${n}`);
   }
 }
+
+// Toque e teclado em todas as páginas: cada botão tem 44 px de altura no celular e no tablet, sem outro por cima,
+// e quem anda com Tab sempre vê onde está, sem o topo nem a barra de atalhos na frente.
+const testarAlvos = async (largura, bloco) => {
+  const outro = await nav.newContext({ viewport: { width: largura, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  await outro.addInitScript(() => localStorage.setItem('gta6wiki-capitulo', '6'));
+  const p = await outro.newPage();
+  for (const caminho of bloco) {
+    await p.goto(origem + caminho);
+    await p.evaluate(abrirTudo);
+    const ruins = await p.evaluate(() => {
+      const achados = [];
+      for (const e of document.querySelectorAll('main :is(a[href], button, summary, select), .barra > *, .topo :is(a, button)')) {
+        if (!e.checkVisibility() || e.disabled || e.closest('dialog, [popover]')) continue;
+        if (e.closest('main')) e.scrollIntoView({ block: 'center' });
+        const q = e.getClientRects()[0];
+        const [x, y] = [q.left + q.width / 2, q.top + q.height / 2];
+        const acerta = (d) => e.contains(document.elementFromPoint(x, y + d));
+        let alto = acerta(0) ? 1 : 0;
+        for (const lado of [-1, 1]) for (let d = 1; alto && d < 30 && acerta(d * lado); d++) alto++;
+        // Link no meio de uma frase cresce até onde a linha vizinha deixa.
+        const naFrase = e.tagName === 'A' && getComputedStyle(e).display === 'inline';
+        if (alto < (naFrase ? 30 : 43)) achados.push(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 25)}" ${alto}px`);
+      }
+      return achados;
+    });
+    for (const r of ruins.slice(0, 5)) problemas.push(`toque ${largura}px ${caminho}: alvo pequeno ou coberto: ${r}`);
+  }
+  await outro.close();
+};
+const testarTeclado = async (largura, bloco) => {
+  const outro = await nav.newContext({ viewport: { width: largura, height: 740 }, reducedMotion: 'reduce' });
+  const p = await outro.newPage();
+  for (const caminho of bloco) {
+    await p.goto(origem + caminho);
+    const paradas = await p.evaluate(() => {
+      document.activeElement?.blur();
+      window.ruins = new Set();
+      addEventListener('focusin', ({ target: e }) => requestAnimationFrame(() => {
+        if (document.activeElement !== e) return;
+        const q = e.getClientRects()[0];
+        const a = q && document.elementFromPoint(q.left + Math.min(q.width, innerWidth) / 2, q.top + q.height / 2);
+        if (q?.width > 2 && !(a && (e.contains(a) || a.contains(e) || a.closest('label')?.contains(e)))) ruins.add(`${e.tagName}.${e.className} atrás de ${a?.tagName}.${a?.className}`);
+        const contorno = [e, e.parentElement, ...(e.closest('label')?.querySelectorAll('*') ?? [])].some((x) => getComputedStyle(x).outlineStyle !== 'none');
+        if (!contorno) ruins.add(`${e.tagName}.${e.className} sem contorno`);
+      }));
+      return [...document.querySelectorAll('a[href], button, summary, input, textarea')].filter((e) => e.checkVisibility() && !e.disabled).length;
+    });
+    for (let i = 0; i < paradas; i++) await p.keyboard.press('Tab');
+    for (const r of await p.evaluate(() => [...ruins])) problemas.push(`teclado ${largura}px ${caminho}: ${r}`);
+  }
+  await outro.close();
+};
+tarefas.push(...[360, 768].flatMap((l) => blocos.map((b) => () => testarAlvos(l, b))), ...[360, 1280].flatMap((l) => blocos.map((b) => () => testarTeclado(l, b))));
 
 // Escolha do capítulo: primeira visita sem nada salvo, linha recolhida, "Mostrar", troca pelo cabeçalho e aviso rápido.
 const testarCapitulos = async (largura, tema) => {
@@ -804,6 +871,11 @@ const testarFontes = async (largura, tema) => {
       await fechado('Esc', b);
       if (!(await b.evaluate((e) => e === document.activeElement))) erro('Esc não devolve o foco ao botão');
     }
+    // Fechar e reabrir em seguida, antes de o navegador avisar que fechou.
+    await b.evaluate((e) => { e.click(); document.querySelector('#painel-fontes').hidePopover(); e.click(); });
+    if (!(await painel.isVisible())) erro('fechar e reabrir em seguida não abre o painel');
+    await p.keyboard.press('Escape');
+    await fechado('Esc', b);
     // Códigos: até 10 setas em uma linha só.
     const quebrados = await p.$$eval('.codigo', (l) => l.filter((o) => new Set([...o.children].map((c) => Math.round(c.getBoundingClientRect().top))).size > 1 || o.getBoundingClientRect().right > o.closest('[data-ficha]').getBoundingClientRect().right).length);
     if (quebrados) erro(`${quebrados} códigos em mais de uma linha`);

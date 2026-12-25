@@ -177,7 +177,7 @@ Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto co
 - **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
 
 ## Visual novo (branch `visual-novo`)
-Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo + Inter, claro e escuro, proteção contra spoilers, ids dos checklists, Astro e CSS (sem React nem Tailwind). `PRODUCT.md` tem o público e as regras do produto; `DESIGN.md` descreve o visual antigo e só é refeito na etapa 6.
+Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo + Inter, claro e escuro, proteção contra spoilers, ids dos checklists, Astro e CSS (sem React nem Tailwind). `PRODUCT.md` tem o público e as regras do produto; `DESIGN.md` descreve o visual novo, com os valores de `src/styles/global.css`.
 
 **Regras:** uma etapa por vez. No fim de cada uma, rodar os testes, mostrar antes e depois (PC e 360 px, claro e escuro) e parar. Commit só com aprovação; push só quando o usuário pedir.
 
@@ -189,7 +189,11 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 - [x] 3. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-3/`). Topo e navegação: faixa baixa do pôr do sol com o título nas páginas internas; botão "Nesta página" no celular e atalhos no PC; filtro logo abaixo da abertura, antes dos atalhos; menu lateral rolado até a página atual, sem cortar itens; linha do tempo dos capítulos só na home (5 etapas e "Terminei", sem nomes). Saiu de todas as páginas a faixa "Em que capítulo você está?" com o "Agora não".
 - [x] 4. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-4/`). Home: capa nova; linha do tempo mantida; 4 destaques em cor cheia (Controles, Polícia, Dinheiro e Checklists); 8 grupos com ícone próprio, em linhas compactas. Saíram "Páginas prontas", "Em construção" e, no PC, o menu lateral da home.
 - [x] 5. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-5/`). Checklists: progresso geral no topo, só com números, somando as listas que se fazem uma vez (Primeiras horas, Caçada de easter eggs, Antes de sair do capítulo 2 e Rumo aos 100%: 50 itens). As de uso repetido (`repete` no JSON) têm só o contador delas. "Antes de sair do capítulo 2" fica recolhida até a pessoa chegar lá (`capituloMin`), com as marcas guardadas. "Desmarcar todos os checklists" discreto, no fim da página, com a mesma confirmação e o mesmo "Desfazer". Ids, chave e formato salvos não mudaram.
-- [ ] 6. Conferência: teste completo, antes e depois, e `DESIGN.md` e `.impeccable/design.json` refeitos.
+- [x] 6. **Feita e aprovada em 25/12/2026, testada no iPhone** (cinco páginas em `.capturas/etapa-6/`). Conferência geral das 34 páginas, no PC e em 360 px, em claro e escuro:
+  - Corrigido: 14 links "Ver: Ver" de Colecionáveis agora dizem o destino (o modelo recusa esse título); parêntese e vírgula depois de um botão não caem mais sozinhos na linha de baixo; áreas de toque dos links "Ver", do último botão das fichas, da coluna de fontes no tablet e do "Confirmar" dos easter eggs; o foco do teclado não fica mais atrás da barra de atalhos; o texto do filtro de Colecionáveis cabe no campo; o painel de fontes reabre mesmo com Esc e Espaço em seguida.
+  - Conferido sem mudança: spoilers do capítulo 1 ao 5, "Terminei" e primeira visita (páginas, busca, "Nesta página" e painel de fontes); contraste; rolagem lateral de 320 a 1280 px; versão com `BASE_PATH`; fontes iguais às do site publicado.
+  - `DESIGN.md` e `.impeccable/design.json` refeitos com o visual novo.
+  - O `npm run testar` ganhou três conferências: painel de fontes por capítulo, área de toque (360 e 768 px) e teclado (360 e 1280 px).
 
 **Ajustes pedidos depois da prévia:**
 - [x] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.

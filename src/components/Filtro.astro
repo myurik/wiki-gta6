@@ -10,7 +10,7 @@ const { item } = Astro.props;
 
 <div class="filtro">
   <label class="invisivel" for="filtro">Filtrar {item[1]}</label>
-  <input id="filtro" type="search" autocomplete="off" placeholder={`Filtrar ${item[1]}`} data-um={item[0]} data-varios={item[1]} />
+  <input id="filtro" type="search" autocomplete="off" placeholder={item[1].length > 10 ? 'Filtrar itens' : `Filtrar ${item[1]}`} data-um={item[0]} data-varios={item[1]} />
 </div>
 <p id="filtro-total" role="status"></p>
 

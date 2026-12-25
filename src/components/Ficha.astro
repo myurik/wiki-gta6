@@ -93,6 +93,8 @@ const largo = f.linhas.some((l) => l.rotulo.length > 13 || /\S{9}/.test(l.rotulo
   }
   ol { margin: 0; padding: 8px 12px 8px 32px; border-top: 1px solid var(--linha); max-width: none; }
   .mapa { padding: 4px 12px 8px; }
+  /* A ficha corta o que passa da borda: a última linha dá espaço para a área de toque do botão. */
+  @media (pointer: coarse) { dl > div:last-child dd:has(:global(.fontes)) { padding-bottom: 12px; } }
   @media (min-width: 960px) {
     strong { font-size: var(--texto-4); }
     :global(.etiquetas-embaixo) strong { flex-basis: 100%; }

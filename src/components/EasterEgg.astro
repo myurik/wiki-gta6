@@ -49,4 +49,6 @@ const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${ca
   .detalhes li { margin: 0; padding: 4px 8px; border-radius: var(--canto-p); background: var(--petroleo-claro); font-size: var(--texto-1); font-weight: 600; }
   .detalhes .recompensa { position: relative; background: var(--rosa-claro); color: var(--rosa-texto); }
   p:last-child { margin-bottom: 0; }
+  /* Espaço para a área de toque de 44 px da etiqueta "Confirmar" do título. */
+  @media (pointer: coarse) { h4:has(:global(a.etiqueta)) { margin-bottom: 20px; } }
 </style>
