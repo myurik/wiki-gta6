@@ -34,15 +34,17 @@ const { id, titulo } = Astro.props;
   dialog {
     width: 100%; max-width: 480px; max-height: 88dvh; margin: auto auto 0; padding: 0; overflow-y: auto; overscroll-behavior: contain;
     background: var(--fundo); color: var(--tinta);
-    border: 1px solid var(--linha); border-bottom: 0; border-radius: 20px 20px 0 0;
+    border: 1px solid var(--linha); border-bottom: 0; border-radius: var(--canto) var(--canto) 0 0;
   }
   dialog::backdrop { background: rgb(22 10 18 / 0.6); }
   .dentro { padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); }
   .topo-modal { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-  h2 { margin: 0; font-size: 20px; }
-  .x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+  h2 { margin: 0; font-size: var(--texto-4); }
+  .x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; background: none; border: 0; border-radius: var(--pilula); cursor: pointer; transition: background var(--rapido); }
+  .x:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  @media (hover: hover) { .x:hover:not(:active) { background: var(--rosa-claro); } }
   @media (min-width: 641px) {
-    dialog { margin: auto; border-bottom: 1px solid var(--linha); border-radius: 20px; }
+    dialog { margin: auto; border-bottom: 1px solid var(--linha); border-radius: var(--canto); }
     .dentro { padding: 16px 24px 24px; }
   }
 </style>

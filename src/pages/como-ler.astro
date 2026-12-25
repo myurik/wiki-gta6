@@ -52,8 +52,8 @@ const botoes = (Object.keys(BOTOES) as IdBotao[]).filter((id) => BOTOES[id].ps !
 </Base>
 
 <style>
-  .exemplo { padding: 14px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; }
-  dl { margin: 14px 0; max-width: 70ch; }
+  .exemplo { padding: 12px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); }
+  dl { margin: 12px 0; max-width: 70ch; }
   dl div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 8px; padding: 8px 0; }
   dd { margin: 0; }
   .botoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 0; list-style: none; }

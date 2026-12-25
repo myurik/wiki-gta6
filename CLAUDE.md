@@ -18,7 +18,7 @@ Um site de consulta rápida sobre GTA 6 (lançado em 19/11/2026), em português 
 - Nomes corretos já confirmados: app de câmera **WAiNK**, banco **BuckMe**, item de cura "zombx" (nome ainda a confirmar).
 - Sem spoilers da história principal. Spoilers de missões secundárias e easter eggs ficam atrás de um aviso ou de um botão "mostrar".
 - Checklists precisam continuar salvando no navegador (localStorage), com as mesmas chaves (`gta6wiki-ck`) e ids, para não perder o que já foi marcado.
-- Visual: tema "pôr do sol de Vice City" (rosa `#d62a62`, laranja `#e8632a`, azul-petróleo `#0b7f85`), fontes Archivo + Inter, modo claro e escuro. Precisa funcionar bem com 360 px de largura.
+- Visual: livre para mudar (decisão de 24/12/2026, ver `PRODUCT.md`). O tema atual, "pôr do sol de Vice City" (rosa `#d62a62`, laranja `#e8632a`, azul-petróleo `#0b7f85`, fontes Archivo + Inter), é só referência. Continuam obrigatórios o modo claro e escuro e funcionar bem com 360 px de largura.
 
 ## Direitos autorais e fontes
 - Nunca copiar texto de guias, wikis ou matérias. Reescrever com as próprias palavras e linkar a fonte.

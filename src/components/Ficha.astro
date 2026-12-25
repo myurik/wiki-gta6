@@ -34,13 +34,13 @@ const { valor: f, etiqueta = false, mapa = false } = Astro.props;
 </article>
 
 <style>
-  article { margin: 10px 0; padding: 12px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow-wrap: anywhere; }
+  article { margin: 12px 0; padding: 12px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); overflow-wrap: anywhere; }
   article:target { border-color: var(--petroleo); box-shadow: 0 0 0 3px var(--petroleo-claro); }
-  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  strong { font: 700 18px/1.25 var(--titulo); }
-  .topo span:not([class]) { padding: 1px 9px; border: 1px solid var(--linha); border-radius: 12px; font-size: 14px; font-weight: 600; }
+  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  strong { font: 700 var(--texto-4)/1.25 var(--titulo); }
+  .topo span:not([class]) { padding: 2px 8px; border: 1px solid var(--linha); border-radius: var(--canto-p); font-size: var(--texto-1); font-weight: 600; }
   p { margin: 4px 0 0; }
-  .linhas { margin: 6px 0 0; padding: 0; list-style: none; }
+  .linhas { margin: 8px 0 0; padding: 0; list-style: none; }
   .linhas li { margin: 4px 0; }
   ol { margin: 8px 0 0; }
 </style>

@@ -140,24 +140,26 @@ const atalhos = [
   .topo {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    height: var(--topo); padding: 0 var(--margem);
+    height: var(--topo); padding: 0 var(--lado);
     background: var(--fundo); border-bottom: 1px solid var(--linha);
   }
-  .logo { font: 800 20px/1 var(--titulo); color: var(--tinta); text-decoration: none; padding: 12px 0; }
+  .logo { font: 800 var(--texto-4)/1 var(--titulo); color: var(--tinta); text-decoration: none; padding: 13px 0; }
   .logo span { color: var(--rosa-texto); }
   .botao-tema {
     display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0;
-    font-size: 14px; font-weight: 600; cursor: pointer; background: none; border: 0; border-radius: 999px;
+    font-size: var(--texto-2); font-weight: 600; cursor: pointer; background: none; border: 0; border-radius: var(--pilula);
+    transition: background var(--rapido), border-color var(--rapido), transform var(--rapido);
   }
+  .botao-tema:active { background: var(--rosa-claro); transform: scale(0.97); }
   /* No celular, só o ícone: meio a meio = automático, sol = claro, lua = escuro. No PC, só o texto. */
   .texto-tema, .i-claro, .i-escuro { display: none; }
   :global([data-tema='claro']) .i-claro, :global([data-tema='escuro']) .i-escuro { display: inline; }
   :global([data-tema]) .i-auto { display: none; }
   .busca-topo { display: none; }
-  .corpo { max-width: 1200px; margin: 0 auto; padding: 24px var(--margem) 48px; }
+  .corpo { padding: 24px var(--lado) 48px; }
   .lateral { display: none; }
-  footer { border-top: 1px solid var(--linha); padding: 20px var(--margem) 96px; color: var(--suave); font-size: 14px; }
-  footer p { margin: 0 auto; max-width: 1200px; }
+  footer { border-top: 1px solid var(--linha); padding: 20px var(--lado) 96px; color: var(--suave); font-size: var(--texto-1); }
+  footer p { margin: 0; max-width: none; }
 
   .barra {
     position: fixed; inset: auto 0 0; z-index: 20; display: flex;
@@ -165,38 +167,49 @@ const atalhos = [
     padding-bottom: env(safe-area-inset-bottom);
   }
   .barra > * {
-    flex: 1; display: grid; place-items: center; min-height: 56px; padding: 0 4px;
+    flex: 1 1 auto; display: grid; place-items: center; min-height: 56px; padding: 0 6px;
     background: none; border: 0; border-top: 3px solid transparent;
-    color: var(--tinta); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+    color: var(--tinta); font-size: var(--texto-1); font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: background var(--rapido);
   }
+  .barra > :active { background: var(--rosa-claro); }
   .barra [aria-current] { color: var(--rosa-texto); border-top-color: var(--rosa); }
   .barra > :focus-visible { outline-offset: -4px; }
 
   dialog {
     width: 100%; max-width: 480px; max-height: 85dvh; margin: auto auto 0; padding: 0 16px 24px;
     background: var(--fundo); color: var(--tinta);
-    border: 1px solid var(--linha); border-bottom: 0; border-radius: 20px 20px 0 0;
+    border: 1px solid var(--linha); border-bottom: 0; border-radius: var(--canto) var(--canto) 0 0;
   }
   dialog::backdrop { background: rgb(22 10 18 / 0.6); }
   .menu-topo {
     position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
     padding: 12px 0; background: var(--fundo);
   }
-  .menu-topo strong { font: 800 20px/1 var(--titulo); }
+  .menu-topo strong { font: 800 var(--texto-4)/1 var(--titulo); }
   .menu-topo button {
     min-height: 44px; padding: 0 16px; font-weight: 600; cursor: pointer;
-    background: var(--rosa-claro); border: 0; border-radius: 999px;
+    font-size: var(--texto-2); background: var(--rosa-claro); border: 0; border-radius: var(--pilula);
+    transition: background var(--rapido), transform var(--rapido);
+  }
+  .menu-topo button:active { background: color-mix(in srgb, var(--rosa) 22%, var(--rosa-claro)); transform: scale(0.97); }
+
+  @media (hover: hover) {
+    .botao-tema:hover, .barra > :hover { background: var(--rosa-claro); }
+    .menu-topo button:hover:not(:active) { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
   }
 
   @media (min-width: 960px) {
     .corpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 32px; }
     .lateral {
-      display: block; position: sticky; top: calc(var(--topo) + 24px); align-self: start;
+      display: block; margin-left: -12px; /* o texto do menu começa na mesma linha do logo */
+      position: sticky; top: calc(var(--topo) + 24px); align-self: start;
       max-height: calc(100dvh - var(--topo) - 48px); overflow-y: auto;
     }
     .barra { display: none; }
     .busca-topo { display: block; flex: 0 1 420px; }
-    .botao-tema { width: auto; margin: 0; padding: 0 14px; background: var(--painel); border: 1px solid var(--linha); }
+    .botao-tema { width: auto; margin: 0; padding: 0 16px; background: var(--painel); border: 1px solid var(--borda); }
+    .botao-tema:hover, .botao-tema:active { background: var(--rosa-claro); border-color: var(--rosa); }
     .botao-tema svg { display: none; }
     .texto-tema { display: inline; }
     footer { padding-bottom: 24px; }

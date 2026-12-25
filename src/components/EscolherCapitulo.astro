@@ -77,10 +77,12 @@ const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
 <style>
   .escolha { margin-left: auto; }
   .chip {
-    display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px;
-    background: var(--painel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 999px;
-    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px;
+    background: var(--painel); color: var(--tinta); border: 1px solid var(--borda); border-radius: var(--pilula);
+    font-size: var(--texto-2); font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: background var(--rapido), border-color var(--rapido), transform var(--rapido);
   }
+  .chip:active { background: var(--rosa-claro); border-color: var(--rosa); transform: scale(0.97); }
   .rotulo { display: none; }
   /* Sem escolha salva, o rótulo é o do capítulo 1. */
   :global(html:not([data-capitulo])) .rotulo[data-v='1'],
@@ -92,29 +94,36 @@ const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
   :global(html[data-capitulo='6']) .rotulo[data-v='6'] { display: inline; }
 
   [popover] {
-    position: fixed; inset: calc(var(--topo) - 4px) var(--margem) auto auto; margin: 0;
+    position: fixed; inset: calc(var(--topo) - 4px) var(--lado) auto auto; margin: 0;
     width: 230px; padding: 6px; background: var(--painel); color: var(--tinta);
-    border: 1px solid var(--linha); border-radius: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+    border: 1px solid var(--linha); border-radius: var(--canto); box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
   }
-  [popover] p { margin: 6px 10px 4px; color: var(--suave); font-size: 13px; font-weight: 600; }
+  [popover] p { margin: 8px 12px 4px; color: var(--suave); font-size: var(--texto-1); font-weight: 600; }
   [popover] .nota { margin-top: 8px; font-weight: 400; }
   [popover] button {
     display: block; width: 100%; min-height: 44px; padding: 0 12px; text-align: left;
-    background: none; color: inherit; border: 0; border-radius: 10px; font-size: 15px; cursor: pointer;
+    background: none; color: inherit; border: 0; border-radius: var(--canto-p); font-size: var(--texto-2); cursor: pointer;
+    transition: background var(--rapido);
   }
-  [popover] button:hover { background: var(--rosa-claro); }
+  [popover] button:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
   [popover] button[aria-pressed='true'] { color: var(--rosa-texto); font-weight: 700; }
   [popover] button[aria-pressed='true']::after { content: ' ✓'; }
 
   /* Faixa só para quem ainda não escolheu, com JavaScript ligado e sem "Agora não" nesta visita. */
-  .faixa { display: none; padding: 10px var(--margem); background: var(--rosa-claro); }
+  .faixa { display: none; padding: 12px var(--lado); background: var(--rosa-claro); }
   :global(html.js:not([data-cap-salvo]):not([data-faixa-fechada])) .faixa { display: block; }
-  .faixa p { margin: 0 auto 8px; max-width: 1200px; font-size: 15px; font-weight: 600; }
-  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1200px; margin: 0 auto; }
+  .faixa p { margin: 0 0 8px; max-width: none; font-size: var(--texto-2); font-weight: 600; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
   .opcoes button {
     min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--painel); color: var(--tinta);
-    border: 1px solid var(--linha); border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--borda); border-radius: var(--pilula); font-size: var(--texto-2); font-weight: 600; cursor: pointer;
+    transition: border-color var(--rapido), color var(--rapido), transform var(--rapido);
   }
+  .opcoes button:active { border-color: var(--rosa); transform: scale(0.95); }
   .opcoes .agora-nao { background: none; border-color: transparent; color: var(--tinta); font-weight: 400; text-decoration: underline; }
-  @media (min-width: 960px) { .escolha { margin-left: auto; margin-right: -4px; } }
+  @media (hover: hover) {
+    .chip:hover { background: var(--rosa-claro); border-color: var(--rosa); }
+    [popover] button:hover:not(:active) { background: var(--rosa-claro); }
+    .opcoes button:hover { border-color: var(--rosa); color: var(--rosa-texto); }
+  }
 </style>

@@ -30,19 +30,22 @@ const { nome, linha, id, ancora } = Astro.props;
 </script>
 
 <style>
-  details { margin: 10px 0; }
+  details { margin: 12px 0; }
   details[open] { background-image: none; border-style: solid; }
   div:target > details { box-shadow: 0 0 0 3px var(--segredo); }
-  summary { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; list-style: none; border-radius: 16px; }
+  summary { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; list-style: none; border-radius: var(--canto); }
   summary::-webkit-details-marker { display: none; }
   summary:focus-visible { outline-color: var(--segredo); }
   .nomes { flex: 1; display: grid; gap: 2px; }
   strong { color: var(--segredo-texto); line-height: 1.35; }
-  .linha { color: var(--suave); font-size: 14px; line-height: 1.4; }
+  .linha { color: var(--suave); font-size: var(--texto-1); line-height: 1.4; }
   .acao {
-    flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 14px;
-    border-radius: 999px; background: var(--segredo); color: var(--segredo-sobre); font-size: 14px; font-weight: 700;
+    flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: var(--pilula); background: var(--segredo); color: var(--segredo-sobre); font-size: var(--texto-2); font-weight: 700;
+    transition: background var(--rapido);
   }
+  summary:active .acao { background: color-mix(in srgb, var(--segredo) 78%, var(--tinta)); }
+  @media (hover: hover) { summary:hover:not(:active) .acao { background: color-mix(in srgb, var(--segredo) 88%, var(--tinta)); } }
   .esconder, [open] .mostrar { display: none; }
   [open] .esconder { display: inline; }
   /* Aberto: o arco do cadeado gira. */

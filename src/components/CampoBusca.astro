@@ -17,10 +17,12 @@ const { id } = Astro.props;
 </form>
 
 <style>
-  form { position: relative; display: flex; width: 100%; background: var(--painel); border: 1px solid var(--linha); border-radius: 999px; }
+  form { position: relative; display: flex; width: 100%; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--pilula); transition: border-color var(--rapido); }
   form:focus-within { border-color: var(--rosa); outline: 2px solid var(--rosa); }
   /* 16 px evita o zoom automático do iPhone. */
-  input { flex: 1; min-height: 46px; padding: 0 4px 0 18px; border: 0; background: none; color: inherit; font: 16px/1.4 var(--corpo); outline: 0; }
+  input { flex: 1; min-height: 46px; padding: 0 4px 0 18px; border: 0; background: none; color: inherit; font: var(--texto-3)/1.4 var(--corpo); outline: 0; }
   input::placeholder { color: var(--suave); opacity: 1; }
-  button { flex: none; display: grid; place-items: center; width: 48px; padding: 0; background: none; border: 0; border-radius: 999px; color: var(--rosa-texto); cursor: pointer; }
+  button { flex: none; display: grid; place-items: center; width: 48px; padding: 0; background: none; border: 0; border-radius: var(--pilula); color: var(--rosa-texto); cursor: pointer; transition: background var(--rapido); }
+  button:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  @media (hover: hover) { form:hover { border-color: var(--rosa); } button:hover:not(:active) { background: var(--rosa-claro); } }
 </style>

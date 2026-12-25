@@ -22,20 +22,23 @@ const aviso = nivel === 'historia' ? 'Spoiler da história principal' : 'Spoiler
 </script>
 
 <style>
-  details { margin: 14px 0; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }
+  details { margin: 12px 0; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); }
   .historia { border-color: var(--rosa); }
   summary {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 16px; cursor: pointer; list-style: none; border-radius: 16px;
+    padding: 12px 16px; cursor: pointer; list-style: none; border-radius: var(--canto);
   }
   summary::-webkit-details-marker { display: none; }
   .nomes { display: grid; }
-  .aviso { color: var(--suave); font-size: 13px; font-weight: 600; }
+  .aviso { color: var(--suave); font-size: var(--texto-1); font-weight: 600; }
   .historia .aviso { color: var(--rosa-texto); }
   .acao {
     flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 16px;
-    border-radius: 999px; background: var(--rosa-claro); font-size: 14px; font-weight: 600;
+    border-radius: var(--pilula); background: var(--rosa-claro); font-size: var(--texto-2); font-weight: 600;
+    transition: background var(--rapido);
   }
+  summary:active .acao { background: color-mix(in srgb, var(--rosa) 22%, var(--rosa-claro)); }
+  @media (hover: hover) { summary:hover:not(:active) .acao { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); } }
   .esconder, [open] .mostrar { display: none; }
   [open] .esconder { display: inline; }
   .dentro { padding: 4px 16px 12px; }

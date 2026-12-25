@@ -19,5 +19,5 @@ const href = destino ? await rotaSegura(destino.rota) : '';
 {destino && existe(rota) && <>{' '}<a href={url(href)}>Ver: <Texto valor={destino.titulo} /></a></>}
 
 <style>
-  a { font-size: 0.93em; font-weight: 600; }
+  a { font-size: var(--texto-2); font-weight: 600; }
 </style>

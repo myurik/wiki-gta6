@@ -184,7 +184,7 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 **Prévia aprovada em 25/12/2026:** `.capturas/previa-visual/` (`previa-visual.html` abre no navegador). A pasta não vai para o git. **Cuidado:** `npm run testar` apaga `.capturas/` inteira. Para manter a prévia, rodar com `CAPTURAS=.capturas/testes`.
 
 **Plano em 6 etapas:**
-- [ ] 1. Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
+- [x] 1. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-1/`; valores em `src/styles/global.css`). Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
 - [ ] 2. Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
 - [ ] 3. Topo e navegação: faixa baixa do pôr do sol nas páginas internas, sem empurrar o conteúdo no celular; "Nesta página" no celular; filtro perto do topo; menu lateral mostrando a página atual; linha do tempo dos capítulos (5 etapas e "Terminei", sem nomes).
 - [ ] 4. Home: capa, linha do tempo, 4 destaques (Controles, Polícia, Dinheiro e Checklists) e 8 grupos com ícone próprio, em linhas compactas. Sem menu lateral na home do PC.
