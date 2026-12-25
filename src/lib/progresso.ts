@@ -41,12 +41,14 @@ export function marcar(ids: string[], valor: boolean): boolean {
   return true;
 }
 
-/** Nome e ids de cada checklist da página aberta. */
-export const listasDaPagina = () =>
-  [...document.querySelectorAll<HTMLElement>('[data-lista]')].map((l) => ({
-    nome: l.dataset.lista!,
-    ids: [...l.querySelectorAll('input')].map((c) => c.id),
-  }));
+/** Nome e ids de cada checklist da página aberta, na ordem, inclusive os recolhidos por capítulo (ficam em <template>). */
+export const listasDaPagina = () => {
+  const listas = [...document.querySelectorAll<HTMLElement>('[data-lista], template.depois')].flatMap((e) =>
+    e instanceof HTMLTemplateElement ? [...e.content.querySelectorAll<HTMLElement>('[data-lista]')] : [e],
+  );
+  // A lista já liberada aparece duas vezes: no <template> e na página.
+  return [...new Map(listas.map((l) => [l.dataset.lista!, [...l.querySelectorAll('input')].map((c) => c.id)]))].map(([nome, ids]) => ({ nome, ids }));
+};
 
 export const contar = (n: number) => `${n} ${n === 1 ? 'item' : 'itens'}`;
 

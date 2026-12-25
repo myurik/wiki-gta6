@@ -48,7 +48,9 @@ const itens = await Promise.all(
     gravar(tudo);
   };
 
-  for (const lista of document.querySelectorAll<HTMLElement>('[data-lista]')) {
+  /** Listas ligadas, com a função que lê as marcas de novo. As que saíram da página (troca de capítulo) são esquecidas. */
+  const ligadas = new Map<HTMLElement, () => void>();
+  const ligar = (lista: HTMLElement) => {
     const caixas = [...lista.querySelectorAll<HTMLInputElement>('input')];
     const feitos = lista.querySelector('[data-feitos]')!;
     const botao = lista.querySelector<HTMLButtonElement>('[data-desmarcar]')!;
@@ -59,6 +61,7 @@ const itens = await Promise.all(
       feitos.textContent = `${n} de ${caixas.length}`;
       botao.textContent = desfazer.length ? 'Desfazer' : 'Desmarcar tudo';
       botao.disabled = !n && !desfazer.length;
+      document.dispatchEvent(new Event('contagem')); // atualiza o total do topo (ProgressoGeral.astro)
     };
     const carregar = () => {
       const salvo = ler();
@@ -81,27 +84,37 @@ const itens = await Promise.all(
       salvar(caixas);
       mostrar();
     });
-    addEventListener('storage', (e) => {
-      if (e.key === CHAVE || e.key === null) carregar();
-    });
+    ligadas.set(lista, carregar);
     carregar();
-  }
+  };
+  const ligarNovas = () => {
+    for (const l of ligadas.keys()) if (!l.isConnected) ligadas.delete(l);
+    for (const l of document.querySelectorAll<HTMLElement>('[data-lista]')) if (!ligadas.has(l)) ligar(l);
+  };
+  addEventListener('storage', (e) => {
+    if (e.key === CHAVE || e.key === null) ligadas.forEach((carregar) => carregar());
+  });
+  // Uma lista de capítulo futuro só nasce quando a pessoa chega lá ou toca em "Mostrar" (escolha-capitulo.ts).
+  document.addEventListener('apareceu', ligarNovas);
+  ligarNovas();
 </script>
 
 <style>
-  .lista { margin: 12px 0; padding: 8px; background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; }
+  .lista { margin: 12px 0; padding: 8px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); }
   .cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 4px 12px; }
-  .cabeca p { margin: 0; color: var(--suave); font-size: 15px; font-weight: 600; }
+  .cabeca p { margin: 0; color: var(--suave); font-size: var(--texto-2); font-weight: 600; }
   button {
-    min-height: 44px; padding: 0 14px; background: none; border: 0; border-radius: 999px;
-    color: var(--rosa-texto); font-size: 14px; font-weight: 600; cursor: pointer;
+    min-height: 44px; padding: 0 16px; background: none; border: 0; border-radius: var(--pilula);
+    color: var(--rosa-texto); font-size: var(--texto-2); font-weight: 600; cursor: pointer; transition: background var(--rapido);
   }
   button:disabled { visibility: hidden; }
   ul { margin: 0; padding: 0; list-style: none; max-width: none; }
   li { display: flex; align-items: center; margin: 0; border-top: 1px solid var(--linha); }
   li:has(:target) { background: var(--petroleo-claro); }
-  label { flex: 1; display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 12px; cursor: pointer; }
+  label { flex: 1; display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 12px; border-radius: var(--canto-p); cursor: pointer; transition: background var(--rapido); }
   input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--rosa); cursor: pointer; }
   input:checked + span { color: var(--suave); text-decoration: line-through; }
-  a { flex: none; display: grid; place-items: center; min-width: 48px; min-height: 48px; font-size: 14px; font-weight: 600; }
+  a { flex: none; display: grid; place-items: center; min-width: 48px; min-height: 48px; border-radius: var(--canto-p); font-size: var(--texto-2); font-weight: 600; transition: background var(--rapido); }
+  label:active, a:active, button:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  @media (hover: hover) { label:hover:not(:active), a:hover:not(:active), button:hover:not(:active) { background: var(--rosa-claro); } }
 </style>

@@ -5,7 +5,9 @@ import Base from './Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
 import Bloco from '../components/Bloco.astro';
 import Depois from '../components/Depois.astro';
+import Filtro from '../components/Filtro.astro';
 import Item from '../components/Item.astro';
+import NestaPagina from '../components/NestaPagina.astro';
 import Situacao from '../components/Situacao.astro';
 import Spoiler from '../components/Spoiler.astro';
 import MapaExterno from '../components/MapaExterno.astro';
@@ -15,20 +17,24 @@ interface Props {
   /** Itens do slot que também contam no aviso de revisão. */
   outros?: { status: string }[];
   /** Seções que vêm no slot "fim" e também entram nos atalhos do topo. */
-  atalhos?: { id: string; nome: string }[];
+  atalhos?: { id: string; nome: string; quantos?: string }[];
+  /** Seções do slot principal, que vêm antes das do guia. */
+  antes?: { id: string; nome: string; quantos?: string }[];
+  /** Singular e plural das fichas, quando a página tem filtro. */
+  filtro?: readonly [string, string] | undefined;
 }
-const { id, outros = [], atalhos = [] } = Astro.props;
+const { id, outros = [], atalhos = [], antes = [], filtro } = Astro.props;
 const entrada = await getEntry('guias', id);
 if (!entrada) throw new Error(`Guia não cadastrado em src/data/guias.json: ${id}`);
 const guia = entrada.data;
-const links = [...guia.secoes, ...atalhos];
+const todas = [...antes, ...guia.secoes.map((s) => ({ id: s.id, nome: s.nome })), ...atalhos];
+const partes = todas.length > 2 ? todas : [];
 ---
 
 <Base titulo={guia.nome} descricao={guia.descricao}>
-  <h1>{guia.nome}</h1>
   {guia.abre.map((f) => <p class="abre"><Item valor={f} /></p>)}
   <AvisoRevisao itens={[...outros, ...guia.secoes]} />
-  {links.length > 2 && <ul class="atalhos">{links.map((s) => <li><a href={`#${s.id}`}>{s.nome}</a></li>)}</ul>}
+  {(partes.length > 0 || filtro) && <NestaPagina partes={partes}>{filtro && <Filtro item={filtro} />}</NestaPagina>}
   <slot />
   {
     guia.secoes.map((s) => (

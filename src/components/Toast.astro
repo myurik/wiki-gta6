@@ -18,14 +18,16 @@
   #toast {
     position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom));
     display: flex; align-items: center; gap: 4px; max-width: 480px; margin: 0 auto; padding: 4px 4px 4px 16px;
-    background: var(--tinta); color: var(--fundo); border-left: 6px solid var(--petroleo); border-radius: 14px;
+    background: var(--tinta); color: var(--fundo); border-left: 6px solid var(--petroleo); border-radius: var(--canto);
     box-shadow: 0 8px 28px rgb(0 0 0 / 0.35); animation: subir 0.2s ease-out;
   }
   #toast[hidden] { display: none; }
   #toast[data-tipo='erro'] { border-left-color: var(--rosa); }
-  p { flex: 1; margin: 0; padding: 8px 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
-  button { flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 10px; cursor: pointer; }
-  .acao { color: light-dark(#ff9dba, #b81d50); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  p { flex: 1; margin: 0; padding: 8px 0; font-size: var(--texto-2); font-weight: 600; line-height: 1.4; }
+  button { flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: var(--canto-p); cursor: pointer; transition: background var(--rapido); }
+  button:active { background: color-mix(in srgb, var(--fundo) 22%, transparent); }
+  @media (hover: hover) { button:hover:not(:active) { background: color-mix(in srgb, var(--fundo) 12%, transparent); } }
+  .acao { color: light-dark(#ff9dba, #b81d50); font-size: var(--texto-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .acao[hidden] { display: none; }
   .fechar { display: grid; place-items: center; padding: 0; }
   button:focus-visible { outline-color: currentColor; outline-offset: -3px; }

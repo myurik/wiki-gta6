@@ -1,0 +1,93 @@
+---
+// Partes da página, logo abaixo da abertura. No celular, um botão "Nesta página" que abre a lista; no PC, os atalhos
+// ficam à vista. O filtro (slot) vem antes dos atalhos, para quem usa o teclado chegar logo nele.
+interface Props {
+  partes: { id: string; nome: string; quantos?: string | undefined }[];
+}
+const { partes } = Astro.props;
+---
+
+<div class="barra-lista">
+  {
+    partes.length > 0 && (
+      <div class="nesta">
+        <button type="button" popovertarget="nesta-pagina">
+          Nesta página
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+        </button>
+        <nav id="nesta-pagina" popover aria-label="Nesta página">
+          <ul>{partes.map((p) => <li><a href={`#${p.id}`}>{p.nome}{p.quantos && <small>{p.quantos}</small>}</a></li>)}</ul>
+        </nav>
+      </div>
+    )
+  }
+  <slot />
+</div>
+{partes.length > 0 && <nav class="partes" aria-label="Nesta página"><ul class="atalhos">{partes.map((p) => <li><a href={`#${p.id}`}>{p.nome}</a></li>)}</ul></nav>}
+
+<script>
+  const lista = document.querySelector<HTMLElement>('#nesta-pagina');
+  if (lista) {
+    const botao = document.querySelector<HTMLElement>('[popovertarget="nesta-pagina"]')!;
+    lista.addEventListener('toggle', (e) => {
+      if ((e as ToggleEvent).newState !== 'open') return;
+      // Abaixo do botão, ou acima quando há mais espaço. Se não couber tudo, a última linha aparece pela metade.
+      lista.style.cssText = 'position: absolute; inset: auto; margin: 0;';
+      const r = botao.getBoundingClientRect();
+      const barra = document.querySelector('.barra')!.getBoundingClientRect().top;
+      const topo = document.querySelector('.topo')!.getBoundingClientRect().bottom;
+      const [abaixo, acima] = [barra - r.bottom - 14, r.top - topo - 14];
+      const espaco = Math.max(abaixo, acima);
+      if (lista.offsetHeight > espaco) lista.style.maxHeight = `${Math.floor((espaco - 14) / 44 - 0.5) * 44 + 30}px`;
+      lista.style.left = `${r.left}px`;
+      lista.style.top = `${scrollY + (abaixo >= acima || lista.offsetHeight <= abaixo ? r.bottom + 6 : r.top - lista.offsetHeight - 6)}px`;
+      lista.scrollTop = 0;
+    });
+    lista.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) lista.hidePopover();
+    });
+    // Sair da lista com Tab também fecha.
+    lista.addEventListener('focusout', (e) => {
+      const para = e.relatedTarget as Node | null;
+      if (para && para !== botao && !lista.contains(para)) lista.hidePopover();
+    });
+  }
+</script>
+
+<style>
+  .barra-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .nesta { flex: none; }
+  button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px 0 14px;
+    background: var(--painel); color: var(--tinta); border: 1px solid var(--borda); border-radius: var(--pilula);
+    font-size: var(--texto-2); font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background var(--rapido), border-color var(--rapido), transform var(--rapido);
+  }
+  button:active { background: var(--rosa-claro); border-color: var(--rosa); transform: scale(0.97); }
+  .nesta:has(:popover-open) button { background: var(--rosa-claro); border-color: var(--rosa); }
+  .nesta:has(:popover-open) button svg { transform: rotate(180deg); }
+  [popover] {
+    width: min(300px, calc(100vw - 32px)); padding: 6px; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--painel); color: var(--tinta); border: 1px solid var(--linha); border-radius: var(--canto); box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+  }
+  [popover] ul { margin: 0; padding: 0; list-style: none; }
+  [popover] li { margin: 0; }
+  [popover] a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; border-radius: var(--canto-p);
+    color: var(--tinta); font-size: var(--texto-2); font-weight: 600; line-height: 1.3; text-decoration: none; transition: background var(--rapido);
+  }
+  [popover] a:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  [popover] a:focus-visible { outline-offset: -3px; }
+  small { flex: none; color: var(--suave); font-size: var(--texto-1); font-weight: 400; }
+  .partes { display: none; }
+  .partes .atalhos { margin: 12px 0 0; }
+  @media (hover: hover) {
+    button:hover { background: var(--rosa-claro); border-color: var(--rosa); }
+    [popover] a:hover:not(:active) { background: var(--rosa-claro); }
+  }
+  @media (min-width: 960px) {
+    .nesta, .barra-lista:not(:has(.filtro)) { display: none; }
+    .barra-lista:not(:has(.filtro)) + .partes .atalhos { margin-top: 16px; }
+    .partes { display: block; }
+  }
+</style>

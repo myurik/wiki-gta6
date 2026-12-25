@@ -1,0 +1,92 @@
+---
+// Linha do tempo da home: 5 capítulos e "Terminei", sem nomes. Faz o mesmo que o seletor "Cap. 1" do cabeçalho,
+// e os dois andam juntos. O script inline marca o capítulo salvo antes de desenhar, para a linha não piscar.
+import { FIM } from '../lib/capitulos.ts';
+
+const opcoes = [1, 2, 3, 4, 5, FIM];
+---
+
+<div class="linha-do-tempo" id="linha-do-tempo">
+  <p class="pergunta" id="pergunta-capitulo">Em que capítulo você está?</p>
+  <div class="etapas" role="radiogroup" aria-labelledby="pergunta-capitulo">
+    {
+      opcoes.map((n) => (
+        <label>
+          <input type="radio" name="capitulo" value={n} checked={n === 1} autocomplete="off" aria-label={n === FIM ? 'Terminei o jogo' : `Capítulo ${n}`} />
+          <span class="ponto" aria-hidden="true">{n === FIM ? 'Terminei' : n}</span>
+        </label>
+      ))
+    }
+  </div>
+  <p class="nota"><span class="ate">O que vem depois fica recolhido.</span><span class="tudo">Nada fica recolhido.</span></p>
+</div>
+<script is:inline>
+  {
+    const cap = document.documentElement.dataset.capitulo;
+    if (cap) document.querySelector(`#linha-do-tempo [value="${cap}"]`).checked = true;
+  }
+</script>
+
+<script>
+  import { avisoDaTroca, lerCapitulo, salvarCapitulo } from '../lib/escolha-capitulo.ts';
+  import { mostrarToast } from '../lib/toast.ts';
+
+  const linha = document.querySelector<HTMLElement>('#linha-do-tempo');
+  if (linha) {
+    const marcar = () => {
+      linha.querySelector<HTMLInputElement>(`[value="${lerCapitulo()}"]`)!.checked = true;
+    };
+    linha.addEventListener('change', (e) => {
+      const cap = Number((e.target as HTMLInputElement).value);
+      salvarCapitulo(cap);
+      mostrarToast(avisoDaTroca(cap));
+    });
+    // Trocou no cabeçalho, ou voltou para a página pelo navegador.
+    addEventListener('capitulo', marcar);
+    addEventListener('pageshow', marcar);
+  }
+</script>
+
+<style>
+  .linha-do-tempo { padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
+  p { margin: 0; }
+  .pergunta { font-size: var(--texto-2); font-weight: 600; }
+  .nota { color: var(--suave); font-size: var(--texto-1); }
+  .tudo, :global(html[data-capitulo='6']) .ate { display: none; }
+  :global(html[data-capitulo='6']) .tudo { display: inline; }
+
+  /* Cada etapa tem 44 px de toque ou mais. O círculo fica no começo da etapa, a 6 px da borda: com o recuo da linha,
+     o primeiro encosta na margem da página em qualquer largura. */
+  .etapas { display: flex; align-items: center; margin-left: -6px; }
+  label { position: relative; flex: 1 1 0; display: grid; place-items: center start; min-width: 44px; padding-left: 6px; height: 48px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  label:last-child { flex: none; padding-left: 12px; }
+  .ponto {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px;
+    background: var(--painel); border: 2px solid var(--borda); border-radius: 50%; font-size: var(--texto-2); font-weight: 700; line-height: 1;
+    transition: background var(--rapido), border-color var(--rapido), transform var(--rapido);
+  }
+  label:last-child .ponto { width: auto; padding: 0 12px; border-radius: var(--pilula); }
+  /* O trilho liga cada etapa à anterior. O da última vem em dois pedaços, porque ela é mais larga. */
+  label:not(:first-child)::before, label:nth-last-child(2)::after { content: ''; position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--borda); }
+  label:not(:first-child)::before { right: calc(100% - 22px); width: 100%; }
+  label:last-child::before { right: auto; left: 0; width: 14px; }
+  label:nth-last-child(2)::after { left: 22px; right: 0; }
+  label:has(:checked)::before, label:has(~ label :checked)::before, label:has(+ label:last-child :checked)::after { background: var(--rosa); }
+  label:has(~ label :checked) .ponto { background: var(--rosa-claro); border-color: var(--rosa); color: var(--rosa-texto); }
+  :checked + .ponto { background: var(--rosa); border-color: var(--rosa); color: light-dark(#fff, #160f13); outline: 3px solid var(--rosa-claro); }
+  input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  input:focus-visible + .ponto { outline: 3px solid var(--rosa); outline-offset: 3px; }
+  label:active .ponto { transform: scale(0.92); }
+  @media (hover: hover) { label:hover :not(:checked) + .ponto { background: var(--rosa-claro); border-color: var(--rosa); } }
+  @media (max-width: 349px) {
+    label:last-child { padding-left: 0; }
+    label:last-child .ponto { padding: 0 6px; font-size: var(--texto-1); }
+    label:last-child::before { display: none; }
+  }
+  @media (min-width: 960px) {
+    .linha-do-tempo { display: grid; grid-template: 'p e' auto 'n e' auto / auto minmax(0, 560px); justify-content: space-between; column-gap: 32px; padding-bottom: 20px; }
+    .pergunta { grid-area: p; align-self: end; font-size: var(--texto-3); }
+    .nota { grid-area: n; }
+    .etapas { grid-area: e; align-self: center; }
+  }
+</style>

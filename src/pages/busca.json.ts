@@ -150,7 +150,10 @@ export async function GET() {
 
   for (const l of await listar('checklists')) {
     if (l.spoiler) incluir('/checklists/', undefined, { titulo: l.nome, aviso: l.spoiler }, `lista-${l.id}`);
-    else for (const i of l.itens) incluir('/checklists/', l.nome, { titulo: semMarcas(i.texto) }, i.id);
+    else {
+      const futuro = l.capituloMin ? { cap: l.capituloMin, futuro: true as const, neutro: { titulo: 'Item de uma lista que você ainda não alcançou' } } : {};
+      for (const i of l.itens) incluir('/checklists/', l.nome, { titulo: semMarcas(i.texto), ...futuro }, i.id);
+    }
   }
   for (const d of await listar('duvidas')) {
     if (d.spoiler !== 'nenhum') continue;

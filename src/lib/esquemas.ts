@@ -151,6 +151,10 @@ export const checklist = z.strictObject({
   id: z.string().regex(/^[a-z]$/),
   nome: z.string().min(1),
   spoiler: comSpoiler.optional(),
+  /** Lista de uso repetido, como a rotina do dia: tem só o contador dela, sem entrar no progresso geral. */
+  repete: z.literal(true).optional(),
+  /** Fica recolhida para quem ainda não chegou a este capítulo. O nome da lista aparece: não pode entregar nada. */
+  capituloMin: z.number().int().min(2).max(6).optional(),
   itens: z
     .array(
       z.strictObject({
@@ -169,7 +173,8 @@ export const pontoAberto = z
   .superRefine(regrasComuns);
 
 const ver = z
-  .strictObject({ titulo: z.string().min(1), rota: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/) })
+  // O link já começa com "Ver:". O título diz para onde ele leva.
+  .strictObject({ titulo: z.string().min(1).refine((t) => t !== 'Ver', 'Diga para onde o link leva'), rota: z.string().regex(/^\/[a-z0-9/-]+\/(#[a-z0-9-]+)?$/) })
   .optional();
 
 /** Fato com link opcional para outra parte do site. */

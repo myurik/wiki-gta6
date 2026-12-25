@@ -21,16 +21,19 @@ import { url } from '../lib/url.ts';
 }
 
 <style>
-  .grupo { margin-bottom: 14px; }
-  p { margin: 0 0 2px 12px; color: var(--suave); font-size: 13px; font-weight: 700; }
+  .grupo { margin-bottom: 16px; }
+  p { margin: 0 0 2px 12px; color: var(--suave); font-size: var(--texto-1); font-weight: 700; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin: 0; }
   a {
     display: flex; align-items: center; min-height: 44px; padding: 4px 12px;
-    border-radius: 10px; color: var(--tinta); font-size: 15px; font-weight: 600; text-decoration: none;
+    border-radius: var(--canto-p); color: var(--tinta); font-size: var(--texto-2); font-weight: 600; text-decoration: none;
+    transition: background var(--rapido);
   }
-  a:hover { background: var(--rosa-claro); }
+  a:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  @media (hover: hover) { a:hover:not(:active) { background: var(--rosa-claro); } }
   a[aria-current] { background: var(--rosa-claro); color: var(--rosa-texto); }
   a:focus-visible { outline-offset: -3px; }
-  @media (min-width: 960px) { a { min-height: 38px; } }
+  /* Com mouse, linhas mais baixas. Em tela de toque, continuam com 44 px. */
+  @media (min-width: 960px) and (pointer: fine) { a { min-height: 38px; } }
 </style>

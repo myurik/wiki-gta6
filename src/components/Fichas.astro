@@ -7,7 +7,7 @@ import Spoiler from './Spoiler.astro';
 import { listar } from '../lib/dados.ts';
 import { ancoraNeutra } from '../lib/capitulos.ts';
 import { temLugar } from '../lib/mapa-externo.ts';
-import { avisoDoGrupo, LISTAS, type ColecaoDeFichas, type Grupo } from '../lib/fichas.ts';
+import { avisoDoGrupo, listaDe, type ColecaoDeFichas, type Grupo } from '../lib/fichas.ts';
 
 interface Props {
   colecao: ColecaoDeFichas;
@@ -16,6 +16,7 @@ interface Props {
   semAviso?: boolean;
 }
 const { colecao, grupo, semAviso = false } = Astro.props;
+const { item, rotulo, inteira, etiquetasEmbaixo } = listaDe(colecao);
 const todas = (await listar(colecao)).filter((f) => f.grupo === grupo.id);
 const lugar = (f: (typeof todas)[number]) => temLugar(colecao, grupo.id, f);
 const futura = (f: (typeof todas)[number]) => !semAviso && (f.capituloMin ?? 1) > 1;
@@ -26,19 +27,21 @@ const fechadas = semAviso
       .filter((a) => a.itens.length);
 ---
 
-{
-  todas.map((f) =>
-    futura(f) ? (
-      <Depois cap={f.capituloMin!} item={LISTAS[colecao].item} alvo={ancoraNeutra(f.id, f.capituloMin)}>
-        {f.spoiler === 'nenhum' ? (
-          <Ficha valor={f} etiqueta mapa={lugar(f)} />
-        ) : (
-          <Spoiler nivel={f.spoiler} titulo={avisoDoGrupo(grupo, f.spoiler).titulo}><Ficha valor={f} etiqueta mapa={lugar(f)} /></Spoiler>
-        )}
-      </Depois>
-    ) : (
-      (semAviso || f.spoiler === 'nenhum') && <Ficha valor={f} mapa={lugar(f)} />
-    ),
-  )
-}
-{fechadas.map((a) => <Spoiler id={a.id} nivel={a.nivel} titulo={a.titulo}>{a.itens.map((f) => <Ficha valor={f} mapa={lugar(f)} />)}</Spoiler>)}
+<div class:list={['fichas', { inteira, 'etiquetas-embaixo': etiquetasEmbaixo }]}>
+  {
+    todas.map((f) =>
+      futura(f) ? (
+        <Depois cap={f.capituloMin!} item={item} alvo={ancoraNeutra(f.id, f.capituloMin)}>
+          {f.spoiler === 'nenhum' ? (
+            <Ficha valor={f} etiqueta mapa={lugar(f)} rotulo={rotulo} />
+          ) : (
+            <Spoiler nivel={f.spoiler} titulo={avisoDoGrupo(grupo, f.spoiler).titulo}><Ficha valor={f} etiqueta mapa={lugar(f)} rotulo={rotulo} /></Spoiler>
+          )}
+        </Depois>
+      ) : (
+        (semAviso || f.spoiler === 'nenhum') && <Ficha valor={f} mapa={lugar(f)} rotulo={rotulo} />
+      ),
+    )
+  }
+  {fechadas.map((a) => <Spoiler id={a.id} nivel={a.nivel} titulo={a.titulo}>{a.itens.map((f) => <Ficha valor={f} mapa={lugar(f)} rotulo={rotulo} />)}</Spoiler>)}
+</div>

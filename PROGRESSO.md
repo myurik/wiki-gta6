@@ -4,6 +4,8 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 
 **Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo e o ajuste da busca. Tudo publicado (último commit de código: `7843aa1`, a busca), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
+**Em andamento (25/12/2026):** visual novo, na branch `visual-novo`, sem push. Ver a seção "Visual novo". O que está no ar continua com o visual antigo.
+
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
 - O usuário está no **final do capítulo 1**. No chat, nada do **capítulo 3 em diante**, **nem nomes de missões**, até ele avisar.
@@ -55,7 +57,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Easter eggs: card selado (roxo, com cadeado) e rótulo "Easter egg · Nome", igual na página e na busca, com uma linha curta embaixo. Cada segredo tem o próprio "Mostrar". A busca leva ao card fechado (`#segredo-id`); o link com o id puro, usado nos checklists, abre o card.
 - Vídeos e guias de easter eggs: o campo `easterEggs` em `fontes.json` diz de qual segredo tratam (ou "todos"). Na busca, levam ao card, sem o título original. Na página Fontes, nada muda.
 - Checklists: "Levar para outro aparelho", com exportar (arquivo ou código) e importar (soma com o que já está marcado e dá para desfazer). "Escolher arquivo" abre uma janela com área de arrastar e prévia por lista.
-- "Desmarcar todos os checklists" no topo, com confirmação e "Desfazer" no aviso.
+- "Desmarcar todos os checklists" (desde 25/12 no fim da página), com confirmação e "Desfazer" no aviso.
 - Avisos rápidos (toast): somem em 6 s, 10 s se for erro e 15 s se houver "Desfazer". Esperam com o mouse ou o foco em cima.
 - O `npm run testar` confere cada entrada do índice: tem que estar aberta na página, ou ser só o título de um aviso.
 
@@ -164,15 +166,45 @@ Para quando o usuário voltar a jogar. Não começar sem ele pedir.
 
 ## Spoilers por capítulo
 Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto com a etapa 7.
-- **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na primeira visita, faixa sob o cabeçalho; "Agora não" some só nesta visita. Sem escolha, vale o capítulo 1. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
+- **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na home, a linha do tempo faz o mesmo, e os dois andam juntos. Sem escolha, vale o capítulo 1 e nada fica salvo. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
 - **Como marcar:** fichas com `capituloMin` 2 ou mais; blocos de guia com `aviso.capitulo` (6 = fim do jogo); trechos de texto com `{cap2:Nome}` ou `{cap2:Nome|texto neutro}`; fontes com `capituloMin` quando o título, o assunto ou o endereço citam o capítulo. `spoiler: "historia"` agora é só para o que entrega algo dentro do próprio capítulo 1 (o build recusa nos outros). Capítulos não usam mais `spoiler`.
 - **Na página:** o que é de capítulo seguinte vai em `<template>` (`Depois.astro`, `Neutro.astro`), fora da tela e do Ctrl+F. `src/lib/escolha-capitulo.ts` mostra o que já pode e junta o resto numa linha tracejada por grupo ("3 troféus de capítulos que você ainda não jogou · Mostrar"). "Mostrar" vale só para aquela linha, naquela visita. Ao mostrar, cada ficha ganha a etiqueta "Cap. N".
 - **Âncoras:** fichas do capítulo 2 em diante usam âncora neutra (`c3-xxxx`, `ancoraNeutra`). Links "Ver" e dos checklists convertem sozinhos (`rotaSegura`). Link direto para item futuro leva à linha recolhida, destacada e fechada.
 - **Busca:** o índice tem tudo, com `cap` e `neutro`. Para quem não chegou, item futuro aparece selado (tracejado rosa, selo "Cap. N") e trecho marcado aparece neutro.
 - **Título, endereço e descrição** das páginas não mudam com a escolha: nunca citam nada além do capítulo 1.
 - **Easter eggs:** seguem selados como antes, em qualquer capítulo.
-- **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e o fluxo da faixa, do chip, do "Mostrar" e do aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
+- **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e a primeira visita (sem capítulo salvo), a linha do tempo, o chip, o "Mostrar" e o aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
 - **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
+
+## Visual novo (branch `visual-novo`)
+Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo + Inter, claro e escuro, proteção contra spoilers, ids dos checklists, Astro e CSS (sem React nem Tailwind). `PRODUCT.md` tem o público e as regras do produto; `DESIGN.md` descreve o visual novo, com os valores de `src/styles/global.css`.
+
+**Regras:** uma etapa por vez. No fim de cada uma, rodar os testes, mostrar antes e depois (PC e 360 px, claro e escuro) e parar. Commit só com aprovação; push só quando o usuário pedir.
+
+**Prévia aprovada em 25/12/2026:** `.capturas/previa-visual/` (`previa-visual.html` abre no navegador). A pasta não vai para o git. **Cuidado:** `npm run testar` apaga `.capturas/` inteira. Para manter a prévia, rodar com `CAPTURAS=.capturas/testes`.
+
+**Plano em 6 etapas:**
+- [x] 1. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-1/`; valores em `src/styles/global.css`). Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
+- [x] 2. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-2/`). Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
+- [x] 3. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-3/`). Topo e navegação: faixa baixa do pôr do sol com o título nas páginas internas; botão "Nesta página" no celular e atalhos no PC; filtro logo abaixo da abertura, antes dos atalhos; menu lateral rolado até a página atual, sem cortar itens; linha do tempo dos capítulos só na home (5 etapas e "Terminei", sem nomes). Saiu de todas as páginas a faixa "Em que capítulo você está?" com o "Agora não".
+- [x] 4. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-4/`). Home: capa nova; linha do tempo mantida; 4 destaques em cor cheia (Controles, Polícia, Dinheiro e Checklists); 8 grupos com ícone próprio, em linhas compactas. Saíram "Páginas prontas", "Em construção" e, no PC, o menu lateral da home.
+- [x] 5. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-5/`). Checklists: progresso geral no topo, só com números, somando as listas que se fazem uma vez (Primeiras horas, Caçada de easter eggs, Antes de sair do capítulo 2 e Rumo aos 100%: 50 itens). As de uso repetido (`repete` no JSON) têm só o contador delas. "Antes de sair do capítulo 2" fica recolhida até a pessoa chegar lá (`capituloMin`), com as marcas guardadas. "Desmarcar todos os checklists" discreto, no fim da página, com a mesma confirmação e o mesmo "Desfazer". Ids, chave e formato salvos não mudaram.
+- [x] 6. **Feita e aprovada em 25/12/2026, testada no iPhone** (cinco páginas em `.capturas/etapa-6/`). Conferência geral das 34 páginas, no PC e em 360 px, em claro e escuro:
+  - Corrigido: 14 links "Ver: Ver" de Colecionáveis agora dizem o destino (o modelo recusa esse título); parêntese e vírgula depois de um botão não caem mais sozinhos na linha de baixo; áreas de toque dos links "Ver", do último botão das fichas, da coluna de fontes no tablet e do "Confirmar" dos easter eggs; o foco do teclado não fica mais atrás da barra de atalhos; o texto do filtro de Colecionáveis cabe no campo; o painel de fontes reabre mesmo com Esc e Espaço em seguida.
+  - Conferido sem mudança: spoilers do capítulo 1 ao 5, "Terminei" e primeira visita (páginas, busca, "Nesta página" e painel de fontes); contraste; rolagem lateral de 320 a 1280 px; versão com `BASE_PATH`; fontes iguais às do site publicado.
+  - `DESIGN.md` e `.impeccable/design.json` refeitos com o visual novo.
+  - O `npm run testar` ganhou três conferências: painel de fontes por capítulo, área de toque (360 e 768 px) e teclado (360 e 1280 px).
+
+**Ajustes pedidos depois da prévia:**
+- [x] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.
+- [x] Etapa 2: "N fontes" sem contorno nas listas, como texto discreto; nas fichas, igual à prévia. Área de toque confortável nos dois.
+- [x] Etapa 3 (conferido na 4; a linha fica sempre na home): linha do tempo dentro da margem em 360 px e também em 320 px.
+- [x] Etapa 4: capa no PC sem mancha escura de borda visível atrás do título; escurecido suave e uniforme, em tom de vinho do tema, com contraste de 4,5.
+- [x] Etapa 4: capa no celular com o sol em cor viva e sem ficar atrás do título.
+- [x] Etapa 4: esconder da home as páginas em construção.
+- [x] Etapa 4: as páginas em destaque também continuam nos seus grupos.
+
+**Cores:** só rosa, petróleo, laranja e âmbar, alternados, sem uma cor por grupo. Roxo só nos easter eggs. Todo texto com contraste mínimo de 4,5. Âmbar pode decorar a home; nas fichas, continua só em "Confirmar". Sem brilho, sem degradê em texto e sem animação pesada.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
@@ -195,12 +227,22 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/data/guias.json`: textos das páginas de guia, em seções com blocos (`lista`, `passos`, `cartoes`, `sinais`, `tabela`). Cada seção tem a própria situação. `aviso` põe o bloco atrás do spoiler e `ver` cria um link interno. A página é só `<Guia id="..." />` (`src/layouts/Guia.astro`).
 - `src/pages/busca.json.ts`: monta o índice da busca. **Coleção nova precisa entrar aqui** (o teste acusa página sem nenhum item, menos `/como-ler/`). `src/lib/busca.ts` tem as regras da pesquisa.
 - `src/lib/progresso.ts`: lê, salva, exporta e importa as marcas dos checklists.
+- `ProgressoGeral.astro`: total no topo dos checklists. Reconta quando uma lista dispara o evento `contagem`.
 - `src/lib/toast.ts` + `Toast.astro`: aviso rápido (`mostrarToast`). O componente está em `Base.astro`, então vale em todas as páginas. `Modal.astro`: janela que fecha com Esc, X ou toque fora.
 - `src/lib/segredos.ts` + `Segredo.astro`: rótulo, linha curta e âncora dos easter eggs, para a página e para a busca.
 - `src/lib/trajes.ts`: dicas gerais da página de trajes, usadas também pela busca.
 - `src/data/capitulos.json`: um item por capítulo. O campo `numero` já esconde os capítulos seguintes, e o build recusa `spoiler`.
 - `src/lib/mapa-externo.ts` + `MapaExterno.astro`: link do mapa externo e a regra de quem ganha o link (`comLugar`, `semLugar`, `mapa` nas seções de guia).
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
+- `Fontes.astro` + `PainelFontes.astro` + `src/lib/fontes.ts`: botão "N fontes" e o painel único da página. `Base.astro` lê o HTML do conteúdo e leva só as fontes citadas nele. Fonte com `capituloMin` aparece com título neutro e link para `/fontes/` até a pessoa chegar ao capítulo.
+- `Ficha.astro`: as fontes do alto valem para a ficha toda; linha ou passo com outras fontes tem botão próprio. Em `src/lib/fichas.ts`, `rotulo` dá nome ao resumo ("Efeito", "Onde") e `inteira` deixa uma ficha por linha no PC. Tabela de guia com as mesmas fontes em todas as linhas mostra o botão uma vez, no alto.
+- `Faixa.astro`: topo das páginas internas, com o `h1`. `Base.astro` põe sozinho em toda página sem `slot="capa"`; usar `h1="..."` quando o título grande for diferente do da aba. Não escrever `<h1>` nas páginas.
+- `NestaPagina.astro`: botão do celular e atalhos do PC, com o `Filtro.astro` no slot. `Guia` e `Lista` já montam os dois.
+- `LinhaDoTempo.astro`: escolha do capítulo na home.
+- `Capa.astro`: capa da home. O céu escurece em degradê do rosa ao vinho, sem camada por cima do sol; a frase fica na água, em fundo liso.
+- `Destaques.astro` e `Grupos.astro`: atalhos da home, montados a partir de `src/lib/menu.ts`. Grupo novo no menu precisa de ícone e cor em `Grupos.astro` (sem isso, o build para). Página planejada sem arquivo não aparece.
+- `.cheio-rosa`, `.cheio-petroleo`, `.cheio-laranja` e `.cheio-ambar` (`global.css`): cor cheia com a cor certa do texto.
+- Em `src/lib/fichas.ts`, `etiquetasEmbaixo` põe as etiquetas sempre abaixo do nome no PC (hoje, Armas e Lista de veículos).
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
 ## Decisões
@@ -209,7 +251,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Busca:** MiniSearch em vez de Pagefind, para levar direto ao item e ignorar acentos.
 - **Códigos de fonte:** W5 virou W5a (AlcastHQ), W5b (Dexerto) e W5c (games.gg). "Geral" virou G1 a G6. Ao migrar, trocar cada "Geral" da v1 pelo código certo.
 - **Status:** `confirmado` (duas fontes ou mais), `uma-fonte`, `confirmar` e `nao-revisado`. Tudo que vem da v1 entra como `nao-revisado` até a etapa 5.
-- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6` e `e1`–`e14`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar. O importar aceita o conteúdo cru dessa chave.
+- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6`, `e1`–`e14`, `f1`–`f8` e `g1`–`g21`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar. O importar aceita o conteúdo cru dessa chave.
 - **Git:** nome e e-mail "noreply" do GitHub configurados só neste projeto, para não expor o e-mail pessoal. Commits só quando o usuário pedir.
 - **Tema salvo:** chave `gta6wiki-tema`.
 - **Deploy em subpasta:** definir `BASE_PATH` (ex.: `/wiki-gta6`) no build.
@@ -224,6 +266,9 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
+**Agora: visual novo**, na branch `visual-novo`: seguir o plano da seção "Visual novo", uma etapa por vez.
+
+Depois:
 **Etapa 9: mapa próprio** (ver a seção acima), só quando o usuário voltar a jogar e mandar as capturas. Antes, perguntar se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.

@@ -1,0 +1,159 @@
+---
+// Painel único da página, aberto pelos botões "N fontes". No celular, sobe do rodapé; no PC, abre ao lado do botão.
+// Recebe o HTML do conteúdo para levar só as fontes citadas nele.
+import { getEntry } from 'astro:content';
+import { tituloDaFonte } from '../lib/capitulos.ts';
+import { TIPOS, type FonteDoPainel } from '../lib/fontes.ts';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  html: string;
+}
+const ids = [...new Set([...Astro.props.html.matchAll(/data-fontes="([^"]+)"/g)].flatMap((m) => m[1]!.split(',')))];
+const dados: Record<string, FonteDoPainel> = {};
+for (const id of ids) {
+  const f = (await getEntry('fontes', id))!.data;
+  dados[id] = {
+    titulo: f.titulo,
+    nota: [f.autor, TIPOS[f.tipo], f.data?.split('-').reverse().join('/')].filter(Boolean).join(' · '),
+    url: f.url,
+    cap: f.capituloMin,
+    neutro: f.capituloMin ? tituloDaFonte(f) : undefined,
+  };
+}
+---
+
+{
+  ids.length > 0 && (
+    <>
+      <div id="painel-fontes" popover role="dialog" aria-labelledby="painel-fontes-titulo" data-pagina={url('/fontes/')}>
+        <div class="cabeca">
+          <strong id="painel-fontes-titulo" />
+          <button type="button" class="fechar" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <ul />
+      </div>
+      <script is:inline type="application/json" id="dados-fontes" set:html={JSON.stringify(dados).replaceAll('<', '\\u003c')} />
+    </>
+  )
+}
+
+<script>
+  import { lerCapitulo } from '../lib/escolha-capitulo.ts';
+  import { quantas, type FonteDoPainel } from '../lib/fontes.ts';
+
+  const painel = document.querySelector<HTMLElement>('#painel-fontes');
+  if (painel) {
+    const dados: Record<string, FonteDoPainel> = JSON.parse(document.querySelector('#dados-fontes')!.textContent!);
+    const lista = painel.querySelector('ul')!;
+    const fechar = painel.querySelector<HTMLButtonElement>('.fechar')!;
+    let dono: HTMLElement | null = null;
+
+    const linha = (id: string) => {
+      const f = dados[id]!;
+      // Título que cita um capítulo futuro: neutro, e o endereço original (que também entregaria) não aparece.
+      const oculta = !!f.cap && f.cap > lerCapitulo();
+      const externo = !oculta && !!f.url;
+      const a = document.createElement('a');
+      a.href = externo ? f.url! : `${painel.dataset.pagina}#${id}`;
+      if (externo) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      const titulo = document.createElement('b');
+      titulo.textContent = oculta ? f.neutro! : f.titulo;
+      const nota = document.createElement('span');
+      // O último dado e o código ficam juntos: o código nunca cai sozinho na segunda linha.
+      const partes = f.nota.split(' · ');
+      partes.push(`${partes.pop()} · ${id}`.replaceAll(' ', '\u00a0'));
+      nota.textContent = partes.join(' · ');
+      a.append(titulo, nota);
+      if (externo) {
+        a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="invisivel">(abre em outra aba)</span>');
+      }
+      const li = document.createElement('li');
+      li.append(a);
+      return li;
+    };
+
+    document.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('.fontes');
+      if (!b) return;
+      // Tocar de novo no mesmo botão fecha. O navegador pode já ter fechado ao tocar fora do painel.
+      // No teclado (detail 0) isso não acontece: Esc e Espaço em seguida reabrem.
+      if (dono === b && (e.detail || painel.matches(':popover-open'))) return painel.hidePopover();
+      if (dono) painel.hidePopover();
+      const ids = b.dataset.fontes!.split(',');
+      painel.querySelector('strong')!.textContent = quantas(ids.length);
+      lista.replaceChildren(...ids.map(linha));
+      lista.scrollTop = 0;
+      painel.style.cssText = '';
+      painel.showPopover();
+      dono = b;
+      b.setAttribute('aria-expanded', 'true');
+      if (matchMedia('(min-width: 960px)').matches) {
+        // Abaixo do botão, ou acima quando não cabe. Em coordenadas da página, para acompanhar a rolagem.
+        const r = b.getBoundingClientRect();
+        const abaixo = r.bottom + 8 + painel.offsetHeight <= innerHeight;
+        painel.style.top = `${scrollY + (abaixo ? r.bottom + 8 : Math.max(8, r.top - painel.offsetHeight - 8))}px`;
+        painel.style.left = `${Math.min(r.left, painel.parentElement!.querySelector('main')!.getBoundingClientRect().right - painel.offsetWidth)}px`;
+      }
+      fechar.focus({ preventScroll: true });
+    });
+    fechar.addEventListener('click', () => painel.hidePopover());
+    // Sair do painel com Tab também fecha.
+    painel.addEventListener('focusout', (e) => {
+      const para = e.relatedTarget as Node | null;
+      if (para && para !== dono && !painel.contains(para)) painel.hidePopover();
+    });
+    // Na hora de fechar, por qualquer caminho: Esc, toque fora, X ou o próprio botão.
+    painel.addEventListener('beforetoggle', (e) => {
+      if ((e as ToggleEvent).newState === 'closed') dono?.setAttribute('aria-expanded', 'false');
+    });
+    painel.addEventListener('toggle', (e) => {
+      if ((e as ToggleEvent).newState !== 'closed' || !dono || painel.matches(':popover-open')) return;
+      const b = dono;
+      dono = null;
+      // O foco volta ao botão, a não ser que a pessoa já tenha ido para outro lugar.
+      if (painel.contains(document.activeElement) || document.activeElement === document.body) b.focus({ preventScroll: true });
+    });
+    // Trocar o capítulo refaz a página: o botão pode sumir.
+    addEventListener('capitulo', () => painel.hidePopover());
+  }
+</script>
+
+<style>
+  #painel-fontes {
+    position: fixed; inset: auto 0 0; width: 100%; max-width: 100%; max-height: 80dvh; margin: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+    background: var(--painel); color: var(--tinta);
+    border: solid var(--linha); border-width: 1px 0 0; border-radius: var(--canto) var(--canto) 0 0; box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+  }
+  .cabeca { display: flex; align-items: center; justify-content: space-between; }
+  .cabeca strong { font: 700 var(--texto-4)/1.2 var(--titulo); }
+  .fechar {
+    display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0;
+    background: none; border: 0; border-radius: var(--pilula); cursor: pointer; transition: background var(--rapido);
+  }
+  .fechar:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  ul { margin: 0; padding: 0; max-width: none; list-style: none; }
+  ul :global(li) { margin: 0; border-top: 1px solid var(--linha); }
+  ul :global(a) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 56px;
+    margin-inline: -8px; padding: 8px; border-radius: var(--canto-p); color: var(--tinta); text-decoration: none; line-height: 1.4;
+    transition: background var(--rapido);
+  }
+  ul :global(b) { grid-column: 1; font-size: var(--texto-2); font-weight: 600; overflow-wrap: anywhere; }
+  ul :global(span:not(.invisivel)) { grid-column: 1; color: var(--suave); font-size: var(--texto-1); }
+  ul :global(svg) { grid-area: 1 / 2 / 3; color: var(--petroleo-texto); }
+  ul :global(a:active) { background: color-mix(in srgb, var(--petroleo) 16%, var(--petroleo-claro)); }
+  @media (hover: hover) {
+    .fechar:hover:not(:active) { background: var(--rosa-claro); }
+    ul :global(a:hover:not(:active)) { background: var(--petroleo-claro); }
+  }
+  @media (min-width: 960px) {
+    #painel-fontes { position: absolute; inset: auto; width: 360px; max-height: 60dvh; padding-bottom: 8px; border-width: 1px; border-radius: var(--canto); }
+  }
+</style>

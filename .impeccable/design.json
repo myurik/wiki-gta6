@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T16:18:04.157Z",
+  "title": "Design System: Wiki GTA 6",
+  "extensions": {
+    "colorMeta": {
+      "rosa": {
+        "role": "primary",
+        "displayName": "Rosa Neon",
+        "canonical": "#d62a62",
+        "tonalRamp": [
+          "oklch(15% 0.072 8)",
+          "oklch(27% 0.124 8)",
+          "oklch(38% 0.176 8)",
+          "oklch(50% 0.207 8)",
+          "oklch(62% 0.207 8)",
+          "oklch(74% 0.155 8)",
+          "oklch(85% 0.093 8)",
+          "oklch(95% 0.037 8)"
+        ]
+      },
+      "rosa-noite": {
+        "role": "primary",
+        "displayName": "Rosa Neon (noite)",
+        "canonical": "#ff5f8f",
+        "tonalRamp": [
+          "oklch(15% 0.069 5)",
+          "oklch(27% 0.118 5)",
+          "oklch(38% 0.168 5)",
+          "oklch(50% 0.197 5)",
+          "oklch(62% 0.197 5)",
+          "oklch(74% 0.148 5)",
+          "oklch(85% 0.089 5)",
+          "oklch(95% 0.036 5)"
+        ]
+      },
+      "rosa-texto": {
+        "role": "primary",
+        "displayName": "Rosa de Leitura",
+        "canonical": "#b81d50",
+        "tonalRamp": [
+          "oklch(15% 0.066 9)",
+          "oklch(27% 0.113 9)",
+          "oklch(38% 0.160 9)",
+          "oklch(50% 0.188 9)",
+          "oklch(62% 0.188 9)",
+          "oklch(74% 0.141 9)",
+          "oklch(85% 0.085 9)",
+          "oklch(95% 0.034 9)"
+        ]
+      },
+      "rosa-texto-noite": {
+        "role": "primary",
+        "displayName": "Rosa de Leitura (noite)",
+        "canonical": "#ff7aa2",
+        "tonalRamp": [
+          "oklch(15% 0.058 3)",
+          "oklch(27% 0.100 3)",
+          "oklch(38% 0.141 3)",
+          "oklch(50% 0.166 3)",
+          "oklch(62% 0.166 3)",
+          "oklch(74% 0.124 3)",
+          "oklch(85% 0.075 3)",
+          "oklch(95% 0.030 3)"
+        ]
+      },
+      "rosa-claro": {
+        "role": "primary",
+        "displayName": "Rosa Algodão",
+        "canonical": "#ffe6ee",
+        "tonalRamp": [
+          "oklch(15% 0.010 356)",
+          "oklch(27% 0.018 356)",
+          "oklch(38% 0.025 356)",
+          "oklch(50% 0.029 356)",
+          "oklch(62% 0.029 356)",
+          "oklch(74% 0.022 356)",
+          "oklch(85% 0.013 356)",
+          "oklch(95% 0.005 356)"
+        ]
+      },
+      "rosa-claro-noite": {
+        "role": "primary",
+        "displayName": "Rosa Algodão (noite)",
+        "canonical": "#3a1a27",
+        "tonalRamp": [
+          "oklch(15% 0.019 356)",
+          "oklch(27% 0.032 356)",
+          "oklch(38% 0.045 356)",
+          "oklch(50% 0.054 356)",
+          "oklch(62% 0.054 356)",
+          "oklch(74% 0.040 356)",
+          "oklch(85% 0.024 356)",
+          "oklch(95% 0.010 356)"
+        ]
+      },
+      "petroleo": {
+        "role": "secondary",
+        "displayName": "Azul-Petróleo da Baía",
+        "canonical": "#0b7f85",
+        "tonalRamp": [
+          "oklch(15% 0.032 201)",
+          "oklch(27% 0.054 201)",
+          "oklch(38% 0.077 201)",
+          "oklch(50% 0.090 201)",
+          "oklch(62% 0.090 201)",
+          "oklch(74% 0.068 201)",
+          "oklch(85% 0.041 201)",
+          "oklch(95% 0.016 201)"
+        ]
+      },
+      "petroleo-noite": {
+        "role": "secondary",
+        "displayName": "Azul-Petróleo da Baía (noite)",
+        "canonical": "#38c4c4",
+        "tonalRamp": [
+          "oklch(15% 0.040 195)",
+          "oklch(27% 0.069 195)",
+          "oklch(38% 0.098 195)",
+          "oklch(50% 0.115 195)",
+          "oklch(62% 0.115 195)",
+          "oklch(74% 0.086 195)",
+          "oklch(85% 0.052 195)",
+          "oklch(95% 0.021 195)"
+        ]
+      },
+      "petroleo-texto": {
+        "role": "secondary",
+        "displayName": "Petróleo de Leitura",
+        "canonical": "#086a6f",
+        "tonalRamp": [
+          "oklch(15% 0.028 201)",
+          "oklch(27% 0.048 201)",
+          "oklch(38% 0.067 201)",
+          "oklch(50% 0.079 201)",
+          "oklch(62% 0.079 201)",
+          "oklch(74% 0.059 201)",
+          "oklch(85% 0.036 201)",
+          "oklch(95% 0.014 201)"
+        ]
+      },
+      "petroleo-texto-noite": {
+        "role": "secondary",
+        "displayName": "Petróleo de Leitura (noite)",
+        "canonical": "#4ad0d0",
+        "tonalRamp": [
+          "oklch(15% 0.040 195)",
+          "oklch(27% 0.068 195)",
+          "oklch(38% 0.097 195)",
+          "oklch(50% 0.114 195)",
+          "oklch(62% 0.114 195)",
+          "oklch(74% 0.086 195)",
+          "oklch(85% 0.051 195)",
+          "oklch(95% 0.021 195)"
+        ]
+      },
+      "petroleo-claro": {
+        "role": "secondary",
+        "displayName": "Água Rasa",
+        "canonical": "#dff4f3",
+        "tonalRamp": [
+          "oklch(15% 0.008 193)",
+          "oklch(27% 0.013 193)",
+          "oklch(38% 0.019 193)",
+          "oklch(50% 0.022 193)",
+          "oklch(62% 0.022 193)",
+          "oklch(74% 0.017 193)",
+          "oklch(85% 0.010 193)",
+          "oklch(95% 0.004 193)"
+        ]
+      },
+      "petroleo-claro-noite": {
+        "role": "secondary",
+        "displayName": "Água Rasa (noite)",
+        "canonical": "#123436",
+        "tonalRamp": [
+          "oklch(15% 0.014 201)",
+          "oklch(27% 0.024 201)",
+          "oklch(38% 0.033 201)",
+          "oklch(50% 0.039 201)",
+          "oklch(62% 0.039 201)",
+          "oklch(74% 0.029 201)",
+          "oklch(85% 0.018 201)",
+          "oklch(95% 0.007 201)"
+        ]
+      },
+      "ambar-texto": {
+        "role": "tertiary",
+        "displayName": "Âmbar de Dúvida",
+        "canonical": "#8a4a00",
+        "tonalRamp": [
+          "oklch(15% 0.040 59)",
+          "oklch(27% 0.068 59)",
+          "oklch(38% 0.096 59)",
+          "oklch(50% 0.113 59)",
+          "oklch(62% 0.113 59)",
+          "oklch(74% 0.085 59)",
+          "oklch(85% 0.051 59)",
+          "oklch(95% 0.020 59)"
+        ]
+      },
+      "ambar-texto-noite": {
+        "role": "tertiary",
+        "displayName": "Âmbar de Dúvida (noite)",
+        "canonical": "#ffc86b",
+        "tonalRamp": [
+          "oklch(15% 0.044 79)",
+          "oklch(27% 0.076 79)",
+          "oklch(38% 0.108 79)",
+          "oklch(50% 0.127 79)",
+          "oklch(62% 0.127 79)",
+          "oklch(74% 0.095 79)",
+          "oklch(85% 0.057 79)",
+          "oklch(95% 0.023 79)"
+        ]
+      },
+      "ambar-claro": {
+        "role": "tertiary",
+        "displayName": "Âmbar de Dúvida, fundo",
+        "canonical": "#ffe9c2",
+        "tonalRamp": [
+          "oklch(15% 0.020 82)",
+          "oklch(27% 0.034 82)",
+          "oklch(38% 0.048 82)",
+          "oklch(50% 0.056 82)",
+          "oklch(62% 0.056 82)",
+          "oklch(74% 0.042 82)",
+          "oklch(85% 0.025 82)",
+          "oklch(95% 0.010 82)"
+        ]
+      },
+      "ambar-claro-noite": {
+        "role": "tertiary",
+        "displayName": "Âmbar de Dúvida, fundo (noite)",
+        "canonical": "#3d2a10",
+        "tonalRamp": [
+          "oklch(15% 0.017 73)",
+          "oklch(27% 0.029 73)",
+          "oklch(38% 0.041 73)",
+          "oklch(50% 0.048 73)",
+          "oklch(62% 0.048 73)",
+          "oklch(74% 0.036 73)",
+          "oklch(85% 0.022 73)",
+          "oklch(95% 0.009 73)"
+        ]
+      },
+      "segredo": {
+        "role": "tertiary",
+        "displayName": "Roxo de Segredo",
+        "canonical": "#6b3fd4",
+        "tonalRamp": [
+          "oklch(15% 0.075 290)",
+          "oklch(27% 0.128 290)",
+          "oklch(38% 0.182 290)",
+          "oklch(50% 0.214 290)",
+          "oklch(62% 0.214 290)",
+          "oklch(74% 0.160 290)",
+          "oklch(85% 0.096 290)",
+          "oklch(95% 0.039 290)"
+        ]
+      },
+      "segredo-noite": {
+        "role": "tertiary",
+        "displayName": "Roxo de Segredo (noite)",
+        "canonical": "#b79bff",
+        "tonalRamp": [
+          "oklch(15% 0.050 296)",
+          "oklch(27% 0.086 296)",
+          "oklch(38% 0.121 296)",
+          "oklch(50% 0.143 296)",
+          "oklch(62% 0.143 296)",
+          "oklch(74% 0.107 296)",
+          "oklch(85% 0.064 296)",
+          "oklch(95% 0.026 296)"
+        ]
+      },
+      "segredo-texto": {
+        "role": "tertiary",
+        "displayName": "Roxo de Leitura",
+        "canonical": "#5429bd",
+        "tonalRamp": [
+          "oklch(15% 0.074 287)",
+          "oklch(27% 0.127 287)",
+          "oklch(38% 0.180 287)",
+          "oklch(50% 0.211 287)",
+          "oklch(62% 0.211 287)",
+          "oklch(74% 0.158 287)",
+          "oklch(85% 0.095 287)",
+          "oklch(95% 0.038 287)"
+        ]
+      },
+      "segredo-texto-noite": {
+        "role": "tertiary",
+        "displayName": "Roxo de Leitura (noite)",
+        "canonical": "#c9b5ff",
+        "tonalRamp": [
+          "oklch(15% 0.037 296)",
+          "oklch(27% 0.063 296)",
+          "oklch(38% 0.089 296)",
+          "oklch(50% 0.105 296)",
+          "oklch(62% 0.105 296)",
+          "oklch(74% 0.078 296)",
+          "oklch(85% 0.047 296)",
+          "oklch(95% 0.019 296)"
+        ]
+      },
+      "segredo-claro": {
+        "role": "tertiary",
+        "displayName": "Lilás de Selo",
+        "canonical": "#f3eeff",
+        "tonalRamp": [
+          "oklch(15% 0.008 299)",
+          "oklch(27% 0.014 299)",
+          "oklch(38% 0.020 299)",
+          "oklch(50% 0.023 299)",
+          "oklch(62% 0.023 299)",
+          "oklch(74% 0.017 299)",
+          "oklch(85% 0.010 299)",
+          "oklch(95% 0.004 299)"
+        ]
+      },
+      "segredo-claro-noite": {
+        "role": "tertiary",
+        "displayName": "Lilás de Selo (noite)",
+        "canonical": "#221a38",
+        "tonalRamp": [
+          "oklch(15% 0.020 294)",
+          "oklch(27% 0.034 294)",
+          "oklch(38% 0.048 294)",
+          "oklch(50% 0.056 294)",
+          "oklch(62% 0.056 294)",
+          "oklch(74% 0.042 294)",
+          "oklch(85% 0.025 294)",
+          "oklch(95% 0.010 294)"
+        ]
+      },
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "#fff6ef",
+        "tonalRamp": [
+          "oklch(15% 0.005 61)",
+          "oklch(27% 0.008 61)",
+          "oklch(38% 0.011 61)",
+          "oklch(50% 0.013 61)",
+          "oklch(62% 0.013 61)",
+          "oklch(74% 0.010 61)",
+          "oklch(85% 0.006 61)",
+          "oklch(95% 0.002 61)"
+        ]
+      },
+      "fundo-noite": {
+        "role": "neutral",
+        "displayName": "Creme (noite)",
+        "canonical": "#160f13",
+        "tonalRamp": [
+          "oklch(15% 0.005 343)",
+          "oklch(27% 0.008 343)",
+          "oklch(38% 0.012 343)",
+          "oklch(50% 0.014 343)",
+          "oklch(62% 0.014 343)",
+          "oklch(74% 0.011 343)",
+          "oklch(85% 0.006 343)",
+          "oklch(95% 0.003 343)"
+        ]
+      },
+      "painel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(50% 0.000 90)",
+          "oklch(62% 0.000 90)",
+          "oklch(74% 0.000 90)",
+          "oklch(85% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "painel-noite": {
+        "role": "neutral",
+        "displayName": "Papel (noite)",
+        "canonical": "#21171c",
+        "tonalRamp": [
+          "oklch(15% 0.006 347)",
+          "oklch(27% 0.011 347)",
+          "oklch(38% 0.016 347)",
+          "oklch(50% 0.018 347)",
+          "oklch(62% 0.018 347)",
+          "oklch(74% 0.014 347)",
+          "oklch(85% 0.008 347)",
+          "oklch(95% 0.003 347)"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Fio de Areia",
+        "canonical": "#f1ddd3",
+        "tonalRamp": [
+          "oklch(15% 0.009 48)",
+          "oklch(27% 0.016 48)",
+          "oklch(38% 0.022 48)",
+          "oklch(50% 0.026 48)",
+          "oklch(62% 0.026 48)",
+          "oklch(74% 0.019 48)",
+          "oklch(85% 0.012 48)",
+          "oklch(95% 0.005 48)"
+        ]
+      },
+      "linha-noite": {
+        "role": "neutral",
+        "displayName": "Fio de Areia (noite)",
+        "canonical": "#3a2a31",
+        "tonalRamp": [
+          "oklch(15% 0.009 351)",
+          "oklch(27% 0.016 351)",
+          "oklch(38% 0.022 351)",
+          "oklch(50% 0.026 351)",
+          "oklch(62% 0.026 351)",
+          "oklch(74% 0.020 351)",
+          "oklch(85% 0.012 351)",
+          "oklch(95% 0.005 351)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1d1418",
+        "tonalRamp": [
+          "oklch(15% 0.006 350)",
+          "oklch(27% 0.010 350)",
+          "oklch(38% 0.014 350)",
+          "oklch(50% 0.016 350)",
+          "oklch(62% 0.016 350)",
+          "oklch(74% 0.012 350)",
+          "oklch(85% 0.007 350)",
+          "oklch(95% 0.003 350)"
+        ]
+      },
+      "tinta-noite": {
+        "role": "neutral",
+        "displayName": "Tinta (noite)",
+        "canonical": "#f7ece6",
+        "tonalRamp": [
+          "oklch(15% 0.005 51)",
+          "oklch(27% 0.009 51)",
+          "oklch(38% 0.012 51)",
+          "oklch(50% 0.014 51)",
+          "oklch(62% 0.014 51)",
+          "oklch(74% 0.011 51)",
+          "oklch(85% 0.006 51)",
+          "oklch(95% 0.003 51)"
+        ]
+      },
+      "suave": {
+        "role": "neutral",
+        "displayName": "Tinta Suave",
+        "canonical": "#6e5a60",
+        "tonalRamp": [
+          "oklch(15% 0.010 358)",
+          "oklch(27% 0.017 358)",
+          "oklch(38% 0.023 358)",
+          "oklch(50% 0.028 358)",
+          "oklch(62% 0.028 358)",
+          "oklch(74% 0.021 358)",
+          "oklch(85% 0.012 358)",
+          "oklch(95% 0.005 358)"
+        ]
+      },
+      "suave-noite": {
+        "role": "neutral",
+        "displayName": "Tinta Suave (noite)",
+        "canonical": "#bfa9b0",
+        "tonalRamp": [
+          "oklch(15% 0.010 357)",
+          "oklch(27% 0.016 357)",
+          "oklch(38% 0.023 357)",
+          "oklch(50% 0.027 357)",
+          "oklch(62% 0.027 357)",
+          "oklch(74% 0.020 357)",
+          "oklch(85% 0.012 357)",
+          "oklch(95% 0.005 357)"
+        ]
+      },
+      "laranja": {
+        "role": "tertiary",
+        "displayName": "Laranja de Vice",
+        "canonical": "#e8632a",
+        "tonalRamp": [
+          "oklch(15% 0.063 41)",
+          "oklch(27% 0.107 41)",
+          "oklch(38% 0.152 41)",
+          "oklch(50% 0.179 41)",
+          "oklch(62% 0.179 41)",
+          "oklch(74% 0.134 41)",
+          "oklch(85% 0.080 41)",
+          "oklch(95% 0.032 41)"
+        ]
+      },
+      "laranja-noite": {
+        "role": "tertiary",
+        "displayName": "Laranja de Vice (noite)",
+        "canonical": "#ff8c52",
+        "tonalRamp": [
+          "oklch(15% 0.055 46)",
+          "oklch(27% 0.094 46)",
+          "oklch(38% 0.134 46)",
+          "oklch(50% 0.157 46)",
+          "oklch(62% 0.157 46)",
+          "oklch(74% 0.118 46)",
+          "oklch(85% 0.071 46)",
+          "oklch(95% 0.028 46)"
+        ]
+      },
+      "ambar": {
+        "role": "tertiary",
+        "displayName": "Âmbar de Néon",
+        "canonical": "#ffc86b",
+        "tonalRamp": [
+          "oklch(15% 0.044 79)",
+          "oklch(27% 0.076 79)",
+          "oklch(38% 0.108 79)",
+          "oklch(50% 0.127 79)",
+          "oklch(62% 0.127 79)",
+          "oklch(74% 0.095 79)",
+          "oklch(85% 0.057 79)",
+          "oklch(95% 0.023 79)"
+        ]
+      },
+      "ceu-alto": {
+        "role": "tertiary",
+        "displayName": "Céu, alto",
+        "canonical": "#ff4f8b",
+        "tonalRamp": [
+          "oklch(15% 0.075 4)",
+          "oklch(27% 0.129 4)",
+          "oklch(38% 0.183 4)",
+          "oklch(50% 0.215 4)",
+          "oklch(62% 0.215 4)",
+          "oklch(74% 0.161 4)",
+          "oklch(85% 0.097 4)",
+          "oklch(95% 0.039 4)"
+        ]
+      },
+      "ceu-baixo": {
+        "role": "tertiary",
+        "displayName": "Céu, baixo",
+        "canonical": "#7c1d4b",
+        "tonalRamp": [
+          "oklch(15% 0.048 356)",
+          "oklch(27% 0.081 356)",
+          "oklch(38% 0.115 356)",
+          "oklch(50% 0.136 356)",
+          "oklch(62% 0.136 356)",
+          "oklch(74% 0.102 356)",
+          "oklch(85% 0.061 356)",
+          "oklch(95% 0.024 356)"
+        ]
+      },
+      "mar": {
+        "role": "tertiary",
+        "displayName": "Mar",
+        "canonical": "#0b3b4a",
+        "tonalRamp": [
+          "oklch(15% 0.019 224)",
+          "oklch(27% 0.033 224)",
+          "oklch(38% 0.047 224)",
+          "oklch(50% 0.055 224)",
+          "oklch(62% 0.055 224)",
+          "oklch(74% 0.041 224)",
+          "oklch(85% 0.025 224)",
+          "oklch(95% 0.010 224)"
+        ]
+      },
+      "sobre-capa": {
+        "role": "neutral",
+        "displayName": "Texto da capa",
+        "canonical": "#fff7f2",
+        "tonalRamp": [
+          "oklch(15% 0.004 55)",
+          "oklch(27% 0.007 55)",
+          "oklch(38% 0.009 55)",
+          "oklch(50% 0.011 55)",
+          "oklch(62% 0.011 55)",
+          "oklch(74% 0.008 55)",
+          "oklch(85% 0.005 55)",
+          "oklch(95% 0.002 55)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o título sobre a capa do início."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título da página, na faixa do pôr do sol."
+      },
+      "display-celular": {
+        "displayName": "Display no celular",
+        "purpose": "Título da capa até 959px."
+      },
+      "headline-celular": {
+        "displayName": "Headline no celular",
+        "purpose": "Título da faixa até 959px."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Títulos de seção."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "Títulos de subseção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nome da ficha e do card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto e listas, até 70ch."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Menu, botões e atalhos."
+      },
+      "support": {
+        "displayName": "Support",
+        "purpose": "Tabelas, linhas das fichas e descrições."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de situação e textos de apoio."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-flutuante",
+        "value": "0 10px 30px rgb(0 0 0 / 0.2)",
+        "purpose": "Lista de escolha do capítulo."
+      },
+      {
+        "name": "painel",
+        "value": "0 10px 30px rgb(0 0 0 / 0.28)",
+        "purpose": "Painel de fontes e \"Nesta página\"."
+      },
+      {
+        "name": "aviso-rapido",
+        "value": "0 8px 28px rgb(0 0 0 / 0.35)",
+        "purpose": "Mensagem no rodapé da tela."
+      },
+      {
+        "name": "anel-destaque",
+        "value": "0 0 0 3px var(--petroleo-claro)",
+        "purpose": "Ficha aberta por link direto."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rapido",
+        "value": "140ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Reação de botões, cards e links ao mouse e ao toque."
+      },
+      {
+        "name": "subir",
+        "value": "0.2s ease-out",
+        "purpose": "Entrada do aviso rápido, 12px de baixo para cima."
+      },
+      {
+        "name": "arco-do-cadeado",
+        "value": "transform 0.2s",
+        "purpose": "O cadeado abre quando o easter egg é mostrado."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tabela-em-blocos",
+        "value": "640px"
+      },
+      {
+        "name": "destaques-em-linha",
+        "value": "720px"
+      },
+      {
+        "name": "duas-colunas",
+        "value": "960px"
+      },
+      {
+        "name": "desenho-ao-lado",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação mais forte da área. Escurece com o mouse e encolhe no toque.",
+      "html": "<button type=\"button\" class=\"ds-botao-forte\">Importar</button>",
+      "css": ".ds-botao-forte { box-sizing: border-box; min-height: 48px; padding: 0 20px; background: var(--rosa); color: light-dark(#fff, #160f13); border: 0; border-radius: 999px; font-family: 'Inter Variable', system-ui, sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 140ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao-forte:hover { background: color-mix(in srgb, var(--rosa) 90%, var(--tinta)); } .ds-botao-forte:active { background: color-mix(in srgb, var(--rosa) 84%, var(--tinta)); transform: scale(0.97); } .ds-botao-forte:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ações comuns, como exportar e cancelar.",
+      "html": "<button type=\"button\" class=\"ds-botao\">Copiar código</button>",
+      "css": ".ds-botao { box-sizing: border-box; min-height: 44px; padding: 0 16px; background: var(--rosa-claro); color: var(--tinta); border: 0; border-radius: 999px; font-family: 'Inter Variable', system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 140ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao:hover { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); } .ds-botao:active { background: color-mix(in srgb, var(--rosa) 22%, var(--rosa-claro)); transform: scale(0.97); } .ds-botao:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo de busca",
+      "kind": "input",
+      "refersTo": "input-busca",
+      "description": "Busca do topo e do início.",
+      "html": "<form class=\"ds-busca\" onsubmit=\"return false\"><input type=\"search\" aria-label=\"Buscar na wiki\" placeholder=\"Buscar na wiki\"><button type=\"submit\" aria-label=\"Buscar\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m16.5 16.5 4.5 4.5\"/></svg></button></form>",
+      "css": ".ds-busca { display: flex; max-width: 420px; background: var(--painel); border: 1px solid color-mix(in srgb, var(--suave) 70%, var(--fundo)); border-radius: 999px; } .ds-busca:focus-within { border-color: var(--rosa); outline: 2px solid var(--rosa); } .ds-busca input { flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 4px 0 18px; border: 0; background: none; color: var(--tinta); font: 16px/1.4 'Inter Variable', system-ui, sans-serif; outline: 0; } .ds-busca input::placeholder { color: var(--suave); opacity: 1; } .ds-busca button { flex: none; display: grid; place-items: center; width: 48px; padding: 0; background: none; border: 0; border-radius: 999px; color: var(--rosa-texto); cursor: pointer; } .ds-busca button:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Itens do menu",
+      "kind": "nav",
+      "refersTo": "menu-item",
+      "description": "Menu lateral no PC (38px) e janela de menu no celular (44px).",
+      "html": "<nav class=\"ds-menu\" aria-label=\"Exemplo\"><p>Começar</p><a href=\"#\" aria-current=\"page\">Controles</a><a href=\"#\">Configurações</a></nav>",
+      "css": ".ds-menu { max-width: 220px; font-family: 'Inter Variable', system-ui, sans-serif; } .ds-menu p { margin: 0 0 2px 12px; color: var(--suave); font-size: 13px; font-weight: 700; } .ds-menu a { box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: 8px; color: var(--tinta); font-size: 15px; font-weight: 600; text-decoration: none; } .ds-menu a:hover { background: var(--rosa-claro); } .ds-menu a[aria-current] { background: var(--rosa-claro); color: var(--rosa-texto); } .ds-menu a:focus-visible { outline: 3px solid var(--rosa); outline-offset: -3px; }"
+    },
+    {
+      "name": "Escolha do capítulo",
+      "kind": "chip",
+      "refersTo": "chip-capitulo",
+      "description": "Mostra até que capítulo o conteúdo está liberado.",
+      "html": "<button type=\"button\" class=\"ds-chip\">Cap. 1 <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/></svg></button>",
+      "css": ".ds-chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; background: var(--painel); color: var(--tinta); border: 1px solid color-mix(in srgb, var(--suave) 70%, var(--fundo)); border-radius: 999px; font-family: 'Inter Variable', system-ui, sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 140ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-chip:hover, .ds-chip:active { background: var(--rosa-claro); border-color: var(--rosa); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card selado",
+      "kind": "custom",
+      "refersTo": "segredo",
+      "description": "Easter egg: o nome aparece, o conteúdo só depois de \"Mostrar\".",
+      "html": "<details class=\"ds-selado\"><summary><span class=\"ds-selo\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"ds-arco\" d=\"M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11\"/><rect x=\"5\" y=\"11\" width=\"14\" height=\"9.5\" rx=\"2.5\" fill=\"currentColor\"/></svg></span><span class=\"ds-nomes\"><strong>Easter egg · Exemplo</strong><span>O que ele dá e quando</span></span><span class=\"ds-acao\"><span class=\"ds-mostrar\">Mostrar</span><span class=\"ds-esconder\">Esconder</span></span></summary><div class=\"ds-dentro\">O conteúdo aparece aqui.</div></details>",
+      "css": ".ds-selado { max-width: 560px; color: var(--tinta); background: var(--segredo-claro) repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--segredo) 8%, transparent) 9px 11px); border: 2px dashed var(--segredo); border-radius: 14px; font: 16px/1.6 'Inter Variable', system-ui, sans-serif; } .ds-selado[open] { background-image: none; border-style: solid; } .ds-selado summary { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; list-style: none; border-radius: 14px; } .ds-selado summary::-webkit-details-marker { display: none; } .ds-selado summary:focus-visible { outline: 3px solid var(--segredo); outline-offset: 2px; } .ds-selo { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--segredo); color: var(--segredo-sobre); box-shadow: 0 0 0 3px var(--segredo-claro), 0 0 0 4px var(--segredo); } .ds-nomes { flex: 1; min-width: 0; display: grid; gap: 2px; } .ds-nomes strong { color: var(--segredo-texto); line-height: 1.35; } .ds-nomes span { color: var(--suave); font-size: 15px; line-height: 1.4; } .ds-acao { flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--segredo); color: var(--segredo-sobre); font-size: 15px; font-weight: 700; } .ds-esconder, .ds-selado[open] .ds-mostrar { display: none; } .ds-selado[open] .ds-esconder { display: inline; } .ds-arco { transform-origin: 16.5px 11px; transition: transform 0.2s; } .ds-selado[open] .ds-arco { transform: rotate(28deg); } .ds-dentro { padding: 12px 16px; border-top: 1px solid var(--linha); } @media (prefers-reduced-motion: reduce) { .ds-arco { transition: none; } }"
+    },
+    {
+      "name": "Tecla do controle",
+      "kind": "custom",
+      "refersTo": "tecla",
+      "description": "Botão do PlayStation no meio do texto.",
+      "html": "<kbd class=\"ds-tecla\"><svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" aria-hidden=\"true\"><path d=\"M4 4 12 12M12 4 4 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>X</kbd>",
+      "css": ".ds-tecla { padding: 1px 7px; border-radius: 8px; white-space: nowrap; background: var(--petroleo-claro); color: var(--tinta); font: 600 13px/1.5 'Inter Variable', system-ui, sans-serif; } .ds-tecla svg { margin-right: 4px; vertical-align: -2px; color: var(--petroleo-texto); }"
+    },
+    {
+      "name": "Destaque da home",
+      "kind": "card",
+      "refersTo": "destaque",
+      "description": "Uma das quatro páginas mais usadas no meio do jogo. Cor cheia, com desenho em lugar próprio.",
+      "html": "<a class=\"ds-destaque\" href=\"#\"><strong>Controles</strong><span>O que o jogo não explica</span><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M36 8h28v28h28v28H64v28H36V64H8V36h28Z\"/></svg></a>",
+      "css": ".ds-destaque { box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr; max-width: 260px; min-height: 176px; padding: 18px 18px 0; overflow: hidden; border-radius: 14px; background: #e8632a; color: #1d1418; text-decoration: none; font-family: 'Inter Variable', system-ui, sans-serif; transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-destaque strong { font: 800 24px/1.15 'Archivo Variable', system-ui, sans-serif; } .ds-destaque span { max-width: 15ch; margin-top: 4px; font-size: 15px; line-height: 1.35; } .ds-destaque svg { place-self: end; width: 80px; height: 80px; margin-right: -14px; color: color-mix(in srgb, #e8632a 72%, #fff); } .ds-destaque:hover { transform: translateY(-2px); } .ds-destaque:hover strong { text-decoration: underline; } .ds-destaque:active { transform: scale(0.98); } .ds-destaque:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão \"N fontes\"",
+      "kind": "button",
+      "refersTo": "botao-fontes",
+      "description": "Vem logo depois da dica e abre o painel com título e link de cada fonte.",
+      "html": "<span class=\"ds-linha\">Texto da dica <button type=\"button\" class=\"ds-fontes\">2 fontes</button></span>",
+      "css": ".ds-linha { color: var(--tinta); font: 16px/1.6 'Inter Variable', system-ui, sans-serif; } .ds-fontes { position: relative; padding: 0; background: none; border: 0; border-radius: 8px; cursor: pointer; color: var(--suave); font: 500 13px/1.5 'Inter Variable', system-ui, sans-serif; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--suave) 70%, var(--fundo)); text-underline-offset: 3px; } .ds-fontes::after { content: ''; position: absolute; inset: -12.5px -4px; } .ds-fontes:hover { color: var(--petroleo-texto); } .ds-fontes:active { color: var(--petroleo-texto); background: var(--petroleo-claro); } .ds-fontes:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Etiquetas de situação",
+      "kind": "chip",
+      "refersTo": "etiqueta-confirmado",
+      "description": "Dizem se a informação está confirmada. \"Confirmar\" leva ao ponto em aberto.",
+      "html": "<span><span class=\"ds-etiqueta ds-ok\">Confirmado</span> <a class=\"ds-etiqueta ds-duvida\" href=\"#\">Confirmar</a> <span class=\"ds-etiqueta ds-neutra\">Uma fonte</span></span>",
+      "css": ".ds-etiqueta { display: inline-block; font: 700 13px/1 'Inter Variable', system-ui, sans-serif; padding: 4px 8px; border-radius: 999px; white-space: nowrap; text-decoration: none; } .ds-ok { background: var(--petroleo-claro); color: var(--petroleo-texto); } .ds-duvida { background: var(--ambar-claro); color: var(--ambar-texto); } .ds-neutra { border: 1px solid var(--linha); background: var(--painel); color: var(--suave); } a.ds-etiqueta:hover { text-decoration: underline; } a.ds-etiqueta:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ficha",
+      "kind": "card",
+      "refersTo": "ficha",
+      "description": "Um item das listas: nome, etiquetas e fontes no alto; resumo; linhas com rótulo à esquerda.",
+      "html": "<article class=\"ds-ficha\"><div class=\"ds-alto\"><span class=\"ds-nomes\"><strong>Nome do item</strong><span class=\"ds-ok\">Confirmado</span></span><button type=\"button\">2 fontes</button></div><dl><div><dt>Efeito</dt><dd>Resumo curto do item</dd></div><div><dt>Para liberar</dt><dd>O que é preciso fazer</dd></div></dl></article>",
+      "css": ".ds-ficha { max-width: 480px; background: var(--painel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 14px; overflow: clip; font: 15px/1.5 'Inter Variable', system-ui, sans-serif; } .ds-alto { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; box-sizing: border-box; padding: 8px 12px; } .ds-nomes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .ds-ficha strong { font: 700 16px/1.25 'Archivo Variable', system-ui, sans-serif; } .ds-ok { display: inline-block; font: 700 13px/1 'Inter Variable', system-ui, sans-serif; padding: 4px 8px; border-radius: 999px; white-space: nowrap; text-decoration: none; background: var(--petroleo-claro); color: var(--petroleo-texto); } .ds-ficha button { flex: none; padding: 2px 9px; background: none; border: 1px solid color-mix(in srgb, var(--petroleo-texto) 45%, transparent); border-radius: 999px; color: var(--petroleo-texto); font: 600 13px/18px 'Inter Variable', system-ui, sans-serif; cursor: pointer; } .ds-ficha button:hover, .ds-ficha button:active { background: var(--petroleo-claro); } .ds-ficha button:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; } .ds-ficha dl { margin: 0; } .ds-ficha dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); border-top: 1px solid var(--linha); } .ds-ficha dt { padding: 6px 2px 6px 12px; background: var(--rotulo); color: var(--suave); font-size: 13px; font-weight: 600; line-height: 22px; } .ds-ficha dd { margin: 0; padding: 6px 8px 6px 10px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Guia de bolso ao pôr do sol",
+    "overview": "O site parece um guia pequeno que se abre no meio do jogo: fundo creme, frases curtas e a fonte a um toque de cada dica. O pôr do sol de Vice City abre todas as páginas. No início, ele é a capa, com o sol em cor viva ao lado do título. Nas outras, é uma faixa baixa, com o nome da página sobre a água.\n\nO peso é desigual de propósito. A home tem quatro destaques em cor cheia, para o que se procura jogando, e depois grupos compactos, em linhas. Dentro das páginas, a cor cheia some e quem manda é o texto. Fontes e etiquetas ficam discretas e só crescem quando a pessoa toca.\n\nO sistema é plano e fácil de tocar. Rosa é ação e história, azul-petróleo é lugar e informação confirmada, âmbar é dúvida e roxo é segredo. À noite, a mesma organização passa para um fundo quase preto, puxado para o vinho, com os acentos mais claros.",
+    "keyCharacteristics": [
+      "Pôr do sol no topo de todas as páginas: capa no início, faixa baixa nas outras.",
+      "Modo claro creme e modo escuro vinho, com os mesmos papéis de cor.",
+      "Títulos em Archivo pesada e texto em Inter, em cinco tamanhos fixos.",
+      "Três cantos: 8px no que é pequeno, 14px em cards e pílula só em botões e etiquetas.",
+      "\"N fontes\" em texto discreto; o painel mostra título e link de cada uma.",
+      "Conteúdo fechado tem aparência própria: contorno tracejado ou botão \"Mostrar\".",
+      "Todo botão reage ao mouse e ao toque, em 140ms."
+    ],
+    "rules": [
+      {
+        "name": "The Cor com Recado Rule",
+        "body": "Roxo é só easter egg. Âmbar é só \"Confirmar\" dentro das páginas; na home, pode ser cor cheia. Fora disso, usar uma dessas cores como enfeite quebra a leitura do site inteiro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quatro Cheias Rule",
+        "body": "Cor cheia só na home, e só rosa, petróleo, laranja e âmbar, alternadas. Grupo novo repete uma das quatro: não ganha cor própria.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dois Tons Rule",
+        "body": "Texto colorido usa sempre a versão `-texto` da cor. O tom cheio, como o Rosa Neon, nunca vira texto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cinco Tamanhos Rule",
+        "body": "O texto usa só 13, 15, 16, 19 e 24px (`--texto-1` a `--texto-5`). Os títulos da capa e da faixa são os únicos fora da escala. Se faltar destaque, mude o peso ou a cor, não o tamanho.",
+        "section": "typography"
+      },
+      {
+        "name": "The Só Flutua Quem Sai Rule",
+        "body": "Se o elemento faz parte da página, ele não tem sombra. Anel colorido é marcação, não altura.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tracejado É Fechado Rule",
+        "body": "Na leitura, contorno tracejado quer dizer \"tem algo aqui que você ainda não viu\". O card de easter egg passa a contorno contínuo quando abre.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Desenho Tem Lugar Rule",
+        "body": "Ilustração nunca passa por trás de texto. No destaque, ela tem linha ou coluna própria; na capa, o sol fica ao lado do título.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do usar as variáveis de `src/styles/global.css`, que já trocam entre claro e escuro.",
+      "Do manter contraste mínimo de 4,5:1 em todo texto, também sobre cor cheia. O `npm run testar` mede isso em 360 e 1280px, nos dois modos.",
+      "Do dar a cada dica o botão de fontes e, se houver dúvida, a etiqueta \"Confirmar\" em âmbar, na mesma linha.",
+      "Do dar 44px de altura a todo botão em tela de toque e afastar os vizinhos para as áreas não se encostarem.",
+      "Do dizer para onde o link leva: \"Ver: Crimes\", nunca \"Ver: Ver\".",
+      "Do respeitar `prefers-reduced-motion`, que já desliga toda animação e transição."
+    ],
+    "donts": [
+      "Don't usar roxo fora de easter eggs, nem âmbar fora de \"Confirmar\" e das cores cheias da home.",
+      "Don't pôr sombra em card, ficha ou botão que faz parte da página.",
+      "Don't usar `#d62a62` em texto pequeno sobre fundo rosa claro: use `#b81d50`.",
+      "Don't criar tamanho de texto ou canto novo: a escala tem cinco tamanhos e três cantos.",
+      "Don't usar brilho, degradê em texto ou animação pesada. O degradê existe só no céu da capa e da faixa.",
+      "Don't dar o mesmo peso a tudo: cor cheia é para poucos itens da home."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8ceafe1222fb58b96c40073c72d2781a585a3978b7cd21587bed6f0525db32e7"
+  }
+}

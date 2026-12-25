@@ -1,0 +1,48 @@
+---
+// Quanto já foi feito, somando as listas que se fazem uma vez, inclusive as recolhidas por aviso ou capítulo.
+// Só números: não diz o nome nem o conteúdo de nenhuma lista.
+interface Props {
+  ids: string[];
+}
+const { ids } = Astro.props;
+const total = ids.length;
+---
+
+<div class="geral" data-ids={ids.join()}>
+  <p id="geral-texto"><strong><span id="geral-feitos">0</span> de {total}</strong> itens feitos</p>
+  <progress id="geral-barra" max={total} value="0" aria-labelledby="geral-texto"></progress>
+  <p class="nota">Soma as listas que você faz uma vez só, inclusive as recolhidas. As de uso repetido, como a rotina do dia, têm contador próprio.</p>
+</div>
+
+<script>
+  import { ler } from '../lib/progresso.ts';
+
+  const ids = document.querySelector<HTMLElement>('.geral')!.dataset.ids!.split(',');
+  const texto = document.querySelector('#geral-feitos')!;
+  const barra = document.querySelector<HTMLProgressElement>('#geral-barra')!;
+  const mostrar = () => {
+    // Uma lista recolhida por capítulo não está na página: vale o que está salvo.
+    const salvo = ler();
+    const n = ids.filter((id) => (document.getElementById(id) as HTMLInputElement | null)?.checked ?? salvo[id] === true).length;
+    texto.textContent = String(n);
+    barra.value = n;
+  };
+  // Cada lista avisa quando a contagem dela muda (ListaMarcavel.astro).
+  document.addEventListener('contagem', mostrar);
+  mostrar();
+</script>
+
+<style>
+  .geral { margin-bottom: 16px; }
+  p { margin: 0; }
+  strong { font: 800 var(--texto-5)/1.3 var(--titulo); font-variant-numeric: tabular-nums; }
+  .nota { color: var(--suave); font-size: var(--texto-1); }
+  progress {
+    display: block; width: 100%; height: 12px; margin: 4px 0 6px; overflow: hidden; appearance: none;
+    background: var(--trilho); border: 0; border-radius: var(--pilula);
+    --trilho: color-mix(in srgb, var(--suave) 28%, var(--fundo));
+  }
+  progress::-webkit-progress-bar { background: var(--trilho); }
+  progress::-webkit-progress-value { background: var(--petroleo); border-radius: var(--pilula); transition: width var(--rapido); }
+  progress::-moz-progress-bar { background: var(--petroleo); border-radius: var(--pilula); }
+</style>

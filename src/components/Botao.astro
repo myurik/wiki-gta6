@@ -27,10 +27,10 @@ const forma = formas[id];
 
 <style>
   kbd {
-    display: inline-flex; align-items: center; gap: 4px; vertical-align: baseline;
-    padding: 1px 7px; border-radius: 6px; white-space: nowrap;
-    background: var(--petroleo-claro); color: var(--tinta); font: 600 13px/1.5 var(--corpo);
+    /* Em linha, e não inline-flex: assim o parêntese ou a vírgula do lado não caem sozinhos na linha de baixo. */
+    padding: 1px 7px; border-radius: var(--canto-p); white-space: nowrap;
+    background: var(--petroleo-claro); color: var(--tinta); font: 600 var(--texto-1)/1.5 var(--corpo);
   }
-  svg { color: var(--petroleo-texto); }
-  .xbox { color: var(--suave); font-size: 0.9em; }
+  svg { margin-right: 4px; vertical-align: -2px; color: var(--petroleo-texto); }
+  .xbox { color: var(--suave); font-size: var(--texto-2); }
 </style>

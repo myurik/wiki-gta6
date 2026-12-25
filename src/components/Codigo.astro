@@ -1,0 +1,22 @@
+---
+// Sequência de setas de um código, em uma linha só: as teclas encolhem um pouco antes de quebrar.
+import type { IdBotao } from '../lib/botoes.ts';
+
+interface Props {
+  botoes: IdBotao[];
+}
+const setas: Partial<Record<IdBotao, string>> = { cima: 'M12 20V4M5 11l7-7 7 7', baixo: 'M12 4v16M5 13l7 7 7-7', esquerda: 'M20 12H4M11 5l-7 7 7 7', direita: 'M4 12h16M13 5l7 7-7 7' };
+---
+
+<ol class="codigo">
+  {Astro.props.botoes.map((b) => (
+    <li><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d={setas[b]} /></svg><span class="invisivel">{b}</span></li>
+  ))}
+</ol>
+
+<style>
+  ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 26px); gap: 2px; margin: 0; padding: 0; max-width: none; list-style: none; }
+  li { position: relative; display: grid; place-items: center; height: 28px; margin: 0; border-radius: var(--canto-p); background: var(--petroleo-claro); color: var(--tinta); }
+  svg { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 400px) { ol { gap: 4px; } }
+</style>

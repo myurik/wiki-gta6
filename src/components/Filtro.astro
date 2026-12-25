@@ -1,12 +1,18 @@
 ---
 // Filtra as fichas abertas da página enquanto digita, sem acento. O que está atrás de aviso fica como está.
+// Fica perto do topo (NestaPagina.astro). Com algo digitado, as partes de texto e os atalhos sem resultado se escondem.
+interface Props {
+  /** Singular e plural do que a lista tem. */
+  item: readonly [string, string];
+}
+const { item } = Astro.props;
 ---
 
 <div class="filtro">
-  <label for="filtro">Filtrar esta lista</label>
-  <input id="filtro" type="search" autocomplete="off" placeholder="Nome, lugar ou efeito" />
-  <p id="filtro-total" role="status"></p>
+  <label class="invisivel" for="filtro">Filtrar {item[1]}</label>
+  <input id="filtro" type="search" autocomplete="off" placeholder={item[1].length > 10 ? 'Filtrar itens' : `Filtrar ${item[1]}`} data-um={item[0]} data-varios={item[1]} />
 </div>
+<p id="filtro-total" role="status"></p>
 
 <script>
   import { normalizar } from '../lib/busca.ts';
@@ -14,10 +20,16 @@
   const campo = document.querySelector<HTMLInputElement>('#filtro')!;
   const total = document.querySelector('#filtro-total')!;
   const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
+  // Fora os botões "N fontes" e as setas dos códigos: não são o que a pessoa procura.
+  const textoDe = (ficha: HTMLElement) => {
+    const copia = ficha.cloneNode(true) as HTMLElement;
+    copia.querySelectorAll('.fontes, .codigo').forEach((e) => e.remove());
+    return copia.textContent ?? '';
+  };
   // Lido a cada busca: as fichas dos capítulos já liberados entram na página depois de carregar.
   const lerGrupos = () => [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
     grupo,
-    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(ficha.textContent ?? '') })),
+    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > .fichas > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(textoDe(ficha)) })),
   }));
   const filtrar = () => {
     const busca = palavras(campo.value);
@@ -31,20 +43,38 @@
       grupo.hidden = busca.length > 0 && !neste;
       achadas += neste;
     }
-    total.textContent = busca.length ? `${achadas} ${achadas === 1 ? 'item' : 'itens'}` : '';
+    document.querySelectorAll<HTMLElement>('main > section:not([data-grupo])').forEach((s) => (s.hidden = busca.length > 0));
+    document.querySelectorAll<HTMLAnchorElement>('#nesta-pagina a, .partes a').forEach((a) => {
+      a.parentElement!.hidden = !!document.getElementById(a.hash.slice(1))?.closest('[hidden]');
+    });
+    const { um, varios } = campo.dataset;
+    total.textContent = !busca.length ? '' : achadas ? `${achadas} ${achadas === 1 ? um : varios}` : 'Nada encontrado. Tente outro nome, lugar ou efeito.';
   };
   campo.addEventListener('input', filtrar);
   // Voltar no navegador pode devolver o campo já preenchido.
   addEventListener('pageshow', filtrar);
   addEventListener('capitulo', filtrar);
+  // Link para um item que o filtro escondeu: limpa o filtro e vai até ele.
+  addEventListener('hashchange', () => {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!alvo?.closest('[hidden]')) return;
+    campo.value = '';
+    filtrar();
+    alvo.scrollIntoView();
+  });
 </script>
 
 <style>
-  .filtro { display: grid; gap: 6px; margin: 24px 0 0; }
-  label { font-weight: 600; }
+  /* Ao lado de "Nesta página" quando há espaço; em telas muito estreitas, na linha de baixo. */
+  .filtro { flex: 1 1 150px; max-width: 420px; }
+  /* 16 px evita o zoom automático do iPhone. */
   input {
-    width: 100%; max-width: 420px; min-height: 48px; padding: 0 16px; border: 1px solid var(--linha); border-radius: 12px;
-    background: var(--painel); color: inherit; font: inherit;
+    width: 100%; min-height: 48px; padding: 0 8px 0 14px; border: 1px solid var(--borda); border-radius: var(--pilula);
+    background: var(--painel); color: inherit; font: inherit; font-size: max(16px, var(--texto-3)); text-overflow: ellipsis; transition: border-color var(--rapido);
   }
-  p { margin: 0; min-height: 1.5em; color: var(--suave); font-size: 15px; }
+  input::placeholder { color: var(--suave); opacity: 1; }
+  @media (hover: hover) { input:hover { border-color: var(--rosa); } }
+  p { flex-basis: 100%; max-width: none; margin: 0; color: var(--suave); font-size: var(--texto-2); }
+  /* Vazio, não ocupa uma linha, mas o leitor de tela continua acompanhando. */
+  p:empty { position: absolute; }
 </style>
