@@ -1,0 +1,66 @@
+---
+// Todas as páginas prontas, nos grupos do menu, em linhas compactas. Cada grupo tem um ícone próprio.
+// As quatro cores se alternam: não querem dizer nada sobre o grupo.
+import { menuPronto } from '../lib/menu.ts';
+import { url } from '../lib/url.ts';
+
+const VISUAL: Record<string, { cor: string; icone: string }> = {
+  Começar: { cor: 'rosa', icone: 'M3 18h18M7 18a5 5 0 0 1 10 0M12 9V4M9 6.5 12 4l3 2.5M4 12l1.6 1M20 12l-1.6 1' },
+  História: { cor: 'petroleo', icone: 'M4 10h16v9H4ZM4 10l-.8-3.6L18.6 3l.8 3.6ZM8.5 9 10 5M13.5 7.8 15 3.9' },
+  Personagens: { cor: 'laranja', icone: 'M12.2 8a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0ZM3.5 19c0-3.3 2.3-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14c2 .8 3 2.6 3 5' },
+  Ação: { cor: 'ambar', icone: 'M18.5 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM12 2.5V8M12 16v5.5M2.5 12H8M16 12h5.5' },
+  Veículos: { cor: 'laranja', icone: 'M3.5 17v-4.2L6 7.2C6.3 6.5 6.9 6 7.7 6h8.6c.8 0 1.4.5 1.7 1.2l2.5 5.6V17ZM3.5 12.5h17M6 17v2M18 17v2M7 14.8h1.5M15.5 14.8H17' },
+  Mundo: { cor: 'ambar', icone: 'M13 20c-.6-4 0-7.5 1.2-10.5M14 9.5C11 6.5 7 6.8 4.5 9.5 8 8.8 11 9 14 9.5ZM14 9.5c1-3.5 4-4.5 6.8-3C18.5 7 16 7.8 14 9.5ZM14 9.5c-2.5.8-4 2.8-4.2 5.5M14 9.5c2.8.3 4.8 2.2 5.4 5M5 20.5h14' },
+  '100%': { cor: 'rosa', icone: 'M7.5 4h9v5a4.5 4.5 0 0 1-9 0ZM7.5 5.5H4c0 3 1.3 4.5 3.8 4.7M16.5 5.5H20c0 3-1.3 4.5-3.8 4.7M12 13.5V17M8.5 20h7M9.5 20c0-2 1-3 2.5-3s2.5 1 2.5 3' },
+  Sobre: { cor: 'petroleo', icone: 'M6 3.5h8.5L19 8v12.5H6ZM14 3.5V8.5h5M9 14l2.2 2.2L15.5 12' },
+};
+const grupos = menuPronto.map((g) => {
+  const visual = VISUAL[g.titulo];
+  if (!visual) throw new Error(`Grupo sem ícone em Grupos.astro: ${g.titulo}`);
+  return { ...g, ...visual };
+});
+---
+
+<div class="grupos">
+  {
+    grupos.map((g) => (
+      <section>
+        <h2>
+          <span class={`icone cheio-${g.cor}`}>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d={g.icone} /></svg>
+          </span>
+          {g.titulo}
+        </h2>
+        <ul>
+          {g.itens.map((i) => (
+            <li>
+              <a href={url(i.rota)}>
+                <strong>{i.titulo}</strong>
+                <span>{i.descricao}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .grupos { display: grid; gap: 28px 32px; margin-top: 32px; }
+  h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: var(--texto-4); }
+  .icone { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--canto-p); background: var(--cor); color: var(--sobre); }
+  svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  ul { margin: 0; padding: 0; max-width: none; list-style: none; }
+  li { margin: 0; border-top: 1px solid var(--linha); }
+  a {
+    display: grid; align-content: center; min-height: 52px; margin-inline: -8px; padding: 6px 8px; border-radius: var(--canto-p);
+    color: var(--tinta); text-decoration: none; line-height: 1.35; transition: background var(--rapido);
+  }
+  strong { font-size: var(--texto-3); font-weight: 600; }
+  a span { color: var(--suave); font-size: var(--texto-1); }
+  a:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  @media (hover: hover) { a:hover:not(:active) { background: var(--rosa-claro); } }
+  @media (min-width: 600px) { .grupos { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .grupos { grid-template-columns: repeat(4, 1fr); gap: 36px 32px; margin-top: 40px; } }
+</style>

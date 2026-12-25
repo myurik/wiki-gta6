@@ -69,31 +69,38 @@ const atalhos = [
     <slot name="capa"><Faixa titulo={h1} /></slot>
 
     <div class:list={['corpo', { inicio }]}>
-      <nav class="lateral" aria-label="Seções"><Menu /></nav>
-      <script is:inline>
-        // Rola o menu até a página atual e ajusta a altura para nenhum item aparecer cortado, em cima ou embaixo.
-        // Roda antes de desenhar e quando a janela muda de tamanho.
-        {
-          const menu = document.querySelector('.lateral');
-          const mostrar = () => {
-            menu.style.maxHeight = '';
-            const espaco = menu.clientHeight;
-            if (!espaco || menu.scrollHeight <= espaco) return;
-            const linhas = [...menu.querySelectorAll('p, a')];
-            const fim = (e) => e.offsetTop + e.offsetHeight;
-            const atual = menu.querySelector('[aria-current]');
-            const ideal = atual ? atual.offsetTop - (espaco - atual.offsetHeight) / 2 : 0;
-            const resto = fim(linhas.at(-1)) - espaco;
-            // Começa no alto de uma linha: a primeira que centraliza a página atual ou que já mostra o fim do menu.
-            const topo = ideal <= 0 ? 0 : linhas.find((e) => e.offsetTop >= Math.min(ideal, resto)).offsetTop;
-            const ultima = linhas.findLast((e) => e.matches('a') && fim(e) <= topo + espaco);
-            menu.style.maxHeight = `${fim(ultima) - topo}px`;
-            menu.scrollTop = topo;
-          };
-          mostrar();
-          addEventListener('resize', mostrar);
-        }
-      </script>
+      {
+        /* A home já mostra todas as páginas: sem menu ao lado. */
+        !inicio && (
+          <>
+            <nav class="lateral" aria-label="Seções"><Menu /></nav>
+            <script is:inline>
+              // Rola o menu até a página atual e ajusta a altura para nenhum item aparecer cortado, em cima ou embaixo.
+              // Roda antes de desenhar e quando a janela muda de tamanho.
+              {
+                const menu = document.querySelector('.lateral');
+                const mostrar = () => {
+                  menu.style.maxHeight = '';
+                  const espaco = menu.clientHeight;
+                  if (!espaco || menu.scrollHeight <= espaco) return;
+                  const linhas = [...menu.querySelectorAll('p, a')];
+                  const fim = (e) => e.offsetTop + e.offsetHeight;
+                  const atual = menu.querySelector('[aria-current]');
+                  const ideal = atual ? atual.offsetTop - (espaco - atual.offsetHeight) / 2 : 0;
+                  const resto = fim(linhas.at(-1)) - espaco;
+                  // Começa no alto de uma linha: a primeira que centraliza a página atual ou que já mostra o fim do menu.
+                  const topo = ideal <= 0 ? 0 : linhas.find((e) => e.offsetTop >= Math.min(ideal, resto)).offsetTop;
+                  const ultima = linhas.findLast((e) => e.matches('a') && fim(e) <= topo + espaco);
+                  menu.style.maxHeight = `${fim(ultima) - topo}px`;
+                  menu.scrollTop = topo;
+                };
+                mostrar();
+                addEventListener('resize', mostrar);
+              }
+            </script>
+          </>
+        )
+      }
       <main id="conteudo"><Fragment set:html={conteudo} /></main>
     </div>
 
@@ -233,8 +240,8 @@ const atalhos = [
   }
 
   @media (min-width: 960px) {
-    .corpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 16px; }
-    .corpo.inicio { padding-top: 32px; }
+    .corpo:not(.inicio) { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 16px; }
+    .corpo.inicio { padding-block: 20px 56px; }
     .corpo:not(.inicio) :global(main > :first-child) { margin-top: 12px; }
     .lateral {
       display: block; margin-left: -12px; /* o texto do menu começa na mesma linha do logo */

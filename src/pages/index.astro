@@ -2,58 +2,25 @@
 import Base from '../layouts/Base.astro';
 import CampoBusca from '../components/CampoBusca.astro';
 import Capa from '../components/Capa.astro';
+import Destaques from '../components/Destaques.astro';
+import Grupos from '../components/Grupos.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
-import { menuPronto, menuEmBreve } from '../lib/menu.ts';
-import { url } from '../lib/url.ts';
-
-const prontas = menuPronto.flatMap((g) => g.itens);
 ---
 
 <Base titulo="Wiki GTA 6" descricao="Consulta rápida de GTA 6 em português, para usar enquanto joga.">
   <Capa slot="capa" />
   <div class="busca"><CampoBusca id="q-inicio" /></div>
   <LinhaDoTempo />
-  <h2 class="primeiro">Páginas prontas</h2>
-  <ul class="cartoes">
-    {
-      prontas.map((i) => (
-        <li>
-          <a class="cartao" href={url(i.rota)}>
-            <strong>{i.titulo}</strong>
-            <span>{i.descricao}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-
-  {
-    menuEmBreve.length > 0 && (
-      <>
-        <h2>Em construção</h2>
-        <p>Estas páginas ainda vão ser pesquisadas.</p>
-        <dl>
-          {menuEmBreve.map((g) => (
-            <div>
-              <dt>{g.titulo}</dt>
-              <dd>{g.itens.map((i) => i.titulo).join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </>
-    )
-  }
+  <h2>No meio do jogo</h2>
+  <Destaques />
+  <Grupos />
 </Base>
 
 <style>
   .busca { margin-bottom: 16px; }
-  .primeiro { margin-top: 24px; }
+  h2 { margin: 24px 0 0; }
   /* No PC, o campo já está no topo. */
   @media (min-width: 960px) {
     .busca { display: none; }
   }
-  dl { margin: 12px 0; border-top: 1px solid var(--linha); }
-  dl div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
-  dt { font-weight: 700; }
-  dd { margin: 0; color: var(--suave); }
 </style>

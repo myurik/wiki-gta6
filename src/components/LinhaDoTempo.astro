@@ -55,9 +55,10 @@ const opcoes = [1, 2, 3, 4, 5, FIM];
   .tudo, :global(html[data-capitulo='6']) .ate { display: none; }
   :global(html[data-capitulo='6']) .tudo { display: inline; }
 
-  /* Cada etapa tem 44 px de toque ou mais. O recuo põe o primeiro círculo na margem da página. */
+  /* Cada etapa tem 44 px de toque ou mais. O círculo fica no começo da etapa, a 6 px da borda: com o recuo da linha,
+     o primeiro encosta na margem da página em qualquer largura. */
   .etapas { display: flex; align-items: center; margin-left: -6px; }
-  label { position: relative; flex: 1 1 0; display: grid; place-items: center; min-width: 44px; height: 48px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  label { position: relative; flex: 1 1 0; display: grid; place-items: center start; min-width: 44px; padding-left: 6px; height: 48px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   label:last-child { flex: none; padding-left: 12px; }
   .ponto {
     position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px;
@@ -67,9 +68,9 @@ const opcoes = [1, 2, 3, 4, 5, FIM];
   label:last-child .ponto { width: auto; padding: 0 12px; border-radius: var(--pilula); }
   /* O trilho liga cada etapa à anterior. O da última vem em dois pedaços, porque ela é mais larga. */
   label:not(:first-child)::before, label:nth-last-child(2)::after { content: ''; position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--borda); }
-  label:not(:first-child)::before { right: 50%; width: 100%; }
+  label:not(:first-child)::before { right: calc(100% - 22px); width: 100%; }
   label:last-child::before { right: auto; left: 0; width: 14px; }
-  label:nth-last-child(2)::after { left: 50%; width: 50%; }
+  label:nth-last-child(2)::after { left: 22px; right: 0; }
   label:has(:checked)::before, label:has(~ label :checked)::before, label:has(+ label:last-child :checked)::after { background: var(--rosa); }
   label:has(~ label :checked) .ponto { background: var(--rosa-claro); border-color: var(--rosa); color: var(--rosa-texto); }
   :checked + .ponto { background: var(--rosa); border-color: var(--rosa); color: light-dark(#fff, #160f13); outline: 3px solid var(--rosa-claro); }

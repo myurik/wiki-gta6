@@ -16,7 +16,7 @@ const grupos: { titulo: string; itens: ItemMenu[] }[] = [
     itens: [
       { titulo: 'Como ler a wiki', rota: '/como-ler/', descricao: 'Etiquetas, botões e avisos de spoiler' },
       { titulo: 'Configurações', rota: '/configuracoes/', descricao: 'O que ajustar antes de jogar' },
-      { titulo: 'Controles', rota: '/controles/', descricao: 'Comandos que o jogo não explica' },
+      { titulo: 'Controles', rota: '/controles/', descricao: 'O que o jogo não explica' },
       { titulo: 'Primeiras horas', rota: '/primeiras-horas/', descricao: 'O que fazer no capítulo 1' },
     ],
   },
@@ -85,13 +85,16 @@ const grupos: { titulo: string; itens: ItemMenu[] }[] = [
   },
 ];
 
-const filtrar = (pronta: boolean) =>
-  grupos
-    .map((g) => ({ ...g, itens: g.itens.filter((i) => rotas.has(i.rota) === pronta) }))
-    .filter((g) => g.itens.length);
-
-export const menuPronto = filtrar(true);
-export const menuEmBreve = filtrar(false);
+/** Só as páginas que já existem. As planejadas não aparecem em lugar nenhum do site. */
+export const menuPronto = grupos
+  .map((g) => ({ ...g, itens: g.itens.filter((i) => rotas.has(i.rota)) }))
+  .filter((g) => g.itens.length);
+/** Título e descrição de uma página pronta. Erro no build se ela não existir. */
+export const itemDoMenu = (rota: string): ItemMenu => {
+  const item = menuPronto.flatMap((g) => g.itens).find((i) => i.rota === rota);
+  if (!item) throw new Error(`Página fora do menu: ${rota}`);
+  return item;
+};
 export const existe = (rota: string) => rotas.has(rota);
 /** A rota faz parte do site, mesmo que a página ainda não esteja pronta. */
 export const planejada = (rota: string) => grupos.some((g) => g.itens.some((i) => i.rota === rota));

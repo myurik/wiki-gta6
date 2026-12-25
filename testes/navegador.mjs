@@ -155,7 +155,7 @@ await juntas([360, 1280].flatMap((largura) => ['light', 'dark'].flatMap((tema) =
         const limite = document.documentElement.clientWidth;
         return {
           sobra: document.documentElement.scrollWidth - limite,
-          largos: [...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > limite + 1).slice(0, 3).map((e) => e.tagName + '.' + e.className),
+          largos: [...document.querySelectorAll('main *')].filter((e) => !e.ownerSVGElement && e.getBoundingClientRect().right > limite + 1).slice(0, 3).map((e) => e.tagName + '.' + e.className),
           links: [...document.querySelectorAll('a[href]')].map((a) => a.href),
           ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
           h1: document.querySelectorAll('h1').length,
@@ -827,13 +827,65 @@ const testarTopo = async (largura, tema) => {
     if ((await marcado()) !== '6') erro('a linha do tempo não acompanha o seletor');
     await p.evaluate(() => localStorage.clear());
 
+    // Home: 4 destaques, 8 grupos com ícone próprio, todas as páginas prontas e nenhuma em construção.
+    await p.goto(origem + base);
+    await p.evaluate(() => document.fonts.ready);
+    const home = await p.evaluate(() => {
+      const rotas = (s) => [...document.querySelectorAll(s)].map((a) => a.pathname);
+      const area = (s) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect());
+      const [sol, ...textos] = [document.querySelector('.capa .sol').getBoundingClientRect(), ...['h1', 'p'].map((s) => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.capa ' + s)); return r.getBoundingClientRect(); })];
+      const caixas = area('.destaque');
+      return {
+        destaques: rotas('.destaque'), grupos: rotas('.grupos a'), menu: rotas('#menu nav a'),
+        icones: [...document.querySelectorAll('.grupos section h2 path')].map((e) => e.getAttribute('d')),
+        lateral: !!document.querySelector('.lateral'),
+        texto: document.querySelector('main').innerText,
+        baixas: area('.grupos a, .destaque').some((r) => r.height < 44),
+        iguais: new Set(caixas.map((r) => `${Math.round(r.width)}x${Math.round(r.height)}`)).size === 1,
+        cruza: textos.some((r) => r.left < sol.right && r.right > sol.left && r.top < sol.bottom && r.bottom > sol.top),
+        solInteiro: sol.left >= 0 && sol.right <= innerWidth && sol.top >= document.querySelector('.topo').getBoundingClientRect().bottom,
+      };
+    });
+    if (home.destaques.join() !== ['controles', 'policia', 'dinheiro', 'checklists'].map((r) => `${base}${r}/`).join()) erro(`destaques errados: ${home.destaques}`);
+    if (home.grupos.join() !== home.menu.join() || !home.destaques.every((r) => home.grupos.includes(r))) erro('os grupos da home não têm todas as páginas do menu');
+    if (home.icones.length !== 8 || new Set(home.icones).size !== 8) erro('a home não tem 8 grupos com ícone próprio');
+    if (home.lateral) erro('a home tem menu lateral');
+    if (/Páginas prontas|Em construção|Primeiras horas/.test(home.texto)) erro('a home mostra páginas em construção');
+    if (home.baixas || !home.iguais) erro('destaques ou linhas da home com tamanho errado');
+    if (home.cruza || !home.solInteiro) erro('o sol fica atrás do texto da capa ou cortado');
+    // Capa: contraste de 4,5 medido na imagem, atrás do texto; e o sol na cor viva, sem nada por cima.
+    await p.addStyleTag({ content: '.capa h1, .capa p { color: transparent !important; }' });
+    const foto64 = (await p.screenshot()).toString('base64');
+    const capa = await p.evaluate(async (dados) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${dados}`;
+      await img.decode();
+      const tela = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d');
+      tela.drawImage(img, 0, 0);
+      const k = img.width / innerWidth;
+      const luz = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const menor = (s, texto) => {
+        const alcance = document.createRange();
+        alcance.selectNodeContents(document.querySelector('.capa ' + s));
+        const r = alcance.getBoundingClientRect();
+        const px = tela.getImageData(r.left * k, r.top * k, r.width * k, r.height * k).data;
+        let pior = 99;
+        for (let i = 0; i < px.length; i += 4) pior = Math.min(pior, (luz(texto) + 0.05) / (luz([px[i], px[i + 1], px[i + 2]]) + 0.05));
+        return pior;
+      };
+      const sol = document.querySelector('.capa .sol').getBoundingClientRect();
+      return { h1: menor('h1', [255, 247, 242]), p: menor('p', [255, 247, 242]), sol: [...tela.getImageData((sol.left + sol.width / 2) * k, (sol.top + sol.height * 0.3) * k, 1, 1).data].slice(0, 3) };
+    }, foto64);
+    if (capa.h1 < 4.5 || capa.p < 4.5) erro(`capa: contraste baixo: título ${capa.h1.toFixed(2)}, frase ${capa.p.toFixed(2)}`);
+    if ([255, 240, 168].some((v, i) => Math.abs(v - capa.sol[i]) > 4)) erro(`capa: o sol está com a cor ${capa.sol}`);
+
     for (const caminho of paginas) {
       await p.goto(origem + caminho);
       await p.evaluate(() => document.fonts.ready);
       const t = await p.evaluate(() => {
         const r = (s) => document.querySelector(s)?.getBoundingClientRect();
         const primeiro = [...document.querySelector('main').children].find((e) => e.checkVisibility() && e.getBoundingClientRect().height > 0);
-        const lateral = document.querySelector('.lateral');
+        const lateral = document.querySelector('.lateral') ?? document.createElement('nav'); // a home não tem
         const atual = lateral.querySelector('[aria-current]')?.getBoundingClientRect();
         const l = lateral.getBoundingClientRect();
         return {
@@ -963,6 +1015,39 @@ const testarTopo = async (largura, tema) => {
     await outro.close();
   }
 };
+// Home em várias larguras: a linha do tempo começa na margem e o desenho dos destaques não passa por trás do texto.
+const testarLarguras = async (larguras) => {
+  const outro = await nav.newContext();
+  const p = await outro.newPage();
+  for (const largura of larguras) {
+    await p.setViewportSize({ width: largura, height: 800 });
+    await p.goto(origem + base);
+    await p.evaluate(() => document.fonts.ready);
+    const r = await p.evaluate(() => {
+      const caixa = (e) => e.getBoundingClientRect();
+      const main = caixa(document.querySelector('main'));
+      const pontos = [...document.querySelectorAll('.etapas .ponto')].map(caixa);
+      const vaos = pontos.slice(1, 5).map((x, i) => x.left - pontos[i].left);
+      const texto = (e) => { const alcance = document.createRange(); alcance.selectNodeContents(e); return caixa(alcance); };
+      return {
+        inicio: innerWidth < 960 ? pontos[0].left - main.left : 0, fim: main.right - pontos[5].right, desiguais: Math.max(...vaos) - Math.min(...vaos),
+        sobra: document.documentElement.scrollWidth - innerWidth,
+        cruzam: [...document.querySelectorAll('.destaque')].filter((d) => {
+          const s = caixa(d.querySelector('svg'));
+          return [...d.querySelectorAll('strong, span')].map(texto).some((t) => t.left < s.right && t.right > s.left && t.top < s.bottom && t.bottom > s.top);
+        }).map((d) => d.querySelector('strong').textContent),
+        cortados: [...document.querySelectorAll('.destaque')].some((d) => [...d.querySelectorAll('strong, span')].map(texto).some((t) => t.right > caixa(d).right || t.bottom > caixa(d).bottom)),
+      };
+    });
+    if (Math.abs(r.inicio) > 1 || Math.abs(r.fim) > 1) problemas.push(`home ${largura}: a linha do tempo não alinha com a margem (${r.inicio}, ${r.fim})`);
+    if (r.desiguais > 1) problemas.push(`home ${largura}: etapas com espaços diferentes`);
+    if (r.cruzam.length || r.cortados) problemas.push(`home ${largura}: desenho atrás do texto ou texto cortado: ${r.cruzam}`);
+    if (r.sobra > 0) problemas.push(`home ${largura}: passa da largura`);
+  }
+  await outro.close();
+};
+tarefas.push(...[[320, 340, 360, 390], [430, 540, 600, 719], [720, 768, 834, 959], [960, 1100, 1200, 1280, 1920]].map((l) => () => testarLarguras(l)));
+
 tarefas.push(...[[320, 'light'], [360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']].map((c) => () => testarTopo(...c)));
 
 await pag.goto(origem + base);

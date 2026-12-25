@@ -1,0 +1,75 @@
+---
+// Os 4 atalhos grandes da home. Cada página também continua no grupo dela, logo abaixo.
+import { itemDoMenu } from '../lib/menu.ts';
+import { url } from '../lib/url.ts';
+
+const destaques = [
+  {
+    rota: '/controles/',
+    cor: 'laranja',
+    forma: '<path fill="currentColor" d="M42 14a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v28h28a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H76v28a7 7 0 0 1-7 7H49a7 7 0 0 1-7-7V76H14a7 7 0 0 1-7-7V49a7 7 0 0 1 7-7h28Z"/><path fill="var(--cor)" d="m59 16 9 13H50ZM59 102l9-13H50ZM16 59l13 9V50ZM102 59l-13 9V50Z"/>',
+  },
+  {
+    rota: '/policia/',
+    cor: 'petroleo',
+    forma: '<g fill="none" stroke="currentColor" stroke-width="9"><circle cx="82" cy="82" r="12"/><circle cx="82" cy="82" r="34"/><circle cx="82" cy="82" r="56"/></g>',
+  },
+  {
+    rota: '/dinheiro/',
+    cor: 'ambar',
+    forma: '<g transform="rotate(-14 60 70)"><rect x="24" y="30" width="96" height="52" rx="7" fill="currentColor" opacity=".55"/><rect x="10" y="50" width="96" height="52" rx="7" fill="currentColor"/><g fill="var(--cor)"><circle cx="58" cy="76" r="14"/><circle cx="24" cy="64" r="4"/><circle cx="92" cy="88" r="4"/></g></g>',
+  },
+  {
+    rota: '/checklists/',
+    cor: 'rosa',
+    forma: '<path fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M22 66 46 88 92 34"/>',
+  },
+].map((d) => ({ ...d, ...itemDoMenu(d.rota) }));
+---
+
+<ul>
+  {
+    destaques.map((d) => (
+      <li>
+        <a class={`destaque cheio-${d.cor}`} href={url(d.rota)}>
+          <strong>{d.titulo}</strong>
+          <span>{d.descricao}</span>
+          <svg viewBox="0 0 116 116" aria-hidden="true" set:html={d.forma} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; margin: 12px 0 0; padding: 0; max-width: none; list-style: none; }
+  li { margin: 0; }
+  /* O desenho tem lugar próprio, embaixo ou ao lado do texto: nunca passa por trás dele. */
+  .destaque {
+    display: grid; grid-template-rows: auto auto 1fr; height: 100%; padding: 14px 14px 0; overflow: hidden;
+    border-radius: var(--canto); background: var(--cor); color: var(--sobre); text-decoration: none;
+    transition: transform var(--rapido), background var(--rapido);
+  }
+  strong { font: 800 var(--texto-4)/1.15 var(--titulo); }
+  span { max-width: 15ch; margin-top: 4px; font-size: var(--texto-2); line-height: 1.35; text-wrap: balance; }
+  svg { place-self: end; width: 80px; height: 80px; margin: 2px -14px -6px 0; color: var(--forma); }
+  @media (hover: hover) {
+    .destaque:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--cor) 88%, var(--forma)); }
+    .destaque:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  }
+  .destaque:active { transform: scale(0.98); }
+  @media (min-width: 720px) {
+    ul { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 960px) {
+    ul { gap: 16px; }
+    .destaque { padding: 18px 18px 0; }
+    strong { font-size: var(--texto-5); }
+    svg { width: 104px; height: 104px; margin: 4px -18px 0 0; }
+  }
+  @media (min-width: 1200px) {
+    .destaque { grid-template: auto 1fr / minmax(0, 1fr) auto; min-height: 176px; }
+    strong { grid-column: 1 / -1; }
+    svg { width: 126px; height: 126px; margin-top: 0; }
+  }
+</style>

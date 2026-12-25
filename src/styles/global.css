@@ -20,6 +20,8 @@
   --segredo-texto: light-dark(#5429bd, #c9b5ff);
   --segredo-claro: light-dark(#f3eeff, #221a38);
   --segredo-sobre: light-dark(#ffffff, #160f13);
+  --sobre-escuro: #ffffff; /* texto sobre cor cheia escura */
+  --sobre-claro: #1d1418; /* texto sobre cor cheia clara */
   --titulo: 'Archivo Variable', system-ui, sans-serif;
   --corpo: 'Inter Variable', system-ui, sans-serif;
   /* Escala: use só estes valores. O título da página (h1) é o único tamanho fora dela. */
@@ -77,6 +79,12 @@ main li:target > .cartao { border-color: var(--petroleo); }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
+
+/* Cor cheia da home: as quatro do tema, iguais no claro e no escuro. --forma é o desenho por cima, sempre do lado que aumenta o contraste do texto. */
+.cheio-rosa { --cor: #d62a62; --sobre: var(--sobre-escuro); --forma: color-mix(in srgb, var(--cor) 78%, #1d1418); }
+.cheio-petroleo { --cor: #0b7f85; --sobre: var(--sobre-escuro); --forma: color-mix(in srgb, var(--cor) 74%, #1d1418); }
+.cheio-laranja { --cor: #e8632a; --sobre: var(--sobre-claro); --forma: color-mix(in srgb, var(--cor) 72%, #fff); }
+.cheio-ambar { --cor: #ffc86b; --sobre: var(--sobre-claro); --forma: color-mix(in srgb, var(--cor) 60%, #fff); }
 
 .abre { margin-top: 12px; }
 
