@@ -2,9 +2,9 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo e o ajuste da busca. Tudo publicado (último commit de código: `7843aa1`, a busca), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`) e o filtro que também procura nas tabelas (merge da `filtro-tabelas`). Tudo publicado, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
-**Em andamento (25/12/2026):** visual novo, na branch `visual-novo`, sem push. Ver a seção "Visual novo". O que está no ar continua com o visual antigo.
+**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer primeiro o merge da `filtro-tabelas` e depois o `5bbd725`, com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -176,7 +176,7 @@ Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto co
 - **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e a primeira visita (sem capítulo salvo), a linha do tempo, o chip, o "Mostrar" e o aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
 - **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
 
-## Visual novo (branch `visual-novo`)
+## Visual novo (publicado em 25/12/2026)
 Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo + Inter, claro e escuro, proteção contra spoilers, ids dos checklists, Astro e CSS (sem React nem Tailwind). `PRODUCT.md` tem o público e as regras do produto; `DESIGN.md` descreve o visual novo, com os valores de `src/styles/global.css`.
 
 **Regras:** uma etapa por vez. No fim de cada uma, rodar os testes, mostrar antes e depois (PC e 360 px, claro e escuro) e parar. Commit só com aprovação; push só quando o usuário pedir.
@@ -238,6 +238,12 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `Ficha.astro`: as fontes do alto valem para a ficha toda; linha ou passo com outras fontes tem botão próprio. Em `src/lib/fichas.ts`, `rotulo` dá nome ao resumo ("Efeito", "Onde") e `inteira` deixa uma ficha por linha no PC. Tabela de guia com as mesmas fontes em todas as linhas mostra o botão uma vez, no alto.
 - `Faixa.astro`: topo das páginas internas, com o `h1`. `Base.astro` põe sozinho em toda página sem `slot="capa"`; usar `h1="..."` quando o título grande for diferente do da aba. Não escrever `<h1>` nas páginas.
 - `NestaPagina.astro`: botão do celular e atalhos do PC, com o `Filtro.astro` no slot. `Guia` e `Lista` já montam os dois.
+- `Filtro.astro`: procura nas fichas e nas linhas das tabelas da página (Armas, Atividades, Cheats, Códigos, Colecionáveis, Lojas, Troféus e Lista de veículos).
+  - Com algo digitado, ficam o título da seção, o cabeçalho da tabela e as linhas que combinam. Os textos do guia somem e **não** são procurados: para eles, há a busca do site.
+  - Se nenhuma ficha ou linha da lista combinar, vale o título da seção: "pistola" mostra a tabela "Números: pistolas e revólveres" inteira.
+  - A contagem soma fichas e linhas: "13 cheats" só com fichas, "5 resultados" quando há linhas.
+  - O que está em aviso fechado ou de capítulo futuro não é procurado nem contado. Aberto pela pessoa, passa a ser.
+  - O teste (`conferirFiltro`, em `testes/navegador.mjs`) acha sozinho as páginas com filtro e procura cada ficha e cada linha, nos capítulos 1 e "Terminei", em 360 e 1280 px.
 - `LinhaDoTempo.astro`: escolha do capítulo na home.
 - `Capa.astro`: capa da home. O céu escurece em degradê do rosa ao vinho, sem camada por cima do sol; a frase fica na água, em fundo liso.
 - `Destaques.astro` e `Grupos.astro`: atalhos da home, montados a partir de `src/lib/menu.ts`. Grupo novo no menu precisa de ícone e cor em `Grupos.astro` (sem isso, o build para). Página planejada sem arquivo não aparece.
@@ -266,9 +272,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
-**Agora: visual novo**, na branch `visual-novo`: seguir o plano da seção "Visual novo", uma etapa por vez.
+O visual novo e o filtro estão publicados. A próxima é a:
 
-Depois:
 **Etapa 9: mapa próprio** (ver a seção acima), só quando o usuário voltar a jogar e mandar as capturas. Antes, perguntar se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.
