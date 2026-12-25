@@ -1198,6 +1198,113 @@ tarefas.push(...[[320, 340, 360, 390], [430, 540, 600, 719], [720, 768, 834, 959
 
 tarefas.push(...[[320, 'light'], [360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']].map((c) => () => testarTopo(...c)));
 
+// Filtro: em toda página que tem um, procura cada ficha e cada linha de tabela à vista, e nunca mostra nem conta o que está recolhido.
+const comFiltro = paginas.filter((c) => readFileSync(achar(c), 'utf8').includes('id="filtro"'));
+for (const rota of ['armas', 'lojas']) if (!comFiltro.includes(`${base}${rota}/`)) problemas.push(`filtro: a página ${rota} ficou sem filtro`);
+/** Roda dentro da página. "secretos" são nomes que a pessoa ainda não pode ver. */
+const conferirFiltro = (secretos) => {
+  const erros = [];
+  const [campo, total] = [document.querySelector('#filtro'), document.querySelector('#filtro-total')];
+  const digitar = (t) => { campo.value = t; campo.dispatchEvent(new Event('input')); };
+  const simples = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((p) => p.replace(/[oa]es$/, 'ao'));
+  // Só os textos à vista, um por um, sem os botões "N fontes" e as setas dos códigos.
+  const palavras = (e) => {
+    const lista = [];
+    const anda = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (anda.nextNode()) {
+      const pai = anda.currentNode.parentElement;
+      if (!pai.closest('.fontes, .codigo') && pai.checkVisibility()) lista.push(...simples(anda.currentNode.data));
+    }
+    return lista;
+  };
+  const bate = (busca, tem) => busca.every((b) => tem.some((t) => t.startsWith(b)));
+  const todos = () => [...document.querySelectorAll('main [data-ficha], main section .tabela tbody tr')];
+  const visivel = (e) => e.checkVisibility();
+  const itens = new Map(todos().filter(visivel).map((e) => [e, { tem: palavras(e), titulo: palavras(e.closest('section').querySelector('h2')), nome: (e.querySelector('strong, td') ?? e).textContent.trim() }]));
+  const avisos = [...document.querySelectorAll('main details')];
+  const abertos = avisos.filter((d) => d.open).length;
+  const conferir = (texto) => {
+    digitar(texto);
+    const onde = `"${texto}"`;
+    const busca = simples(texto);
+    const achados = todos().filter(visivel);
+    const linhas = achados.filter((e) => e.matches('tr')).length;
+    if (achados.some((e) => !itens.has(e)) || avisos.filter((d) => d.open).length !== abertos) erros.push(`${onde} mostra algo que estava recolhido`);
+    for (const [e, i] of itens) {
+      if (bate(busca, i.tem) && !visivel(e)) erros.push(`${onde} não mostra ${i.nome}`);
+      if (visivel(e) && !bate(busca, [...i.tem, ...i.titulo])) erros.push(`${onde} mostra ${i.nome}, que não combina`);
+    }
+    const n = achados.length;
+    const espera = !n ? /^Nada encontrado/ : linhas ? new RegExp(`^${n} resultados?$`) : new RegExp(`^${n} (?!resultado)`);
+    if (!espera.test(total.textContent)) erros.push(`${onde}: a contagem diz "${total.textContent}", com ${n} à vista`);
+    for (const s of document.querySelectorAll('main > section')) {
+      const neste = achados.some((e) => s.contains(e));
+      if (visivel(s) !== neste) erros.push(`${onde}: a seção ${s.querySelector('h2').textContent} ${neste ? 'sumiu' : 'ficou sem resultado'}`);
+      if (neste && !visivel(s.querySelector('h2'))) erros.push(`${onde}: resultado sem o título da seção`);
+      if (!s.hasAttribute('data-grupo') && [...s.children].some((c) => c.matches(':not(h2)') && visivel(c) && !achados.some((e) => c.contains(e)))) erros.push(`${onde}: sobra texto do guia em ${s.querySelector('h2').textContent}`);
+      for (const t of s.querySelectorAll('.tabela')) {
+        if (visivel(t) !== achados.some((e) => t.contains(e))) erros.push(`${onde}: tabela sem resultado à vista`);
+        // No celular, o cabeçalho é o nome da coluna em cada célula.
+        const cabecalho = innerWidth > 640 ? visivel(t.querySelector('thead')) : [...t.querySelectorAll('td')].every((c) => c.dataset.titulo);
+        if (visivel(t) && !cabecalho) erros.push(`${onde}: tabela sem o cabeçalho`);
+      }
+    }
+    return n;
+  };
+  // Tudo o que está à vista tem de ser encontrado, pelo nome e pelo título da seção.
+  for (const nome of new Set([...itens.values()].map((i) => i.nome))) if (simples(nome).length) conferir(nome);
+  for (const titulo of new Set([...itens.values()].map((i) => i.titulo.join(' ')))) if (!conferir(titulo)) erros.push(`o título "${titulo}" não acha nada`);
+  // O que está recolhido: nos avisos fechados, nos <template> de capítulos futuros e nos nomes da lista.
+  const guardados = [...document.querySelectorAll('main template')].flatMap((t) => [...t.content.querySelectorAll('[data-ficha] strong, tr td:first-child')]);
+  const fechados = todos().filter((e) => !itens.has(e)).map((e) => e.querySelector('strong, td'));
+  for (const nome of new Set([...secretos, ...[...guardados, ...fechados].map((e) => e.textContent.trim())])) if (simples(nome).length) conferir(nome);
+  if (conferir('qqqwww')) erros.push('acha uma palavra que não existe');
+  digitar('');
+  if (todos().filter(visivel).length !== itens.size || total.textContent) erros.push('limpar o filtro não traz tudo de volta');
+  if ([...document.querySelectorAll('main section [hidden]')].length) erros.push('limpar o filtro deixa algo escondido');
+  return { erros: [...new Set(erros)], fichas: [...itens.keys()].filter((e) => !e.matches('tr')).length, linhas: [...itens.keys()].filter((e) => e.matches('tr')).length };
+};
+const contagens = {};
+const testarFiltro = async (largura, cap, lista) => {
+  const celular = largura < 960;
+  const outro = await nav.newContext({ viewport: { width: largura, height: 740 }, hasTouch: celular, isMobile: celular, reducedMotion: 'reduce' });
+  await outro.addInitScript((c) => localStorage.setItem('gta6wiki-capitulo', c), String(cap));
+  const p = await outro.newPage();
+  p.setDefaultTimeout(10_000);
+  for (const caminho of lista) {
+    const erro = (m) => problemas.push(`filtro ${caminho} ${largura} capítulo ${cap}: ${m}`);
+    try {
+      await p.goto(origem + caminho);
+      const r = await p.evaluate(conferirFiltro, [...proibidos(cap), ...nomesOcultos]);
+      r.erros.slice(0, 5).forEach(erro);
+      (contagens[caminho] ??= {})[cap] = [r.fichas, r.linhas];
+    } catch (e) {
+      erro(`o teste parou: ${e.message}`);
+    }
+  }
+  // Uma tabela dentro de um aviso: fechado, não é procurada; aberto, é.
+  if (lista.includes(`${base}lojas/`)) {
+    await p.goto(`${origem}${base}lojas/`);
+    const [fechado, aberto] = await p.evaluate(() => {
+      const [campo, total, tabela] = ['#filtro', '#filtro-total', '#precos-1-1'].map((s) => document.querySelector(s));
+      const quadro = tabela.closest('.tabela');
+      const aviso = document.createElement('details');
+      quadro.before(aviso);
+      aviso.append(quadro);
+      campo.value = 'jeans';
+      return [false, true].map((abre) => {
+        aviso.open = abre;
+        campo.dispatchEvent(new Event('input'));
+        return { linhas: [...quadro.querySelectorAll('tbody tr')].filter((l) => l.checkVisibility()).length, aviso: aviso.checkVisibility(), total: total.textContent };
+      });
+    });
+    if (fechado.linhas || fechado.aviso || /resultado/.test(fechado.total)) problemas.push(`filtro: conta a tabela de um aviso fechado (${JSON.stringify(fechado)})`);
+    if (!aberto.linhas || !/resultado/.test(aberto.total)) problemas.push(`filtro: não procura na tabela de um aviso aberto (${JSON.stringify(aberto)})`);
+  }
+  await outro.close();
+};
+tarefas.push(...[360, 1280].flatMap((l) => [1, 6].flatMap((c) => [0, 1].map((n) => () => testarFiltro(l, c, comFiltro.filter((_, i) => i % 2 === n))))));
+
 await pag.goto(origem + base);
 await pag.click('#abrir-menu');
 if (!(await pag.locator('#menu').isVisible())) problemas.push('o menu do celular não abre');

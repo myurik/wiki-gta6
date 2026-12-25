@@ -1,6 +1,6 @@
 ---
-// Filtra as fichas abertas da página enquanto digita, sem acento. O que está atrás de aviso fica como está.
-// Fica perto do topo (NestaPagina.astro). Com algo digitado, as partes de texto e os atalhos sem resultado se escondem.
+// Filtra as fichas e as linhas das tabelas da página enquanto digita, sem acento. O que está atrás de aviso fechado fica como está.
+// Fica perto do topo (NestaPagina.astro). Com algo digitado, os textos e os atalhos sem resultado se escondem.
 interface Props {
   /** Singular e plural do que a lista tem. */
   item: readonly [string, string];
@@ -20,35 +20,53 @@ const { item } = Astro.props;
   const campo = document.querySelector<HTMLInputElement>('#filtro')!;
   const total = document.querySelector('#filtro-total')!;
   const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
-  // Fora os botões "N fontes" e as setas dos códigos: não são o que a pessoa procura.
-  const textoDe = (ficha: HTMLElement) => {
-    const copia = ficha.cloneNode(true) as HTMLElement;
-    copia.querySelectorAll('.fontes, .codigo').forEach((e) => e.remove());
-    return copia.textContent ?? '';
+  // Fora os botões "N fontes" e as setas dos códigos, que não são o que a pessoa procura, e o texto neutro de um capítulo já liberado.
+  // O espaço em volta de cada parte separa as células, que no HTML ficam coladas.
+  const palavrasDe = (e: Element) => {
+    const copia = e.cloneNode(true) as Element;
+    copia.querySelectorAll('.fontes, .codigo, .liberado > .cap-neutro').forEach((x) => x.remove());
+    copia.querySelectorAll('*').forEach((x) => (x.prepend(' '), x.append(' ')));
+    return palavras(copia.textContent ?? '');
+  };
+  // Aviso fechado: o que está dentro não é procurado nem contado, e não muda nada na tela.
+  const recolhido = (e: Element) => !!e.closest('details:not([open])');
+
+  /** Mostra só os itens da lista ou da tabela que combinam. Se nenhum combinar, vale também o título da seção ("pistola"). */
+  const filtrarItens = (itens: HTMLElement[], titulo: string[], busca: string[]) => {
+    const abertos = itens.filter((i) => !recolhido(i)).map((i) => ({ i, tem: palavrasDe(i) }));
+    const combinam = (mais: string[]) => abertos.filter(({ tem }) => busca.every((b) => [...tem, ...mais].some((t) => t.startsWith(b)))).map(({ i }) => i);
+    const proprios = combinam([]);
+    const achados = new Set(proprios.length ? proprios : combinam(titulo));
+    for (const i of itens) i.hidden = !recolhido(i) && !achados.has(i);
+    return [...achados];
   };
   // Lido a cada busca: as fichas dos capítulos já liberados entram na página depois de carregar.
-  const lerGrupos = () => [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
-    grupo,
-    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > .fichas > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(textoDe(ficha)) })),
-  }));
   const filtrar = () => {
     const busca = palavras(campo.value);
-    let achadas = 0;
-    for (const { grupo, fichas } of lerGrupos()) {
-      let neste = 0;
-      for (const { ficha, tem } of fichas) {
-        ficha.hidden = !busca.every((b) => tem.some((t) => t.startsWith(b)));
-        if (!ficha.hidden) neste++;
-      }
-      grupo.hidden = busca.length > 0 && !neste;
-      achadas += neste;
+    let [fichas, linhas] = [0, 0];
+    for (const secao of document.querySelectorAll<HTMLElement>('main > section')) {
+      const titulo = palavrasDe(secao.querySelector('h2')!);
+      const achados = [...secao.querySelectorAll('.fichas, .tabela tbody')].flatMap((lista) =>
+        filtrarItens([...lista.querySelectorAll<HTMLElement>(lista.matches('tbody') ? ':scope > tr' : '[data-ficha]')], titulo, busca),
+      );
+      const semResultado = (e: Element) => busca.length > 0 && !achados.some((a) => e.contains(a));
+      // Sobra o título, com as fichas ou as tabelas que têm resultado. Os textos do guia saem.
+      // Num grupo de fichas, o aviso fechado continua no fim, sem dizer se tem algo dentro.
+      secao.querySelectorAll('details').forEach((d) => (d.hidden = d.open && semResultado(d)));
+      if (!secao.hasAttribute('data-grupo')) for (const e of secao.querySelectorAll<HTMLElement>(':scope > :not(h2)')) e.hidden = semResultado(e);
+      secao.hidden = semResultado(secao);
+      const n = achados.filter((a) => a.matches('tr')).length;
+      linhas += n;
+      fichas += achados.length - n;
     }
-    document.querySelectorAll<HTMLElement>('main > section:not([data-grupo])').forEach((s) => (s.hidden = busca.length > 0));
     document.querySelectorAll<HTMLAnchorElement>('#nesta-pagina a, .partes a').forEach((a) => {
       a.parentElement!.hidden = !!document.getElementById(a.hash.slice(1))?.closest('[hidden]');
     });
     const { um, varios } = campo.dataset;
-    total.textContent = !busca.length ? '' : achadas ? `${achadas} ${achadas === 1 ? um : varios}` : 'Nada encontrado. Tente outro nome, lugar ou efeito.';
+    const n = fichas + linhas;
+    // Uma linha de tabela pode ser loja, preço ou lugar: aí o nome da lista não serve.
+    const nome = linhas ? (n === 1 ? 'resultado' : 'resultados') : n === 1 ? um : varios;
+    total.textContent = !busca.length ? '' : n ? `${n} ${nome}` : 'Nada encontrado. Tente outro nome, lugar ou efeito.';
   };
   campo.addEventListener('input', filtrar);
   // Voltar no navegador pode devolver o campo já preenchido.
