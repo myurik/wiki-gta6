@@ -2,11 +2,13 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`), o filtro que também procura nas tabelas (`590e6d6`), o link do filtro para a busca (`c3dcd6b`) e a capa com imagem e vidro, publicada junto com a barra de baixo em pílula (merge da `capa-vidro`). Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` testa e publica sozinho.
+**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`), o filtro que também procura nas tabelas (`590e6d6`), o link do filtro para a busca (`c3dcd6b`), a capa com imagem e vidro, publicada junto com a barra de baixo em pílula (`98e6495`), e a faixa com imagem, com o sol da capa inteiro em tela larga (merge da `faixa-nova`). Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` testa e publica sozinho.
 
-**Para voltar à capa e à barra antigas:** a tag `capa-antiga` (`c3dcd6b`) é o site de antes das duas. Na `main`, desfazer o merge da `capa-vidro` com `git revert -m 1` volta a ela sem force push.
+**Para voltar à faixa antiga:** a tag `faixa-antiga` (`98e6495`, também no GitHub) é o site de antes da faixa com imagem. Na `main`, desfazer o merge da `faixa-nova` com `git revert -m 1` volta a ela sem force push.
 
-**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer os merges do mais novo para o mais antigo (`capa-vidro`, `busca-pelo-filtro`, `filtro-tabelas` e `5bbd725`), com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
+**Para voltar à capa e à barra antigas:** a tag `capa-antiga` (`c3dcd6b`) é o site de antes das duas. Na `main`, desfazer primeiro o merge da `faixa-nova` e depois o da `capa-vidro`, com `git revert -m 1`, volta a ela sem force push.
+
+**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer os merges do mais novo para o mais antigo (`faixa-nova`, `capa-vidro`, `busca-pelo-filtro`, `filtro-tabelas` e `5bbd725`), com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -214,7 +216,7 @@ Aplicada em 25/12/2026 a partir de `capa-nova.patch`, em cima de `c3dcd6b`. **Ap
 - **O que muda:** só a home. Imagem de fundo (`public/capa.webp` e `public/capa-celular.webp`), busca e linha do tempo em vidro, cartão do progresso no PC e cabeçalho solto até rolar. As páginas internas têm o mesmo HTML e as mesmas regras de CSS da `main`.
 - **Regra:** vidro só em cima da imagem da capa e no cabeçalho da home antes de rolar (`DESIGN.md`).
 - **Decidido pelo usuário:** sombra mais forte de 450 a 719 px, para o contraste chegar a 4,5; vidro sempre, mesmo com "Efeitos de transparência" desligado no Windows; sol aceso de 720 a 1099 px.
-- **Sol de 720 a 1099 px:** a imagem tem enquadramento próprio, em `Capa.astro`. Até 959 px, o sol fica entre a frase e a palmeira. De 960 a 1099 px, fica inteiro ao lado do cartão e acima do título. Antes, caía na sombra do título ou atrás do cartão. Com isso, a sombra mais forte de 960 a 1099 px deixou de ser necessária e saiu. Abaixo de 720 px e a partir de 1100 px, nada mudou.
+- **Sol de 720 a 1099 px** (de 960 px para cima, mudou na `faixa-nova`)**:** a imagem tem enquadramento próprio, em `Capa.astro`. Até 959 px, o sol fica entre a frase e a palmeira. De 960 a 1099 px, fica inteiro ao lado do cartão e acima do título. Antes, caía na sombra do título ou atrás do cartão. Com isso, a sombra mais forte de 960 a 1099 px deixou de ser necessária e saiu. Abaixo de 720 px e a partir de 1100 px, nada mudou.
 - **Corrigido no patch:** o cabeçalho fica liso logo ao rolar (com 40 px de folga, o logo caía a 2,1 de contraste); liso também sem JavaScript; reação ao mouse nas peças do cabeçalho; barra do progresso no Firefox.
 - **Checklists e capítulo:** o cartão só lê. Ids, chaves e formato salvos não mudaram.
 - **Teste:** o contraste da capa e do cabeçalho da home é medido na imagem (`medirNaImagem`), de 320 a 2560 px. Também confere o sol (inteiro, sem nada na frente e com pelo menos 85% da cor original, em 360 e 1280 px e de 720 a 1099 px), o alinhamento da linha do tempo dentro do vidro, o cabeçalho ao rolar e se há vidro fora da capa.
@@ -229,6 +231,20 @@ Pedida pelo usuário em 25/12/2026. **Aprovada no mesmo dia, sem contorno, testa
 - **Espaço:** a variável `--barra` (`global.css`) vai da borda da tela até o alto da barra. Saem dela o lugar do aviso rápido, a folga do rodapé e a rolagem por teclado. "Nesta página" mede a barra na hora. Painel de fontes, menu e janelas abrem por cima dela, e o menu ganhou a folga da área segura.
 - **PC:** nada muda.
 - **Teste:** `testarBarra` passa por todas as páginas, e `testarVoltaDaBarra`, por oito tamanhos de 320 a 959 px, em pé e deitado, com a área segura do iPhone imitada. Outra parte confere o contorno no alto contraste.
+
+## Faixa com imagem e sol em tela larga (branch `faixa-nova`)
+Aplicada em 25/12/2026 a partir de `faixa-nova.patch`, em cima de `98e6495`. **Aprovada pelo usuário em 25/12/2026, testada no iPhone:** a faixa nova e a capa com o sol inteiro. Liberada para publicar.
+
+- **Faixa:** o topo das páginas internas usa a mesma cena da capa (`public/faixa.webp`), em um recorte baixo preso à direita. À esquerda, a imagem some no vinho, e uma sombra curta acompanha o título. Sem vidro. A altura é a de antes: 108 px no PC e 62 px no celular, ou 93 px com título de duas linhas.
+- **Sol da capa a partir de 960 px:** sempre inteiro, sem o cartão do progresso na frente. Antes, em 1893 px, ele ficava pela metade atrás do cartão. O enquadramento fica no fim de `Capa.astro`:
+  - de 960 a 1173 px, a imagem tem tamanho fixo, presa à direita, e o sol fica ao lado do cartão;
+  - de 1174 a 1479 px, enquadramento comum, com o sol ainda ao lado do cartão;
+  - a partir de 1480 px, a imagem sobe, e o sol fica acima do cartão;
+  - a partir de 1480 px, em janela de até 785 px de altura, a capa encolhe junto. O sol fica no meio do espaço entre o cabeçalho e o cartão. O mesmo vale acima de 2560 px de largura. Ali, a sombra do alto da capa vai de 62% para 72% (`--alto`), porque o "GTA 6" do logo caía a 4,29 de contraste.
+- **Corrigido no patch:** o sol nas janelas largas e baixas (1600x600, 2048x700 e 2560x600); a folga de 2 a 14 px entre o sol e o cartão em 1120 px e de 1500 a 1559 px; e a faixa com título de duas linhas, que tinha encolhido de 93 para 81 px.
+- **Checklists e capítulo:** nada mudou em ids, chaves e formato salvo.
+- **Teste:** `testarFaixa` mede o contraste do título na imagem, em todas as páginas internas e em 11 larguras de 320 a 2560 px. `testarTopo` confere a altura exata da faixa. `testarLarguras` confere o sol em todos os tamanhos a partir de 720 px, até 2560 px de largura e com 600 a 1300 px de altura, e se a imagem cobre a capa toda.
+- **Origem da imagem:** `faixa.webp` é arte própria, desenhada por código para este projeto pelo Claude, a pedido do usuário, como `capa.webp` e `capa-celular.webp`. Não tem foto, material do jogo nem arte de terceiros. Confirmado pelo usuário em 25/12/2026.
 
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
@@ -260,7 +276,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fontes.astro` + `PainelFontes.astro` + `src/lib/fontes.ts`: botão "N fontes" e o painel único da página. `Base.astro` lê o HTML do conteúdo e leva só as fontes citadas nele. Fonte com `capituloMin` aparece com título neutro e link para `/fontes/` até a pessoa chegar ao capítulo.
 - `Ficha.astro`: as fontes do alto valem para a ficha toda; linha ou passo com outras fontes tem botão próprio. Em `src/lib/fichas.ts`, `rotulo` dá nome ao resumo ("Efeito", "Onde") e `inteira` deixa uma ficha por linha no PC. Tabela de guia com as mesmas fontes em todas as linhas mostra o botão uma vez, no alto.
-- `Faixa.astro`: topo das páginas internas, com o `h1`. `Base.astro` põe sozinho em toda página sem `slot="capa"`; usar `h1="..."` quando o título grande for diferente do da aba. Não escrever `<h1>` nas páginas.
+- `Faixa.astro`: topo das páginas internas, com a imagem e o `h1`. `Base.astro` põe sozinho em toda página sem `slot="capa"`; usar `h1="..."` quando o título grande for diferente do da aba. Não escrever `<h1>` nas páginas.
 - `NestaPagina.astro`: botão do celular e atalhos do PC, com o `Filtro.astro` no slot. `Guia` e `Lista` já montam os dois.
 - `Filtro.astro`: procura nas fichas e nas linhas das tabelas da página (Armas, Atividades, Cheats, Códigos, Colecionáveis, Lojas, Troféus e Lista de veículos).
   - Com algo digitado, ficam o título da seção, o cabeçalho da tabela e as linhas que combinam. Os textos do guia somem e **não** são procurados: para eles, há a busca do site.

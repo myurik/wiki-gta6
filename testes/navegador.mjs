@@ -102,7 +102,7 @@ const juntas = async (lista) => {
 const tarefas = []; // rodam no fim
 
 // Roda dentro da página: contraste mínimo WCAG AA de cada texto visível sobre fundo liso.
-// A capa e o cabeçalho solto da home têm imagem atrás do texto: quem mede é medirNaImagem.
+// A capa, o cabeçalho solto da home e a faixa têm imagem atrás do texto: quem mede é medirNaImagem.
 const medirContraste = () => {
   const tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = (cor) => {
@@ -117,7 +117,7 @@ const medirContraste = () => {
   };
   const ruins = new Set();
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest('svg, .capa') || (el.closest('.solto .topo') && !el.closest('[popover]')) || !el.checkVisibility()) continue;
+    if (el.closest('svg, .capa, .faixa') || (el.closest('.solto .topo') && !el.closest('[popover]')) || !el.checkVisibility()) continue;
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) continue;
     let pai = el;
     while (pai && rgba(getComputedStyle(pai).backgroundColor)[3] < 255) pai = pai.parentElement;
@@ -131,14 +131,17 @@ const medirContraste = () => {
   return [...ruins];
 };
 
-// Capa e cabeçalho solto: o contraste sai dos pontos da tela atrás de cada texto, com o texto escondido.
+// A foto vai só até o fim da capa ou da faixa: janela larga inteira demora.
+const recortar = async (p) => ({ clip: { x: 0, y: 0, ...(await p.evaluate(() => ({ width: innerWidth, height: Math.min(innerHeight, Math.ceil(document.querySelector('.capa, .faixa').getBoundingClientRect().bottom)) }))) } });
+
+// Capa e cabeçalho solto, ou faixa: o contraste sai dos pontos da tela atrás de cada texto, com o texto escondido.
 // Vale o pior ponto, com mínimo de 4,5 em qualquer tamanho de letra. A sombra do texto não conta a favor.
-const medirNaImagem = async (p) => {
+const medirNaImagem = async (p, minimo = 10) => {
   const textos = await p.evaluate(async () => {
     // Sem a imagem desenhada, o fundo escuro de reserva passaria no teste.
-    await document.querySelector('.capa img').decode();
+    await document.querySelector(':is(.capa, .faixa) img').decode();
     const achados = [];
-    for (const area of document.querySelectorAll('.capa, .solto .topo')) {
+    for (const area of document.querySelectorAll('.capa, .solto .topo, .faixa')) {
       const anda = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
       while (anda.nextNode()) {
         const [no, e] = [anda.currentNode, anda.currentNode.parentElement];
@@ -158,9 +161,9 @@ const medirNaImagem = async (p) => {
     return achados;
   });
   const esconder = await p.addStyleTag({
-    content: ':is(.capa, .topo) *, :is(.capa, .topo) ::placeholder { color: transparent !important; text-shadow: none !important; } :is(.capa, .topo) svg { visibility: hidden !important; } .barra, body::after { display: none !important; }',
+    content: ':is(.capa, .topo, .faixa) *, :is(.capa, .topo) ::placeholder { color: transparent !important; text-shadow: none !important; } :is(.capa, .topo) svg { visibility: hidden !important; } .barra, body::after { display: none !important; }',
   });
-  const foto = (await p.screenshot()).toString('base64');
+  const foto = (await p.screenshot(await recortar(p))).toString('base64');
   await esconder.evaluate((e) => e.remove());
   const ruins = await p.evaluate(async ([dados, lista]) => {
     const img = new Image();
@@ -183,19 +186,23 @@ const medirNaImagem = async (p) => {
       return pior < 4.5 ? [`"${texto.slice(0, 30)}" ${pior.toFixed(2)}`] : [];
     });
   }, [foto, textos]);
-  if (textos.length < 10) ruins.push(`só ${textos.length} textos medidos`);
+  if (textos.length < minimo) ruins.push(`só ${textos.length} textos medidos`);
   return [...new Set(ruins)];
 };
 
 // O sol da imagem da capa: inteiro abaixo do cabeçalho, sem texto nem vidro na frente e quase na cor original.
+// A imagem precisa cobrir a capa toda: ao subir o sol, não pode faltar pedaço embaixo.
 const medirSol = async (p) => {
   const sol = await p.evaluate(async (dados) => {
     const img = document.querySelector('.capa img');
     // Parte do sol que os prédios não cobrem, em pontos de cada arquivo.
     const [x0, y0, x1, y1] = img.currentSrc.endsWith('capa-celular.webp') ? [596, 261, 741, 365] : [1537, 647, 1657, 738];
-    const [q, [px, py]] = [img.getBoundingClientRect(), getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)];
+    const [q, capa, [, posX, posY]] = [img, document.querySelector('.capa')].map((e) => e.getBoundingClientRect()).concat([getComputedStyle(img).objectPosition.match(/^(\S+) (.+)$/)]);
     const escala = Math.max(q.width / img.naturalWidth, q.height / img.naturalHeight);
-    const naTela = (x, y) => [q.left + (q.width - img.naturalWidth * escala) * px + x * escala, q.top + (q.height - img.naturalHeight * escala) * py + y * escala];
+    // object-position em pontos: a porcentagem vale sobre a sobra, que é negativa quando a imagem passa da caixa. Aceita calc() e max().
+    const lugar = (valor, sobra) => Function(`return ${valor.replace('max', 'Math.max').replace('calc', '').replace(/([\d.]+)%/g, `$1 / 100 * ${sobra}`).replaceAll('px', '')}`)();
+    const naTela = (x, y) => [q.left + lugar(posX, q.width - img.naturalWidth * escala) + x * escala, q.top + lugar(posY, q.height - img.naturalHeight * escala) + y * escala];
+    const [[ladoE, alto], [ladoD, fundo]] = [naTela(0, 0), naTela(img.naturalWidth, img.naturalHeight)];
     const [[esq, cima], [dir, baixo]] = [naTela(x0, y0), naTela(x1, y1)];
     const caixas = [...document.querySelectorAll('.capa :is(h1, .texto p, .vidro, form), .topo')].filter((e) => e.checkVisibility()).map((e) => {
       if (!e.matches('h1, p')) return e.getBoundingClientRect();
@@ -213,13 +220,15 @@ const medirSol = async (p) => {
     };
     const k = foto.width / innerWidth;
     return {
+      falta: Math.max(ladoE, q.left) > 0.5 || Math.min(ladoD, q.right) < innerWidth - 0.5 || Math.max(alto, q.top) > capa.top + 0.5 || Math.min(fundo, q.bottom) < capa.bottom - 0.5,
       cortado: esq < 0 || dir > innerWidth, cruza: caixas.some((r) => r.left < dir && r.right > esq && r.top < baixo && r.bottom > cima),
       // Esquerda, meio e direita: a sombra do título chega por um lado só.
       pontos: [0.25, 0.5, 0.75].map((parte) => [x0 + (x1 - x0) * parte, y0 + (y1 - y0) * 0.35]).map(([x, y]) => ({ original: cor(img, x, y), visto: cor(foto, ...naTela(x, y).map((v) => v * k)) })),
     };
-  }, (await p.screenshot()).toString('base64'));
+  }, (await p.screenshot(await recortar(p))).toString('base64'));
   const apagado = sol.pontos.find(({ original, visto }) => visto.some((v, i) => v < original[i] * 0.85));
   return [
+    ...(sol.falta ? ['a imagem não cobre a capa toda'] : []),
     ...(sol.cruza || sol.cortado ? ['o sol fica atrás do texto ou do vidro, ou cortado'] : []),
     ...(apagado ? [`o sol está apagado: ${apagado.visto}, e na imagem é ${apagado.original}`] : []),
   ];
@@ -1310,7 +1319,7 @@ const testarTopo = async (largura, tema) => {
         const atual = lateral.querySelector('[aria-current]')?.getBoundingClientRect();
         const l = lateral.getBoundingClientRect();
         return {
-          faixa: r('.faixa')?.height, linhas: Math.round(document.querySelector('h1').getClientRects()[0].height / 31), titulo: r('h1').left, coluna: r('main').left,
+          faixa: r('.faixa')?.height, linhas: Math.round(document.querySelector('h1').getBoundingClientRect().height / parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight)), titulo: r('h1').left, coluna: r('main').left,
           inicio: primeiro.getBoundingClientRect().top - document.querySelector('.topo').getBoundingClientRect().bottom,
           atual: !atual || (atual.top >= l.top - 1 && atual.bottom <= l.bottom + 1), noMenu: !!atual,
           cortados: l.height ? [...lateral.querySelectorAll('p, a')].filter((e) => { const r = e.getBoundingClientRect(); const [cima, baixo] = [l.top, Math.min(l.bottom, innerHeight)]; return r.bottom > cima + 1 && r.top < baixo - 1 && (r.top < cima - 1 || r.bottom > baixo + 1); }).map((e) => e.textContent.trim()) : [],
@@ -1329,7 +1338,7 @@ const testarTopo = async (largura, tema) => {
       if (home !== !t.faixa) erro(`${caminho}: faixa do pôr do sol errada`);
       if (home) continue;
       if (Math.abs(t.titulo - t.coluna) > 1) erro(`${caminho}: o título não começa na coluna do conteúdo`);
-      if (celular && t.faixa > (t.linhas > 1 ? 95 : 64)) erro(`${caminho}: a faixa tem ${t.faixa} px`);
+      if (Math.abs(t.faixa - (celular ? 31 + 31 * t.linhas : 108)) > 0.5) erro(`${caminho}: a faixa tem ${t.faixa} px`);
       if (celular && t.inicio > (t.linhas > 1 ? 104 : 71)) erro(`${caminho}: o conteúdo começa ${Math.round(t.inicio)} px abaixo do cabeçalho`);
       if (!celular && !t.atual) erro(`${caminho}: o menu lateral não mostra a página atual`);
       if (!celular && !t.noMenu && !/busca|404/.test(caminho)) erro(`${caminho}: nenhuma página marcada no menu lateral`);
@@ -1474,7 +1483,7 @@ const testarTopo = async (largura, tema) => {
   }
 };
 // Home em várias larguras: a capa segue a margem da página, a linha do tempo segue a margem do vidro, o contraste vale atrás
-// de cada texto da capa e do cabeçalho, o sol fica aceso no tablet, e o desenho dos destaques não passa por trás do texto.
+// de cada texto da capa e do cabeçalho, o sol fica inteiro e aceso a partir de 720 px, e o desenho dos destaques não passa por trás do texto.
 const testarLarguras = async (tamanhos) => {
   const outro = await nav.newContext();
   const p = await outro.newPage();
@@ -1483,8 +1492,8 @@ const testarLarguras = async (tamanhos) => {
     await p.goto(origem + base);
     await p.evaluate(() => document.fonts.ready);
     for (const c of await medirNaImagem(p)) problemas.push(`home ${largura}x${altura}: contraste baixo na capa: ${c}`);
-    // De 720 a 1099 px, a imagem tem enquadramento próprio, só para o sol não cair na sombra do título nem atrás do cartão.
-    if (largura >= 720 && largura < 1100) for (const m of await medirSol(p)) problemas.push(`home ${largura}x${altura}: ${m}`);
+    // Do tablet para cima, a imagem muda de enquadramento para o sol não cair na sombra do título nem atrás do cartão.
+    if (largura >= 720) for (const m of await medirSol(p)) problemas.push(`home ${largura}x${altura}: ${m}`);
     const r = await p.evaluate(() => {
       const caixa = (e) => e.getBoundingClientRect();
       const [main, vidro, pergunta] = ['main', '.tempo', '.pergunta'].map((s) => caixa(document.querySelector(s)));
@@ -1528,8 +1537,27 @@ tarefas.push(...[
   [[720], [768, 1024], [820, 1180], [834, 1112], [900], [932, 430], [959]],
   [[960, 560], [960, 600], [960, 640], [960], [1000, 700]],
   [[1024, 600], [1024, 768], [1024, 1366], [1099, 600], [1099], [1100, 600], [1100]],
-  [[1200], [1280, 600], [1280], [1366, 650], [1440, 900], [1920, 950], [1920, 1080], [2560, 1300]],
+  [[1120, 600], [1120], [1173, 600], [1173], [1174, 600], [1174], [1200], [1280, 600], [1280]],
+  // Em volta de cada mudança de enquadramento (1174, 1480 e 2000 px de largura, 786 px de altura) e nos dois extremos.
+  [[1366, 650], [1440, 600], [1440, 900], [1479, 600], [1479, 1300], [1480, 600], [1480, 785], [1480, 786]],
+  [[1536, 730], [1536, 864], [1600, 600], [1600, 700], [1600, 785], [1600, 786], [1600, 1300], [1760, 600]],
+  [[1893, 600], [1893, 700], [1893, 785], [1893, 950], [1893, 1300], [1920, 600], [1920, 950], [1920, 1080]],
+  [[1999, 600], [1999, 786], [2000, 600], [2000, 785], [2000, 786], [2048, 600], [2048, 700], [2048, 1300]],
+  [[2200, 600], [2200, 900], [2400, 600], [2400, 1300], [2560, 600], [2560, 670], [2560, 785], [2560, 786], [2560, 1300]],
 ].map((l) => () => testarLarguras(l)));
+
+// Faixa das páginas internas, em todas elas: o título passa de 4,5 no pior ponto da imagem atrás dele, sem depender do tema.
+const testarFaixa = async (largura) => {
+  const outro = await nav.newContext({ viewport: { width: largura, height: 740 } });
+  const p = await outro.newPage();
+  for (const caminho of paginas.filter((c) => c !== base)) {
+    await p.goto(origem + caminho);
+    await p.evaluate(() => document.fonts.ready);
+    for (const c of await medirNaImagem(p, 1)) problemas.push(`faixa ${caminho} ${largura}px: contraste baixo: ${c}`);
+  }
+  await outro.close();
+};
+tarefas.push(...[320, 360, 390, 430, 600, 768, 959, 960, 1280, 1893, 2560].map((l) => () => testarFaixa(l)));
 
 // Sem JavaScript, o cabeçalho da home é liso: não haveria quem o mudasse ao rolar.
 const semJs = await nav.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
