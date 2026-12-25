@@ -1,11 +1,14 @@
 ---
 // Situação de um item. "Não revisado" fica de fora: o aviso no topo da página (AvisoRevisao) já diz isso.
+// Com "duvida", mostra também o link "Confirmar" para o ponto em aberto, uma vez só.
+import Duvida from './Duvida.astro';
 import Status from './Status.astro';
 
 interface Props {
   valor: 'confirmado' | 'uma-fonte' | 'confirmar' | 'nao-revisado';
+  duvida?: string | undefined;
 }
-const { valor } = Astro.props;
+const { valor, duvida } = Astro.props;
 ---
 
-{valor !== 'nao-revisado' && <>{' '}<Status valor={valor} /></>}
+{valor !== 'nao-revisado' && !(duvida && valor === 'confirmar') && <>{' '}<Status valor={valor} /></>}<Duvida id={duvida} />

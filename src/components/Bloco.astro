@@ -6,6 +6,7 @@ import Item from './Item.astro';
 import Texto from './Texto.astro';
 import Ver from './Ver.astro';
 import type { Bloco } from '../lib/esquemas.ts';
+import { mesmasFontes } from '../lib/fontes.ts';
 
 interface Props {
   bloco: Bloco;
@@ -13,6 +14,8 @@ interface Props {
   ancora?: string;
 }
 const { bloco, ancora } = Astro.props;
+// Tabela com as mesmas fontes em todas as linhas: elas aparecem uma vez, no alto.
+const fontesDaTabela = bloco.tipo === 'tabela' && bloco.linhas.length > 1 && bloco.linhas.every((l) => mesmasFontes(l.fontes, bloco.linhas[0]!.fontes)) ? bloco.linhas[0]!.fontes : undefined;
 const id = (n: number) => ancora && `${ancora}-${n + 1}`;
 ---
 
@@ -43,14 +46,15 @@ const id = (n: number) => ancora && `${ancora}-${n + 1}`;
 {
   bloco.tipo === 'tabela' && (
     <div class="tabela">
-      <table>
-        <thead><tr>{bloco.colunas.map((c) => <th>{c}</th>)}<th>Fonte</th></tr></thead>
+      <table class:list={{ 'uma-fonte': fontesDaTabela }}>
+        {fontesDaTabela && <caption>Vale para a tabela toda:<Fontes ids={fontesDaTabela} de="tabela toda" /></caption>}
+        <thead><tr>{bloco.colunas.map((c) => <th>{c}</th>)}{!fontesDaTabela && <th>Fonte</th>}</tr></thead>
         <tbody>
           {bloco.linhas.map((l, n) => (
             <tr id={id(n)}>
               <td data-titulo={bloco.colunas[0]}><div><Texto valor={l.celulas[0]} /></div></td>
-              <td data-titulo={bloco.colunas[1]}><div><Texto valor={l.celulas[1]} /><Ver destino={l.ver} /></div></td>
-              <td data-titulo="Fonte"><div><Fontes ids={l.fontes} /><Duvida id={l.duvida} /></div></td>
+              <td data-titulo={bloco.colunas[1]}><div><Texto valor={l.celulas[1]} />{fontesDaTabela && <Duvida id={l.duvida} />}<Ver destino={l.ver} /></div></td>
+              {!fontesDaTabela && <td data-titulo="Fonte"><div><Fontes ids={l.fontes} /><Duvida id={l.duvida} /></div></td>}
             </tr>
           ))}
         </tbody>
@@ -75,6 +79,6 @@ const id = (n: number) => ancora && `${ancora}-${n + 1}`;
   .preto path { fill: #fff; }
   @media (min-width: 641px) {
     th:first-child { width: 28%; }
-    th:last-child { width: 20%; }
+    table:not(.uma-fonte) th:last-child { width: 20%; }
   }
 </style>

@@ -6,8 +6,10 @@ import Texto from './Texto.astro';
 
 interface Props {
   valor: { texto: string; fontes: string[]; duvida?: string | undefined };
+  /** As fontes já aparecem no alto da ficha. */
+  semFontes?: boolean;
 }
-const { valor } = Astro.props;
+const { valor, semFontes = false } = Astro.props;
 ---
 
-<Texto valor={valor.texto} /><Fontes ids={valor.fontes} /><Duvida id={valor.duvida} />
+<Texto valor={valor.texto} />{!semFontes && <Fontes ids={valor.fontes} />}<Duvida id={valor.duvida} />

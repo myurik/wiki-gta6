@@ -33,6 +33,7 @@
   --pilula: 999px; /* só botões e etiquetas */
   --borda: color-mix(in srgb, var(--suave) 70%, var(--fundo)); /* contorno do que dá para tocar */
   --rapido: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rotulo: light-dark(#fff9f5, #1b1217); /* fundo da coluna de rótulos das fichas */
   --margem: max(16px, 3vw);
   /* Recuo lateral de tudo que ocupa a largura toda: alinha cabeçalho, capa, conteúdo e rodapé na mesma coluna de 1200 px. */
   --lado: max(var(--margem), calc((100% - 1200px) / 2));
@@ -83,6 +84,7 @@ main li:target > .cartao { border-color: var(--petroleo); }
 /* Tabelas: viram blocos no celular. Cada td leva data-titulo com o nome da coluna. */
 .tabela { margin: 12px 0; border: 1px solid var(--linha); border-radius: var(--canto); background: var(--painel); overflow: clip; }
 .tabela table { border-collapse: collapse; width: 100%; font-size: var(--texto-2); }
+.tabela caption { padding: 10px 16px; text-align: left; color: var(--suave); font-size: var(--texto-1); }
 .tabela th { text-align: left; background: var(--rosa-claro); padding: 10px 16px; }
 .tabela td { padding: 10px 16px; border-top: 1px solid var(--linha); vertical-align: top; }
 .tabela td:first-child { font-weight: 600; }
@@ -136,6 +138,45 @@ a.cartao:active { background: var(--rosa-claro); border-color: var(--rosa); }
 .etiqueta {
   display: inline-block; font: 700 var(--texto-1)/1 var(--corpo); padding: 4px 8px;
   border-radius: var(--pilula); white-space: nowrap; text-decoration: none; vertical-align: 1px;
+}
+
+/* Botão "N fontes" (Fontes.astro). Nas listas e tabelas, só texto; nas fichas, com contorno. */
+.fontes {
+  position: relative; display: inline-block; padding: 0; vertical-align: baseline;
+  background: none; border: 0; border-radius: var(--canto-p); cursor: pointer;
+  color: var(--suave); font: 500 var(--texto-1)/1.5 var(--corpo); white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--borda); text-underline-offset: 3px;
+  transition: background var(--rapido), color var(--rapido);
+}
+/* Área de toque maior que o texto: 44 px em tela de toque. */
+.fontes::after { content: ''; position: absolute; inset: -4px -3px; }
+@media (pointer: coarse) { .fontes::after { inset: -12.5px -4px; } }
+.fontes:active, .fontes[aria-expanded='true'] { color: var(--petroleo-texto); background: var(--petroleo-claro); }
+[data-ficha] .fontes {
+  padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--petroleo-texto) 45%, transparent); border-radius: var(--pilula);
+  color: var(--petroleo-texto); font-weight: 600; line-height: 18px; text-decoration: none;
+}
+@media (pointer: coarse) { [data-ficha] .fontes::after { inset: -11px -3px; } }
+[data-ficha] .fontes:active, [data-ficha] .fontes[aria-expanded='true'] { border-color: var(--petroleo-texto); }
+@media (hover: hover) {
+  .fontes:hover { color: var(--petroleo-texto); text-decoration-color: currentColor; }
+  [data-ficha] .fontes:hover { background: var(--petroleo-claro); }
+}
+/* Em tela de toque, os itens se afastam para as áreas de 44 px não se encostarem. */
+@media (pointer: coarse) {
+  main :is(ul, ol):not([class]) > li:has(.fontes) + li { margin-top: 18px; }
+  main p:has(.fontes) + :is(p, ul, ol) { margin-top: 19px; }
+  main [data-ficha] ol > li:has(.fontes) + li { margin-top: 22px; }
+  [data-ficha] dl > div:has(.fontes) + div:has(.fontes) > * { padding-top: 16px; }
+}
+
+/* Listas de fichas: no PC, duas colunas (menos as longas). Avisos e linhas recolhidas ocupam a largura toda. */
+.fichas { margin: 12px 0; }
+.fichas, .dentro:has(> [data-ficha]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.fichas > details { margin: 0; }
+@media (min-width: 960px) {
+  .fichas:not(.inteira), .fichas:not(.inteira) .dentro:has(> [data-ficha]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fichas > details, .fichas .dentro > details { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

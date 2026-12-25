@@ -14,10 +14,16 @@
   const campo = document.querySelector<HTMLInputElement>('#filtro')!;
   const total = document.querySelector('#filtro-total')!;
   const palavras = (t: string) => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(normalizar);
+  // Fora os botões "N fontes" e as setas dos códigos: não são o que a pessoa procura.
+  const textoDe = (ficha: HTMLElement) => {
+    const copia = ficha.cloneNode(true) as HTMLElement;
+    copia.querySelectorAll('.fontes, .codigo').forEach((e) => e.remove());
+    return copia.textContent ?? '';
+  };
   // Lido a cada busca: as fichas dos capítulos já liberados entram na página depois de carregar.
   const lerGrupos = () => [...document.querySelectorAll<HTMLElement>('[data-grupo]')].map((grupo) => ({
     grupo,
-    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(ficha.textContent ?? '') })),
+    fichas: [...grupo.querySelectorAll<HTMLElement>(':scope > .fichas > [data-ficha]')].map((ficha) => ({ ficha, tem: palavras(textoDe(ficha)) })),
   }));
   const filtrar = () => {
     const busca = palavras(campo.value);

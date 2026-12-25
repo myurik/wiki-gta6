@@ -12,11 +12,12 @@ interface Props {
 }
 const { item } = Astro.props;
 const { capituloMin: cap } = item;
+const comTitulo = item.nome !== nomeCurto(item) || item.status !== 'nao-revisado';
 const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${cap}+`] : []), ...item.detalhes];
 ---
 
 {/* O card já mostra o nome curto. */}
-{(item.nome !== nomeCurto(item) || item.status !== 'nao-revisado') && <h4>{item.nome}<Situacao valor={item.status} /></h4>}
+{comTitulo && <h4>{item.nome}<Situacao valor={item.status} duvida={item.duvida} /></h4>}
 {
   (detalhes.length > 0 || item.recompensa) && (
     <ul class="detalhes">
@@ -27,7 +28,7 @@ const detalhes = [...(cap ? [cap === 1 ? 'Desde o capítulo 1' : `Capítulo ${ca
     </ul>
   )
 }
-{item.resumo && <p><Fato valor={{ texto: item.resumo, fontes: item.fontes, duvida: item.duvida }} /></p>}
+{item.resumo && <p><Fato valor={{ texto: item.resumo, fontes: item.fontes, duvida: comTitulo ? undefined : item.duvida }} /></p>}
 {
   item.partes.map((parte) => (
     <>

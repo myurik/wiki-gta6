@@ -12,5 +12,9 @@ const { id } = Astro.props;
 
 <style>
   a { background: var(--ambar-claro); color: var(--ambar-texto); }
+  a { position: relative; }
+  /* Área de toque maior que a etiqueta. */
+  a::after { content: ''; position: absolute; inset: -4px -2px; }
+  @media (pointer: coarse) { a::after { inset: -11.5px -2px; } }
   a:hover { text-decoration: underline; }
 </style>

@@ -185,15 +185,15 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 
 **Plano em 6 etapas:**
 - [x] 1. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-1/`; valores em `src/styles/global.css`). Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
-- [ ] 2. Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
+- [x] 2. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-2/`). Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
 - [ ] 3. Topo e navegação: faixa baixa do pôr do sol nas páginas internas, sem empurrar o conteúdo no celular; "Nesta página" no celular; filtro perto do topo; menu lateral mostrando a página atual; linha do tempo dos capítulos (5 etapas e "Terminei", sem nomes).
 - [ ] 4. Home: capa, linha do tempo, 4 destaques (Controles, Polícia, Dinheiro e Checklists) e 8 grupos com ícone próprio, em linhas compactas. Sem menu lateral na home do PC.
 - [ ] 5. Checklists: "Desmarcar todos" discreto e no fim da página; progresso geral no topo. Ids e marcas salvas não mudam.
 - [ ] 6. Conferência: teste completo, antes e depois, e `DESIGN.md` e `.impeccable/design.json` refeitos.
 
 **Ajustes pedidos depois da prévia:**
-- [ ] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.
-- [ ] Etapa 2: "N fontes" sem contorno nas listas, como texto discreto; nas fichas, igual à prévia. Área de toque confortável nos dois.
+- [x] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.
+- [x] Etapa 2: "N fontes" sem contorno nas listas, como texto discreto; nas fichas, igual à prévia. Área de toque confortável nos dois.
 - [ ] Etapa 3 (e conferir na 4): linha do tempo dentro da margem em 360 px e também em 320 px.
 - [ ] Etapa 4: capa no PC sem mancha escura de borda visível atrás do título; escurecido suave e uniforme, em tom de vinho do tema, com contraste de 4,5.
 - [ ] Etapa 4: capa no celular com o sol em cor viva e sem ficar atrás do título.
@@ -229,6 +229,8 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/data/capitulos.json`: um item por capítulo. O campo `numero` já esconde os capítulos seguintes, e o build recusa `spoiler`.
 - `src/lib/mapa-externo.ts` + `MapaExterno.astro`: link do mapa externo e a regra de quem ganha o link (`comLugar`, `semLugar`, `mapa` nas seções de guia).
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
+- `Fontes.astro` + `PainelFontes.astro` + `src/lib/fontes.ts`: botão "N fontes" e o painel único da página. `Base.astro` lê o HTML do conteúdo e leva só as fontes citadas nele. Fonte com `capituloMin` aparece com título neutro e link para `/fontes/` até a pessoa chegar ao capítulo.
+- `Ficha.astro`: as fontes do alto valem para a ficha toda; linha ou passo com outras fontes tem botão próprio. Em `src/lib/fichas.ts`, `rotulo` dá nome ao resumo ("Efeito", "Onde") e `inteira` deixa uma ficha por linha no PC. Tabela de guia com as mesmas fontes em todas as linhas mostra o botão uma vez, no alto.
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
 ## Decisões

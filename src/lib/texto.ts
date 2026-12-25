@@ -31,6 +31,14 @@ export function lerTexto(texto: string): Pedaco[] {
     });
 }
 
+const SETAS: IdBotao[] = ['cima', 'baixo', 'esquerda', 'direita'];
+/** Texto feito só de setas, como um código de cheat: devolve a sequência. */
+export const lerSetas = (texto: string) => {
+  const partes = lerTexto(texto).filter((p) => p.valor.trim());
+  const setas = partes.flatMap((p) => (p.tipo === 'botao' && SETAS.includes(p.valor) ? [p.valor] : []));
+  return setas.length > 3 && setas.length === partes.length ? setas : undefined;
+};
+
 /**
  * O texto como a pessoa lê, sem as marcações. Com "neutro", os nomes de capítulos futuros viram o texto neutro.
  * Com "manter", as marcas de capítulo ficam (o índice da busca decide depois).

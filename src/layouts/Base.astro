@@ -6,6 +6,7 @@ import CampoBusca from '../components/CampoBusca.astro';
 import EscolherCapitulo from '../components/EscolherCapitulo.astro';
 import Toast from '../components/Toast.astro';
 import Menu from '../components/Menu.astro';
+import PainelFontes from '../components/PainelFontes.astro';
 import { existe } from '../lib/menu.ts';
 import { url } from '../lib/url.ts';
 
@@ -14,6 +15,7 @@ interface Props {
   descricao: string;
 }
 const { titulo, descricao } = Astro.props;
+const conteudo = await Astro.slots.render('default');
 const inicio = Astro.url.pathname.replace(/\/?$/, '/') === url('/');
 const naBusca = Astro.url.pathname.replace(/\/?$/, '/') === url('/busca/');
 const atalhos = [
@@ -72,7 +74,7 @@ const atalhos = [
 
     <div class="corpo">
       <nav class="lateral" aria-label="Seções"><Menu /></nav>
-      <main id="conteudo"><slot /></main>
+      <main id="conteudo"><Fragment set:html={conteudo} /></main>
     </div>
 
     <footer>
@@ -90,7 +92,9 @@ const atalhos = [
       <button type="button" id="abrir-menu" aria-haspopup="dialog">Menu</button>
     </nav>
 
+    <PainelFontes html={conteudo} />
     <Toast />
+    <noscript><p class="sem-js">Sem JavaScript, os botões de fontes não abrem. A lista completa está em <a href={url('/fontes/')}>Fontes</a>.</p></noscript>
 
     <dialog id="menu" aria-label="Menu">
       <div class="menu-topo">
@@ -160,6 +164,8 @@ const atalhos = [
   .lateral { display: none; }
   footer { border-top: 1px solid var(--linha); padding: 20px var(--lado) 96px; color: var(--suave); font-size: var(--texto-1); }
   footer p { margin: 0; max-width: none; }
+
+  .sem-js { padding: 0 var(--lado) 96px; }
 
   .barra {
     position: fixed; inset: auto 0 0; z-index: 20; display: flex;

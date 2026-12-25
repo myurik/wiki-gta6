@@ -1,12 +1,17 @@
 ---
-// Uma ficha das listas: nome, etiquetas, resumo, linhas com rótulo e passos.
+// Uma ficha das listas, em quadro: nome, etiquetas e fontes no alto; embaixo, rótulo à esquerda e valor à direita.
+// As fontes do alto valem para a ficha toda. A linha ou o passo que vem de outras fontes tem o próprio botão.
+import Codigo from './Codigo.astro';
+import Duvida from './Duvida.astro';
 import Fato from './Fato.astro';
 import Fontes from './Fontes.astro';
-import Item from './Item.astro';
 import Situacao from './Situacao.astro';
+import Texto from './Texto.astro';
 import Ver from './Ver.astro';
 import MapaExterno from './MapaExterno.astro';
 import { ancoraNeutra, rotuloCap } from '../lib/capitulos.ts';
+import { mesmasFontes } from '../lib/fontes.ts';
+import { lerSetas } from '../lib/texto.ts';
 import type { Ficha } from '../lib/esquemas.ts';
 
 interface Props {
@@ -15,32 +20,87 @@ interface Props {
   etiqueta?: boolean;
   /** A ficha é um lugar do mapa: mostra o link do mapa no fim. */
   mapa?: boolean;
+  /** Rótulo do resumo, quando ele diz sempre a mesma coisa na lista ("Efeito", "Onde"). */
+  rotulo?: string | undefined;
 }
-const { valor: f, etiqueta = false, mapa = false } = Astro.props;
+const { valor: f, etiqueta = false, mapa = false, rotulo } = Astro.props;
+const doAlto = (fontes: string[]) => mesmasFontes(fontes, f.fontes);
+// Rótulo comprido, ou com uma palavra que não cabe na coluna estreita.
+const largo = f.linhas.some((l) => l.rotulo.length > 13 || /\S{9}/.test(l.rotulo));
 ---
 
 <article id={ancoraNeutra(f.id, f.capituloMin)} data-ficha>
-  <div class="topo">
-    <strong>{f.nome}</strong>
-    {etiqueta && f.capituloMin && <span class="etiqueta-cap">{rotuloCap(f.capituloMin)}</span>}
-    {f.detalhes.map((d) => <span>{d}</span>)}
-    <Situacao valor={f.status} />
-    {!f.resumo && <Fontes ids={f.fontes} />}
+  <div class="alto">
+    <div class="nomes">
+      <strong>{f.nome}</strong>
+      {etiqueta && f.capituloMin && <span class="etiqueta-cap">{rotuloCap(f.capituloMin)}</span>}
+      {f.detalhes.map((d) => <span>{d}</span>)}
+      <Situacao valor={f.status} duvida={f.duvida} />
+    </div>
+    <Fontes ids={f.fontes} de={f.nome} />
   </div>
-  {f.resumo && <p><Fato valor={{ texto: f.resumo, fontes: f.fontes, duvida: f.duvida }} /><Ver destino={f.ver} /></p>}
-  {f.linhas.length > 0 && <ul class="linhas">{f.linhas.map((l) => <li><b>{l.rotulo}:</b> <Item valor={l} /></li>)}</ul>}
-  {f.passos.length > 0 && <ol>{f.passos.map((p) => <li><Fato valor={p} /></li>)}</ol>}
-  {mapa && <MapaExterno />}
+  {f.resumo && !rotulo && <p><Texto valor={f.resumo} /><Ver destino={f.ver} /></p>}
+  {
+    (f.linhas.length > 0 || (f.resumo && rotulo)) && (
+      <dl class:list={{ largo }}>
+        {f.resumo && rotulo && <div><dt>{rotulo}</dt><dd><Texto valor={f.resumo} /><Ver destino={f.ver} /></dd></div>}
+        {f.linhas.map((l) => {
+          const setas = lerSetas(l.texto);
+          return (
+            <div class:list={{ setas }}>
+              <dt>{l.rotulo}</dt>
+              <dd>
+                {setas ? (
+                  <><Codigo botoes={setas} />{!doAlto(l.fontes) && <Fontes ids={l.fontes} />}<Duvida id={l.duvida} /></>
+                ) : (
+                  <Fato valor={l} semFontes={doAlto(l.fontes)} />
+                )}
+                <Ver destino={l.ver} />
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    )
+  }
+  {f.passos.length > 0 && <ol>{f.passos.map((p) => <li><Fato valor={p} semFontes={doAlto(p.fontes)} /></li>)}</ol>}
+  {mapa && <div class="mapa"><MapaExterno /></div>}
 </article>
 
 <style>
-  article { margin: 12px 0; padding: 12px 16px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); overflow-wrap: anywhere; }
+  article { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--canto); overflow: clip; overflow-wrap: anywhere; }
   article:target { border-color: var(--petroleo); box-shadow: 0 0 0 3px var(--petroleo-claro); }
-  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-  strong { font: 700 var(--texto-4)/1.25 var(--titulo); }
-  .topo span:not([class]) { padding: 2px 8px; border: 1px solid var(--linha); border-radius: var(--canto-p); font-size: var(--texto-1); font-weight: 600; }
-  p { margin: 4px 0 0; }
-  .linhas { margin: 8px 0 0; padding: 0; list-style: none; }
-  .linhas li { margin: 4px 0; }
-  ol { margin: 8px 0 0; }
+  .alto { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 8px 12px; }
+  .alto > :global(.fontes) { flex: none; }
+  .nomes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  strong { font: 700 var(--texto-3)/1.25 var(--titulo); }
+  .nomes span:not([class]) { padding: 1px 8px; border: 1px solid var(--linha); border-radius: var(--canto-p); font-size: var(--texto-1); font-weight: 600; }
+  p, dl > div, .mapa { border-top: 1px solid var(--linha); }
+  p, dd, ol { font-size: var(--texto-2); line-height: 1.5; }
+  p { margin: 0; max-width: none; padding: 6px 12px 8px; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); }
+  .largo > div { grid-template-columns: 128px minmax(0, 1fr); }
+  dt { padding: 6px 2px 6px 12px; background: var(--rotulo); color: var(--suave); font-size: var(--texto-1); font-weight: 600; line-height: 22px; }
+  dd { margin: 0; padding: 6px 8px 6px 10px; }
+  /* 10 setas em uma linha a partir de 360 px. Abaixo disso, o rótulo sobe e o código usa a ficha toda. */
+  .setas dd { padding: 3px 4px 3px 8px; }
+  .setas dt { align-content: center; }
+  @media (max-width: 349px) {
+    dl > .setas { grid-template-columns: minmax(0, 1fr); }
+    .setas dt { padding-bottom: 2px; background: none; }
+    .setas dd { padding: 0 12px 8px; }
+  }
+  ol { margin: 0; padding: 8px 12px 8px 32px; border-top: 1px solid var(--linha); max-width: none; }
+  .mapa { padding: 4px 12px 8px; }
+  @media (min-width: 960px) {
+    strong { font-size: var(--texto-4); }
+    .alto, p, .mapa { padding-inline: 16px; }
+    dl > div { grid-template-columns: 112px minmax(0, 1fr); }
+    .largo > div { grid-template-columns: 176px minmax(0, 1fr); }
+    dt { padding-left: 16px; }
+    dd { padding: 6px 16px 6px 12px; }
+    .setas dd { padding: 4px 16px 4px 12px; }
+    ol { padding-left: 36px; }
+  }
 </style>

@@ -6,6 +6,7 @@ import Segredo from '../components/Segredo.astro';
 import Spoiler from '../components/Spoiler.astro';
 import Status from '../components/Status.astro';
 import Texto from '../components/Texto.astro';
+import { url } from '../lib/url.ts';
 import { BOTOES, type IdBotao } from '../lib/botoes.ts';
 
 const botoes = (Object.keys(BOTOES) as IdBotao[]).filter((id) => BOTOES[id].ps !== BOTOES[id].xbox);
@@ -23,9 +24,14 @@ const botoes = (Object.keys(BOTOES) as IdBotao[]).filter((id) => BOTOES[id].ps !
 
   <h2>Fontes</h2>
   <p>
-    Toda dica mostra de onde veio. Toque na etiqueta para ver a fonte: V é vídeo, F é matéria, W é guia da web, G é
-    informação geral do jogo e T é teste feito no próprio jogo.
+    Toda dica mostra de onde veio. Toque em "2 fontes" para ver quais são e abrir cada uma.
   </p>
+  <ul>
+    <li>Nas fichas, o botão do alto vale para a ficha toda. A linha que vem de outras fontes tem o próprio botão.</li>
+    <li>Na tabela em que as fontes são sempre as mesmas, elas aparecem uma vez só, no alto.</li>
+    <li>O código de cada fonte (V1, W5...) é o mesmo da página <a href={url('/fontes/')}>Fontes</a>: V é vídeo, F é matéria, W é guia da web, G é informação geral do jogo e T é teste feito no próprio jogo.</li>
+    <li>Fonte com título que entrega um capítulo futuro aparece com um nome neutro até você chegar lá.</li>
+  </ul>
 
   <h2>Situação da informação</h2>
   <dl>

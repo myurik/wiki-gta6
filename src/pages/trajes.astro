@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
-import Duvida from '../components/Duvida.astro';
 import Fato from '../components/Fato.astro';
 import Fontes from '../components/Fontes.astro';
 import Situacao from '../components/Situacao.astro';
@@ -16,8 +15,10 @@ const trajes = await listar('trajes');
 <Base titulo="Trajes" descricao="Como salvar trajes de fuga no porta-malas e montar visuais temáticos para o Jason.">
   <h1>Trajes</h1>
   <p class="abre">
-    Salve trajes prontos no porta-malas para fugir<Fontes ids={['V1']} /> e monte os temáticos para o
-    Jason<Fontes ids={['V6']} />.
+    Salve trajes prontos no porta-malas para fugir.<Fontes ids={['V1']} />
+  </p>
+  <p class="abre">
+    Monte também os temáticos para o Jason.<Fontes ids={['V6']} />
   </p>
   <AvisoRevisao itens={trajes} />
 
@@ -30,7 +31,7 @@ const trajes = await listar('trajes');
   {
     trajes.map((t) => (
       <section id={t.id}>
-        <h3>{t.nome}<Fontes ids={t.fontes} /><Duvida id={t.duvida} /><Situacao valor={t.status} /></h3>
+        <h3>{t.nome}<Fontes ids={t.fontes} /><Situacao valor={t.status} duvida={t.duvida} /></h3>
         {t.resumo && <p><Texto valor={t.resumo} /></p>}
         <div class="tabela">
           <table>

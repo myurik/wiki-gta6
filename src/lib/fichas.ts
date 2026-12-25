@@ -11,6 +11,10 @@ interface Lista {
   /** Singular e plural, para a linha recolhida: "3 troféus de capítulos que você ainda não jogou". */
   item: [string, string];
   grupos: Grupo[];
+  /** Rótulo do resumo na ficha, quando ele responde sempre à mesma pergunta. */
+  rotulo?: string;
+  /** Fichas longas, com passos: uma por linha também no PC. */
+  inteira?: true;
   /** Grupos cujas fichas são lugares do mapa (true = todos). Elas ganham o link do mapa. Ver src/lib/mapa-externo.ts. */
   comLugar?: true | readonly string[];
 }
@@ -20,6 +24,7 @@ export const LISTAS = {
   missoes: {
     rota: '/capitulos/',
     item: ['missão', 'missões'],
+    inteira: true,
     grupos: [1, 2, 3, 4, 5].map((n) => ({ id: `capitulo-${n}`, nome: `Missões do capítulo ${n}` })),
   },
   colecionaveis: {
@@ -38,6 +43,7 @@ export const LISTAS = {
   secundarias: {
     rota: '/missoes-secundarias/',
     item: ['missão secundária', 'missões secundárias'],
+    inteira: true,
     comLugar: true,
     grupos: [
       { id: 'qualquer-momento', nome: 'A qualquer momento' },
@@ -60,6 +66,7 @@ export const LISTAS = {
   armas: {
     rota: '/armas/',
     item: ['arma', 'armas'],
+    rotulo: 'Onde',
     grupos: [
       { id: 'pelo-mapa', nome: 'Únicas: soltas pelo mapa' },
       { id: 'segredos', nome: 'Únicas: eventos e segredos' },
@@ -125,6 +132,7 @@ export const LISTAS = {
   cheats: {
     rota: '/cheats/',
     item: ['cheat', 'cheats'],
+    rotulo: 'Efeito',
     grupos: [
       { id: 'jogador', nome: 'Jogador' },
       { id: 'combate', nome: 'Combate' },
@@ -165,6 +173,7 @@ export const LISTAS = {
 export type ColecaoDeFichas = keyof typeof LISTAS;
 export const COLECOES = Object.keys(LISTAS) as ColecaoDeFichas[];
 
+export const listaDe = (colecao: ColecaoDeFichas): Lista => LISTAS[colecao];
 export const gruposDe = (colecao: ColecaoDeFichas): Grupo[] => LISTAS[colecao].grupos;
 
 const FECHADOS = { historia: 'mais adiante na história', secundario: 'com spoiler de missão secundária' };

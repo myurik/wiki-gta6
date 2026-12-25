@@ -656,6 +656,114 @@ const testarProgresso = async (largura, tema) => {
 // Um de cada vez: a área de transferência é uma só.
 for (const largura of [360, 1280]) for (const tema of ['light', 'dark']) await testarProgresso(largura, tema);
 
+// Fontes: o painel abre e fecha por toque, mouse e teclado, com todas as fontes do botão e o link de cada uma.
+const fontesPorId = new Map(dados.fontes.map((f) => [f.id, f]));
+const testarFontes = async (largura, tema) => {
+  const sufixo = `${largura}-${tema === 'light' ? 'claro' : 'escuro'}`;
+  const erro = (m) => problemas.push(`fontes ${sufixo}: ${m}`);
+  const celular = largura < 960;
+  const outro = await nav.newContext({ viewport: { width: largura, height: celular ? 740 : 800 }, colorScheme: tema, hasTouch: celular, isMobile: celular });
+  try {
+    await outro.addInitScript(() => localStorage.setItem('gta6wiki-capitulo', '1'));
+    const p = await outro.newPage();
+    p.setDefaultTimeout(10_000);
+    p.on('pageerror', (e) => erro(`erro de script: ${e.message}`));
+    const painel = p.locator('#painel-fontes');
+    const tocar = (l) => (celular ? l.tap() : l.click());
+    const fechado = async (como, botao) => {
+      await painel.waitFor({ state: 'hidden' }).catch(() => erro(`o painel não fecha com ${como}`));
+      if ((await botao.getAttribute('aria-expanded')) !== 'false') erro(`${como}: o botão continua como aberto`);
+    };
+    await p.goto(`${origem}${base}cheats/`);
+    const b = p.locator('[data-ficha] .fontes').first();
+    // Toque ou mouse: abre, e fecha no mesmo botão, no X e tocando fora.
+    for (const [como, agir] of [['o mesmo botão', () => tocar(b)], ['o X', () => tocar(painel.locator('.fechar'))], ['toque fora', () => (celular ? p.touchscreen.tap(20, 100) : p.mouse.click(5, 400))]]) {
+      await b.scrollIntoViewIfNeeded();
+      await tocar(b);
+      if (!(await painel.isVisible())) erro('o painel não abre');
+      await agir();
+      await fechado(como, b);
+    }
+    // De um botão direto para outro, sem fechar antes.
+    const outroBotao = p.locator('[data-ficha] .fontes').nth(1);
+    await tocar(b);
+    if (await outroBotao.isVisible()) {
+      await outroBotao.evaluate((e) => e.click());
+      if ((await painel.locator('li').count()) !== (await outroBotao.getAttribute('data-fontes')).split(',').length || (await outroBotao.getAttribute('aria-expanded')) !== 'true') erro('trocar de botão não troca as fontes');
+      if ((await b.getAttribute('aria-expanded')) !== 'false') erro('o primeiro botão continua como aberto');
+    }
+    for (const c of await p.evaluate(medirContraste)) erro(`painel: contraste baixo: ${c}`);
+    const caixa = await painel.boundingBox();
+    if (caixa.x < 0 || caixa.x + caixa.width > largura + 0.5) erro('o painel passa da largura');
+    await p.screenshot({ path: join(capturas, `fontes-painel-${sufixo}.png`) });
+    await p.keyboard.press('Escape');
+    // Teclado: Enter e Espaço abrem, Esc fecha e o foco volta ao botão.
+    for (const tecla of ['Enter', 'Space']) {
+      await b.focus();
+      await p.keyboard.press(tecla);
+      if (!(await painel.isVisible())) erro(`${tecla} não abre o painel`);
+      if (!(await painel.evaluate((e) => e.contains(document.activeElement)))) erro('o foco não entra no painel');
+      await p.keyboard.press('Tab');
+      if (!(await painel.evaluate((e) => document.activeElement.matches('a') && e.contains(document.activeElement)))) erro('Tab não chega aos links');
+      await p.keyboard.press('Escape');
+      await fechado('Esc', b);
+      if (!(await b.evaluate((e) => e === document.activeElement))) erro('Esc não devolve o foco ao botão');
+    }
+    // Códigos: até 10 setas em uma linha só.
+    const quebrados = await p.$$eval('.codigo', (l) => l.filter((o) => new Set([...o.children].map((c) => Math.round(c.getBoundingClientRect().top))).size > 1 || o.getBoundingClientRect().right > o.closest('[data-ficha]').getBoundingClientRect().right).length);
+    if (quebrados) erro(`${quebrados} códigos em mais de uma linha`);
+    // Todas as páginas: cada botão tem as próprias fontes no painel, com link, e título neutro no que é de capítulo futuro.
+    if (tema === 'light') {
+      for (const caminho of paginas) {
+        await p.goto(origem + caminho);
+        await p.evaluate(abrirTudo);
+        const lidos = await p.evaluate(() => {
+          const visto = new Set();
+          const l = [];
+          for (const b of document.querySelectorAll('main .fontes')) {
+            if (visto.has(b.dataset.fontes) || !b.checkVisibility()) continue;
+            visto.add(b.dataset.fontes);
+            b.click();
+            const itens = [...document.querySelectorAll('#painel-fontes li a')].map((a) => ({ titulo: a.querySelector('b').textContent, href: a.getAttribute('href'), alvo: a.target }));
+            l.push({ ids: b.dataset.fontes.split(','), texto: b.textContent, itens });
+            document.querySelector('#painel-fontes').hidePopover();
+          }
+          return l;
+        });
+        for (const { ids, texto, itens } of lidos) {
+          if (itens.length !== ids.length || texto !== `${ids.length} ${ids.length === 1 ? 'fonte' : 'fontes'}`) erro(`${caminho}: o botão ${ids} mostra ${itens.length}`);
+          ids.forEach((id, i) => {
+            const f = fontesPorId.get(id);
+            const futura = f.capituloMin > 1;
+            const certo = futura
+              ? itens[i].titulo !== f.titulo && itens[i].href === `${base}fontes/#${id}`
+              : itens[i].titulo === f.titulo && itens[i].href === (f.url ?? `${base}fontes/#${id}`) && (!f.url || itens[i].alvo === '_blank');
+            if (!certo) erro(`${caminho}: ${id} errada no painel: ${JSON.stringify(itens[i])}`);
+          });
+        }
+        // Toque: 44 px de altura, sem uma área em cima da outra.
+        if (celular) {
+          const toques = await p.evaluate(() => {
+            const areas = [...document.querySelectorAll('main .fontes')].filter((b) => b.checkVisibility()).map((b) => {
+              const [r, d] = [b.getBoundingClientRect(), getComputedStyle(b, '::after')];
+              const borda = parseFloat(getComputedStyle(b).borderTopWidth);
+              return { x1: r.left + parseFloat(d.left), x2: r.right - parseFloat(d.right), y1: r.top + borda + parseFloat(d.top), y2: r.bottom - borda - parseFloat(d.bottom), t: b.closest('[id]')?.id };
+            });
+            return { baixas: areas.filter((a) => a.y2 - a.y1 < 43.5).length, juntas: areas.filter((a, i) => areas.slice(i + 1, i + 6).some((o) => a.x1 < o.x2 && o.x1 < a.x2 && Math.min(a.y2, o.y2) - Math.max(a.y1, o.y1) > 1)).map((a) => a.t) };
+          });
+          if (toques.baixas) erro(`${caminho}: ${toques.baixas} áreas de toque com menos de 44 px`);
+          if (toques.juntas.length) erro(`${caminho}: áreas de toque encostadas: ${toques.juntas.slice(0, 5)}`);
+        }
+      }
+    }
+  } catch (e) {
+    erro(`o teste parou: ${e.message}`);
+  } finally {
+    await outro.close();
+  }
+};
+await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => testarFontes(largura, tema))));
+
 await pag.goto(origem + base);
 await pag.click('#abrir-menu');
 if (!(await pag.locator('#menu').isVisible())) problemas.push('o menu do celular não abre');

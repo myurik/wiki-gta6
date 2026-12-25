@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
-import Duvida from '../components/Duvida.astro';
 import Fontes from '../components/Fontes.astro';
 import Situacao from '../components/Situacao.astro';
 import Texto from '../components/Texto.astro';
@@ -47,7 +46,7 @@ const grupos = [
                     </div>
                   </td>
                   <td data-titulo="Fonte">
-                    <div><Fontes ids={c.fontes} /><Duvida id={c.duvida} /><Situacao valor={c.status} /></div>
+                    <div><Fontes ids={c.fontes} /><Situacao valor={c.status} duvida={c.duvida} /></div>
                   </td>
                 </tr>
               ))}

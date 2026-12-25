@@ -1,39 +1,16 @@
 ---
-// Etiquetas de fonte: <Fontes ids={['V1', 'W3']} />. Código não cadastrado derruba o build.
+// Botão "3 fontes": <Fontes ids={['V1', 'W3']} />. Abre o painel da página (PainelFontes.astro) com título e link de cada uma.
+// Discreto nas listas e tabelas; dentro de uma ficha, ganha contorno. Código não cadastrado derruba o build.
 import { getEntry } from 'astro:content';
-import { url } from '../lib/url.ts';
-import { tituloDaFonte } from '../lib/capitulos.ts';
+import { quantas } from '../lib/fontes.ts';
 
 interface Props {
   ids: string[];
+  /** De que são as fontes, para o leitor de tela: "2 fontes: Bêbado". */
+  de?: string;
 }
-const lista = await Promise.all(
-  Astro.props.ids.map(async (id) => {
-    const f = await getEntry('fontes', id);
-    if (!f) throw new Error(`Fonte não cadastrada em src/data/fontes.json: ${id}`);
-    return f.data;
-  }),
-);
+const { ids, de } = Astro.props;
+for (const id of ids) if (!(await getEntry('fontes', id))) throw new Error(`Fonte não cadastrada em src/data/fontes.json: ${id}`);
 ---
 
-{
-  lista.map((f) => (
-    <>
-      {' '}
-      <a
-        class:list={['etiqueta', { web: f.tipo === 'guia' || f.tipo === 'geral' }]}
-        href={url(`/fontes/#${f.id}`)}
-        title={tituloDaFonte(f)}
-        aria-label={`Fonte ${f.id}: ${tituloDaFonte(f)}`}
-      >
-        {f.id}
-      </a>
-    </>
-  ))
-}
-
-<style>
-  a { background: var(--petroleo-claro); color: var(--petroleo-texto); }
-  .web { background: var(--rosa-claro); color: var(--rosa-texto); }
-  a:hover { text-decoration: underline; }
-</style>
+{ids.length > 0 && <>{' '}<button type="button" class="fontes" data-fontes={ids.join()} aria-haspopup="dialog" aria-expanded="false" aria-label={de && `${quantas(ids.length)}: ${de}`}>{quantas(ids.length)}</button></>}
