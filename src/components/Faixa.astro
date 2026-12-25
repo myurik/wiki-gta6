@@ -1,0 +1,39 @@
+---
+// Topo das páginas internas: um pedaço baixo do pôr do sol da capa, com o título na água, em fundo liso.
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+---
+
+<div class="faixa">
+  <svg class="horizonte" viewBox="0 0 1200 44" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="faixa-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f8b" /><stop offset="1" stop-color="#ff9a5a" /></linearGradient>
+      <clipPath id="faixa-sol"><circle cx="1010" cy="46" r="34" /></clipPath>
+    </defs>
+    <rect width="1200" height="44" fill="url(#faixa-ceu)" />
+    <g clip-path="url(#faixa-sol)"><circle cx="1010" cy="46" r="34" fill="#fff0a8" /><path d="M970 30h80v3h-80ZM970 37h80v4h-80Z" fill="#ff9a5a" /></g>
+    <path d="M0 44V30h38V20h30v14h44V24h26v20h70V32h46v12h110V26h24l8-8 8 8v18h120V34h60v10h150V28h40v16h140V44Z" fill="#c24d7d" opacity=".55" />
+    <path d="M1090 44V26h26V12h28v18h26v-8h30v22Z" fill="#9c3a6b" />
+  </svg>
+  <svg class:list={['brilho', { 'so-pc': titulo.length > 12 }]} viewBox="0 0 200 40" aria-hidden="true"><g fill="#fff0a8" opacity=".4"><rect x="30" y="2" width="140" height="4" rx="2" /><rect x="55" y="14" width="90" height="4" rx="2" /><rect x="78" y="26" width="44" height="4" rx="2" /></g></svg>
+  <h1>{titulo}</h1>
+</div>
+
+<style>
+  .faixa { position: relative; overflow: hidden; padding: 22px var(--lado) 0; background: #0b3b4a; color: #fff7f2; }
+  .horizonte { position: absolute; inset: 0 0 auto; width: 100%; height: 22px; }
+  .brilho { position: absolute; top: 26px; right: 0; width: 150px; height: 30px; }
+  /* O fundo liso cobre o brilho da água atrás de um título comprido. */
+  h1 { position: relative; width: fit-content; min-height: 40px; padding: 4px 12px 5px 0; background: #0b3b4a; font-size: 27px; }
+  /* No celular, título comprido fica sem o brilho: sobrariam só pontas dele. */
+  @media (max-width: 959px) { .so-pc { display: none; } }
+  @media (min-width: 960px) {
+    /* O título começa na coluna do conteúdo: 220 px do menu lateral mais 40 px de espaço. */
+    .faixa { padding-top: 44px; padding-left: calc(var(--lado) + 260px); }
+    .horizonte { height: 44px; }
+    .brilho { top: 52px; right: calc(var(--lado) + 40px); width: 200px; height: 40px; }
+    h1 { min-height: 64px; padding-block: 9px; font-size: 40px; }
+  }
+</style>

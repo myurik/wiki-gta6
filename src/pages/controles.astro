@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
 import Fontes from '../components/Fontes.astro';
+import NestaPagina from '../components/NestaPagina.astro';
 import Situacao from '../components/Situacao.astro';
 import Texto from '../components/Texto.astro';
 import { listar } from '../lib/dados.ts';
@@ -15,14 +16,13 @@ const grupos = [
 ].map((g) => ({ ...g, itens: todos.filter((c) => c.grupo === g.id) }));
 ---
 
-<Base titulo="Controles" descricao="Comandos de GTA 6 que o jogo não explica: a pé, em combate, no veículo, em barcos e aviões.">
-  <h1>Controles e atalhos</h1>
+<Base titulo="Controles" h1="Controles e atalhos" descricao="Comandos de GTA 6 que o jogo não explica: a pé, em combate, no veículo, em barcos e aviões.">
   <p class="abre">
     Os botões seguem o esquema <strong>Padrão</strong><Fontes ids={['F1']} />. Quando muda no Clássico, a variação
     aparece na mesma linha<Fontes ids={['V3']} />.
   </p>
   <AvisoRevisao itens={todos} />
-  <ul class="atalhos">{grupos.map((g) => <li><a href={`#${g.id}`}>{g.titulo}</a></li>)}</ul>
+  <NestaPagina partes={grupos.map((g) => ({ id: g.id, nome: g.titulo }))} />
   {
     grupos.map((g) => (
       <section>

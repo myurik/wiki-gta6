@@ -1,41 +1,26 @@
 ---
-// "Estou no: Cap. X" no cabeçalho, e a faixa da primeira visita (slot "faixa", logo abaixo do cabeçalho).
+// "Estou no: Cap. X" no cabeçalho.
 // A escolha fica salva no aparelho (gta6wiki-capitulo). Sem escolha, vale o capítulo 1.
 // O rótulo certo aparece antes de desenhar a página: o script do <head> põe data-capitulo no <html>.
 import { FIM, rotuloCap } from '../lib/capitulos.ts';
 
-interface Props {
-  parte: 'botao' | 'faixa';
-}
 const opcoes = [1, 2, 3, 4, 5, FIM];
 const nomeLongo = (n: number) => (n === FIM ? 'Terminei o jogo' : `Capítulo ${n}`);
 const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
 ---
 
-{
-  Astro.props.parte === 'botao' ? (
-    <div class="escolha">
-      <button type="button" class="chip" popovertarget="menu-capitulo" aria-haspopup="true">
-        <span class="invisivel">Estou no </span>
-        {opcoes.map((n) => <span class="rotulo" data-v={n}>{nomeCurto(n)}</span>)}
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
-      </button>
-      <div id="menu-capitulo" popover aria-label="Em que capítulo você está">
-        <p>Estou no</p>
-        {opcoes.map((n) => <button type="button" data-capitulo={n} aria-pressed="false">{nomeLongo(n)}</button>)}
-        <p class="nota">Fica salvo neste aparelho. O que vem depois fica recolhido.</p>
-      </div>
-    </div>
-  ) : (
-    <div class="faixa" role="region" aria-label="Escolha do capítulo">
-      <p>Em que capítulo você está? O que vem depois fica recolhido.</p>
-      <div class="opcoes">
-        {opcoes.map((n) => <button type="button" data-capitulo={n}>{n === FIM ? 'Terminei' : n}</button>)}
-        <button type="button" class="agora-nao">Agora não</button>
-      </div>
-    </div>
-  )
-}
+<div class="escolha">
+  <button type="button" class="chip" popovertarget="menu-capitulo" aria-haspopup="true">
+    <span class="invisivel">Estou no </span>
+    {opcoes.map((n) => <span class="rotulo" data-v={n}>{nomeCurto(n)}</span>)}
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+  </button>
+  <div id="menu-capitulo" popover aria-label="Em que capítulo você está">
+    <p>Estou no</p>
+    {opcoes.map((n) => <button type="button" data-capitulo={n} aria-pressed="false">{nomeLongo(n)}</button>)}
+    <p class="nota">Fica salvo neste aparelho. O que vem depois fica recolhido.</p>
+  </div>
+</div>
 
 <script>
   import { avisoDaTroca, salvarCapitulo, lerCapitulo } from '../lib/escolha-capitulo.ts';
@@ -43,34 +28,18 @@ const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
 
   const menu = document.querySelector<HTMLElement>('#menu-capitulo');
   const marcar = () => {
-    const { cap, salvo } = lerCapitulo();
-    menu?.querySelectorAll<HTMLButtonElement>('[data-capitulo]').forEach((b) => b.setAttribute('aria-pressed', String(salvo && Number(b.dataset.capitulo) === cap)));
+    const cap = lerCapitulo();
+    menu?.querySelectorAll<HTMLButtonElement>('[data-capitulo]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.capitulo) === cap)));
   };
   marcar();
-  const escolher = (cap: number) => {
-    salvarCapitulo(cap);
-    marcar();
-    mostrarToast(avisoDaTroca(cap));
-  };
+  addEventListener('capitulo', marcar);
   menu?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('[data-capitulo]');
     if (!b) return;
     menu.hidePopover();
-    escolher(Number(b.dataset.capitulo));
-  });
-  const faixa = document.querySelector<HTMLElement>('.faixa');
-  faixa?.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.capitulo) escolher(Number(b.dataset.capitulo));
-    else {
-      // "Agora não": some só nesta visita. Continua valendo o capítulo 1.
-      try {
-        sessionStorage.setItem('gta6wiki-faixa', 'fechada');
-      } catch {}
-      document.documentElement.dataset.faixaFechada = '';
-    }
-    document.querySelector<HTMLElement>('#conteudo')?.focus({ preventScroll: true });
+    const cap = Number(b.dataset.capitulo);
+    salvarCapitulo(cap);
+    mostrarToast(avisoDaTroca(cap));
   });
 </script>
 
@@ -108,22 +77,8 @@ const nomeCurto = (n: number) => (n === FIM ? 'Terminei' : rotuloCap(n));
   [popover] button:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
   [popover] button[aria-pressed='true'] { color: var(--rosa-texto); font-weight: 700; }
   [popover] button[aria-pressed='true']::after { content: ' ✓'; }
-
-  /* Faixa só para quem ainda não escolheu, com JavaScript ligado e sem "Agora não" nesta visita. */
-  .faixa { display: none; padding: 12px var(--lado); background: var(--rosa-claro); }
-  :global(html.js:not([data-cap-salvo]):not([data-faixa-fechada])) .faixa { display: block; }
-  .faixa p { margin: 0 0 8px; max-width: none; font-size: var(--texto-2); font-weight: 600; }
-  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opcoes button {
-    min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--painel); color: var(--tinta);
-    border: 1px solid var(--borda); border-radius: var(--pilula); font-size: var(--texto-2); font-weight: 600; cursor: pointer;
-    transition: border-color var(--rapido), color var(--rapido), transform var(--rapido);
-  }
-  .opcoes button:active { border-color: var(--rosa); transform: scale(0.95); }
-  .opcoes .agora-nao { background: none; border-color: transparent; color: var(--tinta); font-weight: 400; text-decoration: underline; }
   @media (hover: hover) {
     .chip:hover { background: var(--rosa-claro); border-color: var(--rosa); }
     [popover] button:hover:not(:active) { background: var(--rosa-claro); }
-    .opcoes button:hover { border-color: var(--rosa); color: var(--rosa-texto); }
   }
 </style>

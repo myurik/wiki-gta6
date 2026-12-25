@@ -4,27 +4,20 @@
 // Tudo o que este arquivo cria leva data-gerado, para sumir quando o capítulo muda.
 import { CHAVE_CAPITULO, FIM, rotuloCap } from './capitulos.ts';
 
-export interface Escolha {
-  cap: number;
-  /** A pessoa já respondeu. Sem resposta, vale o capítulo 1. */
-  salvo: boolean;
-}
-
-export function lerCapitulo(): Escolha {
+/** Capítulo escolhido. Quem nunca escolheu está no 1. */
+export function lerCapitulo(): number {
   try {
     const v = Number(localStorage.getItem(CHAVE_CAPITULO));
-    if (Number.isInteger(v) && v >= 1 && v <= FIM) return { cap: v, salvo: true };
+    if (Number.isInteger(v) && v >= 1 && v <= FIM) return v;
   } catch {}
-  return { cap: 1, salvo: false };
+  return 1;
 }
 
 export function salvarCapitulo(cap: number) {
   try {
     localStorage.setItem(CHAVE_CAPITULO, String(cap));
   } catch {}
-  const raiz = document.documentElement;
-  raiz.dataset.capitulo = String(cap);
-  raiz.dataset.capSalvo = '';
+  document.documentElement.dataset.capitulo = String(cap);
   aplicar();
   dispatchEvent(new CustomEvent('capitulo', { detail: cap }));
 }
@@ -41,7 +34,7 @@ function materializar(t: HTMLTemplateElement, onde: Element | null, mostrarTudo:
   nos.forEach((n) => n.setAttribute('data-gerado', ''));
   if (onde) onde.append(...nos);
   else t.after(...nos);
-  nos.forEach((n) => processar(n, mostrarTudo ? FIM : lerCapitulo().cap));
+  nos.forEach((n) => processar(n, mostrarTudo ? FIM : lerCapitulo()));
 }
 
 /** Linha recolhida: "3 troféus de capítulos que você ainda não jogou · Mostrar". */
@@ -111,7 +104,7 @@ function processar(raiz: Element | Document, cap: number) {
 export function aplicar() {
   document.querySelectorAll('[data-gerado]').forEach((e) => e.remove());
   document.querySelectorAll('.cap-inline.liberado').forEach((e) => e.classList.remove('liberado'));
-  processar(document, lerCapitulo().cap);
+  processar(document, lerCapitulo());
 }
 
 /**

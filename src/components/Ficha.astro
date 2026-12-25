@@ -95,6 +95,7 @@ const largo = f.linhas.some((l) => l.rotulo.length > 13 || /\S{9}/.test(l.rotulo
   .mapa { padding: 4px 12px 8px; }
   @media (min-width: 960px) {
     strong { font-size: var(--texto-4); }
+    :global(.etiquetas-embaixo) strong { flex-basis: 100%; }
     .alto, p, .mapa { padding-inline: 16px; }
     dl > div { grid-template-columns: 112px minmax(0, 1fr); }
     .largo > div { grid-template-columns: 176px minmax(0, 1fr); }

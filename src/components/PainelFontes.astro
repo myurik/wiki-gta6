@@ -54,7 +54,7 @@ for (const id of ids) {
     const linha = (id: string) => {
       const f = dados[id]!;
       // Título que cita um capítulo futuro: neutro, e o endereço original (que também entregaria) não aparece.
-      const oculta = !!f.cap && f.cap > lerCapitulo().cap;
+      const oculta = !!f.cap && f.cap > lerCapitulo();
       const externo = !oculta && !!f.url;
       const a = document.createElement('a');
       a.href = externo ? f.url! : `${painel.dataset.pagina}#${id}`;
@@ -65,7 +65,10 @@ for (const id of ids) {
       const titulo = document.createElement('b');
       titulo.textContent = oculta ? f.neutro! : f.titulo;
       const nota = document.createElement('span');
-      nota.textContent = [f.nota, id].filter(Boolean).join(' ·\u00a0');
+      // O último dado e o código ficam juntos: o código nunca cai sozinho na segunda linha.
+      const partes = f.nota.split(' · ');
+      partes.push(`${partes.pop()} · ${id}`.replaceAll(' ', '\u00a0'));
+      nota.textContent = partes.join(' · ');
       a.append(titulo, nota);
       if (externo) {
         a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="invisivel">(abre em outra aba)</span>');

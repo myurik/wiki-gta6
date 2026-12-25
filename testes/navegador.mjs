@@ -2,6 +2,7 @@
 // Confere 360 px e 1280 px, claro e escuro: rolagem lateral, erros, links, contraste e capturas em .capturas/.
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -88,6 +89,14 @@ const problemas = [];
 const links = new Set();
 const ids = new Map();
 const nav = await chromium.launch({ executablePath: navegador });
+// Partes que não dependem umas das outras rodam ao mesmo tempo, até 8 (menos em máquina com poucos núcleos).
+const juntas = async (lista) => {
+  const fila = lista.values();
+  await Promise.all(Array.from({ length: Math.min(8, availableParallelism()) }, async () => {
+    for (const tarefa of fila) await tarefa();
+  }));
+};
+const tarefas = []; // rodam no fim
 
 // Roda dentro da página: contraste mínimo WCAG AA de cada texto visível sobre fundo liso.
 const medirContraste = () => {
@@ -118,10 +127,11 @@ const medirContraste = () => {
   return [...ruins];
 };
 
-for (const largura of [360, 1280]) {
-  for (const tema of ['light', 'dark']) {
+// Cada combinação de largura e tema anda em quatro blocos de páginas.
+const blocos = [0, 1, 2, 3].map((n) => paginas.filter((_, i) => i % 4 === n));
+await juntas([360, 1280].flatMap((largura) => ['light', 'dark'].flatMap((tema) => blocos.map((bloco) => async () => {
     const ctx = await nav.newContext({ viewport: { width: largura, height: largura === 360 ? 740 : 800 }, colorScheme: tema });
-    for (const caminho of paginas) {
+    for (const caminho of bloco) {
       const onde = `${caminho} ${largura}px ${tema === 'light' ? 'claro' : 'escuro'}`;
       const pag = await ctx.newPage();
       pag.on('pageerror', (e) => problemas.push(`${onde}: erro de script: ${e.message}`));
@@ -161,8 +171,7 @@ for (const largura of [360, 1280]) {
       await pag.close();
     }
     await ctx.close();
-  }
-}
+}))));
 
 for (const l of links) {
   const u = new URL(l);
@@ -220,11 +229,13 @@ if ((await pag.locator('main details[open]').count()) !== 1) problemas.push('lin
 // Spoilers por capítulo: em cada escolha (1 a 5 e "Terminei"), nenhum nome de capítulo seguinte aparece em lugar nenhum
 // da página: texto (mesmo dentro de avisos fechados, que o Ctrl+F acha), título, descrição, ids, links e rótulos.
 const entradas = JSON.parse(readFileSync(join(dist, 'busca.json'), 'utf8'));
-for (const cap of [1, 2, 3, 4, 5, 6]) {
+// 0 é a primeira visita: nada salvo no navegador, e tudo como no capítulo 1.
+const conferirCapitulo = async (escolha) => {
+  const cap = escolha || 1;
   const modo = await nav.newContext({ viewport: { width: 360, height: 740 } });
-  await modo.addInitScript((c) => localStorage.setItem('gta6wiki-capitulo', c), String(cap));
+  if (escolha) await modo.addInitScript((c) => localStorage.setItem('gta6wiki-capitulo', c), String(cap));
   const p = await modo.newPage();
-  p.on('pageerror', (e) => problemas.push(`capítulo ${cap}: erro de script: ${e.message}`));
+  p.on('pageerror', (e) => problemas.push(`capítulo ${escolha}: erro de script: ${e.message}`));
   const nomes = proibidos(cap);
   const fatias = nomes.map(fatia).filter((f) => f.length > 5);
   for (const caminho of paginas) {
@@ -236,6 +247,12 @@ for (const cap of [1, 2, 3, 4, 5, 6]) {
       const atributos = [...copia.querySelectorAll('*')].flatMap((e) => [...e.attributes].filter((a) => a.name !== 'class' && a.name !== 'style').map((a) => a.value));
       return { texto: [copia.textContent, ...atributos].join(' '), enderecos: atributos.join(' ').toLowerCase() };
     });
+    if (!escolha) {
+      const inicio = await p.evaluate(() => ({ salvo: localStorage.getItem('gta6wiki-capitulo'), rotulo: [...document.querySelectorAll('.chip .rotulo')].filter((r) => r.checkVisibility()).map((r) => r.textContent).join(), pergunta: document.body.innerText.includes('Em que capítulo você está?') }));
+      if (inicio.salvo !== null) problemas.push(`primeira visita ${caminho}: salvou o capítulo sozinho`);
+      if (inicio.rotulo !== 'Cap. 1') problemas.push(`primeira visita ${caminho}: o rótulo é "${inicio.rotulo}"`);
+      if (inicio.pergunta !== (caminho === base) || tudo.texto.includes('Agora não')) problemas.push(`primeira visita ${caminho}: a faixa do capítulo aparece`);
+    }
     for (const n of nomes) if (tudo.texto.includes(n)) problemas.push(`capítulo ${cap} ${caminho}: aparece um nome de capítulo seguinte: ${n}`);
     for (const f of fatias) if (tudo.enderecos.includes(f)) problemas.push(`capítulo ${cap} ${caminho}: id ou endereço com nome de capítulo seguinte: ${f}`);
   }
@@ -248,7 +265,8 @@ for (const cap of [1, 2, 3, 4, 5, 6]) {
     }
   }
   await modo.close();
-}
+};
+await juntas([0, 1, 2, 3, 4, 5, 6].map((c) => () => conferirCapitulo(c)));
 // O índice da busca tem tudo, mas o que é de capítulo seguinte só aparece com "cap", e a versão neutra não entrega nada.
 for (const e of entradas) {
   const quem = e.rota;
@@ -261,7 +279,7 @@ for (const e of entradas) {
   }
 }
 
-// Escolha do capítulo: faixa na primeira visita, linha recolhida, "Mostrar", troca pelo cabeçalho e aviso rápido.
+// Escolha do capítulo: primeira visita sem nada salvo, linha recolhida, "Mostrar", troca pelo cabeçalho e aviso rápido.
 const testarCapitulos = async (largura, tema) => {
   const sufixo = `${largura}-${tema === 'light' ? 'claro' : 'escuro'}`;
   const erro = (m) => problemas.push(`capítulos ${sufixo}: ${m}`);
@@ -278,10 +296,10 @@ const testarCapitulos = async (largura, tema) => {
     };
     const salvo = () => p.evaluate(() => localStorage.getItem('gta6wiki-capitulo'));
     await p.goto(`${origem}${base}trofeus/`);
-    if (!(await p.locator('.faixa').isVisible())) erro('a faixa não aparece na primeira visita');
+    if ((await salvo()) !== null) erro('a primeira visita salvou um capítulo');
     const rotulo = () => p.locator('.chip .rotulo:visible').innerText();
     if ((await rotulo()) !== 'Cap. 1') erro('sem escolha, o rótulo não é "Cap. 1"');
-    await foto('capitulo-faixa');
+    await foto('capitulo-primeira-visita');
     const linha = p.locator('details.depois').last();
     const resumo = (await linha.locator('summary').innerText()).replace(/\s+/g, ' ');
     if (!/^\d+ troféus? de capítulos que você ainda não jogou Mostrar$/.test(resumo)) erro(`linha recolhida estranha: ${resumo}`);
@@ -301,7 +319,6 @@ const testarCapitulos = async (largura, tema) => {
     const aviso = await p.locator('#toast p').innerText();
     if (aviso !== 'Mostrando conteúdo até o Cap. 2') erro(`aviso da troca: "${aviso}"`);
     if ((await salvo()) !== '2') erro('a troca não ficou salva');
-    if (await p.locator('.faixa').isVisible()) erro('a faixa continua depois de escolher');
     if ((await rotulo()) !== 'Cap. 2') erro('o rótulo não mudou para "Cap. 2"');
     await foto('capitulo-aviso');
     await p.goto(`${origem}${base}capitulos/`);
@@ -336,7 +353,7 @@ const testarCapitulos = async (largura, tema) => {
     await outro.close();
   }
 };
-await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => testarCapitulos(largura, tema))));
+tarefas.push(...[360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => () => testarCapitulos(largura, tema))));
 
 // Busca: cada entrada do índice precisa existir aberta no lugar para onde aponta, ou ser só o título de um aviso.
 // Com "Terminei", para todos os capítulos aparecerem.
@@ -463,7 +480,7 @@ const testarSegredos = async (largura, tema) => {
     await outro.close();
   }
 };
-await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => testarSegredos(largura, tema))));
+tarefas.push(...[360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => () => testarSegredos(largura, tema))));
 // Na página Fontes, os títulos originais continuam.
 await pag.goto(`${origem}${base}fontes/`);
 if (!(await pag.getByText('Como salvar um alien e maximizar seus status').isVisible())) problemas.push('fontes: sumiu o título original do V8');
@@ -654,7 +671,9 @@ const testarProgresso = async (largura, tema) => {
   }
 };
 // Um de cada vez: a área de transferência é uma só.
-for (const largura of [360, 1280]) for (const tema of ['light', 'dark']) await testarProgresso(largura, tema);
+tarefas.unshift(async () => {
+  for (const largura of [360, 1280]) for (const tema of ['light', 'dark']) await testarProgresso(largura, tema);
+});
 
 // Fontes: o painel abre e fecha por toque, mouse e teclado, com todas as fontes do botão e o link de cada uma.
 const fontesPorId = new Map(dados.fontes.map((f) => [f.id, f]));
@@ -762,7 +781,189 @@ const testarFontes = async (largura, tema) => {
     await outro.close();
   }
 };
-await Promise.all([360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => testarFontes(largura, tema))));
+tarefas.push(...[360, 1280].flatMap((largura) => ['light', 'dark'].map((tema) => () => testarFontes(largura, tema))));
+
+// Topo e navegação: linha do tempo da home, faixa das páginas, "Nesta página", filtro e menu lateral.
+const testarTopo = async (largura, tema) => {
+  const sufixo = `${largura}-${tema === 'light' ? 'claro' : 'escuro'}`;
+  const erro = (m) => problemas.push(`topo ${sufixo}: ${m}`);
+  const celular = largura < 960;
+  const outro = await nav.newContext({ viewport: { width: largura, height: celular ? 740 : 800 }, colorScheme: tema, hasTouch: celular, isMobile: celular, reducedMotion: 'reduce' });
+  try {
+    const p = await outro.newPage();
+    p.setDefaultTimeout(10_000);
+    p.on('pageerror', (e) => erro(`erro de script: ${e.message}`));
+    const tocar = (l) => (celular ? l.tap() : l.click());
+    const foto = async (nome) => {
+      for (const c of await p.evaluate(medirContraste)) erro(`${nome}: contraste baixo: ${c}`);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) erro(`${nome}: passa da largura`);
+      await p.screenshot({ path: join(capturas, `${nome}-${sufixo}.png`) });
+    };
+    // Linha do tempo: dentro da margem, com 44 px de toque, junto com o seletor do cabeçalho.
+    await p.goto(origem + base);
+    await p.evaluate(() => document.fonts.ready);
+    const medidas = await p.evaluate(() => {
+      const m = document.querySelector('main').getBoundingClientRect();
+      const pontos = [...document.querySelectorAll('.etapas .ponto')].map((e) => e.getBoundingClientRect());
+      const toques = [...document.querySelectorAll('.etapas label')].map((e) => e.getBoundingClientRect());
+      return { fora: pontos.some((r) => r.left < m.left - 0.5 || r.right > m.right + 0.5), juntos: pontos.some((r, i) => i && r.left < pontos[i - 1].right + 4), baixos: toques.some((r) => r.width < 44 || r.height < 44), texto: document.querySelector('.etapas').innerText.replace(/\s+/g, ' ').trim() };
+    });
+    if (medidas.fora) erro('a linha do tempo passa da margem');
+    if (medidas.juntos) erro('as etapas da linha do tempo se encostam');
+    if (medidas.baixos) erro('etapa da linha do tempo com menos de 44 px de toque');
+    if (medidas.texto !== '1 2 3 4 5 Terminei') erro(`a linha do tempo mostra "${medidas.texto}"`);
+    const marcado = () => p.locator('.etapas input:checked').inputValue();
+    const rotulo = () => p.locator('.chip .rotulo:visible').innerText();
+    if ((await marcado()) !== '1') erro('na primeira visita, a linha não está no 1');
+    await tocar(p.locator('.etapas label').nth(2));
+    if ((await rotulo()) !== 'Cap. 3' || (await p.evaluate(() => localStorage.getItem('gta6wiki-capitulo'))) !== '3') erro('a linha do tempo não muda o capítulo');
+    await foto('linha-do-tempo');
+    await p.keyboard.press('ArrowRight');
+    if ((await rotulo()) !== 'Cap. 4') erro('a seta do teclado não muda a etapa');
+    await p.reload();
+    if ((await marcado()) !== '4') erro('a linha do tempo não lê o capítulo salvo');
+    await p.locator('.chip').click();
+    await p.click('#menu-capitulo [data-capitulo="6"]');
+    if ((await marcado()) !== '6') erro('a linha do tempo não acompanha o seletor');
+    await p.evaluate(() => localStorage.clear());
+
+    for (const caminho of paginas) {
+      await p.goto(origem + caminho);
+      await p.evaluate(() => document.fonts.ready);
+      const t = await p.evaluate(() => {
+        const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+        const primeiro = [...document.querySelector('main').children].find((e) => e.checkVisibility() && e.getBoundingClientRect().height > 0);
+        const lateral = document.querySelector('.lateral');
+        const atual = lateral.querySelector('[aria-current]')?.getBoundingClientRect();
+        const l = lateral.getBoundingClientRect();
+        return {
+          faixa: r('.faixa')?.height, linhas: Math.round(document.querySelector('h1').getClientRects()[0].height / 31), titulo: r('h1').left, coluna: r('main').left,
+          inicio: primeiro.getBoundingClientRect().top - document.querySelector('.topo').getBoundingClientRect().bottom,
+          atual: !atual || (atual.top >= l.top - 1 && atual.bottom <= l.bottom + 1), noMenu: !!atual,
+          cortados: l.height ? [...lateral.querySelectorAll('p, a')].filter((e) => { const r = e.getBoundingClientRect(); const [cima, baixo] = [l.top, Math.min(l.bottom, innerHeight)]; return r.bottom > cima + 1 && r.top < baixo - 1 && (r.top < cima - 1 || r.bottom > baixo + 1); }).map((e) => e.textContent.trim()) : [],
+          campos: [...document.querySelectorAll('input[type=search]')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id),
+          toque: [...document.querySelectorAll('.fontes')].some((e) => getComputedStyle(e).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)'),
+        };
+      });
+      if (t.cortados.length) erro(`${caminho}: o menu lateral corta ${t.cortados}`);
+      if (t.campos.length) erro(`${caminho}: campo com menos de 16 px: ${t.campos}`);
+      if (t.toque) erro(`${caminho}: o destaque de toque de "N fontes" fica por cima do painel`);
+      const home = caminho === base;
+      if (home !== !t.faixa) erro(`${caminho}: faixa do pôr do sol errada`);
+      if (home) continue;
+      if (Math.abs(t.titulo - t.coluna) > 1) erro(`${caminho}: o título não começa na coluna do conteúdo`);
+      if (celular && t.faixa > (t.linhas > 1 ? 95 : 64)) erro(`${caminho}: a faixa tem ${t.faixa} px`);
+      if (celular && t.inicio > (t.linhas > 1 ? 104 : 71)) erro(`${caminho}: o conteúdo começa ${Math.round(t.inicio)} px abaixo do cabeçalho`);
+      if (!celular && !t.atual) erro(`${caminho}: o menu lateral não mostra a página atual`);
+      if (!celular && !t.noMenu && !/busca|404/.test(caminho)) erro(`${caminho}: nenhuma página marcada no menu lateral`);
+
+      // "Nesta página" (celular) e atalhos (PC): só um dos dois, com todas as partes da página.
+      const botao = p.locator('.nesta button');
+      if (!(await botao.count())) continue;
+      if ((await botao.isVisible()) !== celular || (await p.locator('.partes').isVisible()) === celular) erro(`${caminho}: botão e atalhos trocados`);
+      const falta = await p.evaluate(() => {
+        const nas = (s) => [...document.querySelectorAll(s)].map((a) => a.hash.slice(1));
+        const lista = nas('#nesta-pagina a');
+        return { iguais: lista.join() === nas('.partes a').join(), quebrados: lista.filter((id) => !document.getElementById(id)), fora: [...document.querySelectorAll('main h2[id]')].map((h) => h.id).filter((id) => id !== 'outros' && !lista.includes(id)) };
+      });
+      if (!falta.iguais || falta.quebrados.length || falta.fora.length) erro(`${caminho}: partes erradas: ${JSON.stringify(falta)}`);
+      if (!celular) continue;
+      await botao.tap();
+      const c = await p.locator('#nesta-pagina').boundingBox();
+      const barra = await p.locator('.barra').boundingBox();
+      if (!c || c.x < 0 || c.x + c.width > largura || c.y < 0 || c.y + c.height > barra.y) erro(`${caminho}: a lista "Nesta página" sai da tela`);
+      if (/cheats|armas|policia/.test(caminho)) await foto(`nesta-pagina-${caminho.split('/').at(-2)}`);
+      const ultimo = p.locator('#nesta-pagina a').last();
+      const id = (await ultimo.getAttribute('href')).slice(1);
+      await ultimo.tap();
+      await p.waitForTimeout(60);
+      const y = await p.evaluate((i) => ({ y: document.getElementById(i).getBoundingClientRect().top, fim: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, topo: document.querySelector('.topo').getBoundingClientRect().bottom }), id);
+      if (y.y < y.topo - 1 || (!y.fim && y.y > y.topo + 40)) erro(`${caminho}: o link não leva a #${id} (${Math.round(y.y)})`);
+      if (await p.locator('#nesta-pagina').isVisible()) erro(`${caminho}: a lista continua aberta depois do toque`);
+    }
+
+    // Abrir e fechar: o mesmo botão, toque fora e Esc, com o foco de volta.
+    await p.goto(`${origem}${base}cheats/`);
+    if (celular) {
+      const [botao, lista] = [p.locator('.nesta button'), p.locator('#nesta-pagina')];
+      for (const [como, agir] of [['o mesmo botão', () => botao.tap()], ['toque fora', () => p.touchscreen.tap(largura - 10, 100)], ['Esc', () => p.keyboard.press('Escape')]]) {
+        await botao.tap();
+        if (!(await lista.isVisible())) erro('"Nesta página" não abre');
+        await agir();
+        if (await lista.isVisible()) erro(`"Nesta página" não fecha com ${como}`);
+      }
+      await botao.focus();
+      await p.keyboard.press('Enter');
+      await p.keyboard.press('Tab');
+      if (!(await lista.evaluate((e) => e.contains(document.activeElement)))) erro('Tab não entra na lista "Nesta página"');
+      await p.keyboard.press('Escape');
+      if (!(await botao.evaluate((e) => e === document.activeElement))) erro('Esc não devolve o foco a "Nesta página"');
+    }
+    // Filtro: perto do topo, também pelo teclado, e com o resultado logo abaixo.
+    for (const rota of ['cheats', 'armas', 'veiculos/lista', 'colecionaveis']) {
+      await p.goto(`${origem}${base}${rota}/`);
+      const campo = await p.locator('#filtro').boundingBox();
+      if (campo.y + campo.height > (celular ? 480 : 400)) erro(`${rota}: o filtro está a ${Math.round(campo.y)} px do topo`);
+      await p.keyboard.press('Tab');
+      await p.keyboard.press('Enter');
+      let passos = 0;
+      do await p.keyboard.press('Tab');
+      while (++passos < 12 && !(await p.evaluate(() => document.activeElement.id === 'filtro')));
+      if (passos > 6) erro(`${rota}: do "Pular para o conteúdo" ao filtro são ${passos} toques em Tab`);
+    }
+    await p.goto(`${origem}${base}cheats/`);
+    await p.fill('#filtro', 'bebado');
+    const achado = p.locator('[data-ficha]:visible');
+    if ((await achado.count()) !== 1 || !/^1 cheat$/.test(await p.textContent('#filtro-total'))) erro('o filtro não acha "bebado"');
+    if ((await achado.first().boundingBox()).y > (celular ? 560 : 500)) erro('o resultado do filtro fica longe do campo');
+    if ((await p.locator('.partes li:not([hidden])').count()) !== 1) erro('os atalhos mostram partes sem resultado');
+    await foto('filtro');
+    await p.fill('#filtro', 'qqqwww');
+    if (!/^Nada encontrado/.test(await p.textContent('#filtro-total'))) erro('o filtro não avisa quando nada é encontrado');
+    // Link para uma parte escondida pelo filtro: limpa o filtro.
+    await p.evaluate(() => (location.hash = '#combate'));
+    await p.waitForTimeout(60);
+    if ((await p.inputValue('#filtro')) !== '' || !(await p.locator('#combate').isVisible())) erro('link para item escondido não limpa o filtro');
+
+    // Armas e veículos no PC: etiquetas sempre abaixo do nome, na mesma posição.
+    if (!celular) for (const rota of ['armas', 'veiculos/lista']) {
+      await p.goto(`${origem}${base}${rota}/`);
+      const posicoes = await p.$$eval('[data-ficha]', (l) => [...new Set(l.filter((f) => f.checkVisibility()).map((f) => {
+        const [c, n, e] = [f, f.querySelector('strong'), f.querySelector('.nomes > :nth-child(2)')].map((x) => x.getBoundingClientRect());
+        return `${Math.round(e.left - c.left)} ${Math.round(e.top - n.bottom)}`;
+      }))]);
+      if (posicoes.length !== 1) erro(`${rota}: etiquetas em posições diferentes: ${posicoes}`);
+    }
+    // Painel de fontes: o código nunca fica sozinho na segunda linha.
+    await p.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '6'));
+    for (const caminho of paginas) {
+      await p.goto(origem + caminho);
+      const sozinhos = await p.evaluate(() => {
+        const painel = document.querySelector('#painel-fontes');
+        if (!painel) return [];
+        const b = document.querySelector('.fontes');
+        const ids = Object.keys(JSON.parse(document.querySelector('#dados-fontes').textContent));
+        const antes = b.dataset.fontes;
+        b.dataset.fontes = ids.join();
+        b.click();
+        b.dataset.fontes = antes;
+        const topos = (no, de, ate) => { const r = document.createRange(); r.setStart(no, de); r.setEnd(no, ate); return [...r.getClientRects()].map((c) => Math.round(c.top)); };
+        return [...painel.querySelectorAll('li a > span:not(.invisivel)')].filter((s) => {
+          const no = s.firstChild;
+          const id = no.data.search(/\S+$/);
+          const antes = Math.max(0, no.data.lastIndexOf('·', id - 4) + 1);
+          return new Set([...topos(no, id, no.length), ...topos(no, no.data.slice(antes).search(/\S/) + antes, id - 2)]).size > 1;
+        }).map((s) => s.textContent);
+      });
+      if (sozinhos.length) erro(`${caminho}: código sozinho na segunda linha: ${sozinhos.slice(0, 3)}`);
+    }
+  } catch (e) {
+    erro(`o teste parou: ${e.message}`);
+  } finally {
+    await outro.close();
+  }
+};
+tarefas.push(...[[320, 'light'], [360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']].map((c) => () => testarTopo(...c)));
 
 await pag.goto(origem + base);
 await pag.click('#abrir-menu');
@@ -776,6 +977,8 @@ for (const nome of ['automatico', 'claro', 'escuro']) {
 }
 await pag.reload();
 if ((await pag.evaluate(() => document.documentElement.dataset.tema)) !== 'escuro') problemas.push('o tema escolhido não fica salvo');
+
+await juntas(tarefas);
 
 await nav.close();
 servidor.close();

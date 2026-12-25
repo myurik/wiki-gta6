@@ -166,14 +166,14 @@ Para quando o usuário voltar a jogar. Não começar sem ele pedir.
 
 ## Spoilers por capítulo
 Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto com a etapa 7.
-- **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na primeira visita, faixa sob o cabeçalho; "Agora não" some só nesta visita. Sem escolha, vale o capítulo 1. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
+- **Escolha:** chip "Cap. X" no cabeçalho (1 a 5 e "Terminei"), salvo no aparelho (`gta6wiki-capitulo`, 6 = terminou). Na home, a linha do tempo faz o mesmo, e os dois andam juntos. Sem escolha, vale o capítulo 1 e nada fica salvo. Ao trocar, aviso rápido "Mostrando conteúdo até o Cap. 2".
 - **Como marcar:** fichas com `capituloMin` 2 ou mais; blocos de guia com `aviso.capitulo` (6 = fim do jogo); trechos de texto com `{cap2:Nome}` ou `{cap2:Nome|texto neutro}`; fontes com `capituloMin` quando o título, o assunto ou o endereço citam o capítulo. `spoiler: "historia"` agora é só para o que entrega algo dentro do próprio capítulo 1 (o build recusa nos outros). Capítulos não usam mais `spoiler`.
 - **Na página:** o que é de capítulo seguinte vai em `<template>` (`Depois.astro`, `Neutro.astro`), fora da tela e do Ctrl+F. `src/lib/escolha-capitulo.ts` mostra o que já pode e junta o resto numa linha tracejada por grupo ("3 troféus de capítulos que você ainda não jogou · Mostrar"). "Mostrar" vale só para aquela linha, naquela visita. Ao mostrar, cada ficha ganha a etiqueta "Cap. N".
 - **Âncoras:** fichas do capítulo 2 em diante usam âncora neutra (`c3-xxxx`, `ancoraNeutra`). Links "Ver" e dos checklists convertem sozinhos (`rotaSegura`). Link direto para item futuro leva à linha recolhida, destacada e fechada.
 - **Busca:** o índice tem tudo, com `cap` e `neutro`. Para quem não chegou, item futuro aparece selado (tracejado rosa, selo "Cap. N") e trecho marcado aparece neutro.
 - **Título, endereço e descrição** das páginas não mudam com a escolha: nunca citam nada além do capítulo 1.
 - **Easter eggs:** seguem selados como antes, em qualquer capítulo.
-- **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e o fluxo da faixa, do chip, do "Mostrar" e do aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
+- **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e a primeira visita (sem capítulo salvo), a linha do tempo, o chip, o "Mostrar" e o aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
 - **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
 
 ## Visual novo (branch `visual-novo`)
@@ -186,7 +186,7 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 **Plano em 6 etapas:**
 - [x] 1. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-1/`; valores em `src/styles/global.css`). Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
 - [x] 2. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-2/`). Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
-- [ ] 3. Topo e navegação: faixa baixa do pôr do sol nas páginas internas, sem empurrar o conteúdo no celular; "Nesta página" no celular; filtro perto do topo; menu lateral mostrando a página atual; linha do tempo dos capítulos (5 etapas e "Terminei", sem nomes).
+- [x] 3. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-3/`). Topo e navegação: faixa baixa do pôr do sol com o título nas páginas internas; botão "Nesta página" no celular e atalhos no PC; filtro logo abaixo da abertura, antes dos atalhos; menu lateral rolado até a página atual, sem cortar itens; linha do tempo dos capítulos só na home (5 etapas e "Terminei", sem nomes). Saiu de todas as páginas a faixa "Em que capítulo você está?" com o "Agora não".
 - [ ] 4. Home: capa, linha do tempo, 4 destaques (Controles, Polícia, Dinheiro e Checklists) e 8 grupos com ícone próprio, em linhas compactas. Sem menu lateral na home do PC.
 - [ ] 5. Checklists: "Desmarcar todos" discreto e no fim da página; progresso geral no topo. Ids e marcas salvas não mudam.
 - [ ] 6. Conferência: teste completo, antes e depois, e `DESIGN.md` e `.impeccable/design.json` refeitos.
@@ -194,7 +194,7 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 **Ajustes pedidos depois da prévia:**
 - [x] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.
 - [x] Etapa 2: "N fontes" sem contorno nas listas, como texto discreto; nas fichas, igual à prévia. Área de toque confortável nos dois.
-- [ ] Etapa 3 (e conferir na 4): linha do tempo dentro da margem em 360 px e também em 320 px.
+- [x] Etapa 3 (e conferir na 4; o usuário ainda vai avaliar melhor a linha): linha do tempo dentro da margem em 360 px e também em 320 px.
 - [ ] Etapa 4: capa no PC sem mancha escura de borda visível atrás do título; escurecido suave e uniforme, em tom de vinho do tema, com contraste de 4,5.
 - [ ] Etapa 4: capa no celular com o sol em cor viva e sem ficar atrás do título.
 - [ ] Etapa 4: esconder da home as páginas em construção.
@@ -231,6 +231,10 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fontes.astro` + `PainelFontes.astro` + `src/lib/fontes.ts`: botão "N fontes" e o painel único da página. `Base.astro` lê o HTML do conteúdo e leva só as fontes citadas nele. Fonte com `capituloMin` aparece com título neutro e link para `/fontes/` até a pessoa chegar ao capítulo.
 - `Ficha.astro`: as fontes do alto valem para a ficha toda; linha ou passo com outras fontes tem botão próprio. Em `src/lib/fichas.ts`, `rotulo` dá nome ao resumo ("Efeito", "Onde") e `inteira` deixa uma ficha por linha no PC. Tabela de guia com as mesmas fontes em todas as linhas mostra o botão uma vez, no alto.
+- `Faixa.astro`: topo das páginas internas, com o `h1`. `Base.astro` põe sozinho em toda página sem `slot="capa"`; usar `h1="..."` quando o título grande for diferente do da aba. Não escrever `<h1>` nas páginas.
+- `NestaPagina.astro`: botão do celular e atalhos do PC, com o `Filtro.astro` no slot. `Guia` e `Lista` já montam os dois.
+- `LinhaDoTempo.astro`: escolha do capítulo na home.
+- Em `src/lib/fichas.ts`, `etiquetasEmbaixo` põe as etiquetas sempre abaixo do nome no PC (hoje, Armas e Lista de veículos).
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
 
 ## Decisões

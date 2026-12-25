@@ -4,6 +4,7 @@ import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import CampoBusca from '../components/CampoBusca.astro';
 import EscolherCapitulo from '../components/EscolherCapitulo.astro';
+import Faixa from '../components/Faixa.astro';
 import Toast from '../components/Toast.astro';
 import Menu from '../components/Menu.astro';
 import PainelFontes from '../components/PainelFontes.astro';
@@ -13,8 +14,10 @@ import { url } from '../lib/url.ts';
 interface Props {
   titulo: string;
   descricao: string;
+  /** Título grande da página, quando não é igual ao da aba. */
+  h1?: string;
 }
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, h1 = titulo } = Astro.props;
 const conteudo = await Astro.slots.render('default');
 const inicio = Astro.url.pathname.replace(/\/?$/, '/') === url('/');
 const naBusca = Astro.url.pathname.replace(/\/?$/, '/') === url('/busca/');
@@ -41,15 +44,9 @@ const atalhos = [
       try {
         const tema = localStorage.getItem('gta6wiki-tema');
         if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
-        // Capítulo escolhido (src/lib/escolha-capitulo.ts): lido antes de desenhar, para o rótulo e a faixa não piscarem.
-        const raiz = document.documentElement;
-        raiz.classList.add('js');
+        // Capítulo escolhido (src/lib/escolha-capitulo.ts): lido antes de desenhar, para o rótulo não piscar.
         const cap = Number(localStorage.getItem('gta6wiki-capitulo'));
-        if (cap >= 1 && cap <= 6) {
-          raiz.dataset.capitulo = String(cap);
-          raiz.dataset.capSalvo = '';
-        }
-        if (sessionStorage.getItem('gta6wiki-faixa')) raiz.dataset.faixaFechada = '';
+        if (cap >= 1 && cap <= 6) document.documentElement.dataset.capitulo = String(cap);
       } catch {}
     </script>
   </head>
@@ -58,7 +55,7 @@ const atalhos = [
     <header class="topo">
       <a class="logo" href={url('/')}>Wiki <span>GTA 6</span></a>
       {!naBusca && <div class="busca-topo"><CampoBusca id="q-topo" /></div>}
-      <EscolherCapitulo parte="botao" />
+      <EscolherCapitulo />
       <button type="button" class="botao-tema" id="tema" aria-label="Tema: automático">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <g class="i-claro"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
@@ -68,12 +65,35 @@ const atalhos = [
         <span class="texto-tema">Tema: <span id="nome-tema">automático</span></span>
       </button>
     </header>
-    <EscolherCapitulo parte="faixa" />
 
-    <slot name="capa" />
+    <slot name="capa"><Faixa titulo={h1} /></slot>
 
-    <div class="corpo">
+    <div class:list={['corpo', { inicio }]}>
       <nav class="lateral" aria-label="Seções"><Menu /></nav>
+      <script is:inline>
+        // Rola o menu até a página atual e ajusta a altura para nenhum item aparecer cortado, em cima ou embaixo.
+        // Roda antes de desenhar e quando a janela muda de tamanho.
+        {
+          const menu = document.querySelector('.lateral');
+          const mostrar = () => {
+            menu.style.maxHeight = '';
+            const espaco = menu.clientHeight;
+            if (!espaco || menu.scrollHeight <= espaco) return;
+            const linhas = [...menu.querySelectorAll('p, a')];
+            const fim = (e) => e.offsetTop + e.offsetHeight;
+            const atual = menu.querySelector('[aria-current]');
+            const ideal = atual ? atual.offsetTop - (espaco - atual.offsetHeight) / 2 : 0;
+            const resto = fim(linhas.at(-1)) - espaco;
+            // Começa no alto de uma linha: a primeira que centraliza a página atual ou que já mostra o fim do menu.
+            const topo = ideal <= 0 ? 0 : linhas.find((e) => e.offsetTop >= Math.min(ideal, resto)).offsetTop;
+            const ultima = linhas.findLast((e) => e.matches('a') && fim(e) <= topo + espaco);
+            menu.style.maxHeight = `${fim(ultima) - topo}px`;
+            menu.scrollTop = topo;
+          };
+          mostrar();
+          addEventListener('resize', mostrar);
+        }
+      </script>
       <main id="conteudo"><Fragment set:html={conteudo} /></main>
     </div>
 
@@ -131,7 +151,11 @@ const atalhos = [
       });
 
       const menu = document.querySelector<HTMLDialogElement>('#menu')!;
-      document.querySelector('#abrir-menu')!.addEventListener('click', () => menu.showModal());
+      document.querySelector('#abrir-menu')!.addEventListener('click', () => {
+        menu.showModal();
+        const pagina = menu.querySelector<HTMLElement>('[aria-current]');
+        if (pagina) menu.scrollTop = pagina.offsetTop - (menu.clientHeight - pagina.offsetHeight) / 2;
+      });
       document.querySelector('#fechar-menu')!.addEventListener('click', () => menu.close());
       menu.addEventListener('click', (e) => {
         if (e.target === menu) menu.close();
@@ -160,7 +184,10 @@ const atalhos = [
   :global([data-tema='claro']) .i-claro, :global([data-tema='escuro']) .i-escuro { display: inline; }
   :global([data-tema]) .i-auto { display: none; }
   .busca-topo { display: none; }
-  .corpo { padding: 24px var(--lado) 48px; }
+  .corpo { padding: 0 var(--lado) 48px; }
+  .corpo.inicio { padding-top: 16px; }
+  /* No celular, a faixa do topo ocupa o mesmo que o título ocupava: o texto não desce. */
+  .corpo:not(.inicio) :global(main > :first-child) { margin-top: 8px; }
   .lateral { display: none; }
   footer { border-top: 1px solid var(--linha); padding: 20px var(--lado) 96px; color: var(--suave); font-size: var(--texto-1); }
   footer p { margin: 0; max-width: none; }
@@ -206,11 +233,14 @@ const atalhos = [
   }
 
   @media (min-width: 960px) {
-    .corpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+    .corpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-top: 16px; }
+    .corpo.inicio { padding-top: 32px; }
+    .corpo:not(.inicio) :global(main > :first-child) { margin-top: 12px; }
     .lateral {
       display: block; margin-left: -12px; /* o texto do menu começa na mesma linha do logo */
       position: sticky; top: calc(var(--topo) + 24px); align-self: start;
-      max-height: calc(100dvh - var(--topo) - 48px); overflow-y: auto;
+      /* Cabe na tela já com a faixa do título (108 px) à mostra. */
+      max-height: calc(100dvh - var(--topo) - 148px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--borda) transparent;
     }
     .barra { display: none; }
     .busca-topo { display: block; flex: 0 1 420px; }

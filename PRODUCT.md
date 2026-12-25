@@ -71,7 +71,7 @@ A wiki de GTA 6 em português que junta três coisas:
 - **Voz:** português do Brasil, frases curtas e diretas.
 - **O que a experiência deve passar:** credibilidade, com uma visita agradável e recompensadora.
 - **Site de fã:** sem ligação com a Rockstar Games. O aviso no rodapé continua.
-- **Identidade visual:** livre para mudar (decisão de 24/12/2026). O tema "pôr do sol de Vice City", com as fontes Archivo e Inter, é só referência do que existe hoje. Os modos claro e escuro continuam.
+- **Identidade visual:** o visual aprovado é o da prévia de 25/12/2026, com o tema "pôr do sol de Vice City" e as fontes Archivo e Inter. O plano e os ajustes estão na seção "Visual novo" do `PROGRESSO.md`. Os modos claro e escuro continuam.
 
 ## Evidence on Hand
 

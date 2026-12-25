@@ -15,6 +15,8 @@ interface Lista {
   rotulo?: string;
   /** Fichas longas, com passos: uma por linha também no PC. */
   inteira?: true;
+  /** No PC, as etiquetas ficam sempre na linha de baixo do nome, em vez de ao lado quando cabem. */
+  etiquetasEmbaixo?: true;
   /** Grupos cujas fichas são lugares do mapa (true = todos). Elas ganham o link do mapa. Ver src/lib/mapa-externo.ts. */
   comLugar?: true | readonly string[];
 }
@@ -67,6 +69,7 @@ export const LISTAS = {
     rota: '/armas/',
     item: ['arma', 'armas'],
     rotulo: 'Onde',
+    etiquetasEmbaixo: true,
     grupos: [
       { id: 'pelo-mapa', nome: 'Únicas: soltas pelo mapa' },
       { id: 'segredos', nome: 'Únicas: eventos e segredos' },
@@ -76,6 +79,7 @@ export const LISTAS = {
   especiais: {
     rota: '/veiculos/lista/',
     item: ['veículo', 'veículos'],
+    etiquetasEmbaixo: true,
     grupos: [
       { id: 'ultra-luxe', nome: 'Ultra-Luxe' },
       { id: 'street-racer', nome: 'Street Racer' },

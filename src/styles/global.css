@@ -63,7 +63,6 @@ li::marker { color: var(--rosa-texto); font-weight: 700; }
 a { color: var(--rosa-texto); text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
-:target { scroll-margin-top: calc(var(--topo) + 16px); }
 
 /* Item aberto por um link direto ou pela busca. */
 main li:target { background: var(--petroleo-claro); border-radius: var(--canto-p); box-shadow: 0 0 0 4px var(--petroleo-claro); }
@@ -146,6 +145,8 @@ a.cartao:active { background: var(--rosa-claro); border-color: var(--rosa); }
   background: none; border: 0; border-radius: var(--canto-p); cursor: pointer;
   color: var(--suave); font: 500 var(--texto-1)/1.5 var(--corpo); white-space: nowrap;
   text-decoration: underline; text-decoration-color: var(--borda); text-underline-offset: 3px;
+  /* O destaque de toque do navegador ficaria desenhado por cima do painel aberto. A reação é o fundo petróleo, abaixo. */
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--rapido), color var(--rapido);
 }
 /* Área de toque maior que o texto: 44 px em tela de toque. */

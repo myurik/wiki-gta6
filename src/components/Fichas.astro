@@ -16,7 +16,7 @@ interface Props {
   semAviso?: boolean;
 }
 const { colecao, grupo, semAviso = false } = Astro.props;
-const { item, rotulo, inteira } = listaDe(colecao);
+const { item, rotulo, inteira, etiquetasEmbaixo } = listaDe(colecao);
 const todas = (await listar(colecao)).filter((f) => f.grupo === grupo.id);
 const lugar = (f: (typeof todas)[number]) => temLugar(colecao, grupo.id, f);
 const futura = (f: (typeof todas)[number]) => !semAviso && (f.capituloMin ?? 1) > 1;
@@ -27,7 +27,7 @@ const fechadas = semAviso
       .filter((a) => a.itens.length);
 ---
 
-<div class:list={['fichas', { inteira }]}>
+<div class:list={['fichas', { inteira, 'etiquetas-embaixo': etiquetasEmbaixo }]}>
   {
     todas.map((f) =>
       futura(f) ? (

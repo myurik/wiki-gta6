@@ -7,7 +7,7 @@ import { listar } from '../lib/dados.ts';
 const capitulos = await listar('capitulos');
 ---
 
-<Guia id="capitulos" outros={capitulos}>
+<Guia id="capitulos" outros={capitulos} antes={capitulos.map((c) => ({ id: c.id, nome: `Capítulo ${c.numero}` }))}>
   {
     capitulos.map((c) => (
       <section>

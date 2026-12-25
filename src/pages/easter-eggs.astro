@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AvisoRevisao from '../components/AvisoRevisao.astro';
 import EasterEgg from '../components/EasterEgg.astro';
 import Fontes from '../components/Fontes.astro';
+import NestaPagina from '../components/NestaPagina.astro';
 import Segredo from '../components/Segredo.astro';
 import { listar } from '../lib/dados.ts';
 import { ancora, linha, nomeCurto } from '../lib/segredos.ts';
@@ -15,15 +16,20 @@ const listas = [
   { id: 'referencias', titulo: 'Referências, sem recompensa', itens: de('referencia') },
   { id: 'sem-passos', titulo: 'Ainda sem passos confirmados', itens: de('sem-passos') },
 ];
+const partes = [
+  { id: 'melhorias', titulo: 'Melhorias', itens: de('melhoria') },
+  { id: 'clima', titulo: 'Clima', itens: de('furacao') },
+  ...listas,
+].map((p) => ({ id: p.id, nome: p.titulo, quantos: `${p.itens.length}` }));
 ---
 
-<Base titulo="Easter eggs" descricao="Segredos de GTA 6 com passo a passo, fechados até você pedir para ver.">
-  <h1>Easter eggs e segredos</h1>
+<Base titulo="Easter eggs" h1="Easter eggs e segredos" descricao="Segredos de GTA 6 com passo a passo, fechados até você pedir para ver.">
   <p class="abre">
     Cada segredo fica selado: você vê o nome, e o resto só aparece quando tocar em "Mostrar". Aqui há spoilers de missões
     secundárias, não da história principal.
   </p>
   <AvisoRevisao itens={todos} />
+  <NestaPagina partes={partes} />
 
   <h2 id="melhorias">Melhorias para o personagem</h2>
   <p>
@@ -49,7 +55,6 @@ const listas = [
 
   <h2 id="outros">Outros segredos</h2>
   <p>Muitos vêm de relatos de jogadores e podem mudar com atualizações.</p>
-  <ul class="atalhos">{listas.map((l) => <li><a href={`#${l.id}`}>{l.titulo} ({l.itens.length})</a></li>)}</ul>
   {
     listas.map((l) => (
       <section>
