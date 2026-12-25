@@ -1,22 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import Depois from '../components/Depois.astro';
 import DesmarcarTudo from '../components/DesmarcarTudo.astro';
 import ListaMarcavel from '../components/ListaMarcavel.astro';
 import Progresso from '../components/Progresso.astro';
+import ProgressoGeral from '../components/ProgressoGeral.astro';
 import Spoiler from '../components/Spoiler.astro';
 import { listar } from '../lib/dados.ts';
 
 const listas = await listar('checklists');
+const umaVez = listas.filter((l) => !l.repete).flatMap((l) => l.itens.map((i) => i.id));
 ---
 
 <Base titulo="Checklists" descricao="Roteiros de GTA 6 para marcar enquanto joga. Ficam salvos no navegador.">
+  <ProgressoGeral ids={umaVez} />
   <p class="abre">Marque o que já fez. Fica salvo só neste navegador, neste aparelho. Para passar para outro, <a href="#levar">exporte o progresso</a>.</p>
-  <DesmarcarTudo />
   {
     listas.map((l) => (
       <section id={`lista-${l.id}`}>
         <h2>{l.nome}</h2>
-        {l.spoiler ? (
+        {l.capituloMin ? (
+          <Depois cap={l.capituloMin} aviso={`Lista do capítulo ${l.capituloMin}`} detalhe="Os itens citam lugares e tarefas de lá."><ListaMarcavel lista={l} /></Depois>
+        ) : l.spoiler ? (
           <Spoiler nivel={l.spoiler} titulo="Os itens dizem o nome e a recompensa de cada segredo">
             <ListaMarcavel lista={l} />
           </Spoiler>
@@ -27,4 +32,5 @@ const listas = await listar('checklists');
     ))
   }
   <Progresso />
+  <DesmarcarTudo />
 </Base>

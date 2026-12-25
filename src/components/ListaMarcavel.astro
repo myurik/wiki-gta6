@@ -48,7 +48,9 @@ const itens = await Promise.all(
     gravar(tudo);
   };
 
-  for (const lista of document.querySelectorAll<HTMLElement>('[data-lista]')) {
+  /** Listas ligadas, com a função que lê as marcas de novo. As que saíram da página (troca de capítulo) são esquecidas. */
+  const ligadas = new Map<HTMLElement, () => void>();
+  const ligar = (lista: HTMLElement) => {
     const caixas = [...lista.querySelectorAll<HTMLInputElement>('input')];
     const feitos = lista.querySelector('[data-feitos]')!;
     const botao = lista.querySelector<HTMLButtonElement>('[data-desmarcar]')!;
@@ -59,6 +61,7 @@ const itens = await Promise.all(
       feitos.textContent = `${n} de ${caixas.length}`;
       botao.textContent = desfazer.length ? 'Desfazer' : 'Desmarcar tudo';
       botao.disabled = !n && !desfazer.length;
+      document.dispatchEvent(new Event('contagem')); // atualiza o total do topo (ProgressoGeral.astro)
     };
     const carregar = () => {
       const salvo = ler();
@@ -81,11 +84,19 @@ const itens = await Promise.all(
       salvar(caixas);
       mostrar();
     });
-    addEventListener('storage', (e) => {
-      if (e.key === CHAVE || e.key === null) carregar();
-    });
+    ligadas.set(lista, carregar);
     carregar();
-  }
+  };
+  const ligarNovas = () => {
+    for (const l of ligadas.keys()) if (!l.isConnected) ligadas.delete(l);
+    for (const l of document.querySelectorAll<HTMLElement>('[data-lista]')) if (!ligadas.has(l)) ligar(l);
+  };
+  addEventListener('storage', (e) => {
+    if (e.key === CHAVE || e.key === null) ligadas.forEach((carregar) => carregar());
+  });
+  // Uma lista de capítulo futuro só nasce quando a pessoa chega lá ou toca em "Mostrar" (escolha-capitulo.ts).
+  document.addEventListener('apareceu', ligarNovas);
+  ligarNovas();
 </script>
 
 <style>

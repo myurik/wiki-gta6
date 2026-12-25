@@ -35,6 +35,7 @@ function materializar(t: HTMLTemplateElement, onde: Element | null, mostrarTudo:
   if (onde) onde.append(...nos);
   else t.after(...nos);
   nos.forEach((n) => processar(n, mostrarTudo ? FIM : lerCapitulo()));
+  document.dispatchEvent(new Event('apareceu')); // os checklists ligam as caixas novas
 }
 
 /** Linha recolhida: "3 troféus de capítulos que você ainda não jogou · Mostrar". */

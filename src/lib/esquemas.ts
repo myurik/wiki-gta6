@@ -151,6 +151,10 @@ export const checklist = z.strictObject({
   id: z.string().regex(/^[a-z]$/),
   nome: z.string().min(1),
   spoiler: comSpoiler.optional(),
+  /** Lista de uso repetido, como a rotina do dia: tem só o contador dela, sem entrar no progresso geral. */
+  repete: z.literal(true).optional(),
+  /** Fica recolhida para quem ainda não chegou a este capítulo. O nome da lista aparece: não pode entregar nada. */
+  capituloMin: z.number().int().min(2).max(6).optional(),
   itens: z
     .array(
       z.strictObject({

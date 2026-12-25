@@ -73,7 +73,7 @@ test('fontes de easter eggs dizem de qual segredo tratam', () => {
 // Trocar um destes ids apaga o que a pessoa já marcou. Itens novos entram no fim da lista.
 test('checklists mantêm os ids da versão 1', () => {
   const listas: { id: string; itens: { id: string }[] }[] = JSON.parse(readFileSync(new URL('checklists.json', pasta), 'utf8'));
-  for (const [letra, total] of Object.entries({ a: 7, b: 7, c: 6, d: 6, e: 14 })) {
+  for (const [letra, total] of Object.entries({ a: 7, b: 7, c: 6, d: 6, e: 14, f: 8, g: 21 })) {
     const ids = listas.find((l) => l.id === letra)?.itens.map((i) => i.id) ?? [];
     assert.deepEqual(ids.slice(0, total), Array.from({ length: total }, (_, n) => letra + (n + 1)));
   }

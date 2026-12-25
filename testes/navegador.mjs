@@ -63,6 +63,7 @@ for (const [a, l] of Object.entries(dados)) {
   if (a === 'easter-eggs') continue;
   for (const i of l) {
     if (a === 'capitulos' && i.numero > 1) anotar(i.nome, i.numero);
+    else if (a === 'checklists') i.capituloMin > 1 && i.itens.forEach((t) => !t.texto.includes('{cap') && anotar(t.texto, i.capituloMin));
     else if (i.capituloMin > 1 && a !== 'fontes') anotar(i.nome, i.capituloMin);
   }
   for (const [, cap, nome] of JSON.stringify(l).matchAll(/\{cap([2-6]):([^|}]+)/g)) anotar(nome, Number(cap));
@@ -510,9 +511,14 @@ const testarProgresso = async (largura, tema) => {
     if (largura === 360) await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
     await p.clock.install();
     await p.goto(`${origem}${base}checklists/`);
+    const UMA_VEZ = /^[aefg]/; // as listas b, c e d são de uso repetido e ficam fora do total
     const conferir = async (esperado, passo) => {
       const tem = await p.evaluate(() => [...document.querySelectorAll('[data-lista] input:checked')].map((c) => c.id).join());
       if (tem !== esperado) erro(`${passo}: marcadas "${tem}"`);
+      // O total do topo acompanha qualquer mudança.
+      const geral = await p.evaluate(() => [document.querySelector('#geral-texto').textContent, document.querySelector('#geral-barra').value].join(' | '));
+      const n = esperado.split(',').filter((id) => UMA_VEZ.test(id)).length;
+      if (geral !== `${n} de 50 itens feitos | ${n}`) erro(`${passo}: o total do topo diz "${geral}"`);
     };
     const toast = p.locator('#toast');
     const aviso = async (padrao, area = '#toast-status') => {
@@ -533,6 +539,76 @@ const testarProgresso = async (largura, tema) => {
       if (sobra) erro(`${nome}: passa da largura`);
       await p.screenshot({ path: join(capturas, `${nome}-${sufixo}.png`) });
     };
+
+    // Progresso geral no topo, só com números; "Desmarcar todos" por último, depois de todo o resto.
+    await conferir('', 'primeira visita');
+    const ordem = await p.evaluate(() => {
+      const [geral, fim] = [document.querySelector('.geral'), document.querySelector('#desmarcar-todos').parentElement];
+      return {
+        topo: geral === document.querySelector('main').firstElementChild, texto: geral.innerText.replace(/\s+/g, ' '),
+        fim: [...document.querySelectorAll('main > *')].filter((e) => e.checkVisibility()).at(-1) === fim, alto: document.querySelector('#desmarcar-todos').offsetHeight,
+      };
+    });
+    if (!ordem.topo || ordem.texto !== '0 de 50 itens feitos Soma as listas que você faz uma vez só, inclusive as recolhidas. As de uso repetido, como a rotina do dia, têm contador próprio.') erro(`o progresso geral não abre a página ou diz demais: ${ordem.texto}`);
+    if (!ordem.fim || ordem.alto < 44) erro('"Desmarcar todos" não é a última coisa da página ou é pequeno demais');
+
+    // Marcas salvas pela versão publicada em 24/12/2026: mesmos ids, mesma chave, mesmo formato. Esta lista não muda.
+    const PUBLICADOS = Object.entries({ a: 7, b: 7, c: 6, e: 14, d: 6, f: 8, g: 21 }).flatMap(([l, n]) => Array.from({ length: n }, (_, i) => `${l}${i + 1}`));
+    await p.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '2'));
+    for (const marcados of [PUBLICADOS, PUBLICADOS.filter((_, i) => i % 3 === 0)]) {
+      const antes = JSON.stringify(Object.fromEntries(PUBLICADOS.map((id) => [id, marcados.includes(id)])));
+      await p.evaluate((s) => localStorage.setItem('gta6wiki-ck', s), antes);
+      await p.reload();
+      await conferir(marcados.join(), 'marcas da versão publicada');
+      if ((await p.evaluate(() => localStorage.getItem('gta6wiki-ck'))) !== antes) erro('abrir a página mudou o que estava salvo');
+    }
+    // No capítulo 1, a lista do capítulo 2 fica recolhida: nada dela na página, mas as marcas seguem salvas e contam no total.
+    const lista = p.locator('#lista-f details.depois');
+    const total = () => p.textContent('#geral-feitos');
+    const noF = () => p.locator('#lista-f input:checked').count();
+    const guardado = JSON.stringify(Object.fromEntries(PUBLICADOS.map((id) => [id, true])));
+    await p.evaluate((s) => (localStorage.setItem('gta6wiki-ck', s), localStorage.removeItem('gta6wiki-capitulo')), guardado);
+    await p.reload();
+    if ((await p.locator('#lista-f input').count()) || (await lista.count()) !== 1) erro('no capítulo 1, a lista do capítulo 2 não está recolhida');
+    if ((await total()) !== '50') erro(`com uma lista recolhida, o total diz ${await total()}`);
+    await foto('checklists-recolhida');
+    await lista.locator('summary').click();
+    await p.locator('#f1').waitFor();
+    if ((await noF()) !== 8) erro('ao mostrar a lista do capítulo 2, as marcas não aparecem');
+    await p.click('label:has(#f1)');
+    if ((await total()) !== '49' || (await p.textContent('#lista-f [data-feitos]')) !== '7 de 8') erro('desmarcar na lista mostrada não muda os contadores');
+    await p.click('label:has(#f1)');
+    // Trocar de capítulo com a página aberta: a lista aparece ligada, uma vez só, e some de novo.
+    for (const [cap, tem] of [[2, 8], [1, 0], [2, 8]]) {
+      await p.click('.chip');
+      await p.click(`#menu-capitulo [data-capitulo="${cap}"]`);
+      if ((await noF()) !== tem || (await total()) !== '50') erro(`ao ir para o capítulo ${cap}, a lista tem ${await noF()} marcas e o total diz ${await total()}`);
+    }
+    if ((await p.evaluate(() => localStorage.getItem('gta6wiki-ck'))) !== guardado) erro('recolher, mostrar ou trocar de capítulo mudou o que estava salvo');
+    // "Desmarcar todos" e importar valem também para a lista recolhida.
+    await p.evaluate(() => localStorage.setItem('gta6wiki-capitulo', '1'));
+    await p.reload();
+    await p.click('#desmarcar-todos');
+    if (!(await p.textContent('#quantos-desmarcar')).startsWith('69 itens')) erro('a confirmação não conta a lista recolhida');
+    await p.click('#confirmar-todos');
+    if ((await total()) !== '0' || (await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('gta6wiki-ck'))).some(Boolean)))) erro('"Desmarcar todos" deixou a lista recolhida marcada');
+    await p.fill('#codigo', 'gta6wiki-ck: b1, f1, f2');
+    await p.click('#importar');
+    await aviso(/^3 itens importados/);
+    if ((await total()) !== '2') erro('importar não marca a lista recolhida');
+
+    // Uma lista de cada vez: marcar e "Desmarcar tudo" também mudam o total, e o formato salvo continua o mesmo.
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
+    await p.click('label:has(#b2)');
+    await conferir('b2', 'marcar um item');
+    if ((await p.evaluate(() => localStorage.getItem('gta6wiki-ck'))) !== '{"b2":true}') erro('o formato salvo mudou');
+    await p.click('#lista-b [data-desmarcar]');
+    await conferir('', 'desmarcar uma lista');
+    await p.click('#lista-b [data-desmarcar]');
+    await conferir('b2', 'desfazer em uma lista');
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
 
     // Sem nada marcado.
     await p.click('#desmarcar-todos');

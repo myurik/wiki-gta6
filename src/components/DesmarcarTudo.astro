@@ -1,9 +1,9 @@
 ---
-// Desmarca todos os checklists de uma vez, com confirmação.
+// Desmarca todos os checklists de uma vez, com confirmação. Ação rara: discreta, no fim da página.
 import Modal from './Modal.astro';
 ---
 
-<p><button type="button" class="botao forte" id="desmarcar-todos" aria-haspopup="dialog">Desmarcar todos os checklists</button></p>
+<p class="fim"><button type="button" id="desmarcar-todos" aria-haspopup="dialog">Desmarcar todos os checklists</button></p>
 
 <Modal id="confirmar-desmarcar" titulo="Desmarcar tudo?">
   <p id="quantos-desmarcar"></p>
@@ -46,3 +46,15 @@ import Modal from './Modal.astro';
     });
   });
 </script>
+
+<style>
+  .fim { margin: 24px 0 0; }
+  /* O recuo alinha o texto do botão com a margem da página. */
+  .fim button {
+    min-height: 44px; margin-left: -12px; padding: 0 12px; background: none; border: 0; border-radius: var(--pilula); cursor: pointer;
+    color: var(--suave); font-size: var(--texto-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--borda); text-underline-offset: 3px;
+    transition: background var(--rapido), color var(--rapido);
+  }
+  .fim button:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); color: var(--rosa-texto); }
+  @media (hover: hover) { .fim button:hover:not(:active) { background: var(--rosa-claro); color: var(--rosa-texto); } }
+</style>

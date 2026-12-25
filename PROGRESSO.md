@@ -57,7 +57,7 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 - Easter eggs: card selado (roxo, com cadeado) e rótulo "Easter egg · Nome", igual na página e na busca, com uma linha curta embaixo. Cada segredo tem o próprio "Mostrar". A busca leva ao card fechado (`#segredo-id`); o link com o id puro, usado nos checklists, abre o card.
 - Vídeos e guias de easter eggs: o campo `easterEggs` em `fontes.json` diz de qual segredo tratam (ou "todos"). Na busca, levam ao card, sem o título original. Na página Fontes, nada muda.
 - Checklists: "Levar para outro aparelho", com exportar (arquivo ou código) e importar (soma com o que já está marcado e dá para desfazer). "Escolher arquivo" abre uma janela com área de arrastar e prévia por lista.
-- "Desmarcar todos os checklists" no topo, com confirmação e "Desfazer" no aviso.
+- "Desmarcar todos os checklists" (desde 25/12 no fim da página), com confirmação e "Desfazer" no aviso.
 - Avisos rápidos (toast): somem em 6 s, 10 s se for erro e 15 s se houver "Desfazer". Esperam com o mouse ou o foco em cima.
 - O `npm run testar` confere cada entrada do índice: tem que estar aberta na página, ou ser só o título de um aviso.
 
@@ -188,7 +188,7 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 - [x] 2. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-2/`). Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
 - [x] 3. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-3/`). Topo e navegação: faixa baixa do pôr do sol com o título nas páginas internas; botão "Nesta página" no celular e atalhos no PC; filtro logo abaixo da abertura, antes dos atalhos; menu lateral rolado até a página atual, sem cortar itens; linha do tempo dos capítulos só na home (5 etapas e "Terminei", sem nomes). Saiu de todas as páginas a faixa "Em que capítulo você está?" com o "Agora não".
 - [x] 4. **Feita e aprovada em 25/12/2026**, testada pelo usuário no iPhone (antes e depois em `.capturas/etapa-4/`). Home: capa nova; linha do tempo mantida; 4 destaques em cor cheia (Controles, Polícia, Dinheiro e Checklists); 8 grupos com ícone próprio, em linhas compactas. Saíram "Páginas prontas", "Em construção" e, no PC, o menu lateral da home.
-- [ ] 5. Checklists: "Desmarcar todos" discreto e no fim da página; progresso geral no topo. Ids e marcas salvas não mudam.
+- [x] 5. **Feita e aprovada em 25/12/2026** (antes e depois em `.capturas/etapa-5/`). Checklists: progresso geral no topo, só com números, somando as listas que se fazem uma vez (Primeiras horas, Caçada de easter eggs, Antes de sair do capítulo 2 e Rumo aos 100%: 50 itens). As de uso repetido (`repete` no JSON) têm só o contador delas. "Antes de sair do capítulo 2" fica recolhida até a pessoa chegar lá (`capituloMin`), com as marcas guardadas. "Desmarcar todos os checklists" discreto, no fim da página, com a mesma confirmação e o mesmo "Desfazer". Ids, chave e formato salvos não mudaram.
 - [ ] 6. Conferência: teste completo, antes e depois, e `DESIGN.md` e `.impeccable/design.json` refeitos.
 
 **Ajustes pedidos depois da prévia:**
@@ -223,6 +223,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/data/guias.json`: textos das páginas de guia, em seções com blocos (`lista`, `passos`, `cartoes`, `sinais`, `tabela`). Cada seção tem a própria situação. `aviso` põe o bloco atrás do spoiler e `ver` cria um link interno. A página é só `<Guia id="..." />` (`src/layouts/Guia.astro`).
 - `src/pages/busca.json.ts`: monta o índice da busca. **Coleção nova precisa entrar aqui** (o teste acusa página sem nenhum item, menos `/como-ler/`). `src/lib/busca.ts` tem as regras da pesquisa.
 - `src/lib/progresso.ts`: lê, salva, exporta e importa as marcas dos checklists.
+- `ProgressoGeral.astro`: total no topo dos checklists. Reconta quando uma lista dispara o evento `contagem`.
 - `src/lib/toast.ts` + `Toast.astro`: aviso rápido (`mostrarToast`). O componente está em `Base.astro`, então vale em todas as páginas. `Modal.astro`: janela que fecha com Esc, X ou toque fora.
 - `src/lib/segredos.ts` + `Segredo.astro`: rótulo, linha curta e âncora dos easter eggs, para a página e para a busca.
 - `src/lib/trajes.ts`: dicas gerais da página de trajes, usadas também pela busca.
@@ -246,7 +247,7 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - **Busca:** MiniSearch em vez de Pagefind, para levar direto ao item e ignorar acentos.
 - **Códigos de fonte:** W5 virou W5a (AlcastHQ), W5b (Dexerto) e W5c (games.gg). "Geral" virou G1 a G6. Ao migrar, trocar cada "Geral" da v1 pelo código certo.
 - **Status:** `confirmado` (duas fontes ou mais), `uma-fonte`, `confirmar` e `nao-revisado`. Tudo que vem da v1 entra como `nao-revisado` até a etapa 5.
-- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6` e `e1`–`e14`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar. O importar aceita o conteúdo cru dessa chave.
+- **Checklists:** manter a chave `gta6wiki-ck` e os ids `a1`–`a7`, `b1`–`b7`, `c1`–`c6`, `d1`–`d6`, `e1`–`e14`, `f1`–`f8` e `g1`–`g21`. O localStorage é separado por endereço, então as marcações da v1 só passam com exportar/importar. O importar aceita o conteúdo cru dessa chave.
 - **Git:** nome e e-mail "noreply" do GitHub configurados só neste projeto, para não expor o e-mail pessoal. Commits só quando o usuário pedir.
 - **Tema salvo:** chave `gta6wiki-tema`.
 - **Deploy em subpasta:** definir `BASE_PATH` (ex.: `/wiki-gta6`) no build.
