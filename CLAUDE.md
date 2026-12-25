@@ -4,9 +4,12 @@
 Um site de consulta rápida sobre GTA 6 (lançado em 19/11/2026), em português do Brasil, para usar no celular ou no PC enquanto joga. Começou como uma página única (`legado/index.html`), montada a partir de resumos de vídeos do YouTube e de alguns guias da web. A meta agora é virar um site completo: mais páginas, mais conteúdo, mapa, busca boa e conteúdo checado em várias fontes.
 
 ## Estado atual
-- `legado/index.html`: a versão 1, um HTML único com todo o conteúdo e estas seções: configurações, controles, capítulos e mapa, rotina e atributos, Jason e Lucia, dinheiro, crimes, polícia, combate e stealth, veículos, mundo e exploração, trajes, easter eggs, checklists, pontos a confirmar e fontes.
-- O conteúdo da v1 é o ponto de partida. Reaproveite tudo, mas confira os fatos antes de levar para a v2.
-- `FONTES.md`: as fontes usadas até agora, com os códigos que aparecem no site (V1–V9, F1, W1–W5).
+- A v2 está no ar em https://myurik.github.io/wiki-gta6/, feita com Astro. Todo push na `main` testa e publica sozinho.
+- `PROGRESSO.md`: o andamento, as decisões, as pendências e onde fica cada coisa. Leia antes de começar. Se ele e este arquivo discordarem sobre o que já foi feito, vale o `PROGRESSO.md`.
+- O conteúdo da v1 já foi migrado e conferido. As seções "Arquitetura sugerida" e "Conteúdo que falta", abaixo, são o plano original: veja no `PROGRESSO.md` o que já foi feito.
+- `src/data/`: o conteúdo atual, em JSON. A lista completa das fontes é `src/data/fontes.json`.
+- `legado/index.html`: a versão 1, um HTML único. Fica só como referência e não é publicada.
+- `FONTES.md`: só as primeiras fontes, da v1 (V1–V9, F1, W1–W5).
 
 ## Convenções (manter)
 - Idioma: português do Brasil, frases curtas e diretas.

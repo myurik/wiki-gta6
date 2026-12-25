@@ -128,7 +128,7 @@ Regras desta etapa: um grupo por vez, com este arquivo atualizado e um commit lo
 - [x] Perfil criminal (W386 a W387)
 - [x] Relacionamento e finais (W388 a W390)
 - [x] Missões dos outros capítulos (W391)
-**Como as listas funcionam:** todas usam o modelo `ficha` (`src/lib/esquemas.ts`). `src/lib/fichas.ts` diz a página e os grupos de cada coleção. A página é `<Lista id="..." colecao="..." />` (guia + fichas + filtro a partir de 16 itens). Busca e testes já pegam coleção nova sozinhos. Ficha com spoiler vai para um aviso único no fim do grupo, sem nome nem quantidade. Do capítulo 3 em diante o build exige `spoiler: "historia"`, e o teste acusa o nome da ficha se aparecer fora do aviso.
+**Como as listas funcionam:** todas usam o modelo `ficha` (`src/lib/esquemas.ts`). `src/lib/fichas.ts` diz a página e os grupos de cada coleção. A página é `<Lista id="..." colecao="..." />` (guia + fichas + filtro a partir de 16 itens). Busca e testes já pegam coleção nova sozinhos. Ficha com spoiler vai para um aviso único no fim do grupo, sem nome nem quantidade. Do capítulo 2 em diante, basta `capituloMin`: o build recusa `spoiler: "historia"`, e o teste acusa o nome da ficha se aparecer para quem ainda não chegou ao capítulo (ver "Spoilers por capítulo").
 **Link `ver`** para página planejada que ainda não existe fica escondido até ela existir.
 **Grupo 1:** as 29 missões e tarefas do capítulo 2 ficam em `/capitulos/`. `/colecionaveis/` tem os requisitos dos 100%, meditação, leituras, WAiNK e naufrágios. Flamingos e cartas: só números e regiões, com link para a lista da fonte (copiar a lista inteira não dá). Checklists novos: `f` (antes de sair do capítulo 2) e `g` (rumo aos 100%).
 **Dúvidas novas do grupo 1:** `travas-da-checking-out`, `aluguel-do-motel`, `pagamento-do-daily-driver` e `briga-no-lava-rapido`.
@@ -195,10 +195,10 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - `src/data/guias.json`: textos das páginas de guia, em seções com blocos (`lista`, `passos`, `cartoes`, `sinais`, `tabela`). Cada seção tem a própria situação. `aviso` põe o bloco atrás do spoiler e `ver` cria um link interno. A página é só `<Guia id="..." />` (`src/layouts/Guia.astro`).
 - `src/pages/busca.json.ts`: monta o índice da busca. **Coleção nova precisa entrar aqui** (o teste acusa página sem nenhum item, menos `/como-ler/`). `src/lib/busca.ts` tem as regras da pesquisa.
 - `src/lib/progresso.ts`: lê, salva, exporta e importa as marcas dos checklists.
-- `src/lib/toast.ts` + `Toast.astro`: aviso rápido (`mostrarToast`). Hoje só a página de checklists inclui o componente. `Modal.astro`: janela que fecha com Esc, X ou toque fora.
+- `src/lib/toast.ts` + `Toast.astro`: aviso rápido (`mostrarToast`). O componente está em `Base.astro`, então vale em todas as páginas. `Modal.astro`: janela que fecha com Esc, X ou toque fora.
 - `src/lib/segredos.ts` + `Segredo.astro`: rótulo, linha curta e âncora dos easter eggs, para a página e para a busca.
 - `src/lib/trajes.ts`: dicas gerais da página de trajes, usadas também pela busca.
-- `src/data/capitulos.json`: um item por capítulo. Do 3 em diante, o build exige `spoiler: "historia"`.
+- `src/data/capitulos.json`: um item por capítulo. O campo `numero` já esconde os capítulos seguintes, e o build recusa `spoiler`.
 - `src/lib/mapa-externo.ts` + `MapaExterno.astro`: link do mapa externo e a regra de quem ganha o link (`comLugar`, `semLugar`, `mapa` nas seções de guia).
 - `src/lib/dados.ts`: `listar('colecao')` devolve os itens na ordem do JSON. Usar no lugar de `getCollection`.
 - `Fato`: frase com fontes e "Confirmar". `AvisoRevisao`: aviso no topo enquanto houver item `nao-revisado`. `Situacao`: etiqueta dos itens já revisados.
