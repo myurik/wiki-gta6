@@ -8,3 +8,6 @@ export async function listar<C extends CollectionKey>(colecao: C): Promise<Colle
   const itens = (await getCollection(colecao)) as CollectionEntry<C>[];
   return itens.sort((a, b) => ordem.get(a.id)! - ordem.get(b.id)!).map((item) => item.data);
 }
+
+/** Itens das listas que se fazem uma vez só: o total do progresso, na capa e em /checklists/. */
+export const idsDeUmaVez = async () => (await listar('checklists')).filter((l) => !l.repete).flatMap((l) => l.itens.map((i) => i.id));

@@ -6,10 +6,10 @@ import ListaMarcavel from '../components/ListaMarcavel.astro';
 import Progresso from '../components/Progresso.astro';
 import ProgressoGeral from '../components/ProgressoGeral.astro';
 import Spoiler from '../components/Spoiler.astro';
-import { listar } from '../lib/dados.ts';
+import { idsDeUmaVez, listar } from '../lib/dados.ts';
 
 const listas = await listar('checklists');
-const umaVez = listas.filter((l) => !l.repete).flatMap((l) => l.itens.map((i) => i.id));
+const umaVez = await idsDeUmaVez();
 ---
 
 <Base titulo="Checklists" descricao="Roteiros de GTA 6 para marcar enquanto joga. Ficam salvos no navegador.">

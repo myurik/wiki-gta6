@@ -1,61 +1,152 @@
 ---
-// Capa da home: o céu vai do rosa ao vinho e o título fica na parte escura, igual de ponta a ponta.
-// O sol nasce ao lado do título, nunca atrás dele, e nada o escurece. A frase fica na água, em fundo liso.
+// Capa da home: a imagem do pôr do sol, com o título, a busca (celular), o progresso (PC) e a linha do tempo em peças de vidro.
+// Começa atrás do cabeçalho, que fica transparente até a pessoa rolar a página (Base.astro).
+// O vidro só existe aqui e nesse cabeçalho. As cores são fixas: a capa é igual no claro e no escuro.
+import CampoBusca from './CampoBusca.astro';
+import LinhaDoTempo from './LinhaDoTempo.astro';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  /** Itens que contam no progresso: os mesmos do total de /checklists/. */
+  ids: string[];
+}
+const { ids } = Astro.props;
 ---
 
 <section class="capa" aria-label="Capa">
-  <div class="ceu">
-    <div class="cena" role="img" aria-label="Pôr do sol em Vice City, com prédios, palmeiras e mar">
-      <svg class="cidade" viewBox="0 0 1200 110" aria-hidden="true">
-        <path d="M0 110V62h40V34h38v28h20V42h36v68ZM150 110V58h34v52ZM222 110V50h32v60ZM322 110V18l20-14 20 14v92ZM432 110V72h60v38ZM556 110V48h44v62ZM620 110V66h52v44ZM880 110V40h40V8h40v102ZM1000 110V56h44V22h30v88ZM1108 110V66h50v44Z" fill="#5c1440" opacity=".5" />
-      </svg>
-      <svg class="sol" viewBox="0 0 260 130" aria-hidden="true">
-        <path d="M0 130a130 130 0 0 1 260 0Z" fill="#fff0a8" />
-        <path d="M14 72h232l3 8H11ZM5 94h250l2 10H3ZM1 116h258v9H1Z" fill="#ff9a5a" />
-      </svg>
-      <svg class="frente" viewBox="0 0 330 110" aria-hidden="true">
-        <path d="M0 110V46h40V0h40v110ZM118 110V52h46V20h30v90ZM236 110V68h50v42Z" fill="#8a2456" />
-      </svg>
-      <svg class="palmeira" viewBox="0 0 160 220" aria-hidden="true">
-        <g transform="translate(-158 -200)" fill="#3a0d2c">
-          <path d="M210 420c2-60 12-120 28-170l8 2c-14 48-22 108-22 168Z" />
-          <path d="M240 250c-30-18-60-14-82 2 30-8 56-6 82 4ZM240 250c18-28 50-36 78-24-28 0-52 10-74 30ZM240 252c-18 18-34 44-36 66 14-22 28-42 42-60ZM242 250c28 2 54 20 64 42-20-18-40-28-62-34ZM241 249c-5-23-15-39-31-49 22 6 34 24 38 50Z" />
-        </g>
-      </svg>
+  <picture>
+    <source media="(max-width: 719px)" srcset={url('/capa-celular.webp')} />
+    <img src={url('/capa.webp')} alt="Pôr do sol em Vice City, com prédios, palmeiras e mar" width="2400" height="1350" fetchpriority="high" />
+  </picture>
+  <div class="dentro">
+    <div class="texto">
+      <h1>Wiki GTA 6</h1>
+      <p>Consulta rápida em português, para usar no meio do jogo.</p>
+      <div class="busca"><CampoBusca id="q-inicio" /></div>
     </div>
-    <h1>Wiki GTA 6</h1>
-  </div>
-  <div class="mar">
-    <svg class="reflexo" viewBox="0 0 140 44" aria-hidden="true"><path d="M2 6h136M22 20h96M46 34h48" stroke="#fff0a8" stroke-width="4" stroke-linecap="round" opacity=".45" /></svg>
-    <p>Consulta rápida em português, para usar no meio do jogo.</p>
+    {/* Só números: não diz o nome nem o conteúdo de nenhuma lista. */}
+    <a class="progresso vidro" href={url('/checklists/')} data-ids={ids.join()}>
+      <span class="cap">Capítulo 1</span>
+      <strong><b>0</b> de {ids.length}</strong>
+      <span>itens feitos nas checklists</span>
+      <progress max={ids.length} value="0" aria-label="Itens feitos"></progress>
+      <span class="ir">
+        Abrir checklists
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </span>
+    </a>
+    <div class="tempo vidro"><LinhaDoTempo /></div>
   </div>
 </section>
 
+<script>
+  import { FIM } from '../lib/capitulos.ts';
+  import { lerCapitulo } from '../lib/escolha-capitulo.ts';
+  import { ler } from '../lib/progresso.ts';
+
+  // O cartão só lê o que está salvo. Quem grava são os checklists e a escolha do capítulo.
+  const cartao = document.querySelector<HTMLElement>('.progresso')!;
+  const ids = cartao.dataset.ids!.split(',');
+  const mostrar = () => {
+    const salvo = ler();
+    const feitos = ids.filter((id) => salvo[id] === true).length;
+    const cap = lerCapitulo();
+    cartao.querySelector('b')!.textContent = String(feitos);
+    cartao.querySelector('progress')!.value = feitos;
+    cartao.querySelector('.cap')!.textContent = cap >= FIM ? 'Jogo terminado' : `Capítulo ${cap}`;
+  };
+  mostrar();
+  // Trocou o capítulo, ou voltou para a página pelo navegador.
+  addEventListener('capitulo', mostrar);
+  addEventListener('pageshow', mostrar);
+</script>
+
 <style>
-  .capa { overflow: hidden; color: #fff7f2; }
-  .ceu {
-    --sol: clamp(92px, 30vw, 190px);
-    position: relative; display: grid; align-items: end; height: 128px; padding: 0 var(--lado) 6px;
-    /* Passos curtos, para a passagem não formar uma linha. */
-    background: linear-gradient(#ff4f8b, #f9577a 22%, #e54c6c 40%, #ce3e63 52%, #b6315c 64%, #972653 82%, #7c1d4b);
+  .capa {
+    --fosco: rgb(30 9 38 / 0.66); /* tom do vidro */
+    --risca: rgb(255 236 226 / 0.22); /* contorno do vidro */
+    --suave: #ecd8dc;
+    position: relative; isolation: isolate; overflow: hidden; margin-top: calc(-1 * var(--topo));
+    color-scheme: dark; color: #fff7f2; background: #1c0a24;
   }
-  .cena { position: absolute; inset: 0; }
-  .cena svg { position: absolute; bottom: 0; }
-  .cidade { right: 0; width: max(100%, 760px); }
-  .sol { right: 18px; width: var(--sol); }
-  .frente, .palmeira, .reflexo { display: none; }
-  h1 { position: relative; font-size: 34px; }
-  .mar { position: relative; padding: 9px var(--lado) 15px; background: #0b3b4a; }
-  p { position: relative; margin: 0; }
+  img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  /* Escurece o alto, atrás do cabeçalho, e a água, atrás do vidro. O meio fica com a cor da imagem. */
+  .capa::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(rgb(24 7 32 / 0.82), rgb(24 7 32 / 0.5) 13%, transparent 27%), linear-gradient(transparent 36%, rgb(24 7 32 / 0.5) 58%);
+  }
+  .dentro { display: grid; gap: 12px; padding: calc(var(--topo) + 96px) var(--lado) 16px; }
+  .texto { position: relative; }
+  /* Sombra só atrás do texto: garante a leitura sem escurecer a imagem toda. */
+  .texto::before {
+    content: ''; position: absolute; z-index: -1; inset: -14px auto 40px -40px; width: 300px;
+    background: rgb(24 7 32 / 0.74); filter: blur(16px); border-radius: 40px;
+  }
+  h1 { font-size: 40px; text-shadow: 0 2px 22px rgb(24 7 32 / 0.55); }
+  .texto p { margin: 4px 0 14px; font-weight: 500; text-wrap: balance; text-shadow: 0 1px 10px rgb(24 7 32 / 0.9); }
+
+  .vidro, .busca :global(form) {
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.13), transparent 45%), var(--fosco);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid var(--risca); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  }
+  .vidro { border-radius: var(--canto); }
+  .busca :global(input::placeholder) { color: #f3e2e4; }
+  .busca :global(button) { color: #fff; }
+
+  .tempo { padding: 12px 14px 10px; }
+  .tempo :global(.linha-do-tempo) { --borda: rgb(255 236 226 / 0.55); --painel: rgb(40 14 48 / 0.9); }
+  /* Em 320 px, as seis etapas de 44 px só cabem com o vidro 8 px mais largo de cada lado. */
+  @media (max-width: 349px) { .tempo { margin-inline: -8px; padding-inline: 9px 4px; } }
+
+  .progresso { display: none; }
+
+  /* A frase passa a caber em uma linha só, e a sombra vai até o fim dela. */
+  @media (min-width: 450px) { .texto::before { width: 560px; } }
+  /* Nestas larguras, o céu claro da imagem do celular sobe até o logo. */
+  @media (min-width: 450px) and (max-width: 719px) {
+    .capa::after {
+      background:
+        linear-gradient(rgb(24 7 32 / 0.82), rgb(24 7 32 / 0.78) 9%, rgb(24 7 32 / 0.5) 15%, transparent 27%),
+        linear-gradient(transparent 36%, rgb(24 7 32 / 0.5) 58%);
+    }
+  }
+  /* Tablet: a imagem desliza para o sol ficar entre a frase e a palmeira, longe da sombra do texto. A água só escurece abaixo dele. */
+  @media (min-width: 720px) and (max-width: 959px) {
+    img { inset: auto auto 0 clamp(-60px, 100% - 900px, 0px); width: max(900px, 100%); height: 506px; min-height: 100%; }
+    .texto::before { width: 500px; }
+    .capa::after {
+      background:
+        linear-gradient(rgb(24 7 32 / 0.82), rgb(24 7 32 / 0.5) 13%, transparent 27%),
+        linear-gradient(transparent 42%, rgb(24 7 32 / 0.5) 58%);
+    }
+  }
   @media (min-width: 960px) {
-    /* O centro do sol fica a 64% da largura, com o reflexo embaixo. */
-    .ceu { --sol: 260px; height: 196px; padding-bottom: 8px; }
-    .cidade { right: 50%; width: clamp(1200px, 100%, 1700px); transform: translateX(50%); }
-    .sol { right: auto; left: calc(64% - var(--sol) / 2); }
-    .frente { display: block; left: calc(64% + var(--sol) / 2 - 22px); width: 330px; }
-    .palmeira { display: block; left: 40%; width: 128px; margin-bottom: -40px; }
-    .reflexo { display: block; position: absolute; top: 9px; left: calc(64% - 70px); width: 140px; }
-    h1 { font-size: 54px; }
-    .mar { padding-block: 13px 21px; }
+    .capa::after {
+      background:
+        linear-gradient(rgb(24 7 32 / 0.62), transparent 22%), linear-gradient(transparent 42%, rgb(24 7 32 / 0.64)),
+        linear-gradient(90deg, rgb(24 7 32 / 0.5), transparent 55%);
+    }
+    .dentro { grid-template-columns: 1fr 300px; gap: 28px; align-items: end; align-content: end; min-height: min(660px, 84svh); padding-bottom: 28px; }
+    .texto::before { inset: -14px auto -14px -60px; width: 660px; background: rgb(24 7 32 / 0.62); filter: blur(34px); }
+    h1 { font-size: 84px; line-height: 1; letter-spacing: -0.02em; }
+    .texto p { margin: 12px 0 0; font-size: var(--texto-4); }
+    /* No PC, o campo já está no topo. */
+    .busca { display: none; }
+    .tempo { grid-column: 1 / -1; padding: 14px 20px; }
+
+    .progresso { --fosco: rgb(30 9 38 / 0.74); display: grid; padding: 18px 20px 14px; color: inherit; text-decoration: none; transition: transform var(--rapido); }
+    .progresso:active { transform: scale(0.98); }
+    .progresso span { font-size: var(--texto-2); }
+    .progresso .cap { color: #ffd894; font-weight: 700; }
+    .progresso strong { font: 800 34px/1.2 var(--titulo); font-variant-numeric: tabular-nums; }
+    progress { width: 100%; height: 8px; margin: 12px 0; overflow: hidden; appearance: none; background: var(--trilho); border: 0; border-radius: var(--pilula); --trilho: rgb(255 236 226 / 0.25); }
+    progress::-webkit-progress-bar { background: var(--trilho); }
+    progress::-webkit-progress-value { background: #ffc86b; border-radius: var(--pilula); }
+    progress::-moz-progress-bar { background: #ffc86b; border-radius: var(--pilula); }
+    .ir { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--risca); font-weight: 600; }
   }
+  @media (min-width: 960px) and (hover: hover) { .progresso:hover:not(:active) { transform: translateY(-2px); } }
+  /* Janela estreita de PC: a imagem fica presa à direita e embaixo, para o sol aparecer inteiro ao lado do cartão e acima do título. */
+  @media (min-width: 960px) and (max-width: 1099px) { img { inset: auto 0 0 auto; width: 1174px; height: 660px; min-height: 100%; } }
 </style>
