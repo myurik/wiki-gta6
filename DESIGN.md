@@ -39,8 +39,8 @@ colors:
   laranja: "#e8632a"
   laranja-noite: "#ff8c52"
   ambar: "#ffc86b"
-  ceu-alto: "#ff4f8b"
-  mar: "#0b3b4a"
+  faixa-alto: "#46164f"
+  faixa-baixo: "#1c0a24"
   sobre-capa: "#fff7f2"
   capa-sombra: "#180720"
   vidro: "#1e0926"
@@ -229,20 +229,20 @@ components:
 
 # Design System: Wiki GTA 6
 
-<!-- Retrato do visual novo, com a capa de imagem e vidro (branch capa-vidro), em 25/12/2026. Valores em src/styles/global.css; os da capa ficam em Capa.astro, e os do cabeçalho da home, em Base.astro. -->
+<!-- Retrato do visual novo, com a capa de imagem e vidro (branch capa-vidro) e a faixa com imagem (branch faixa-nova), em 25/12/2026. Valores em src/styles/global.css; os da capa ficam em Capa.astro, os da faixa, em Faixa.astro, e os do cabeçalho da home, em Base.astro. -->
 
 ## Overview
 
 **Creative North Star: "Guia de bolso ao pôr do sol"**
 
-O site parece um guia pequeno que se abre no meio do jogo: fundo creme, frases curtas e a fonte a um toque de cada dica. O pôr do sol de Vice City abre todas as páginas. No início, ele é a capa: uma imagem larga, com o título e peças de vidro por cima. Nas outras, é uma faixa baixa, com o nome da página sobre a água.
+O site parece um guia pequeno que se abre no meio do jogo: fundo creme, frases curtas e a fonte a um toque de cada dica. O pôr do sol de Vice City abre todas as páginas. No início, ele é a capa: uma imagem larga, com o título e peças de vidro por cima. Nas outras, a mesma cena vira uma faixa baixa, sem vidro, com o nome da página à esquerda.
 
 O peso é desigual de propósito. A home tem quatro destaques em cor cheia, para o que se procura jogando, e depois grupos compactos, em linhas. Dentro das páginas, a cor cheia some e quem manda é o texto. Fontes e etiquetas ficam discretas e só crescem quando a pessoa toca.
 
 O sistema é plano e fácil de tocar. A exceção é o vidro, que só existe sobre a imagem da capa e no cabeçalho da home antes de rolar. Rosa é ação e história, azul-petróleo é lugar e informação confirmada, âmbar é dúvida e roxo é segredo. À noite, a mesma organização passa para um fundo quase preto, puxado para o vinho, com os acentos mais claros.
 
 **Key Characteristics:**
-- Pôr do sol no topo de todas as páginas: capa com imagem no início, faixa baixa nas outras.
+- Pôr do sol no topo de todas as páginas: capa no início, faixa baixa da mesma cena nas outras.
 - Vidro só sobre a imagem da capa e no cabeçalho da home antes de rolar. No resto, tudo liso.
 - Modo claro creme e modo escuro vinho, com os mesmos papéis de cor.
 - Títulos em Archivo pesada e texto em Inter, em cinco tamanhos fixos.
@@ -281,7 +281,7 @@ Uma base quente e clara, com rosa forte na frente. As cores de apoio aparecem qu
 ### Capa e faixa
 As cores são fixas e não mudam com o tema.
 
-- **Faixa:** céu de #ff4f8b a #ff9a5a, mar em #0b3b4a e texto em #fff7f2. O título fica sobre o mar, em fundo liso.
+- **Faixa:** a imagem traz as cores, e o texto é #fff7f2. À esquerda, ela some em um fundo de vinho, de #46164f a #1c0a24. Atrás do título, a Sombra da Capa a 78%, borrada, sem borda visível.
 - **Capa:** a imagem traz as cores, e o texto é #fff7f2. **Sombra da Capa** (#180720, de 50% a 82%) escurece o alto, a água e o lugar do texto, em degradê ou borrada, sem borda visível.
 - **Vidro** (#1e0926): 50% no cabeçalho, 66% na busca e na linha do tempo e 74% no cartão do progresso, com contorno em #ffece2 a 22%.
 - **Dourado:** Âmbar de Néon (#ffc86b) no "GTA 6" do logo e na barra do progresso, e #ffd894 no capítulo do cartão. Só sobre a capa.
@@ -322,7 +322,7 @@ A coluna tem no máximo 1200px, com margem de `max(16px, 3vw)` até 959px e de 4
 
 O cabeçalho fica preso no topo, com 61px. Na home, a capa começa atrás dele. Até 959px, a barra inferior é uma pílula de 58px, solta: 12px dos lados e 10px embaixo, mais a área segura do aparelho. O espaço que ela ocupa está em `--barra` (`global.css`), e dele saem a rolagem até o foco do teclado, o lugar do aviso rápido e a folga do rodapé. A rolagem até um item também desconta o cabeçalho.
 
-- **Mudanças de tela:** 450px (sombra da capa mais larga), 640/641px (tabelas e janelas), 720px (destaques em quatro colunas, imagem larga da capa), 960px (menu lateral, busca no topo, cartão do progresso na capa, fichas em duas colunas), 1100px (a imagem da capa volta ao enquadramento comum) e 1200px (desenho do destaque ao lado do texto).
+- **Mudanças de tela:** 450px (sombra da capa mais larga), 640/641px (tabelas e janelas), 720px (destaques em quatro colunas, imagem larga da capa), 960px (menu lateral, busca no topo, cartão do progresso na capa, fichas em duas colunas), 1174px (a imagem da capa passa a ocupar a largura toda), 1200px (desenho do destaque ao lado do texto), 1480px e 2000px (a imagem da capa sobe, para o sol ficar acima do cartão). A partir de 1480px, janela com até 785px de altura tem enquadramento próprio.
 - **Fichas:** uma coluna no celular e duas no PC, com 12px entre elas. As longas usam a linha inteira.
 - **Home:** quatro destaques e oito grupos, em uma, duas ou quatro colunas.
 - **Tabelas:** até 640px, cada linha vira um bloco, com o nome da coluna em 6.5em à esquerda.
@@ -363,7 +363,7 @@ Os ícones são SVG de traço, com 2px a 2.8px e pontas redondas. Os desenhos do
 ### Named Rules
 **The Tracejado É Fechado Rule.** Na leitura, contorno tracejado quer dizer "tem algo aqui que você ainda não viu". O card de easter egg passa a contorno contínuo quando abre.
 
-**The Desenho Tem Lugar Rule.** Ilustração nunca passa por trás de texto. No destaque, ela tem linha ou coluna própria. A capa é a exceção: a imagem ocupa tudo, com sombra ou vidro atrás de cada texto, e o sol fica livre no celular comum, no tablet e no PC. De 720 a 1099px, a imagem tem enquadramento próprio para isso.
+**The Desenho Tem Lugar Rule.** Ilustração nunca passa por trás de texto. No destaque, ela tem linha ou coluna própria. A capa é a exceção: a imagem ocupa tudo, com sombra ou vidro atrás de cada texto, e o sol fica livre no celular comum, no tablet e no PC. Para isso, o enquadramento da imagem muda com o tamanho da janela. A faixa é a outra: o título fica sobre a imagem, com uma sombra só atrás dele.
 
 ## Components
 
@@ -408,7 +408,9 @@ A capa é uma ilustração do pôr do sol, com uma versão larga (2400 x 1350, a
 
 O **cartão do progresso** (só no PC, 300px) leva a `/checklists/`: capítulo em dourado, total em 34px e barra de 8px. Só mostra números, os mesmos de `/checklists/`. Sobe 2px com o mouse.
 
-A faixa das páginas internas tem 44px de horizonte no PC e 22px no celular, e o título fica logo abaixo, sobre o mar. Título comprido no celular fica sem o brilho na água.
+**Onde fica o sol da capa.** Inteiro, abaixo do cabeçalho, sem texto nem vidro na frente. De 960 a 1479px, à esquerda do cartão do progresso; a partir de 1480px, acima dele. Em janela baixa, a capa encolhe, e o sol fica no meio do espaço entre o cabeçalho e o cartão.
+
+A faixa das páginas internas usa a mesma cena em um recorte baixo (`faixa.webp`, 3200 x 268), preso à direita. No PC e nos títulos curtos do celular, o sol e as palmeiras ficam à vista. Tem 108px no PC e 62px no celular; título de duas linhas, no celular, leva a 93px, e a imagem cresce junto. A imagem é decorativa e não tem texto alternativo.
 
 ### Card selado
 O componente mais próprio do site. Fundo Lilás de Selo com listras diagonais bem leves, contorno tracejado roxo de 2px, cadeado em um selo redondo de 40px e botão "Mostrar" em roxo cheio. O nome do easter egg fica visível; o conteúdo, não. Ao abrir, as listras somem, o contorno fica contínuo e o arco do cadeado gira 28° em 0.2s.
@@ -428,7 +430,7 @@ Símbolo e nome do botão em uma caixa Água Rasa de 8px, na mesma linha do text
 
 ### Do:
 - **Do** usar as variáveis de `src/styles/global.css`, que já trocam entre claro e escuro.
-- **Do** manter contraste mínimo de 4,5:1 em todo texto, também sobre cor cheia. O `npm run testar` mede isso em 360 e 1280px, nos dois modos. Na capa e no cabeçalho da home, mede na imagem, no pior ponto atrás de cada texto, de 320 a 2560px. Imagem nova na capa precisa passar nesse teste.
+- **Do** manter contraste mínimo de 4,5:1 em todo texto, também sobre cor cheia. O `npm run testar` mede isso em 360 e 1280px, nos dois modos. Na capa, no cabeçalho da home e na faixa de todas as páginas, mede na imagem, no pior ponto atrás de cada texto, de 320 a 2560px. Imagem nova na capa ou na faixa precisa passar nesse teste.
 - **Do** dar a cada dica o botão de fontes e, se houver dúvida, a etiqueta "Confirmar" em âmbar, na mesma linha.
 - **Do** dar 44px de altura a todo botão em tela de toque e afastar os vizinhos para as áreas não se encostarem.
 - **Do** dizer para onde o link leva: "Ver: Crimes", nunca "Ver: Ver".
@@ -438,8 +440,8 @@ Símbolo e nome do botão em uma caixa Água Rasa de 8px, na mesma linha do text
 - **Don't** usar roxo fora de easter eggs, nem âmbar fora de "Confirmar", das cores cheias da home e do dourado da capa.
 - **Don't** pôr sombra em card, ficha ou botão que faz parte da página. A barra inferior flutua, então pode.
 - **Don't** pôr contorno na barra inferior. Se ela sumir no fundo, ajuste a cor (`--painel-solto`) ou a sombra. Os outros botões mantêm o deles.
-- **Don't** usar vidro, desfoque ou fundo translúcido fora da capa e do cabeçalho da home antes de rolar. A barra inferior também é lisa: pílula é forma, não vidro.
+- **Don't** usar vidro, desfoque ou fundo translúcido fora da capa e do cabeçalho da home antes de rolar. A faixa só tem a sombra borrada atrás do título. A barra inferior também é lisa: pílula é forma, não vidro.
 - **Don't** usar `#d62a62` em texto pequeno sobre fundo rosa claro: use `#b81d50`.
 - **Don't** criar tamanho de texto ou canto novo: a escala tem cinco tamanhos e três cantos.
-- **Don't** usar brilho, degradê em texto ou animação pesada. O degradê existe só no céu da faixa, atrás da barra inferior e, na capa, na sombra e no reflexo do vidro.
+- **Don't** usar brilho, degradê em texto ou animação pesada. O degradê existe só no fundo da faixa, atrás da barra inferior e, na capa, na sombra e no reflexo do vidro.
 - **Don't** dar o mesmo peso a tudo: cor cheia é para poucos itens da home.
