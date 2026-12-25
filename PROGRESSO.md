@@ -4,6 +4,8 @@ Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Pr�
 
 **Situação em 20/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo e o ajuste da busca. Tudo publicado (último commit de código: `7843aa1`, a busca), com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
 
+**Em andamento (25/12/2026):** visual novo, na branch `visual-novo`, sem push. Ver a seção "Visual novo". O que está no ar continua com o visual antigo.
+
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
 - O usuário está no **final do capítulo 1**. No chat, nada do **capítulo 3 em diante**, **nem nomes de missões**, até ele avisar.
@@ -174,6 +176,32 @@ Pedido antes do push da etapa 7. O usuário testou e aprovou. Publicado junto co
 - **Teste:** o `npm run testar` abre todas as páginas em cada escolha (1 a 5 e Terminei) e acusa nome de capítulo seguinte no texto (inclusive dentro de avisos fechados), nos atributos, ids e links, no título e na descrição. Também confere o índice da busca e o fluxo da faixa, do chip, do "Mostrar" e do aviso. Palavras comuns que são nome de ficha ficam em `COMUNS` no teste.
 - **Mudou nos dados:** capítulo 2 passou a ser escondido para quem está no 1 (antes ficava aberto). Duas dúvidas trocaram de id, porque o id tinha nome de missão. Uma ficha de contato perdeu o nome da missão no título.
 
+## Visual novo (branch `visual-novo`)
+Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo + Inter, claro e escuro, proteção contra spoilers, ids dos checklists, Astro e CSS (sem React nem Tailwind). `PRODUCT.md` tem o público e as regras do produto; `DESIGN.md` descreve o visual antigo e só é refeito na etapa 6.
+
+**Regras:** uma etapa por vez. No fim de cada uma, rodar os testes, mostrar antes e depois (PC e 360 px, claro e escuro) e parar. Commit só com aprovação; push só quando o usuário pedir.
+
+**Prévia aprovada em 25/12/2026:** `.capturas/previa-visual/` (`previa-visual.html` abre no navegador). A pasta não vai para o git. **Cuidado:** `npm run testar` apaga `.capturas/` inteira. Para manter a prévia, rodar com `CAPTURAS=.capturas/testes`.
+
+**Plano em 6 etapas:**
+- [ ] 1. Base: textos em 13, 15, 16, 19 e 24 px, mais o título; cantos de 8 px (itens pequenos), 14 px (cards) e pílula (botões e etiquetas); cabeçalho alinhado ao conteúdo; reação ao mouse e ao clique; toque de 44 px (no menu lateral do PC, só em tela de toque).
+- [ ] 2. Fontes e fichas: botão e painel "N fontes"; ficha em quadro, com rótulo à esquerda e valor à direita; fonte única citada uma vez por tabela; "Confirmar" sem repetir; títulos que dariam spoiler continuam neutros; atualizar "Como ler a wiki".
+- [ ] 3. Topo e navegação: faixa baixa do pôr do sol nas páginas internas, sem empurrar o conteúdo no celular; "Nesta página" no celular; filtro perto do topo; menu lateral mostrando a página atual; linha do tempo dos capítulos (5 etapas e "Terminei", sem nomes).
+- [ ] 4. Home: capa, linha do tempo, 4 destaques (Controles, Polícia, Dinheiro e Checklists) e 8 grupos com ícone próprio, em linhas compactas. Sem menu lateral na home do PC.
+- [ ] 5. Checklists: "Desmarcar todos" discreto e no fim da página; progresso geral no topo. Ids e marcas salvas não mudam.
+- [ ] 6. Conferência: teste completo, antes e depois, e `DESIGN.md` e `.impeccable/design.json` refeitos.
+
+**Ajustes pedidos depois da prévia:**
+- [ ] Etapa 2: códigos de até 10 setas em uma linha só em 360 px, sem perder legibilidade.
+- [ ] Etapa 2: "N fontes" sem contorno nas listas, como texto discreto; nas fichas, igual à prévia. Área de toque confortável nos dois.
+- [ ] Etapa 3 (e conferir na 4): linha do tempo dentro da margem em 360 px e também em 320 px.
+- [ ] Etapa 4: capa no PC sem mancha escura de borda visível atrás do título; escurecido suave e uniforme, em tom de vinho do tema, com contraste de 4,5.
+- [ ] Etapa 4: capa no celular com o sol em cor viva e sem ficar atrás do título.
+- [ ] Etapa 4: esconder da home as páginas em construção.
+- [ ] Etapa 4: as páginas em destaque também continuam nos seus grupos.
+
+**Cores:** só rosa, petróleo, laranja e âmbar, alternados, sem uma cor por grupo. Roxo só nos easter eggs. Todo texto com contraste mínimo de 4,5. Âmbar pode decorar a home; nas fichas, continua só em "Confirmar". Sem brilho, sem degradê em texto e sem animação pesada.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -224,6 +252,9 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
 - O npm aponta 5 avisos moderados, todos do `css-what` (usado pelo Astro via `svgo`). A correção sugerida volta para o Astro 5: **não** usar `npm audit fix --force`. Rever quando sair versão nova do Astro.
 
 ## Próxima etapa
+**Agora: visual novo**, na branch `visual-novo`: seguir o plano da seção "Visual novo", uma etapa por vez.
+
+Depois:
 **Etapa 9: mapa próprio** (ver a seção acima), só quando o usuário voltar a jogar e mandar as capturas. Antes, perguntar se há resultados dos testes de "Pendências do usuário".
 
 No chat, não citar nada do capítulo 3 em diante.
