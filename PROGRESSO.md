@@ -2,9 +2,11 @@
 
 Para retomar em outra sessão: leia este arquivo e o `CLAUDE.md`, e siga em "Próxima etapa".
 
-**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`), o filtro que também procura nas tabelas (`590e6d6`) e o link do filtro para a busca (merge da `busca-pelo-filtro`). Tudo publicado, com o teste de navegador passando no GitHub e o site conferido no ar, em 360 e 1280 px. Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` publica sozinho.
+**Situação em 25/12/2026:** etapas 1 a 8 prontas, mais os spoilers por capítulo, o ajuste da busca, o visual novo (`5bbd725`), o filtro que também procura nas tabelas (`590e6d6`), o link do filtro para a busca (`c3dcd6b`) e a capa com imagem e vidro, publicada junto com a barra de baixo em pílula (merge da `capa-vidro`). Site no ar em https://myurik.github.io/wiki-gta6/ (repositório público `myurik/wiki-gta6`). Todo push na `main` testa e publica sozinho.
 
-**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer os merges do mais novo para o mais antigo (`busca-pelo-filtro`, `filtro-tabelas` e `5bbd725`), com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
+**Para voltar à capa e à barra antigas:** a tag `capa-antiga` (`c3dcd6b`) é o site de antes das duas. Na `main`, desfazer o merge da `capa-vidro` com `git revert -m 1` volta a ela sem force push.
+
+**Para voltar ao visual antigo:** a tag `visual-antigo` (`2e09207`, também no GitHub) é o site de antes. Na `main`, desfazer os merges do mais novo para o mais antigo (`capa-vidro`, `busca-pelo-filtro`, `filtro-tabelas` e `5bbd725`), com `git revert -m 1`, volta ao visual antigo sem force push. A branch `visual-novo` foi mantida, só neste computador. O site continua sem indexação no Google (`noindex`).
 
 ## Pedidos do usuário (valem para todas as etapas)
 - Parar ao fim de cada etapa, atualizar este arquivo e mostrar como ver o resultado no navegador.
@@ -206,6 +208,28 @@ Evolução do visual atual, não um tema novo. Continuam: pôr do sol, Archivo +
 
 **Cores:** só rosa, petróleo, laranja e âmbar, alternados, sem uma cor por grupo. Roxo só nos easter eggs. Todo texto com contraste mínimo de 4,5. Âmbar pode decorar a home; nas fichas, continua só em "Confirmar". Sem brilho, sem degradê em texto e sem animação pesada.
 
+## Capa com imagem e vidro (branch `capa-vidro`)
+Aplicada em 25/12/2026 a partir de `capa-nova.patch`, em cima de `c3dcd6b`. **Aprovada pelo usuário em 25/12/2026, testada no iPhone,** e liberada para publicar junto com a barra de baixo (seção seguinte).
+
+- **O que muda:** só a home. Imagem de fundo (`public/capa.webp` e `public/capa-celular.webp`), busca e linha do tempo em vidro, cartão do progresso no PC e cabeçalho solto até rolar. As páginas internas têm o mesmo HTML e as mesmas regras de CSS da `main`.
+- **Regra:** vidro só em cima da imagem da capa e no cabeçalho da home antes de rolar (`DESIGN.md`).
+- **Decidido pelo usuário:** sombra mais forte de 450 a 719 px, para o contraste chegar a 4,5; vidro sempre, mesmo com "Efeitos de transparência" desligado no Windows; sol aceso de 720 a 1099 px.
+- **Sol de 720 a 1099 px:** a imagem tem enquadramento próprio, em `Capa.astro`. Até 959 px, o sol fica entre a frase e a palmeira. De 960 a 1099 px, fica inteiro ao lado do cartão e acima do título. Antes, caía na sombra do título ou atrás do cartão. Com isso, a sombra mais forte de 960 a 1099 px deixou de ser necessária e saiu. Abaixo de 720 px e a partir de 1100 px, nada mudou.
+- **Corrigido no patch:** o cabeçalho fica liso logo ao rolar (com 40 px de folga, o logo caía a 2,1 de contraste); liso também sem JavaScript; reação ao mouse nas peças do cabeçalho; barra do progresso no Firefox.
+- **Checklists e capítulo:** o cartão só lê. Ids, chaves e formato salvos não mudaram.
+- **Teste:** o contraste da capa e do cabeçalho da home é medido na imagem (`medirNaImagem`), de 320 a 2560 px. Também confere o sol (inteiro, sem nada na frente e com pelo menos 85% da cor original, em 360 e 1280 px e de 720 a 1099 px), o alinhamento da linha do tempo dentro do vidro, o cabeçalho ao rolar e se há vidro fora da capa.
+- **Origem das imagens:** `capa.webp` e `capa-celular.webp` são arte própria, desenhadas por código (Python) para este projeto pelo Claude, a pedido do usuário. Não têm foto, material do jogo nem arte de terceiros. Confirmado pelo usuário em 25/12/2026.
+
+## Barra de baixo em pílula (branch `capa-vidro`)
+Pedida pelo usuário em 25/12/2026. **Aprovada no mesmo dia, sem contorno, testada no iPhone,** e liberada para publicar junto com a capa.
+
+- **O que muda:** só até 959 px, em todas as páginas. A barra é uma pílula lisa e solta (12 px dos lados, 10 px embaixo, mais a área segura), com a página atual em uma pílula rosa-claro no lugar da linha de cima.
+- **Sem contorno (pedido do usuário, 25/12/2026):** a barra se separa da página pela cor e pela sombra. O fundo é `--painel-solto` (`global.css`): branco no claro e `#33252c` no escuro, um tom acima do `--painel`. A borda de 1 px ficou transparente, para não mudar o tamanho e aparecer no alto contraste do sistema. Os outros botões mantêm o contorno.
+- **Degradê:** é o `body::after` de `Base.astro`. Esconde o texto que passaria embaixo da barra e não bloqueia o toque.
+- **Espaço:** a variável `--barra` (`global.css`) vai da borda da tela até o alto da barra. Saem dela o lugar do aviso rápido, a folga do rodapé e a rolagem por teclado. "Nesta página" mede a barra na hora. Painel de fontes, menu e janelas abrem por cima dela, e o menu ganhou a folga da área segura.
+- **PC:** nada muda.
+- **Teste:** `testarBarra` passa por todas as páginas, e `testarVoltaDaBarra`, por oito tamanhos de 320 a 959 px, em pé e deitado, com a área segura do iPhone imitada. Outra parte confere o contorno no alto contraste.
+
 ## Como rodar
 Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19/12/2026).
 
@@ -245,8 +269,9 @@ Se `npm` não for reconhecido, abra um terminal novo (o Node foi instalado em 19
   - Sem resultado, diz "Nada encontrado nas listas desta página." e um link, "Buscar por “...” na wiki toda", leva o que foi digitado para `/busca/?q=...`. Ele é sempre igual, para não entregar se há algo recolhido na página.
   - O que está em aviso fechado ou de capítulo futuro não é procurado nem contado. Aberto pela pessoa, passa a ser.
   - O teste (`conferirFiltro`, em `testes/navegador.mjs`) acha sozinho as páginas com filtro e procura cada ficha e cada linha, nos capítulos 1 e "Terminei", em 360 e 1280 px.
-- `LinhaDoTempo.astro`: escolha do capítulo na home.
-- `Capa.astro`: capa da home. O céu escurece em degradê do rosa ao vinho, sem camada por cima do sol; a frase fica na água, em fundo liso.
+- `LinhaDoTempo.astro`: escolha do capítulo na home, dentro da capa.
+- `Capa.astro`: capa da home, com a imagem, a busca (celular), o cartão do progresso (PC) e a linha do tempo em vidro. O cabeçalho solto fica em `Base.astro`: a classe `solto` no `<html>` vale só antes de rolar.
+- `idsDeUmaVez` (`src/lib/dados.ts`): itens que contam no total do progresso, na capa e em `/checklists/`.
 - `Destaques.astro` e `Grupos.astro`: atalhos da home, montados a partir de `src/lib/menu.ts`. Grupo novo no menu precisa de ícone e cor em `Grupos.astro` (sem isso, o build para). Página planejada sem arquivo não aparece.
 - `.cheio-rosa`, `.cheio-petroleo`, `.cheio-laranja` e `.cheio-ambar` (`global.css`): cor cheia com a cor certa do texto.
 - Em `src/lib/fichas.ts`, `etiquetasEmbaixo` põe as etiquetas sempre abaixo do nome no PC (hoje, Armas e Lista de veículos).

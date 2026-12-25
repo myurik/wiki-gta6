@@ -48,7 +48,6 @@ const opcoes = [1, 2, 3, 4, 5, FIM];
 </script>
 
 <style>
-  .linha-do-tempo { padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
   p { margin: 0; }
   .pergunta { font-size: var(--texto-2); font-weight: 600; }
   .nota { color: var(--suave); font-size: var(--texto-1); }
@@ -56,7 +55,7 @@ const opcoes = [1, 2, 3, 4, 5, FIM];
   :global(html[data-capitulo='6']) .tudo { display: inline; }
 
   /* Cada etapa tem 44 px de toque ou mais. O círculo fica no começo da etapa, a 6 px da borda: com o recuo da linha,
-     o primeiro encosta na margem da página em qualquer largura. */
+     o primeiro começa junto com a pergunta em qualquer largura. */
   .etapas { display: flex; align-items: center; margin-left: -6px; }
   label { position: relative; flex: 1 1 0; display: grid; place-items: center start; min-width: 44px; padding-left: 6px; height: 48px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   label:last-child { flex: none; padding-left: 12px; }
@@ -78,13 +77,13 @@ const opcoes = [1, 2, 3, 4, 5, FIM];
   input:focus-visible + .ponto { outline: 3px solid var(--rosa); outline-offset: 3px; }
   label:active .ponto { transform: scale(0.92); }
   @media (hover: hover) { label:hover :not(:checked) + .ponto { background: var(--rosa-claro); border-color: var(--rosa); } }
-  @media (max-width: 349px) {
+  @media (max-width: 389px) {
     label:last-child { padding-left: 0; }
     label:last-child .ponto { padding: 0 6px; font-size: var(--texto-1); }
     label:last-child::before { display: none; }
   }
   @media (min-width: 960px) {
-    .linha-do-tempo { display: grid; grid-template: 'p e' auto 'n e' auto / auto minmax(0, 560px); justify-content: space-between; column-gap: 32px; padding-bottom: 20px; }
+    .linha-do-tempo { display: grid; grid-template: 'p e' auto 'n e' auto / auto minmax(0, 560px); justify-content: space-between; column-gap: 32px; }
     .pergunta { grid-area: p; align-self: end; font-size: var(--texto-3); }
     .nota { grid-area: n; }
     .etapas { grid-area: e; align-self: center; }

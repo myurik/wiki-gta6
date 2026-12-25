@@ -1,26 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import CampoBusca from '../components/CampoBusca.astro';
 import Capa from '../components/Capa.astro';
 import Destaques from '../components/Destaques.astro';
 import Grupos from '../components/Grupos.astro';
-import LinhaDoTempo from '../components/LinhaDoTempo.astro';
+import { idsDeUmaVez } from '../lib/dados.ts';
 ---
 
 <Base titulo="Wiki GTA 6" descricao="Consulta rápida de GTA 6 em português, para usar enquanto joga.">
-  <Capa slot="capa" />
-  <div class="busca"><CampoBusca id="q-inicio" /></div>
-  <LinhaDoTempo />
+  <Capa slot="capa" ids={await idsDeUmaVez()} />
   <h2>No meio do jogo</h2>
   <Destaques />
   <Grupos />
 </Base>
 
 <style>
-  .busca { margin-bottom: 16px; }
   h2 { margin: 24px 0 0; }
-  /* No PC, o campo já está no topo. */
-  @media (min-width: 960px) {
-    .busca { display: none; }
-  }
 </style>

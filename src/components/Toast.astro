@@ -16,7 +16,7 @@
 <style>
   /* Cores invertidas em relação à página, para se destacar. No celular, fica acima da barra de atalhos. */
   #toast {
-    position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom));
+    position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(var(--barra) + 10px);
     display: flex; align-items: center; gap: 4px; max-width: 480px; margin: 0 auto; padding: 4px 4px 4px 16px;
     background: var(--tinta); color: var(--fundo); border-left: 6px solid var(--petroleo); border-radius: var(--canto);
     box-shadow: 0 8px 28px rgb(0 0 0 / 0.35); animation: subir 0.2s ease-out;

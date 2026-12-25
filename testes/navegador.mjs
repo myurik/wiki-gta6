@@ -23,7 +23,7 @@ const navegador = [
 if (!navegador) throw new Error('Nenhum navegador encontrado. Defina NAVEGADOR com o caminho do executável.');
 if (!existsSync(dist)) throw new Error('Rode "npm run build" antes.');
 
-const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
 const achar = (caminho) => {
   if (!caminho.startsWith(base)) return null;
   let arq = join(dist, decodeURIComponent(caminho.slice(base.length)));
@@ -102,6 +102,7 @@ const juntas = async (lista) => {
 const tarefas = []; // rodam no fim
 
 // Roda dentro da página: contraste mínimo WCAG AA de cada texto visível sobre fundo liso.
+// A capa e o cabeçalho solto da home têm imagem atrás do texto: quem mede é medirNaImagem.
 const medirContraste = () => {
   const tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = (cor) => {
@@ -116,7 +117,7 @@ const medirContraste = () => {
   };
   const ruins = new Set();
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest('svg, .capa') || !el.checkVisibility()) continue;
+    if (el.closest('svg, .capa') || (el.closest('.solto .topo') && !el.closest('[popover]')) || !el.checkVisibility()) continue;
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) continue;
     let pai = el;
     while (pai && rgba(getComputedStyle(pai).backgroundColor)[3] < 255) pai = pai.parentElement;
@@ -128,6 +129,100 @@ const medirContraste = () => {
     if (razao < (grande ? 3 : 4.5)) ruins.add(`"${el.textContent.trim().slice(0, 30)}" ${razao.toFixed(2)}`);
   }
   return [...ruins];
+};
+
+// Capa e cabeçalho solto: o contraste sai dos pontos da tela atrás de cada texto, com o texto escondido.
+// Vale o pior ponto, com mínimo de 4,5 em qualquer tamanho de letra. A sombra do texto não conta a favor.
+const medirNaImagem = async (p) => {
+  const textos = await p.evaluate(async () => {
+    // Sem a imagem desenhada, o fundo escuro de reserva passaria no teste.
+    await document.querySelector('.capa img').decode();
+    const achados = [];
+    for (const area of document.querySelectorAll('.capa, .solto .topo')) {
+      const anda = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+      while (anda.nextNode()) {
+        const [no, e] = [anda.currentNode, anda.currentNode.parentElement];
+        if (!no.data.trim() || e.closest('script, style, [popover], .invisivel') || !e.checkVisibility()) continue;
+        const alcance = document.createRange();
+        alcance.selectNodeContents(no);
+        for (const r of alcance.getClientRects()) if (r.width > 1) achados.push({ texto: no.data.trim(), cor: getComputedStyle(e).color, r: [r.left, r.top, r.width, r.height] });
+      }
+      // O texto de exemplo da busca ocupa a altura de uma linha, no meio do campo.
+      for (const campo of area.querySelectorAll('input[type=search]')) {
+        if (!campo.checkVisibility()) continue;
+        const [r, est] = [campo.getBoundingClientRect(), getComputedStyle(campo)];
+        const [recuo, alto] = [parseFloat(est.paddingLeft), parseFloat(est.lineHeight)];
+        achados.push({ texto: campo.placeholder, cor: getComputedStyle(campo, '::placeholder').color, r: [r.left + recuo, r.top + (r.height - alto) / 2, Math.min(130, r.width - recuo), alto] });
+      }
+    }
+    return achados;
+  });
+  const esconder = await p.addStyleTag({
+    content: ':is(.capa, .topo) *, :is(.capa, .topo) ::placeholder { color: transparent !important; text-shadow: none !important; } :is(.capa, .topo) svg { visibility: hidden !important; } .barra, body::after { display: none !important; }',
+  });
+  const foto = (await p.screenshot()).toString('base64');
+  await esconder.evaluate((e) => e.remove());
+  const ruins = await p.evaluate(async ([dados, lista]) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${dados}`;
+    await img.decode();
+    const tela = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d', { willReadFrequently: true });
+    const luz = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const cores = lista.map(({ cor }) => { tela.fillStyle = cor; tela.fillRect(0, 0, 1, 1); return luz([...tela.getImageData(0, 0, 1, 1).data].slice(0, 3)); });
+    tela.drawImage(img, 0, 0);
+    const k = img.width / innerWidth;
+    return lista.flatMap(({ texto, r }, i) => {
+      const [x, y, l, a] = r.map((v) => v * k);
+      if (x < 0 || y < 0 || x + l > img.width + 1 || y + a > img.height) return [`"${texto}" fora da tela do teste`];
+      const px = tela.getImageData(x, y, l, a).data;
+      let pior = 99;
+      for (let n = 0; n < px.length; n += 4) {
+        const fundo = luz([px[n], px[n + 1], px[n + 2]]);
+        pior = Math.min(pior, (Math.max(cores[i], fundo) + 0.05) / (Math.min(cores[i], fundo) + 0.05));
+      }
+      return pior < 4.5 ? [`"${texto.slice(0, 30)}" ${pior.toFixed(2)}`] : [];
+    });
+  }, [foto, textos]);
+  if (textos.length < 10) ruins.push(`só ${textos.length} textos medidos`);
+  return [...new Set(ruins)];
+};
+
+// O sol da imagem da capa: inteiro abaixo do cabeçalho, sem texto nem vidro na frente e quase na cor original.
+const medirSol = async (p) => {
+  const sol = await p.evaluate(async (dados) => {
+    const img = document.querySelector('.capa img');
+    // Parte do sol que os prédios não cobrem, em pontos de cada arquivo.
+    const [x0, y0, x1, y1] = img.currentSrc.endsWith('capa-celular.webp') ? [596, 261, 741, 365] : [1537, 647, 1657, 738];
+    const [q, [px, py]] = [img.getBoundingClientRect(), getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)];
+    const escala = Math.max(q.width / img.naturalWidth, q.height / img.naturalHeight);
+    const naTela = (x, y) => [q.left + (q.width - img.naturalWidth * escala) * px + x * escala, q.top + (q.height - img.naturalHeight * escala) * py + y * escala];
+    const [[esq, cima], [dir, baixo]] = [naTela(x0, y0), naTela(x1, y1)];
+    const caixas = [...document.querySelectorAll('.capa :is(h1, .texto p, .vidro, form), .topo')].filter((e) => e.checkVisibility()).map((e) => {
+      if (!e.matches('h1, p')) return e.getBoundingClientRect();
+      const alcance = document.createRange();
+      alcance.selectNodeContents(e);
+      return alcance.getBoundingClientRect();
+    });
+    const foto = new Image();
+    foto.src = `data:image/png;base64,${dados}`;
+    await foto.decode();
+    const cor = (fonte, x, y) => {
+      const tela = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+      tela.drawImage(fonte, -Math.round(x), -Math.round(y));
+      return [...tela.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const k = foto.width / innerWidth;
+    return {
+      cortado: esq < 0 || dir > innerWidth, cruza: caixas.some((r) => r.left < dir && r.right > esq && r.top < baixo && r.bottom > cima),
+      // Esquerda, meio e direita: a sombra do título chega por um lado só.
+      pontos: [0.25, 0.5, 0.75].map((parte) => [x0 + (x1 - x0) * parte, y0 + (y1 - y0) * 0.35]).map(([x, y]) => ({ original: cor(img, x, y), visto: cor(foto, ...naTela(x, y).map((v) => v * k)) })),
+    };
+  }, (await p.screenshot()).toString('base64'));
+  const apagado = sol.pontos.find(({ original, visto }) => visto.some((v, i) => v < original[i] * 0.85));
+  return [
+    ...(sol.cruza || sol.cortado ? ['o sol fica atrás do texto ou do vidro, ou cortado'] : []),
+    ...(apagado ? [`o sol está apagado: ${apagado.visto}, e na imagem é ${apagado.original}`] : []),
+  ];
 };
 
 // Cada combinação de largura e tema anda em quatro blocos de páginas.
@@ -158,7 +253,7 @@ await juntas([360, 1280].flatMap((largura) => ['light', 'dark'].flatMap((tema) =
         const limite = document.documentElement.clientWidth;
         return {
           sobra: document.documentElement.scrollWidth - limite,
-          largos: [...document.querySelectorAll('main *')].filter((e) => !e.ownerSVGElement && e.getBoundingClientRect().right > limite + 1).slice(0, 3).map((e) => e.tagName + '.' + e.className),
+          largos: [...document.querySelectorAll('main *, .capa .dentro *')].filter((e) => !e.ownerSVGElement && e.getBoundingClientRect().right > limite + 1).slice(0, 3).map((e) => e.tagName + '.' + e.className),
           links: [...document.querySelectorAll('a[href]')].map((a) => a.href),
           ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
           h1: document.querySelectorAll('h1').length,
@@ -304,9 +399,9 @@ const testarAlvos = async (largura, bloco) => {
     await p.evaluate(abrirTudo);
     const ruins = await p.evaluate(() => {
       const achados = [];
-      for (const e of document.querySelectorAll('main :is(a[href], button, summary, select), .barra > *, .topo :is(a, button)')) {
+      for (const e of document.querySelectorAll(':is(main, .capa) :is(a[href], button, summary, select), .barra > *, .topo :is(a, button)')) {
         if (!e.checkVisibility() || e.disabled || e.closest('dialog, [popover]')) continue;
-        if (e.closest('main')) e.scrollIntoView({ block: 'center' });
+        if (e.closest('main, .capa')) e.scrollIntoView({ block: 'center' });
         const q = e.getClientRects()[0];
         const [x, y] = [q.left + q.width / 2, q.top + q.height / 2];
         const acerta = (d) => e.contains(document.elementFromPoint(x, y + d));
@@ -337,6 +432,8 @@ const testarTeclado = async (largura, bloco) => {
         if (q?.width > 2 && !(a && (e.contains(a) || a.contains(e) || a.closest('label')?.contains(e)))) ruins.add(`${e.tagName}.${e.className} atrás de ${a?.tagName}.${a?.className}`);
         const contorno = [e, e.parentElement, ...(e.closest('label')?.querySelectorAll('*') ?? [])].some((x) => getComputedStyle(x).outlineStyle !== 'none');
         if (!contorno) ruins.add(`${e.tagName}.${e.className} sem contorno`);
+        const barra = document.querySelector('.barra');
+        if (q && barra.checkVisibility() && !barra.contains(e) && q.height < 200 && q.bottom > barra.getBoundingClientRect().top) ruins.add(`${e.tagName}.${e.className} passa por trás da barra de atalhos`);
       }));
       return [...document.querySelectorAll('a[href], button, summary, input, textarea')].filter((e) => e.checkVisibility() && !e.disabled).length;
     });
@@ -346,6 +443,183 @@ const testarTeclado = async (largura, bloco) => {
   await outro.close();
 };
 tarefas.push(...[360, 768].flatMap((l) => blocos.map((b) => () => testarAlvos(l, b))), ...[360, 1280].flatMap((l) => blocos.map((b) => () => testarTeclado(l, b))));
+
+// Barra de atalhos (até 959 px): pílula lisa, sem contorno e solta da borda, com a página atual marcada, 44 px por botão e nada escondido atrás dela.
+// "area" imita a área segura do iPhone, que o navegador do teste não tem.
+const abrirComBarra = async (largura, altura, tema, area) => {
+  const outro = await nav.newContext({ viewport: { width: largura, height: altura }, colorScheme: tema, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const p = await outro.newPage();
+  p.setDefaultTimeout(10_000);
+  await (await outro.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: area } });
+  return p;
+};
+const ATALHOS = { '': 'Início', 'busca/': 'Buscar', 'mapa/': 'Mapa', 'checklists/': 'Checklists' };
+/** Roda dentro da página. */
+const medirBarra = ([area, atual]) => {
+  const erros = [];
+  const barra = document.querySelector('.barra');
+  const [q, est] = [barra.getBoundingClientRect(), getComputedStyle(barra)];
+  const prova = document.body.appendChild(document.createElement('i'));
+  const cor = (v) => { prova.style.color = `var(--${v})`; return getComputedStyle(prova).color; };
+  prova.style.cssText = 'position: fixed; width: 1px; height: var(--barra)';
+  const espaco = prova.getBoundingClientRect().height;
+  const folgas = [q.left, innerWidth - q.right, innerHeight - q.bottom];
+  if (folgas.some((v, i) => Math.abs(v - [12, 12, 10 + area][i]) > 0.5)) erros.push(`folgas erradas: ${folgas}`);
+  if (Math.abs(innerHeight - q.top - espaco) > 0.5) erros.push(`ocupa ${innerHeight - q.top} px, e --barra diz ${espaco}`);
+  if (parseFloat(est.borderTopLeftRadius) < q.height / 2) erros.push('não é uma pílula');
+  // Sem contorno, ela se separa da página pela cor (um tom acima do painel, no escuro) e pela sombra. A borda transparente é para o alto contraste.
+  const fundoCerto = matchMedia('(prefers-color-scheme: dark)').matches ? 'rgb(51, 37, 44)' : 'rgb(255, 255, 255)';
+  if (est.backgroundColor !== fundoCerto || est.backdropFilter !== 'none') erros.push(`fundo ou vidro errado: ${est.backgroundColor}`);
+  if (est.borderTopWidth !== '1px' || est.borderTopColor !== 'rgba(0, 0, 0, 0)') erros.push(`a borda não é transparente: ${est.borderTopWidth} ${est.borderTopColor}`);
+  // Só a barra perde o contorno: o botão do capítulo continua com o dele (na capa, ele é de vidro).
+  if (atual !== 'Início' && getComputedStyle(document.querySelector('.chip')).borderTopColor !== cor('borda')) erros.push('o botão do capítulo perdeu o contorno');
+  if (est.boxShadow !== getComputedStyle(document.querySelector('#menu-capitulo')).boxShadow) erros.push(`a sombra não é a do que flutua: ${est.boxShadow}`);
+  let antes = q.left;
+  for (const e of barra.children) {
+    const [c, alcance, nome] = [e.getBoundingClientRect(), document.createRange(), e.textContent.trim()];
+    alcance.selectNodeContents(e);
+    const t = alcance.getBoundingClientRect();
+    if (c.width < 44 || c.height < 44) erros.push(`"${nome}" tem ${c.width} x ${c.height}`);
+    if (c.left < antes || c.right > q.right || c.top < q.top || c.bottom > q.bottom) erros.push(`"${nome}" sai da barra ou cobre o vizinho`);
+    if (t.left < c.left + 4 || t.right > c.right - 4 || t.height > 30) erros.push(`"${nome}" cortado ou em duas linhas`);
+    antes = c.right;
+    const [marca, marcado] = [getComputedStyle(e), e.getAttribute('aria-current') === 'page'];
+    if (marcado !== (nome === atual)) erros.push(`"${nome}" ${marcado ? 'marcado' : 'sem marca'}`);
+    if (marcado && (marca.backgroundColor !== cor('rosa-claro') || marca.color !== cor('rosa-texto') || parseFloat(marca.borderTopLeftRadius) < c.height / 2 || marca.borderTopWidth !== '0px')) erros.push('a marca da página atual está errada');
+    if (!marcado && marca.backgroundColor !== 'rgba(0, 0, 0, 0)') erros.push(`"${nome}" tem fundo sem ser a página atual`);
+  }
+  prova.remove();
+  return erros;
+};
+/** Embaixo e dos lados da barra só pode aparecer a cor da página, sem pedaço de texto. A sombra da barra e o risco de rolagem do navegador não contam. */
+const sobraEmbaixo = async (p) => {
+  const estilo = await p.addStyleTag({ content: '.barra { box-shadow: none !important; } html { scrollbar-width: none; }' });
+  const foto = (await p.screenshot()).toString('base64');
+  await estilo.evaluate((e) => e.remove());
+  return p.evaluate(async (dados) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${dados}`;
+    await img.decode();
+    const tela = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d', { willReadFrequently: true });
+    tela.fillStyle = getComputedStyle(document.body).backgroundColor;
+    tela.fillRect(0, 0, 1, 1);
+    const fundo = tela.getImageData(0, 0, 1, 1).data;
+    tela.drawImage(img, 0, 0);
+    const q = document.querySelector('.barra').getBoundingClientRect();
+    // O degradê fecha 24 px abaixo do alto da barra.
+    const faixas = [[0, q.top + 25, q.left - 1, innerHeight - q.top - 25], [q.right + 1, q.top + 25, innerWidth - q.right - 1, innerHeight - q.top - 25], [0, q.bottom + 1, innerWidth, innerHeight - q.bottom - 1]];
+    // O Brave embaralha de leve as cores que o canvas devolve: até 8 em 255 não conta.
+    return faixas.some(([x, y, l, a]) => tela.getImageData(x, y, l, a).data.some((v, i) => Math.abs(v - fundo[i % 4]) > 8));
+  }, foto);
+};
+// Todas as páginas, no meio e no fim da rolagem.
+const testarBarra = async (tema, area, bloco) => {
+  const p = await abrirComBarra(360, 740, tema, area);
+  for (const caminho of bloco) {
+    const erro = (m) => problemas.push(`barra ${caminho} ${tema} ${area}: ${m}`);
+    await p.goto(origem + caminho);
+    await p.evaluate(() => document.fonts.ready);
+    for (const m of await p.evaluate(medirBarra, [area, ATALHOS[caminho.slice(base.length)]])) erro(m);
+    for (const parte of [0.3, 0.6]) {
+      await p.evaluate((v) => scrollTo(0, document.documentElement.scrollHeight * v), parte);
+      if (await sobraEmbaixo(p)) erro('aparece conteúdo embaixo ou do lado dela');
+    }
+    const fim = await p.evaluate(() => { scrollTo(0, 1e6); return document.querySelector('.barra').getBoundingClientRect().top - document.querySelector('footer p').getBoundingClientRect().bottom; });
+    if (fim < 20) erro(`o rodapé fica a ${fim} px dela no fim da página`);
+  }
+  await p.context().close();
+};
+// Outros tamanhos, e tudo que abre perto dela: aviso rápido, "Nesta página", painel de fontes, menu e janelas.
+const testarVoltaDaBarra = async (largura, altura, tema, area) => {
+  const erro = (m) => problemas.push(`barra ${largura}x${altura} ${tema} ${area}: ${m}`);
+  const p = await abrirComBarra(largura, altura, tema, area);
+  try {
+    const abrir = async (rota) => {
+      await p.goto(origem + base + rota);
+      await p.evaluate(() => document.fonts.ready);
+      for (const m of await p.evaluate(medirBarra, [area, ATALHOS[rota]])) erro(`/${rota}: ${m}`);
+    };
+    // Janela ou painel aberto: cobre a barra inteira, e o último botão ou link fica acima da área segura.
+    const porCima = async (nome, seletor) => {
+      await p.locator(seletor).waitFor();
+      const r = await p.evaluate(([s, livre]) => {
+        const painel = document.querySelector(s);
+        const cobre = [...document.querySelectorAll('.barra > *')].every((e) => { const c = e.getBoundingClientRect(); return painel.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2)); });
+        const rola = [painel, ...painel.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+        rola.forEach((e) => (e.scrollTop = 1e6));
+        const ultimo = [...painel.querySelectorAll('a, button')].filter((e) => e.checkVisibility()).at(-1).getBoundingClientRect();
+        return { cobre, sobra: innerHeight - livre - ultimo.bottom };
+      }, [seletor, area]);
+      if (!r.cobre) erro(`${nome}: a barra fica por cima`);
+      if (r.sobra < 0) erro(`${nome}: o último botão passa ${-r.sobra} px da área segura`);
+      await p.keyboard.press('Escape');
+    };
+    await abrir('');
+    await p.locator('#abrir-menu').tap();
+    await porCima('menu', '#menu');
+    // Aviso rápido: acima da barra, sem encostar.
+    await p.locator('.chip').tap();
+    await p.locator('[data-capitulo="2"]').tap();
+    const aviso = await p.evaluate(() => { const [a, b] = ['#toast', '.barra'].map((s) => document.querySelector(s).getBoundingClientRect()); return { vao: b.top - a.bottom, alto: a.height, lados: [a.left, innerWidth - a.right] }; });
+    if (!aviso.alto || Math.abs(aviso.vao - 10) > 0.5 || Math.min(...aviso.lados) < 12) erro(`aviso rápido no lugar errado: ${JSON.stringify(aviso)}`);
+
+    await abrir('checklists/');
+    // O degradê não bloqueia o toque: marca um item que está atrás dele.
+    const ponto = await p.evaluate(() => {
+      // Um item mais abaixo, para a página ter o que rolar também em tela alta.
+      const caixa = [...document.querySelectorAll('[data-lista] input')].filter((e) => e.checkVisibility())[8];
+      const alvo = document.querySelector('.barra').getBoundingClientRect().top - 9;
+      scrollTo({ top: scrollY + caixa.getBoundingClientRect().top + caixa.getBoundingClientRect().height / 2 - alvo, behavior: 'instant' });
+      const c = caixa.getBoundingClientRect();
+      return { id: caixa.id, x: c.left + c.width / 2, y: c.top + c.height / 2, alvo };
+    });
+    if (Math.abs(ponto.y - ponto.alvo) > 2) erro('não deu para pôr um item atrás do degradê');
+    await p.touchscreen.tap(ponto.x, ponto.y);
+    if (!(await p.locator(`#${ponto.id}`).isChecked())) erro('o degradê bloqueia o toque');
+    await p.locator('#desmarcar-todos').tap();
+    await porCima('janela', '#confirmar-desmarcar');
+
+    await abrir('cheats/');
+    // O painel mais baixo da página, com menos fontes.
+    const botao = p.locator(await p.evaluate(() => `[data-fontes="${[...document.querySelectorAll('main .fontes')].filter((e) => e.checkVisibility()).map((e) => e.dataset.fontes).sort((a, b) => a.split(',').length - b.split(',').length)[0]}"]`)).locator('visible=true').first();
+    await botao.tap();
+    await porCima('painel de fontes', '#painel-fontes');
+    // "Nesta página": entre o cabeçalho e a barra, com pelo menos uma linha inteira à vista.
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await p.locator('.nesta button').tap();
+    await p.waitForFunction(() => document.querySelector('#nesta-pagina').style.top);
+    const lista = await p.evaluate(() => { const [l, t, b] = ['#nesta-pagina', '.topo', '.barra'].map((s) => document.querySelector(s).getBoundingClientRect()); return { alto: l.height, acima: l.top - t.bottom, abaixo: b.top - l.bottom }; });
+    if (lista.alto < 60 || lista.acima < 0 || lista.abaixo < 0) erro(`"Nesta página" escondida ou sem espaço: ${JSON.stringify(lista)}`);
+  } catch (e) {
+    erro(`o teste parou: ${e.message}`);
+  } finally {
+    await p.context().close();
+  }
+};
+tarefas.push(
+  ...[['light', 34], ['dark', 0]].flatMap(([tema, area]) => blocos.map((b) => () => testarBarra(tema, area, b))),
+  ...[[320, 568, 'light', 0], [344, 882, 'dark', 0], [390, 844, 'dark', 34], [430, 932, 'light', 34], [600, 960, 'light', 0], [768, 1024, 'dark', 20], [844, 390, 'light', 21], [959, 700, 'dark', 0]].map((c) => () => testarVoltaDaBarra(...c)),
+);
+// No alto contraste do sistema, as cores e a sombra somem: a borda da barra tem que aparecer.
+tarefas.push(...['light', 'dark'].map((tema) => async () => {
+  const outro = await nav.newContext({ viewport: { width: 390, height: 844 }, colorScheme: tema, forcedColors: 'active' });
+  const p = await outro.newPage();
+  await p.goto(origem + base);
+  const b = await p.evaluate(() => { const e = getComputedStyle(document.querySelector('.barra')); return { largura: e.borderTopWidth, borda: e.borderTopColor, fundo: e.backgroundColor }; });
+  if (b.largura !== '1px' || b.borda === 'rgba(0, 0, 0, 0)' || b.borda === b.fundo) problemas.push(`barra no alto contraste ${tema}: sem contorno ${JSON.stringify(b)}`);
+  await outro.close();
+}));
+// No PC, nem a barra nem o degradê dela.
+tarefas.push(async () => {
+  const outro = await nav.newContext({ viewport: { width: 960, height: 800 } });
+  const p = await outro.newPage();
+  for (const caminho of [base, `${base}cheats/`]) {
+    await p.goto(origem + caminho);
+    const sobra = await p.evaluate(() => [document.querySelector('.barra').checkVisibility(), getComputedStyle(document.body, '::after').content, getComputedStyle(document.documentElement).scrollPaddingBottom].join());
+    if (sobra !== 'false,none,auto') problemas.push(`barra ${caminho} 960px: sobrou algo da barra do celular no PC (${sobra})`);
+  }
+  await outro.close();
+});
 
 // Escolha do capítulo: primeira visita sem nada salvo, linha recolhida, "Mostrar", troca pelo cabeçalho e aviso rápido.
 const testarCapitulos = async (largura, tema) => {
@@ -951,12 +1225,12 @@ const testarTopo = async (largura, tema) => {
     await p.goto(origem + base);
     await p.evaluate(() => document.fonts.ready);
     const medidas = await p.evaluate(() => {
-      const m = document.querySelector('main').getBoundingClientRect();
+      const vidro = document.querySelector('.tempo').getBoundingClientRect();
       const pontos = [...document.querySelectorAll('.etapas .ponto')].map((e) => e.getBoundingClientRect());
       const toques = [...document.querySelectorAll('.etapas label')].map((e) => e.getBoundingClientRect());
-      return { fora: pontos.some((r) => r.left < m.left - 0.5 || r.right > m.right + 0.5), juntos: pontos.some((r, i) => i && r.left < pontos[i - 1].right + 4), baixos: toques.some((r) => r.width < 44 || r.height < 44), texto: document.querySelector('.etapas').innerText.replace(/\s+/g, ' ').trim() };
+      return { fora: vidro.left < 8 || vidro.right > innerWidth - 8 || pontos.some((r) => r.left < vidro.left + 4 || r.right > vidro.right - 4), juntos: pontos.some((r, i) => i && r.left < pontos[i - 1].right + 4), baixos: toques.some((r) => r.width < 44 || r.height < 44), texto: document.querySelector('.etapas').innerText.replace(/\s+/g, ' ').trim() };
     });
-    if (medidas.fora) erro('a linha do tempo passa da margem');
+    if (medidas.fora) erro('a linha do tempo passa do vidro ou da margem');
     if (medidas.juntos) erro('as etapas da linha do tempo se encostam');
     if (medidas.baixos) erro('etapa da linha do tempo com menos de 44 px de toque');
     if (medidas.texto !== '1 2 3 4 5 Terminei') erro(`a linha do tempo mostra "${medidas.texto}"`);
@@ -981,7 +1255,6 @@ const testarTopo = async (largura, tema) => {
     const home = await p.evaluate(() => {
       const rotas = (s) => [...document.querySelectorAll(s)].map((a) => a.pathname);
       const area = (s) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect());
-      const [sol, ...textos] = [document.querySelector('.capa .sol').getBoundingClientRect(), ...['h1', 'p'].map((s) => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.capa ' + s)); return r.getBoundingClientRect(); })];
       const caixas = area('.destaque');
       return {
         destaques: rotas('.destaque'), grupos: rotas('.grupos a'), menu: rotas('#menu nav a'),
@@ -990,8 +1263,6 @@ const testarTopo = async (largura, tema) => {
         texto: document.querySelector('main').innerText,
         baixas: area('.grupos a, .destaque').some((r) => r.height < 44),
         iguais: new Set(caixas.map((r) => `${Math.round(r.width)}x${Math.round(r.height)}`)).size === 1,
-        cruza: textos.some((r) => r.left < sol.right && r.right > sol.left && r.top < sol.bottom && r.bottom > sol.top),
-        solInteiro: sol.left >= 0 && sol.right <= innerWidth && sol.top >= document.querySelector('.topo').getBoundingClientRect().bottom,
       };
     });
     if (home.destaques.join() !== ['controles', 'policia', 'dinheiro', 'checklists'].map((r) => `${base}${r}/`).join()) erro(`destaques errados: ${home.destaques}`);
@@ -1000,32 +1271,34 @@ const testarTopo = async (largura, tema) => {
     if (home.lateral) erro('a home tem menu lateral');
     if (/Páginas prontas|Em construção|Primeiras horas/.test(home.texto)) erro('a home mostra páginas em construção');
     if (home.baixas || !home.iguais) erro('destaques ou linhas da home com tamanho errado');
-    if (home.cruza || !home.solInteiro) erro('o sol fica atrás do texto da capa ou cortado');
-    // Capa: contraste de 4,5 medido na imagem, atrás do texto; e o sol na cor viva, sem nada por cima.
-    await p.addStyleTag({ content: '.capa h1, .capa p { color: transparent !important; }' });
-    const foto64 = (await p.screenshot()).toString('base64');
-    const capa = await p.evaluate(async (dados) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${dados}`;
-      await img.decode();
-      const tela = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d');
-      tela.drawImage(img, 0, 0);
-      const k = img.width / innerWidth;
-      const luz = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-      const menor = (s, texto) => {
-        const alcance = document.createRange();
-        alcance.selectNodeContents(document.querySelector('.capa ' + s));
-        const r = alcance.getBoundingClientRect();
-        const px = tela.getImageData(r.left * k, r.top * k, r.width * k, r.height * k).data;
-        let pior = 99;
-        for (let i = 0; i < px.length; i += 4) pior = Math.min(pior, (luz(texto) + 0.05) / (luz([px[i], px[i + 1], px[i + 2]]) + 0.05));
-        return pior;
-      };
-      const sol = document.querySelector('.capa .sol').getBoundingClientRect();
-      return { h1: menor('h1', [255, 247, 242]), p: menor('p', [255, 247, 242]), sol: [...tela.getImageData((sol.left + sol.width / 2) * k, (sol.top + sol.height * 0.3) * k, 1, 1).data].slice(0, 3) };
-    }, foto64);
-    if (capa.h1 < 4.5 || capa.p < 4.5) erro(`capa: contraste baixo: título ${capa.h1.toFixed(2)}, frase ${capa.p.toFixed(2)}`);
-    if ([255, 240, 168].some((v, i) => Math.abs(v - capa.sol[i]) > 4)) erro(`capa: o sol está com a cor ${capa.sol}`);
+    // Capa: contraste medido na imagem, em cada estado da linha do tempo.
+    for (const cap of [1, 3, 6]) {
+      await tocar(p.locator('.etapas label').nth(cap - 1));
+      for (const c of await medirNaImagem(p)) erro(`capa no capítulo ${cap}: contraste baixo: ${c}`);
+    }
+    await p.evaluate(() => localStorage.clear());
+    for (const m of await medirSol(p)) erro(`capa: ${m}`);
+
+    // Cabeçalho da home: solto só antes de rolar. Rolou 1 px, fica liso como nas outras páginas, e volta ao topo solto.
+    const topo = () => p.evaluate(() => { const e = document.querySelector('.topo'); const est = getComputedStyle(e); return { solto: document.documentElement.classList.contains('solto'), fundo: est.backgroundColor, pagina: getComputedStyle(document.body).backgroundColor, esquema: est.colorScheme }; });
+    const rolar = async (y) => { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForFunction((v) => document.documentElement.classList.contains('solto') === (v === 0), y).catch(() => erro(`o cabeçalho não muda ao rolar para ${y} px`)); };
+    await rolar(1);
+    const liso = await topo();
+    if (liso.solto || liso.fundo !== liso.pagina || liso.esquema === 'dark') erro(`rolando, o cabeçalho da home não fica liso: ${JSON.stringify(liso)}`);
+    await foto('topo-liso');
+    await rolar(0);
+
+    // Cartão do progresso (PC) e linha do tempo: leem as marcas e o capítulo, sem mudar o que está salvo.
+    const guardado = '{"a1":true,"a2":false,"b1":true,"e3":true,"g21":true,"z9":true}';
+    await p.evaluate((v) => { localStorage.setItem('gta6wiki-ck', v); localStorage.setItem('gta6wiki-capitulo', '2'); }, guardado);
+    await p.reload();
+    const cartao = () => p.evaluate(() => { const e = document.querySelector('.progresso'); return [e.checkVisibility(), ...['.cap', 'strong'].map((s) => e.querySelector(s).textContent), e.querySelector('progress').value, e.querySelector('progress').max].join(' | '); });
+    if ((await cartao()) !== `${!celular} | Capítulo 2 | 3 de 50 | 3 | 50`) erro(`o cartão do progresso diz "${await cartao()}"`);
+    await tocar(p.locator('.etapas label').nth(5));
+    if (!(await cartao()).includes('Jogo terminado')) erro('o cartão do progresso não acompanha o capítulo');
+    const depois = await p.evaluate(() => JSON.stringify({ ...localStorage }));
+    if (depois !== JSON.stringify({ 'gta6wiki-capitulo': '6', 'gta6wiki-ck': guardado }) && depois !== JSON.stringify({ 'gta6wiki-ck': guardado, 'gta6wiki-capitulo': '6' })) erro(`a capa mudou o que estava salvo: ${depois}`);
+    await p.evaluate(() => localStorage.clear());
 
     for (const caminho of paginas) {
       await p.goto(origem + caminho);
@@ -1042,6 +1315,8 @@ const testarTopo = async (largura, tema) => {
           atual: !atual || (atual.top >= l.top - 1 && atual.bottom <= l.bottom + 1), noMenu: !!atual,
           cortados: l.height ? [...lateral.querySelectorAll('p, a')].filter((e) => { const r = e.getBoundingClientRect(); const [cima, baixo] = [l.top, Math.min(l.bottom, innerHeight)]; return r.bottom > cima + 1 && r.top < baixo - 1 && (r.top < cima - 1 || r.bottom > baixo + 1); }).map((e) => e.textContent.trim()) : [],
           campos: [...document.querySelectorAll('input[type=search]')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id),
+          vidro: [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).backdropFilter !== 'none' && !e.closest('.capa, .solto .topo')).map((e) => `${e.tagName}.${e.className}`),
+          solto: !!document.querySelector('.sobre, .solto'),
           toque: [...document.querySelectorAll('.fontes')].some((e) => getComputedStyle(e).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)'),
         };
       });
@@ -1049,6 +1324,8 @@ const testarTopo = async (largura, tema) => {
       if (t.campos.length) erro(`${caminho}: campo com menos de 16 px: ${t.campos}`);
       if (t.toque) erro(`${caminho}: o destaque de toque de "N fontes" fica por cima do painel`);
       const home = caminho === base;
+      if (t.vidro.length) erro(`${caminho}: vidro fora da capa: ${t.vidro.slice(0, 3)}`);
+      if (t.solto !== home) erro(`${caminho}: o cabeçalho solto é só da home`);
       if (home !== !t.faixa) erro(`${caminho}: faixa do pôr do sol errada`);
       if (home) continue;
       if (Math.abs(t.titulo - t.coluna) > 1) erro(`${caminho}: o título não começa na coluna do conteúdo`);
@@ -1196,22 +1473,35 @@ const testarTopo = async (largura, tema) => {
     await outro.close();
   }
 };
-// Home em várias larguras: a linha do tempo começa na margem e o desenho dos destaques não passa por trás do texto.
-const testarLarguras = async (larguras) => {
+// Home em várias larguras: a capa segue a margem da página, a linha do tempo segue a margem do vidro, o contraste vale atrás
+// de cada texto da capa e do cabeçalho, o sol fica aceso no tablet, e o desenho dos destaques não passa por trás do texto.
+const testarLarguras = async (tamanhos) => {
   const outro = await nav.newContext();
   const p = await outro.newPage();
-  for (const largura of larguras) {
-    await p.setViewportSize({ width: largura, height: 800 });
+  for (const [largura, altura = 800] of tamanhos) {
+    await p.setViewportSize({ width: largura, height: altura });
     await p.goto(origem + base);
     await p.evaluate(() => document.fonts.ready);
+    for (const c of await medirNaImagem(p)) problemas.push(`home ${largura}x${altura}: contraste baixo na capa: ${c}`);
+    // De 720 a 1099 px, a imagem tem enquadramento próprio, só para o sol não cair na sombra do título nem atrás do cartão.
+    if (largura >= 720 && largura < 1100) for (const m of await medirSol(p)) problemas.push(`home ${largura}x${altura}: ${m}`);
     const r = await p.evaluate(() => {
       const caixa = (e) => e.getBoundingClientRect();
-      const main = caixa(document.querySelector('main'));
+      const [main, vidro, pergunta] = ['main', '.tempo', '.pergunta'].map((s) => caixa(document.querySelector(s)));
       const pontos = [...document.querySelectorAll('.etapas .ponto')].map(caixa);
       const vaos = pontos.slice(1, 5).map((x, i) => x.left - pontos[i].left);
       const texto = (e) => { const alcance = document.createRange(); alcance.selectNodeContents(e); return caixa(alcance); };
+      // Cada peça da capa: quanto falta (+) ou passa (-) da margem, à esquerda e à direita.
+      const busca = document.querySelector('.capa form');
+      const progresso = document.querySelector('.progresso');
       return {
-        inicio: innerWidth < 960 ? pontos[0].left - main.left : 0, fim: main.right - pontos[5].right, desiguais: Math.max(...vaos) - Math.min(...vaos),
+        titulo: caixa(document.querySelector('.capa h1')).left - main.left,
+        busca: busca.checkVisibility() ? [caixa(busca).left - main.left, main.right - caixa(busca).right] : [0, 0],
+        progresso: progresso.checkVisibility() ? main.right - caixa(progresso).right : 0,
+        vidro: [vidro.left - main.left, main.right - vidro.right],
+        // Dentro do vidro: a pergunta e o primeiro círculo de um lado, "Terminei" do outro.
+        dentro: [pergunta.left - vidro.left, innerWidth < 960 ? pontos[0].left - vidro.left : pergunta.left - vidro.left, vidro.right - pontos[5].right],
+        desiguais: Math.max(...vaos) - Math.min(...vaos),
         sobra: document.documentElement.scrollWidth - innerWidth,
         cruzam: [...document.querySelectorAll('.destaque')].filter((d) => {
           const s = caixa(d.querySelector('svg'));
@@ -1220,14 +1510,33 @@ const testarLarguras = async (larguras) => {
         cortados: [...document.querySelectorAll('.destaque')].some((d) => [...d.querySelectorAll('strong, span')].map(texto).some((t) => t.right > caixa(d).right || t.bottom > caixa(d).bottom)),
       };
     });
-    if (Math.abs(r.inicio) > 1 || Math.abs(r.fim) > 1) problemas.push(`home ${largura}: a linha do tempo não alinha com a margem (${r.inicio}, ${r.fim})`);
+    // Abaixo de 350 px, as seis etapas de 44 px só cabem com o vidro 8 px mais largo de cada lado.
+    const estreita = largura < 350;
+    const longe = (valores, alvo) => valores.some((v) => Math.abs(v - alvo) > 1);
+    if (longe([r.titulo, ...r.busca, r.progresso], 0) || longe(r.vidro, estreita ? -8 : 0)) problemas.push(`home ${largura}: a capa não alinha com a margem (${JSON.stringify([r.titulo, r.busca, r.progresso, r.vidro])})`);
+    if (longe(r.dentro.slice(0, 2), r.dentro[0]) || (estreita ? r.dentro[2] < 4 : longe(r.dentro, r.dentro[0]))) problemas.push(`home ${largura}: a linha do tempo não alinha dentro do vidro (${r.dentro})`);
     if (r.desiguais > 1) problemas.push(`home ${largura}: etapas com espaços diferentes`);
     if (r.cruzam.length || r.cortados) problemas.push(`home ${largura}: desenho atrás do texto ou texto cortado: ${r.cruzam}`);
     if (r.sobra > 0) problemas.push(`home ${largura}: passa da largura`);
   }
   await outro.close();
 };
-tarefas.push(...[[320, 340, 360, 390], [430, 540, 600, 719], [720, 768, 834, 959], [960, 1100, 1200, 1280, 1920]].map((l) => () => testarLarguras(l)));
+// No PC, a altura da janela muda o corte da imagem: por isso, também janelas baixas e altas.
+tarefas.push(...[
+  [[320], [340], [360], [390], [430], [440]],
+  [[475], [500], [540], [559], [600], [660], [719]],
+  [[720], [768, 1024], [820, 1180], [834, 1112], [900], [932, 430], [959]],
+  [[960, 560], [960, 600], [960, 640], [960], [1000, 700]],
+  [[1024, 600], [1024, 768], [1024, 1366], [1099, 600], [1099], [1100, 600], [1100]],
+  [[1200], [1280, 600], [1280], [1366, 650], [1440, 900], [1920, 950], [1920, 1080], [2560, 1300]],
+].map((l) => () => testarLarguras(l)));
+
+// Sem JavaScript, o cabeçalho da home é liso: não haveria quem o mudasse ao rolar.
+const semJs = await nav.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
+const pagSemJs = await semJs.newPage();
+await pagSemJs.goto(origem + base);
+if (await pagSemJs.locator('.solto').count()) problemas.push('sem JavaScript, o cabeçalho da home fica solto');
+await semJs.close();
 
 tarefas.push(...[[320, 'light'], [360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']].map((c) => () => testarTopo(...c)));
 

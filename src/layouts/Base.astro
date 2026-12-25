@@ -49,10 +49,23 @@ const atalhos = [
         if (cap >= 1 && cap <= 6) document.documentElement.dataset.capitulo = String(cap);
       } catch {}
     </script>
+    {
+      inicio && (
+        <script is:inline>
+          // Na home, o cabeçalho fica solto sobre a capa só antes de rolar: mais abaixo, o logo cairia sobre o céu claro.
+          // Marcado no <html> antes de existir a página, para não piscar. Sem JavaScript, ele é liso como nas outras.
+          {
+            const raiz = document.documentElement;
+            raiz.classList.add('solto');
+            addEventListener('scroll', () => raiz.classList.toggle('solto', scrollY < 1), { passive: true });
+          }
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class:list={['topo', { sobre: inicio }]}>
       <a class="logo" href={url('/')}>Wiki <span>GTA 6</span></a>
       {!naBusca && <div class="busca-topo"><CampoBusca id="q-topo" /></div>}
       <EscolherCapitulo />
@@ -196,28 +209,38 @@ const atalhos = [
   /* No celular, a faixa do topo ocupa o mesmo que o título ocupava: o texto não desce. */
   .corpo:not(.inicio) :global(main > :first-child) { margin-top: 8px; }
   .lateral { display: none; }
-  footer { border-top: 1px solid var(--linha); padding: 20px var(--lado) 96px; color: var(--suave); font-size: var(--texto-1); }
+  footer { border-top: 1px solid var(--linha); padding: 20px var(--lado) calc(var(--barra) + 28px); color: var(--suave); font-size: var(--texto-1); }
   footer p { margin: 0; max-width: none; }
 
-  .sem-js { padding: 0 var(--lado) 96px; }
+  .sem-js { padding: 0 var(--lado) calc(var(--barra) + 28px); }
 
+  /* Pílula solta da borda, sempre lisa: vidro é só da capa. Separa-se da página pela cor e pela sombra. A borda transparente
+     só aparece no modo de alto contraste do sistema. Mudou a altura ou a folga, mude também --barra (global.css). */
   .barra {
-    position: fixed; inset: auto 0 0; z-index: 20; display: flex;
-    background: var(--painel); border-top: 1px solid var(--linha);
-    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed; z-index: 20; display: flex; height: 58px; padding: 4px;
+    inset: auto calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    background: var(--painel-solto); border: 1px solid transparent; border-radius: var(--pilula); box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
   }
   .barra > * {
-    flex: 1 1 auto; display: grid; place-items: center; min-height: 56px; padding: 0 6px;
-    background: none; border: 0; border-top: 3px solid transparent;
-    color: var(--tinta); font-size: var(--texto-1); font-weight: 600; text-decoration: none; cursor: pointer;
-    transition: background var(--rapido);
+    flex: 1 1 auto; display: grid; place-items: center; min-width: 44px; padding: 0 6px;
+    background: none; border: 0; border-radius: var(--pilula);
+    color: var(--tinta); font-size: var(--texto-1); font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background var(--rapido), transform var(--rapido);
   }
-  .barra > :active { background: var(--rosa-claro); }
-  .barra [aria-current] { color: var(--rosa-texto); border-top-color: var(--rosa); }
-  .barra > :focus-visible { outline-offset: -4px; }
+  .barra > :active { background: var(--rosa-claro); transform: scale(0.97); }
+  .barra [aria-current] { background: var(--rosa-claro); color: var(--rosa-texto); }
+  .barra [aria-current]:active { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  .barra > :focus-visible { outline-offset: -3px; }
+  /* A página some atrás da barra, sem texto cortado embaixo nem nos cantos dela. */
+  @media (max-width: 959px) {
+    body::after {
+      content: ''; position: fixed; inset: auto 0 0; z-index: 19; height: calc(var(--barra) + 20px); pointer-events: none;
+      background: linear-gradient(transparent, var(--fundo) 44px);
+    }
+  }
 
   dialog {
-    width: 100%; max-width: 480px; max-height: 85dvh; margin: auto auto 0; padding: 0 16px 24px;
+    width: 100%; max-width: 480px; max-height: 85dvh; margin: auto auto 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom));
     background: var(--fundo); color: var(--tinta);
     border: 1px solid var(--linha); border-bottom: 0; border-radius: var(--canto) var(--canto) 0 0;
   }
@@ -237,6 +260,24 @@ const atalhos = [
   @media (hover: hover) {
     .botao-tema:hover, .barra > :hover { background: var(--rosa-claro); }
     .menu-topo button:hover:not(:active) { background: color-mix(in srgb, var(--rosa) 14%, var(--rosa-claro)); }
+  }
+
+  /* Home antes de rolar: sem fundo, sobre a imagem da capa, com os botões e a busca de vidro (igual ao de Capa.astro). */
+  .sobre { transition: background var(--rapido); }
+  .sobre .botao-tema { margin-right: 0; } /* o círculo de vidro encosta na margem */
+  :global(.solto) .sobre { --fosco: rgb(30 9 38 / 0.5); color-scheme: dark; color: #fff7f2; background: none; border-color: transparent; }
+  :global(.solto) .sobre .logo { color: #fff7f2; }
+  :global(.solto) .sobre .logo span { color: #ffc86b; }
+  :global(.solto) .sobre :global(.chip), :global(.solto) .sobre .botao-tema, :global(.solto) .sobre :global(form) {
+    color: #fff7f2; background: linear-gradient(140deg, rgb(255 255 255 / 0.13), transparent 45%), var(--fosco);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid rgb(255 236 226 / 0.24); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+  :global(.solto) .sobre :global(input::placeholder), :global(.solto) .sobre :global(form button) { color: #fbeef0; }
+  :global(.solto) .sobre :global(.chip:active), :global(.solto) .sobre .botao-tema:active { --fosco: rgb(30 9 38 / 0.8); }
+  @media (hover: hover) {
+    :global(.solto) .sobre :global(.chip:hover:not(:active)), :global(.solto) .sobre .botao-tema:hover:not(:active) { --fosco: rgb(30 9 38 / 0.68); }
+    :global(.solto) .sobre :global(form:hover) { border-color: var(--rosa); }
   }
 
   @media (min-width: 960px) {
